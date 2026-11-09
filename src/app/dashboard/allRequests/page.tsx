@@ -213,6 +213,7 @@ interface Filters {
   department?: string;
   brand?: string;
   month: Dayjs | null;
+  day: Dayjs | null;
 }
 
 const EMPTY_FILTERS: Filters = {
@@ -221,6 +222,7 @@ const EMPTY_FILTERS: Filters = {
   department: undefined,
   brand: undefined,
   month: null,
+  day: null,
 };
 
 interface DataType {
@@ -398,12 +400,16 @@ export default function AllRequestPage() {
           name: f.name.trim(),
           status: "",
           // Lọc theo tháng: từ ngày đầu đến ngày cuối của tháng
-          startDate: f.month
-            ? f.month.startOf("month").format(API_DATE_FORMAT)
-            : "",
-          endDate: f.month
-            ? f.month.endOf("month").format(API_DATE_FORMAT)
-            : "",
+          startDate: f.day
+            ? f.day.format(API_DATE_FORMAT)
+            : f.month
+              ? f.month.startOf("month").format(API_DATE_FORMAT)
+              : "",
+          endDate: f.day
+            ? f.day.format(API_DATE_FORMAT)
+            : f.month
+              ? f.month.endOf("month").format(API_DATE_FORMAT)
+              : "",
           brand: f.brand ?? "",
         });
         setData(res);
@@ -497,6 +503,7 @@ export default function AllRequestPage() {
         filters.department,
         filters.brand,
         filters.month,
+        filters.day,
       ].filter(Boolean).length,
     [filters],
   );
@@ -648,7 +655,21 @@ export default function AllRequestPage() {
             allowClear
             value={filters.month}
             suffixIcon={<CalendarOutlined className="text-[#9aa4b2]" />}
-            onChange={(month) => patchFilters({ month })}
+            onChange={(month) => patchFilters({ month, day: null })}
+          />
+        </FilterField>
+      </Col>
+
+      <Col xs={24} sm={12} lg={4}>
+        <FilterField label="Ngày nghỉ">
+          <DatePicker
+            className="!w-full"
+            placeholder="Chọn ngày"
+            format="DD/MM/YYYY"
+            allowClear
+            value={filters.day}
+            suffixIcon={<CalendarOutlined className="text-[#9aa4b2]" />}
+            onChange={(day) => patchFilters({ day, month: null })}
           />
         </FilterField>
       </Col>
@@ -845,7 +866,15 @@ export default function AllRequestPage() {
           <span className="text-[13px] text-[#6b7280]">
             Tổng cộng{" "}
             <span className="font-semibold text-[#1f2937]">{total}</span> phiếu
-            {appliedRef.current.month && (
+            {appliedRef.current.day ? (
+              <>
+                {" "}
+                · ngày{" "}
+                <span className="font-semibold text-[#1f2937]">
+                  {appliedRef.current.day.format("DD/MM/YYYY")}
+                </span>
+              </>
+            ) : appliedRef.current.month ? (
               <>
                 {" "}
                 · tháng{" "}
@@ -853,7 +882,7 @@ export default function AllRequestPage() {
                   {appliedRef.current.month.format("MM/YYYY")}
                 </span>
               </>
-            )}
+            ) : null}
           </span>
         </div>
 

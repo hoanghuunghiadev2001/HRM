@@ -6,7 +6,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { LeaveStatus, Prisma } from "../../../../../generated/prisma";
 import jwt from "jsonwebtoken";
-import { startOfDay, endOfDay } from "date-fns";
 
 interface JWTPayload {
   id: number;
@@ -55,6 +54,7 @@ export async function GET(req: NextRequest) {
     const statusParam = url.searchParams.get("status")?.trim() || "";
 
     const startDate = url.searchParams.get("startDate")?.trim() || "";
+    const endDate = url.searchParams.get("endDate")?.trim() || "";
 
     const brandParam = url.searchParams.get("brand")?.trim() || "";
 
@@ -192,29 +192,25 @@ export async function GET(req: NextRequest) {
     if (statusParam) {
       leaveFilter.status = statusParam as LeaveStatus;
     }
-
     // ------------------------------------------------------------
-    // NGÀY NGHỈ
+    // NGÀY NGHỈ (lọc theo khoảng giao nhau)
     // ------------------------------------------------------------
-    if (startDate) {
-      const filterDate = new Date(startDate);
+    if (startDate || endDate) {
+      // Nếu chỉ có 1 trong 2 thì coi như lọc đúng 1 ngày
+      const fromStr = startDate || endDate;
+      const toStr = endDate || startDate;
 
-      if (!Number.isNaN(filterDate.getTime())) {
+      // Parse theo giờ Việt Nam để không phụ thuộc múi giờ server
+      const from = new Date(`${fromStr}T00:00:00+07:00`);
+      const to = new Date(`${toStr}T23:59:59.999+07:00`);
+
+      if (!Number.isNaN(from.getTime()) && !Number.isNaN(to.getTime())) {
         leaveFilter.AND = [
-          {
-            startDate: {
-              lte: endOfDay(filterDate),
-            },
-          },
-          {
-            endDate: {
-              gte: startOfDay(filterDate),
-            },
-          },
+          { endDate: { gte: from } }, // đơn kết thúc sau khi khoảng lọc bắt đầu
+          { startDate: { lte: to } }, // đơn bắt đầu trước khi khoảng lọc kết thúc
         ];
       }
     }
-
     // ============================================================
     // 6. PHÂN QUYỀN XEM DỮ LIỆU
     // ============================================================
