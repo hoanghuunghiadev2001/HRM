@@ -1,23 +1,26 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import React from "react";
-import { Button, message, Table } from "antd";
+import { message, Table } from "antd";
 import type { TableProps } from "antd";
 import { ListRequestLeave } from "@/components/api";
 import ModalLoading from "@/components/modalLoading";
 import { StatusLeave } from "@/components/function";
 import ModalDetailLeave from "@/components/modalDetailLeave";
-import { Plus } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronRight,
+  Clock,
+  FileText,
+  Inbox,
+  Plus,
+} from "lucide-react";
 import ModalCreateNewRequest from "@/components/modalCreateNewRequest";
-import { createStyles } from "antd-style";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
-import { ExclamationCircleOutlined } from "@ant-design/icons";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store";
 
 // Extend plugin cho dayjs
 dayjs.extend(utc);
@@ -35,27 +38,6 @@ interface DataType {
   status: string;
 }
 
-// Custom scroll cho table Ant Design
-const useStyle = createStyles((utils) => {
-  const { css, token } = utils;
-  const antCls = (token as any).antCls || ".ant"; // fallback nếu token.antCls không tồn tại
-
-  return {
-    customTable: css`
-      ${antCls}-table {
-        ${antCls}-table-container {
-          ${antCls}-table-body,
-          ${antCls}-table-content {
-            scrollbar-width: thin;
-            scrollbar-color: #eaeaea transparent;
-            scrollbar-gutter: stable;
-          }
-        }
-      }
-    `,
-  };
-});
-
 export interface CreateLeavePayload {
   employeeId: number;
   leaveType: string;
@@ -67,14 +49,32 @@ export interface CreateLeavePayload {
   handoverFile?: File | null; // ← thêm file
 }
 
+const LEAVE_LABEL: Record<string, string> = {
+  PN: "Phép năm",
+  NB: "Nghỉ bù",
+  PC: "Phép cưới",
+  Cgt: "Công tác",
+  PB: "Phép bệnh",
+  TS: "Thai sản",
+  PR: "Phép riêng",
+  PT: "Phép tang",
+};
+
+const STATUS_FILTERS = [
+  { key: "all", label: "Tất cả" },
+  { key: "pending", label: "Đang chờ" },
+  { key: "approved", label: "Đã duyệt" },
+  { key: "rejected", label: "Từ chối" },
+  { key: "revoked", label: "Đã rút" },
+];
+
 export default function RequestPage() {
   const [myRequestsLeave, setMyRequetsLeave] = useState<ListRequestLeave>();
   const [loading, setLoading] = useState<boolean>(false);
   const [modalDetailLeave, setModalDetailLeave] = useState<boolean>(false);
   const [infoRequetLeave, setInfoRequestLeave] = useState<any>();
   const [createRequest, setCreateRequest] = useState<boolean>(false);
-  const isMobile = useSelector((state: RootState) => state.responsive.isMobile);
-  const { styles } = useStyle();
+  const [filter, setFilter] = useState<string>("all");
   const [messageApi, contextHolder] = message.useMessage();
 
   // API lấy thông tin nghỉ
@@ -91,44 +91,40 @@ export default function RequestPage() {
   };
 
   // Chuyển đổi dữ liệu cho table
-  const formatted: DataType[] =
-    myRequestsLeave?.map((item, index) => ({
-      key: (index + 1).toString(),
-      id: item.id,
-      name: item.employee.name,
-      startDate: dayjs
-        .utc(item.startDate)
-        .tz("Asia/Ho_Chi_Minh")
-        .format("HH:mm DD/MM/YYYY"),
-      endDate: dayjs
-        .utc(item.endDate) // sửa endDate (trước bị lỗi dùng startDate)
-        .tz("Asia/Ho_Chi_Minh")
-        .format("HH:mm DD/MM/YYYY"),
-      totalHours: item.totalHours.toString(),
-      leaveType: item.leaveType,
-      status: item.status,
-    })) || [];
+  const formatted: DataType[] = useMemo(
+    () =>
+      myRequestsLeave?.map((item, index) => ({
+        key: (index + 1).toString(),
+        id: item.id,
+        name: item.employee.name,
+        startDate: dayjs
+          .utc(item.startDate)
+          .tz("Asia/Ho_Chi_Minh")
+          .format("HH:mm DD/MM/YYYY"),
+        endDate: dayjs
+          .utc(item.endDate)
+          .tz("Asia/Ho_Chi_Minh")
+          .format("HH:mm DD/MM/YYYY"),
+        totalHours: item.totalHours.toString(),
+        leaveType: item.leaveType,
+        status: item.status,
+      })) || [],
+    [myRequestsLeave],
+  );
 
-  // Cấu hình cột table
-  const columns: TableProps<DataType>["columns"] = [
-    { title: "STT", dataIndex: "key", width: "60px" },
-    { title: "Tên", dataIndex: "name", width: "150px" },
-    { title: "Ngày nghỉ", dataIndex: "startDate", width: "120px" },
-    { title: "Loại phép", dataIndex: "leaveType", width: "100px" },
-    {
-      title: "Trạng thái",
-      dataIndex: "status",
-      width: "120px",
-      render: (status) => <StatusLeave status={status} />,
-    },
-    {
-      width: "60px",
-      title: "Chi tiết",
-      render: (_, record) => (
-        <a onClick={() => DetailRequetsLeave(record.id)}>Chi tiết</a>
-      ),
-    },
-  ];
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: formatted.length };
+    formatted.forEach((i) => (c[i.status] = (c[i.status] || 0) + 1));
+    return c;
+  }, [formatted]);
+
+  const filtered = useMemo(
+    () =>
+      filter === "all"
+        ? formatted
+        : formatted.filter((i) => i.status === filter),
+    [formatted, filter],
+  );
 
   // Xem chi tiết đơn
   const DetailRequetsLeave = (id: number) => {
@@ -137,7 +133,60 @@ export default function RequestPage() {
     setModalDetailLeave(true);
   };
 
-  // Tạo đơn mới
+  // Cấu hình cột table
+  const columns: TableProps<DataType>["columns"] = [
+    { title: "STT", dataIndex: "key", width: 64, align: "center" },
+    {
+      title: "Tên",
+      dataIndex: "name",
+      width: 160,
+      render: (v) => <span className="font-semibold text-slate-800">{v}</span>,
+    },
+    {
+      title: "Loại phép",
+      dataIndex: "leaveType",
+      width: 150,
+      render: (v) => (
+        <div className="flex items-center gap-2">
+          <span className="rounded-md bg-orange-50 px-2 py-0.5 text-xs font-bold text-[#ff511a]">
+            {v}
+          </span>
+          <span className="text-slate-500">{LEAVE_LABEL[v] ?? ""}</span>
+        </div>
+      ),
+    },
+    { title: "Từ", dataIndex: "startDate", width: 150 },
+    { title: "Đến", dataIndex: "endDate", width: 150 },
+    {
+      title: "Giờ",
+      dataIndex: "totalHours",
+      width: 80,
+      align: "center",
+    },
+    {
+      title: "Trạng thái",
+      dataIndex: "status",
+      width: 130,
+      render: (status) => <StatusLeave status={status} />,
+    },
+    {
+      title: "",
+      width: 90,
+      align: "center",
+      render: (_, record) => (
+        <a
+          className="font-medium !text-[#ff511a]"
+          onClick={(e) => {
+            e.stopPropagation();
+            DetailRequetsLeave(record.id);
+          }}
+        >
+          Chi tiết
+        </a>
+      ),
+    },
+  ];
+
   // Tạo đơn mới — gửi multipart/form-data (data JSON + file)
   const CreateRequestLeave = async (payload: CreateLeavePayload) => {
     try {
@@ -155,34 +204,21 @@ export default function RequestPage() {
 
       const res = await fetch("/api/leave/create-requests", {
         method: "POST",
-
         body: formData,
         // NOTE: không set Content-Type — browser tự đặt multipart boundary
       });
 
       const data = await res.json();
       if (!res.ok) {
-        message.error(data.message || "Gửi đơn nghỉ thất bại");
-        messageApi.open({
-          type: "error",
-          content: "Gửi đơn nghỉ thất bại",
-        });
+        messageApi.error(data.message || "Gửi đơn nghỉ thất bại");
       } else {
-        message.success("Gửi đơn nghỉ thành công");
-        messageApi.open({
-          type: "success",
-          content: "Gửi đơn nghỉ thành công",
-        });
+        messageApi.success("Gửi đơn nghỉ thành công");
         setCreateRequest(false);
         getRequestsLeave();
       }
     } catch (err) {
       console.error(err);
-      message.error("Lỗi gửi đơn nghỉ");
-      messageApi.open({
-        type: "error",
-        content: "Lỗi gửi đơn nghỉ",
-      });
+      messageApi.error("Lỗi gửi đơn nghỉ");
     } finally {
       setLoading(false);
     }
@@ -193,7 +229,7 @@ export default function RequestPage() {
   }, []);
 
   return (
-    <div className="w-full p-4">
+    <div className="mx-auto w-full max-w-[1400px]">
       {contextHolder}
       {/* Modal */}
       <ModalCreateNewRequest
@@ -212,86 +248,131 @@ export default function RequestPage() {
       />
       <ModalLoading isOpen={loading} />
 
-      {/* Header + Nút */}
-      <div className="flex flex-col  sm:flex-row sm:justify-between sm:items-center gap-4 mb-4">
-        <p className="font-bold text-xl text-[#4a4a6a]">Phiếu yêu cầu</p>
-        <Button
-          className="flex gap-2 items-center h-10 px-4 rounded-lg bg-blue-600 !bg-gradient-to-r !from-[#4c809e] !to-[#001935] text-white text-sm font-semibold w-fit"
+      {/* Header */}
+      <div className="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f2342] to-[#16325f] text-white shadow-lg shadow-slate-900/20">
+            <FileText size={20} />
+          </div>
+          <div>
+            <h2 className="m-0 text-xl font-bold text-slate-900 sm:text-2xl">
+              Phiếu yêu cầu
+            </h2>
+            <p className="m-0 text-sm text-slate-500">
+              Đơn xin phép của bạn và trạng thái phê duyệt
+            </p>
+          </div>
+        </div>
+
+        <button
           onClick={() => setCreateRequest(true)}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ff511a] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-[#e8460f] active:scale-[0.98] sm:w-auto"
         >
-          <Plus size={16} />
+          <Plus size={18} />
           Tạo phiếu yêu cầu
-        </Button>
+        </button>
       </div>
 
-      {/* Table responsive */}
-      {isMobile ? (
-        <div className="space-y-4">
-          {formatted.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-lg p-4 shadow-sm bg-white shadow-card-request"
+      {/* Bộ lọc trạng thái */}
+      <div className="-mx-3 mb-4 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {STATUS_FILTERS.map((f) => {
+          const active = filter === f.key;
+          return (
+            <button
+              key={f.key}
+              onClick={() => setFilter(f.key)}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
+                active
+                  ? "bg-slate-900 text-white shadow-md"
+                  : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+              }`}
             >
-              <div className="w-full flex justify-between">
-                <div className="flex items-center gap-2">
-                  <p
-                    className={`font-bold ${
-                      item.status === "pending"
-                        ? " text-[#1181c8]"
-                        : item.status === "approved"
-                        ? "text-[#0b5705] "
-                        : item.status === "revoked"
-                        ? "text-blue-600"
-                        : " text-[#eb2128]"
-                    }`}
-                  >
-                    {item.status === "pending"
-                      ? "Đang chờ"
-                      : item.status === "approved"
-                      ? "Chấp nhận"
-                      : item.status === "revoked"
-                      ? "Đã rút đơn"
-                      : "Từ chối"}
-                  </p>
+              {f.label}
+              <span
+                className={`rounded-full px-1.5 text-xs font-semibold ${
+                  active
+                    ? "bg-white/20 text-white"
+                    : "bg-slate-100 text-slate-500"
+                }`}
+              >
+                {counts[f.key] ?? 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-                  <div className="italic text-sm">- {item.startDate}</div>
-                </div>
-                <button
-                  className="mt-2 text-blue-500 underline"
-                  onClick={() => DetailRequetsLeave(item.id)}
-                >
-                  <ExclamationCircleOutlined />
-                </button>
-              </div>
-              <div className="flex justify-between">
-                <p>
-                  <span className="font-semibold">Tên: </span>
-                  {item.name}
-                </p>
-                <p>
-                  <span className="font-semibold">Tổng giờ: </span>
-                  {item.totalHours}
-                </p>
-              </div>
-
-              <p>
-                <span className="font-semibold">Loại phép: </span>
-                {item.leaveType}
-              </p>
-            </div>
-          ))}
+      {/* Nội dung */}
+      {filtered.length === 0 && !loading ? (
+        <div className="flex flex-col items-center gap-2 rounded-2xl bg-white py-16 text-slate-400 shadow-sm ring-1 ring-slate-200/70">
+          <Inbox size={40} />
+          <span className="text-sm">Chưa có phiếu yêu cầu nào</span>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-gray-200">
-          <Table<DataType>
-            className={styles.customTable}
-            columns={columns}
-            dataSource={formatted}
-            pagination={{ pageSize: 12 }}
-            scroll={{ y: "calc(100vh - 320px)", x: "100%" }}
-            size="small"
-          />
-        </div>
+        <>
+          {/* Desktop / tablet: bảng */}
+          <div className="hidden overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70 md:block">
+            <Table<DataType>
+              columns={columns}
+              dataSource={filtered}
+              pagination={{ pageSize: 12, hideOnSinglePage: true }}
+              scroll={{ x: 900 }}
+              onRow={(record) => ({
+                onClick: () => DetailRequetsLeave(record.id),
+                className: "cursor-pointer",
+              })}
+            />
+          </div>
+
+          {/* Mobile: danh sách thẻ */}
+          <div className="space-y-3 md:hidden">
+            {filtered.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => DetailRequetsLeave(item.id)}
+                className="block w-full rounded-2xl bg-white p-4 text-left shadow-sm ring-1 ring-slate-200/70 transition active:scale-[0.99] active:bg-slate-50"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#ff511a]">
+                      {item.leaveType}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-semibold text-slate-900">
+                        {LEAVE_LABEL[item.leaveType] ?? item.leaveType}
+                      </div>
+                      <div className="truncate text-xs text-slate-500">
+                        {item.name}
+                      </div>
+                    </div>
+                  </div>
+                  <StatusLeave status={item.status} />
+                </div>
+
+                <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-600">
+                  <div className="flex items-center gap-2">
+                    <CalendarDays size={13} className="text-slate-400" />
+                    <span>Từ {item.startDate}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CalendarDays size={13} className="text-slate-400" />
+                    <span>Đến {item.endDate}</span>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                    <Clock size={13} className="text-slate-400" />
+                    Tổng {item.totalHours} giờ
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 font-semibold text-[#ff511a]">
+                    Chi tiết <ChevronRight size={14} />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

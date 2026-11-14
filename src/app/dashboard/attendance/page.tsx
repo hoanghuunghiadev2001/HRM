@@ -1,54 +1,56 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @next/next/no-img-element */
 "use client";
-import { useEffect, useState } from "react";
 
-import React from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Badge,
   Button,
-  Card,
-  Col,
   DatePicker,
-  Form,
   Input,
   Pagination,
-  Row,
+  Popconfirm,
   Table,
-  Tabs,
-  Upload,
   TreeSelect,
   message,
-  Popconfirm,
 } from "antd";
 import type { TableProps } from "antd";
 import {
-  CalendarOutlined,
-  DeleteOutlined,
-  DownloadOutlined,
-  FilterOutlined,
-  HistoryOutlined,
-  IdcardOutlined,
-  ReloadOutlined,
-  SearchOutlined,
-  TeamOutlined,
-  UploadOutlined,
-  UserOutlined,
-} from "@ant-design/icons";
-import ModalLoading from "@/components/modalLoading";
-import { createStyles } from "antd-style";
+  CalendarDays,
+  Download,
+  History,
+  IdCard,
+  RotateCcw,
+  Search,
+  Trash2,
+  User,
+  Users,
+  Building2,
+  Clock,
+} from "lucide-react";
 import dayjs from "dayjs";
-import { fetchAttendances } from "@/lib/api";
-import { AttendanceResponse2, Department } from "@/lib/interface";
-import Image from "next/image";
-import { TreeSelectProps } from "antd/lib";
-import { useAppSelector } from "@/store/hook";
-import { formatDateTime } from "@/utils/formatDateTime";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+import ModalLoading from "@/components/modalLoading";
+import { fetchAttendances } from "@/lib/api";
+import { AttendanceResponse2, Department } from "@/lib/interface";
+import { useAppSelector } from "@/store/hook";
+import { formatDateTime } from "@/utils/formatDateTime";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
+dayjs.extend(customParseFormat);
+
+const TZ = "Asia/Ho_Chi_Minh";
+const DEFAULT_AVATAR = "/storage/avt-default.webp";
+const { RangePicker } = DatePicker;
+
+const PRIMARY_BTN =
+  "!border-none !bg-[#ff511a] !font-semibold !text-white !shadow-lg !shadow-orange-500/25 hover:!bg-[#e8460f]";
+
+// Style header bảng (thay cho antd-style)
+const TABLE_CLS =
+  "[&_.ant-table-thead>tr>th]:!bg-slate-50 [&_.ant-table-thead>tr>th]:!text-[13px] [&_.ant-table-thead>tr>th]:!font-semibold [&_.ant-table-thead>tr>th]:!text-slate-600 [&_.ant-table-thead>tr>th]:before:!hidden [&_.ant-table-tbody>tr>td]:!text-[13.5px] [&_.ant-table-tbody>tr:hover>td]:!bg-orange-50/40";
 
 interface DataType {
   key: string;
@@ -77,649 +79,720 @@ export interface ImportedBy {
   name: string;
 }
 
-const BRAND_GRADIENT = "linear-gradient(135deg, #4c809e 0%, #001935 100%)";
+interface Filters {
+  msnv: string;
+  name: string;
+  dept?: string;
+  from: string;
+  to: string;
+}
 
-const useStyle = createStyles((utils) => {
-  const { css, token } = utils;
-  const antCls = (token as any).antCls || ".ant";
+/* ---------- Thành phần nhỏ dùng lại ---------- */
+const FieldLabel = ({
+  icon,
+  children,
+}: {
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <span className="mb-1.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
+    <span className="text-slate-400">{icon}</span>
+    {children}
+  </span>
+);
 
-  return {
-    customTable: css`
-      ${antCls}-table {
-        border-radius: 0 !important;
+const Avatar = ({ src, size = 32 }: { src?: string; size?: number }) => (
+  <img
+    src={src || DEFAULT_AVATAR}
+    alt="avatar"
+    width={size}
+    height={size}
+    style={{ width: size, height: size }}
+    className="shrink-0 rounded-full object-cover ring-1 ring-slate-200"
+    onError={(e) => {
+      (e.target as HTMLImageElement).src = DEFAULT_AVATAR;
+    }}
+  />
+);
 
-        ${antCls}-table-thead > tr > th {
-          background: #f8fafc !important;
-          color: #475569;
-          font-weight: 600;
-          font-size: 13px;
-          border-bottom: 1px solid #eef0f3 !important;
-        }
+const Cell = ({ label, value }: { label: string; value: React.ReactNode }) => (
+  <div className="rounded-lg bg-slate-50 px-2.5 py-2">
+    <div className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">
+      {label}
+    </div>
+    <div className="mt-0.5 text-[13px] font-medium text-slate-800">{value}</div>
+  </div>
+);
 
-        ${antCls}-table-thead
-        > tr
-          > th:not(:last-child):not(${antCls}-table-selection-column)::before {
-          display: none;
-        }
+const Dash = () => <span className="text-slate-300">—</span>;
 
-        ${antCls}-table-tbody > tr > td {
-          font-size: 13.5px;
-          color: #1f2937;
-        }
+const fmtDay = (date: string) => {
+  if (!date) return "-";
+  const d = dayjs(date, "HH:mm DD-MM-YYYY");
+  return d.isValid() ? d.format("DD/MM/YYYY") : "-";
+};
 
-        ${antCls}-table-tbody > tr:hover > td {
-          background: #f6f9fc !important;
-        }
+const EmptyState = ({ text }: { text: string }) => (
+  <div className="m-4 flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-200 py-12 text-slate-400">
+    <Users size={32} />
+    <span className="text-sm">{text}</span>
+  </div>
+);
 
-        ${antCls}-table-container {
-          ${antCls}-table-body,
-          ${antCls}-table-content {
-            scrollbar-width: thin;
-            scrollbar-color: #d9dee5 transparent;
-            scrollbar-gutter: stable;
-          }
-        }
-      }
-    `,
-    filterCard: css`
-      ${antCls}-card-body {
-        padding: 20px 24px;
-      }
-      ${antCls}-form-item-label > label {
-        font-weight: 600;
-        color: #374151;
-        font-size: 13px;
-      }
-    `,
-    tabs: css`
-      ${antCls}-tabs-nav::before {
-        border-bottom: 1px solid #eef0f3;
-      }
-      ${antCls}-tabs-tab {
-        font-weight: 600;
-        color: #6b7280;
-        padding: 10px 4px !important;
-      }
-      ${antCls}-tabs-tab-active ${antCls}-tabs-tab-btn {
-        color: #001935 !important;
-      }
-      ${antCls}-tabs-ink-bar {
-        background: ${BRAND_GRADIENT};
-        height: 3px !important;
-      }
-    `,
-  };
-});
-
+/* ---------- Trang chính ---------- */
 export default function AttendancePage() {
-  const { role, department, departmentID, name, id } = useAppSelector(
+  const { role, department, departmentID, name } = useAppSelector(
     (state) => state.user,
   );
-  const [loading, setLoading] = useState<boolean>(false);
+
+  const [tab, setTab] = useState<"list" | "history">("list");
+  const [loading, setLoading] = useState(false);
+  const [exporting, setExporting] = useState(false);
+
   const [pageSize, setPageSize] = useState(10);
   const [pageTable, setPageTable] = useState(1);
   const [totalTable, setTotalTable] = useState(0);
+  const [meta, setMeta] = useState({ page: 1, size: 10 }); // để tính STT đúng theo dữ liệu đang hiển thị
+
   const [filterName, setFilterName] = useState("");
   const [filterMSNV, setFilterMSNV] = useState("");
   const [filterDepartment, setFilterDepartment] = useState<string>();
 
-  // 🆕 Mặc định khoảng ngày = tháng hiện tại, khớp với default phía server
-  const defaultStart = dayjs().tz("Asia/Ho_Chi_Minh").startOf("month");
-  const defaultEnd = dayjs().tz("Asia/Ho_Chi_Minh");
-
+  const [defaultStart] = useState(() => dayjs().tz(TZ).startOf("month"));
+  const [defaultEnd] = useState(() => dayjs().tz(TZ));
   const [timeStart, setTimeStart] = useState(defaultStart.format("YYYY-MM-DD"));
   const [timeEnd, setTimeEnd] = useState(defaultEnd.format("YYYY-MM-DD"));
-  const [rangeValue, setRangeValue] = useState<[dayjs.Dayjs, dayjs.Dayjs]>([
-    defaultStart,
-    defaultEnd,
-  ]);
+  const [rangeValue, setRangeValue] = useState<
+    [dayjs.Dayjs, dayjs.Dayjs] | null
+  >([defaultStart, defaultEnd]);
 
   const [listAttendance, setListAttendance] = useState<AttendanceResponse2>();
-  const [uploading, setUploading] = useState(false);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [importHistory, setImportHistory] = useState<ImportHistory[]>([]);
 
-  const onChangeSelectDepartment = (newValue: string) => {
-    setFilterDepartment(newValue);
+  const reqId = useRef(0);
+
+  const treeData = useMemo(
+    () =>
+      departments.map((dept) => ({
+        value: dept.id.toString(),
+        title: dept.name.toString(),
+        key: dept.id,
+        children: (dept.positions ?? []).map((pos: any) => ({
+          value: `${dept.id}-${pos.id}`,
+          title: ` ${pos.name}`,
+          key: `${dept.id}-${pos.id}`,
+        })),
+      })),
+    [departments],
+  );
+
+  const currentFilters = (): Filters => ({
+    msnv: filterMSNV,
+    name: filterName,
+    dept: filterDepartment,
+    from: timeStart,
+    to: timeEnd,
+  });
+
+  // Nhận filters làm tham số → không bị đọc state cũ (lỗi "Xóa lọc" trước đây)
+  const loadData = useCallback(
+    async (page: number, size: number, f: Filters) => {
+      const myReq = ++reqId.current;
+      setLoading(true);
+      try {
+        const res = await fetchAttendances({
+          msnv: f.msnv,
+          name: role === "USER" ? (name ?? "") : f.name,
+          department: role === "ADMIN" ? f.dept : (departmentID ?? ""),
+          fromDate: f.from,
+          toDate: f.to,
+          page,
+          pageSize: size,
+        });
+        if (myReq !== reqId.current) return; // bỏ kết quả của request cũ
+        if (res.status === 1) {
+          setListAttendance(res.data);
+          setTotalTable(res.data?.total ?? 0);
+          setMeta({ page, size });
+        } else {
+          message.error("Không thể tải dữ liệu chấm công");
+        }
+      } catch (err) {
+        console.error(err);
+        if (myReq === reqId.current) message.error("Lỗi kết nối máy chủ");
+      } finally {
+        if (myReq === reqId.current) setLoading(false);
+      }
+    },
+    [role, name, departmentID],
+  );
+
+  const fetchImportHistory = async () => {
+    try {
+      const res = await fetch("/api/attendance/import");
+      if (res.ok) setImportHistory(await res.json());
+    } catch (err) {
+      console.error(err);
+    }
   };
 
-  const treeData = departments.map((dept) => ({
-    value: dept.id.toString(),
-    title: dept.name.toString(),
-    key: dept.id,
-    children: dept.positions.map((pos: any) => ({
-      value: `${dept.id}-${pos.id}`,
-      title: ` ${pos.name}`,
-      key: `${dept.id}-${pos.id}`,
-    })),
-  }));
+  const fetchDepartments = async () => {
+    try {
+      const res = await fetch("/api/departments");
+      if (!res.ok) throw new Error("Lấy dữ liệu thất bại");
+      setDepartments(await res.json());
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-  const onPopupScroll: TreeSelectProps["onPopupScroll"] = (e) => {};
+  // Tải song song; phòng ban + lịch sử import chỉ cần cho ADMIN
+  useEffect(() => {
+    loadData(1, 10, {
+      msnv: "",
+      name: "",
+      dept: undefined,
+      from: defaultStart.format("YYYY-MM-DD"),
+      to: defaultEnd.format("YYYY-MM-DD"),
+    });
+    if (role === "ADMIN") {
+      fetchDepartments();
+      fetchImportHistory();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [role]);
 
-  const { RangePicker } = DatePicker;
-  const maxDate = dayjs();
-  const { styles } = useStyle();
+  const handleSearch = () => {
+    setPageTable(1);
+    loadData(1, pageSize, currentFilters());
+  };
+
+  const handlePageChange = (page: number, size: number) => {
+    setPageTable(page);
+    setPageSize(size);
+    loadData(page, size, currentFilters());
+  };
+
+  const handleResetFilters = () => {
+    const f: Filters = {
+      msnv: "",
+      name: "",
+      dept: undefined,
+      from: defaultStart.format("YYYY-MM-DD"),
+      to: defaultEnd.format("YYYY-MM-DD"),
+    };
+    setFilterMSNV("");
+    setFilterName("");
+    setFilterDepartment(undefined);
+    setRangeValue([defaultStart, defaultEnd]);
+    setTimeStart(f.from);
+    setTimeEnd(f.to);
+    setPageTable(1);
+    loadData(1, pageSize, f);
+  };
+
+  const changeDate = (dates: any) => {
+    if (!dates || dates.length !== 2) {
+      setRangeValue(null);
+      setTimeStart("");
+      setTimeEnd("");
+      return;
+    }
+    setRangeValue(dates);
+    setTimeStart(dayjs(dates[0]).tz(TZ).format("YYYY-MM-DD"));
+    setTimeEnd(dayjs(dates[1]).tz(TZ).format("YYYY-MM-DD"));
+  };
+
+  const hasActiveFilters =
+    !!filterMSNV ||
+    !!filterName ||
+    !!filterDepartment ||
+    timeStart !== defaultStart.format("YYYY-MM-DD") ||
+    timeEnd !== defaultEnd.format("YYYY-MM-DD");
+
+  const handleExportExcel = async () => {
+    setExporting(true);
+    try {
+      const todayVN = dayjs().tz(TZ).format("YYYY-MM-DD");
+      const res = await fetch("/api/attendance/export", {
+        method: "POST",
+        body: JSON.stringify({
+          week: todayVN,
+          department: role ? "" : (department ?? ""),
+        }),
+        headers: { "Content-Type": "application/json" },
+      });
+      if (!res.ok) throw new Error("Export failed");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "attendance.xlsx";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error(err);
+      message.error("Xuất file thất bại");
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const deleteImportHistory = async (rowId: number) => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/attendance/import/${rowId}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("fail");
+      message.success("Xóa lịch sử thành công");
+      fetchImportHistory();
+    } catch {
+      message.error("Xóa thất bại");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatted: DataType[] = useMemo(
+    () =>
+      listAttendance?.data.map((item, index) => ({
+        key: String((meta.page - 1) * meta.size + index + 1),
+        employeeId: item.employeeId,
+        employeeCode: item.employeeCode,
+        avatar: item.avatar,
+        employeeName: item.employeeName,
+        department: item.department,
+        position: item.position,
+        date: formatDateTime(item.date),
+        firstCheckIn: formatDateTime(item.firstCheckIn),
+        lastCheckOut: item.lastCheckOut
+          ? formatDateTime(item.lastCheckOut ?? "")
+          : "",
+        totalHours: item.totalHours,
+      })) ?? [],
+    [listAttendance, meta],
+  );
 
   const columns: TableProps<DataType>["columns"] = [
     {
       title: "STT",
       dataIndex: "key",
-      rowScope: "row",
-      width: "56px",
+      width: 60,
       align: "center",
-      render: (_) => <span className="text-[#94a3b8]">{_}</span>,
+      render: (v) => <span className="text-slate-400">{v}</span>,
     },
     {
       title: "MSNV",
       dataIndex: "employeeCode",
-      key: "employeeCode",
-      width: "90px",
-      render: (text) => <span className="font-medium">{text}</span>,
+      width: 90,
+      render: (t) => <span className="font-medium text-slate-800">{t}</span>,
     },
     {
       title: "Tên NV",
       dataIndex: "employeeName",
-      key: "employeeName",
-      width: "200px",
-      render: (_, record) => (
-        <div className="flex items-center gap-2">
-          <Image
-            src={record.avatar ? record.avatar : "/storage/avt-default.webp"}
-            alt="avt"
-            className="h-8 w-8 rounded-full object-cover ring-1 ring-[#eef0f3]"
-            width={32}
-            height={32}
-            quality={70}
-            priority={false}
-          />
-          <a className="font-medium text-[#1e4f6e] hover:text-[#4c809e]">
-            {record.employeeName}
-          </a>
+      width: 220,
+      render: (_, r) => (
+        <div className="flex items-center gap-2.5">
+          <Avatar src={r.avatar} />
+          <span className="font-semibold text-slate-900">{r.employeeName}</span>
         </div>
       ),
     },
-    {
-      title: "Bộ phận",
-      dataIndex: "department",
-      key: "department",
-      width: "110px",
-    },
-    {
-      title: "Vị trí",
-      dataIndex: "position",
-      key: "position",
-      width: "130px",
-    },
+    { title: "Bộ phận", dataIndex: "department", width: 110 },
+    { title: "Vị trí", dataIndex: "position", width: 140 },
     {
       title: "Ngày",
       dataIndex: "date",
-      key: "date",
-      width: "110px",
-      render: (date: string) => {
-        if (!date) return "-";
-
-        // Truyền định dạng gốc của API vào tham số thứ 2
-        const parsedDate = dayjs(date, "HH:mm DD-MM-YYYY");
-
-        return parsedDate.isValid()
-          ? parsedDate.format("DD/MM/YYYY")
-          : "Invalid Date";
-      },
+      width: 110,
+      render: (d: string) => fmtDay(d),
     },
     {
       title: "Giờ vào",
       dataIndex: "firstCheckIn",
-      key: "firstCheckIn",
-      width: "130px",
-      render: (v) => v || <span className="text-[#cbd5e1]">—</span>,
+      width: 140,
+      render: (v) => v || <Dash />,
     },
     {
       title: "Giờ ra",
       dataIndex: "lastCheckOut",
-      key: "lastCheckOut",
-      width: "130px",
-      render: (v) => v || <span className="text-[#cbd5e1]">—</span>,
+      width: 140,
+      render: (v) => v || <Dash />,
     },
     {
       title: "Tổng giờ",
       dataIndex: "totalHours",
-      key: "totalHours",
-      width: "90px",
+      width: 90,
+      align: "center",
       render: (v) => (
-        <span className="font-semibold text-[#1f2937]">{v ?? 0}h</span>
+        <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-[#ff511a]">
+          {v ?? 0}h
+        </span>
       ),
     },
   ];
 
-  const handleFetchAttendances = async (
-    pageTable: number,
-    pageSize: number,
-  ) => {
-    setLoading(true);
-    const res = await fetchAttendances({
-      msnv: filterMSNV,
-      name: role === "USER" ? (name ?? "") : filterName,
-      department: role === "ADMIN" ? filterDepartment : (departmentID ?? ""),
-      fromDate: timeStart,
-      toDate: timeEnd,
-      page: pageTable,
-      pageSize,
-    });
-    if (res.status === 1) {
-      setListAttendance(res.data);
-      setTotalTable(res.data?.total ?? 0);
-    }
-    setLoading(false);
-  };
-
-  const onPageChange = (page: number, pageSizeEnter?: number) => {
-    if (pageSizeEnter) {
-      setPageSize(pageSizeEnter);
-      handleFetchAttendances(page, pageSizeEnter);
-    } else {
-      setPageTable(page);
-      handleFetchAttendances(page, pageSize);
-    }
-  };
-
-  const listDepartment = async () => {
-    const res = await fetch("/api/departments");
-    if (!res.ok) throw new Error("Lấy dữ liệu thất bại");
-    const departmentsData = await res.json();
-    setDepartments(departmentsData);
-  };
-
-  const fetchImportHistory = async () => {
-    const res = await fetch("/api/attendance/import");
-    if (res.ok) {
-      setImportHistory(await res.json());
-    }
-  };
-
-  const deleteImportHistory = async (id: number) => {
-    setLoading(true);
-    const res = await fetch(`/api/attendance/import/${id}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
-      message.success("Xóa lịch sử thành công");
-      fetchImportHistory();
-    } else {
-      message.error("Xóa thất bại");
-    }
-    setLoading(false);
-  };
-
-  const uploadProps = {
-    name: "file",
-    multiple: false,
-    accept: ".xlsx,.xls",
-    action: "/api/attendance/upload",
-    showUploadList: false,
-    data: { importedById: id },
-    onChange(info: any) {
-      if (info.file.status === "uploading") {
-        setUploading(true);
-      } else if (info.file.status === "done") {
-        setUploading(false);
-        message.success(`${info.file.name} tải lên thành công`);
-        fetchImportHistory();
-        handleFetchAttendances(pageTable, pageSize);
-      } else if (info.file.status === "error") {
-        setUploading(false);
-        message.error(`${info.file.name} tải lên thất bại`);
-      }
-    },
-  };
-
-  useEffect(() => {
-    listDepartment();
-    handleFetchAttendances(pageTable, pageSize);
-    if (role === "ADMIN") fetchImportHistory();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const formatted: DataType[] =
-    listAttendance?.data.map((item, index) => ({
-      key: (index + 1).toString(),
-      employeeId: item.employeeId,
-      employeeCode: item.employeeCode,
-      avatar: item.avatar,
-      employeeName: item.employeeName,
-      department: item.department,
-      position: item.position,
-      date: formatDateTime(item.date),
-      firstCheckIn: formatDateTime(item.firstCheckIn),
-      lastCheckOut: item.lastCheckOut
-        ? formatDateTime(item.lastCheckOut ?? "")
-        : "",
-      totalHours: item.totalHours,
-    })) || [];
-
-  const changeDate = (dates: any, dateStrings: [string, string]) => {
-    if (!dates || dates.length !== 2) {
-      setRangeValue(null as any);
-      setTimeStart("");
-      setTimeEnd("");
-      return;
-    }
-    const startDate = dayjs(dates[0])
-      .tz("Asia/Ho_Chi_Minh")
-      .format("YYYY-MM-DD");
-    const endDate = dayjs(dates[1]).tz("Asia/Ho_Chi_Minh").format("YYYY-MM-DD");
-
-    setRangeValue(dates);
-    setTimeStart(startDate);
-    setTimeEnd(endDate);
-  };
-
-  const handleExportExcel = async () => {
-    const todayVN = dayjs().tz("Asia/Ho_Chi_Minh").format("YYYY-MM-DD");
-    const res = await fetch("/api/attendance/export", {
-      method: "POST",
-      body: JSON.stringify({
-        week: todayVN,
-        department: role ? "" : (department ?? ""),
-      }),
-      headers: { "Content-Type": "application/json" },
-    });
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "attendance.xlsx";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleResetFilters = () => {
-    setFilterMSNV("");
-    setFilterName("");
-    setFilterDepartment(undefined);
-    setRangeValue([defaultStart, defaultEnd]);
-    setTimeStart(defaultStart.format("YYYY-MM-DD"));
-    setTimeEnd(defaultEnd.format("YYYY-MM-DD"));
-    setPageTable(1);
-    setTimeout(() => handleFetchAttendances(1, pageSize), 0);
-  };
-
-  const hasActiveFilters = !!filterMSNV || !!filterName || !!filterDepartment;
-
   const historyColumns: TableProps<ImportHistory>["columns"] = [
-    { title: "ID", dataIndex: "id", width: "60px" },
-    { title: "Tên file", dataIndex: "filename", width: "220px" },
+    { title: "ID", dataIndex: "id", width: 70 },
+    { title: "Tên file", dataIndex: "filename", width: 240, ellipsis: true },
     {
       title: "Người import",
       dataIndex: "importedBy",
-      width: "220px",
-      render: (importedBy) =>
-        importedBy ? `${importedBy.name} (${importedBy.code})` : "N/A",
+      width: 220,
+      render: (u) => (u ? `${u.name} (${u.code})` : "N/A"),
     },
     {
       title: "Ngày import",
       dataIndex: "importedAt",
-      width: "180px",
-      render: (value) =>
-        dayjs(value).tz("Asia/Ho_Chi_Minh").format("DD/MM/YYYY HH:mm"),
+      width: 170,
+      render: (v) => dayjs(v).tz(TZ).format("DD/MM/YYYY HH:mm"),
     },
-    { title: "Số bản ghi", dataIndex: "recordCount", width: "110px" },
     {
-      title: "Hành động",
-      key: "action",
-      width: "100px",
+      title: "Số bản ghi",
+      dataIndex: "recordCount",
+      width: 110,
       align: "center",
-      render: (_, record) => (
+    },
+    {
+      title: "",
+      key: "action",
+      width: 80,
+      align: "center",
+      render: (_, r) => (
         <Popconfirm
           title="Bạn có chắc muốn xóa?"
-          onConfirm={() => deleteImportHistory(record.id)}
+          onConfirm={() => deleteImportHistory(r.id)}
           okText="Xóa"
           cancelText="Hủy"
         >
-          <Button danger type="text" icon={<DeleteOutlined />} />
+          <Button danger type="text" icon={<Trash2 size={16} />} />
         </Popconfirm>
       ),
     },
   ];
 
+  const tabBtn = (
+    key: "list" | "history",
+    icon: React.ReactNode,
+    text: string,
+  ) => (
+    <button
+      onClick={() => setTab(key)}
+      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+        tab === key
+          ? "bg-[#ff511a] text-white shadow-lg shadow-orange-500/25"
+          : "bg-white text-slate-600 ring-1 ring-slate-200/70 hover:bg-slate-50"
+      }`}
+    >
+      {icon}
+      {text}
+    </button>
+  );
+
   return (
-    <div className="min-h-full bg-[#f7f8fa] -m-4 p-4 md:-m-6 md:p-6">
+    <div className="mx-auto w-full max-w-[1200px]">
       <ModalLoading isOpen={loading} />
 
-      {/* ===== Page header ===== */}
-      <div className="flex items-start justify-between flex-wrap gap-4 mb-5">
+      {/* Tiêu đề + thao tác */}
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-6">
         <div>
-          <span className="inline-block text-[11px] font-bold tracking-wider text-[#4c809e] uppercase mb-1">
-            Chấm công
-          </span>
-          <h1 className="text-[22px] leading-tight font-bold text-[#1f2937] m-0">
+          <h2 className="m-0 text-xl font-bold text-slate-900 sm:text-2xl">
             Danh sách chấm công
-          </h1>
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Tra cứu giờ vào, giờ ra và tổng giờ làm của nhân viên
+          </p>
         </div>
 
         {role === "ADMIN" && (
-          <div className="flex gap-2">
-            <Upload {...uploadProps}>
-              <Button
-                icon={<UploadOutlined />}
-                loading={uploading}
-                disabled={uploading}
-                size="large"
-                className="!rounded-lg"
-              >
-                Upload Excel
-              </Button>
-            </Upload>
+          <div className="flex w-full gap-2 sm:w-auto">
             <Button
               onClick={handleExportExcel}
               type="primary"
-              icon={<DownloadOutlined />}
+              loading={exporting}
+              icon={<Download size={16} />}
               size="large"
-              className="!border-none !font-semibold !shadow-[0_4px_10px_rgba(0,25,53,0.25)] !rounded-lg"
-              style={{ background: BRAND_GRADIENT }}
+              className={`!rounded-xl flex-1 sm:flex-none ${PRIMARY_BTN}`}
             >
-              <span className="hidden sm:inline">Xuất file tuần này</span>
+              Xuất file tuần này
             </Button>
           </div>
         )}
       </div>
 
-      <Card
-        bordered={false}
-        className="!rounded-2xl !shadow-[0_1px_2px_rgba(16,24,40,0.06)] !border !border-[#e8eaee] !overflow-hidden"
-        styles={{ body: { padding: 0 } }}
-      >
-        <Tabs
-          className={`${styles.tabs} px-5 pt-3`}
-          defaultActiveKey="1"
-          items={[
-            {
-              key: "1",
-              label: (
-                <span className="flex items-center gap-2">
-                  <TeamOutlined /> Danh sách chấm công
-                </span>
-              ),
-              children: (
-                <div className="px-5 pb-5">
-                  {/* ===== Filter bar ===== */}
-                  <Card
-                    bordered={false}
-                    className={`!mb-4 !mt-2 !rounded-xl !bg-[#fbfcfd] !border !border-[#eef0f3] ${styles.filterCard}`}
-                  >
-                    <Row gutter={[16, 12]} align="bottom">
-                      {role !== "USER" && (
-                        <Col xs={24} sm={12} md={4}>
-                          <Form.Item label="MSNV" className="!mb-0">
-                            <Input
-                              prefix={
-                                <IdcardOutlined className="text-[#9aa4b2]" />
-                              }
-                              placeholder="Mã số NV"
-                              allowClear
-                              value={filterMSNV}
-                              onChange={(e) => setFilterMSNV(e.target.value)}
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter")
-                                  handleFetchAttendances(pageTable, pageSize);
-                              }}
-                            />
-                          </Form.Item>
-                        </Col>
-                      )}
+      {role === "ADMIN" && (
+        <div className="mb-4 flex gap-2 overflow-x-auto sm:mb-6">
+          {tabBtn("list", <Users size={16} />, "Chấm công")}
+          {tabBtn("history", <History size={16} />, "Lịch sử import")}
+        </div>
+      )}
 
-                      {role !== "USER" && (
-                        <Col xs={24} sm={12} md={5}>
-                          <Form.Item label="Tên NV" className="!mb-0">
-                            <Input
-                              prefix={
-                                <UserOutlined className="text-[#9aa4b2]" />
-                              }
-                              placeholder="Tên nhân viên"
-                              allowClear
-                              value={filterName}
-                              onChange={(e) => setFilterName(e.target.value)}
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter")
-                                  handleFetchAttendances(pageTable, pageSize);
-                              }}
-                            />
-                          </Form.Item>
-                        </Col>
-                      )}
-
-                      <Col xs={24} sm={12} md={7}>
-                        <Form.Item label="Theo ngày" className="!mb-0">
-                          <RangePicker
-                            className="!w-full"
-                            format="DD/MM/YYYY"
-                            value={rangeValue as any}
-                            suffixIcon={
-                              <CalendarOutlined className="text-[#9aa4b2]" />
-                            }
-                            onChange={changeDate}
-                          />
-                        </Form.Item>
-                      </Col>
-
-                      {role === "ADMIN" && (
-                        <Col xs={24} sm={12} md={4}>
-                          <Form.Item label="Bộ phận" className="!mb-0">
-                            <TreeSelect
-                              showSearch
-                              className="!w-full"
-                              value={filterDepartment}
-                              styles={{
-                                popup: {
-                                  root: { maxHeight: 400, overflow: "auto" },
-                                },
-                              }}
-                              placeholder="Phòng ban"
-                              allowClear
-                              listItemScrollOffset={200}
-                              onChange={onChangeSelectDepartment}
-                              showCheckedStrategy="SHOW_ALL"
-                              treeData={treeData}
-                              onPopupScroll={onPopupScroll}
-                            />
-                          </Form.Item>
-                        </Col>
-                      )}
-
-                      <Col
-                        xs={24}
-                        md={role === "USER" ? 24 : 4}
-                        className="flex justify-end"
-                      >
-                        <Form.Item className="!mb-0 w-full">
-                          <div className="flex gap-2 justify-end flex-wrap">
-                            <Button
-                              icon={<ReloadOutlined />}
-                              disabled={!hasActiveFilters}
-                              onClick={handleResetFilters}
-                            >
-                              Xóa lọc
-                            </Button>
-                            <Button
-                              type="primary"
-                              icon={<SearchOutlined />}
-                              className="!border-none !font-semibold !shadow-[0_2px_6px_rgba(0,25,53,0.2)]"
-                              style={{ background: BRAND_GRADIENT }}
-                              onClick={() =>
-                                handleFetchAttendances(pageTable, pageSize)
-                              }
-                            >
-                              Tìm kiếm
-                            </Button>
-                          </div>
-                        </Form.Item>
-                      </Col>
-                    </Row>
-                  </Card>
-
-                  {/* ===== Data table ===== */}
-                  <div className="rounded-xl border border-[#eef0f3] overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#eef0f3] bg-white">
-                      <span className="text-[13px] text-[#6b7280]">
-                        Tổng cộng{" "}
-                        <span className="font-semibold text-[#1f2937]">
-                          {totalTable ?? 0}
-                        </span>{" "}
-                        lượt chấm công
-                      </span>
-                    </div>
-
-                    <Table<DataType>
-                      className={styles.customTable}
-                      columns={columns}
-                      dataSource={formatted ?? []}
-                      scroll={{ y: "calc(100vh - 460px)", x: "100%" }}
-                      pagination={false}
-                      size="small"
-                    />
-
-                    <div className="px-4 py-2.5 border-t border-[#eef0f3] bg-white">
-                      <Pagination
-                        align="end"
-                        pageSize={pageSize}
-                        total={totalTable}
-                        onChange={onPageChange}
-                        showSizeChanger
-                        onShowSizeChange={onPageChange}
-                      />
-                    </div>
-                  </div>
+      {tab === "list" && (
+        <div className="space-y-4 sm:space-y-6">
+          {/* Bộ lọc */}
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+              {role !== "USER" && (
+                <div className="flex flex-col lg:col-span-2">
+                  <FieldLabel icon={<IdCard size={14} />}>MSNV</FieldLabel>
+                  <Input
+                    size="large"
+                    placeholder="Mã số NV"
+                    allowClear
+                    value={filterMSNV}
+                    onChange={(e) => setFilterMSNV(e.target.value)}
+                    onPressEnter={handleSearch}
+                  />
                 </div>
-              ),
-            },
-            ...(role === "ADMIN"
-              ? [
-                  {
-                    key: "2",
-                    label: (
-                      <span className="flex items-center gap-2">
-                        <HistoryOutlined /> Lịch sử import
-                      </span>
-                    ),
-                    children: (
-                      <div className="px-5 pb-5 pt-2">
-                        <div className="rounded-xl border border-[#eef0f3] overflow-hidden">
-                          <Table<ImportHistory>
-                            className={styles.customTable}
-                            rowKey="id"
-                            columns={historyColumns}
-                            dataSource={importHistory}
-                            pagination={false}
-                            size="small"
-                          />
+              )}
+
+              {role !== "USER" && (
+                <div className="flex flex-col lg:col-span-3">
+                  <FieldLabel icon={<User size={14} />}>Tên NV</FieldLabel>
+                  <Input
+                    size="large"
+                    placeholder="Tên nhân viên"
+                    allowClear
+                    value={filterName}
+                    onChange={(e) => setFilterName(e.target.value)}
+                    onPressEnter={handleSearch}
+                  />
+                </div>
+              )}
+
+              <div
+                className={`flex flex-col ${
+                  role === "USER" ? "lg:col-span-6" : "lg:col-span-4"
+                }`}
+              >
+                <FieldLabel icon={<CalendarDays size={14} />}>
+                  Theo ngày
+                </FieldLabel>
+                <RangePicker
+                  size="large"
+                  className="!w-full"
+                  format="DD/MM/YYYY"
+                  value={rangeValue as any}
+                  onChange={changeDate}
+                  disabledDate={(d) => d.isAfter(dayjs(), "day")}
+                />
+              </div>
+
+              {role === "ADMIN" && (
+                <div className="flex flex-col lg:col-span-3">
+                  <FieldLabel icon={<Building2 size={14} />}>
+                    Bộ phận
+                  </FieldLabel>
+                  <TreeSelect
+                    showSearch
+                    size="large"
+                    className="!w-full"
+                    value={filterDepartment}
+                    styles={{
+                      popup: { root: { maxHeight: 400, overflow: "auto" } },
+                    }}
+                    placeholder="Phòng ban"
+                    allowClear
+                    treeNodeFilterProp="title"
+                    onChange={(v) => setFilterDepartment(v)}
+                    treeData={treeData}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <Button
+                size="large"
+                icon={<RotateCcw size={15} />}
+                disabled={!hasActiveFilters}
+                onClick={handleResetFilters}
+                className="!rounded-xl"
+              >
+                Xóa lọc
+              </Button>
+              <Button
+                type="primary"
+                size="large"
+                icon={<Search size={15} />}
+                onClick={handleSearch}
+                className={`!rounded-xl ${PRIMARY_BTN}`}
+              >
+                Tìm kiếm
+              </Button>
+            </div>
+          </div>
+
+          {/* Kết quả */}
+          <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-4 sm:px-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#ff511a]">
+                  <Clock size={20} />
+                </div>
+                <div>
+                  <h3 className="m-0 text-base font-bold text-slate-900 sm:text-lg">
+                    Lượt chấm công
+                  </h3>
+                  <p className="m-0 text-xs text-slate-500">
+                    Theo bộ lọc đang chọn
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                {totalTable} lượt
+              </span>
+            </div>
+
+            {formatted.length === 0 && !loading ? (
+              <EmptyState text="Không có dữ liệu chấm công" />
+            ) : (
+              <>
+                {/* Desktop / tablet: bảng */}
+                <div className="hidden md:block">
+                  <Table<DataType>
+                    className={TABLE_CLS}
+                    columns={columns}
+                    dataSource={formatted}
+                    pagination={false}
+                    size="middle"
+                    scroll={{ x: 1000 }}
+                  />
+                </div>
+
+                {/* Mobile: danh sách thẻ */}
+                <div className="space-y-3 p-3 md:hidden">
+                  {formatted.map((r) => (
+                    <div
+                      key={r.key}
+                      className="rounded-xl border border-slate-200 p-3.5"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Avatar src={r.avatar} size={40} />
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-sm font-semibold text-slate-900">
+                            {r.employeeName}
+                          </div>
+                          <div className="truncate text-xs text-slate-500">
+                            {r.employeeCode} · {r.department}
+                            {r.position ? ` · ${r.position}` : ""}
+                          </div>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-[#ff511a]">
+                          {r.totalHours ?? 0}h
+                        </span>
+                      </div>
+                      <div className="mt-3 grid grid-cols-3 gap-2">
+                        <Cell label="Ngày" value={fmtDay(r.date)} />
+                        <Cell
+                          label="Giờ vào"
+                          value={r.firstCheckIn || <Dash />}
+                        />
+                        <Cell
+                          label="Giờ ra"
+                          value={r.lastCheckOut || <Dash />}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            <div className="flex justify-center border-t border-slate-100 px-3 py-3 md:justify-end md:px-6">
+              <Pagination
+                current={pageTable}
+                pageSize={pageSize}
+                total={totalTable}
+                onChange={handlePageChange}
+                showSizeChanger
+                responsive
+                size="small"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === "history" && role === "ADMIN" && (
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
+          <div className="flex items-center gap-3 border-b border-slate-100 p-4 sm:px-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#ff511a]">
+              <History size={20} />
+            </div>
+            <div>
+              <h3 className="m-0 text-base font-bold text-slate-900 sm:text-lg">
+                Lịch sử import
+              </h3>
+              <p className="m-0 text-xs text-slate-500">
+                Các file chấm công đã tải lên
+              </p>
+            </div>
+          </div>
+
+          {importHistory.length === 0 ? (
+            <EmptyState text="Chưa có lần import nào" />
+          ) : (
+            <>
+              <div className="hidden md:block">
+                <Table<ImportHistory>
+                  className={TABLE_CLS}
+                  rowKey="id"
+                  columns={historyColumns}
+                  dataSource={importHistory}
+                  pagination={{ pageSize: 10, hideOnSinglePage: true }}
+                  size="middle"
+                  scroll={{ x: 800 }}
+                />
+              </div>
+
+              <div className="space-y-3 p-3 md:hidden">
+                {importHistory.map((h) => (
+                  <div
+                    key={h.id}
+                    className="rounded-xl border border-slate-200 p-3.5"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="break-all text-sm font-semibold text-slate-900">
+                          {h.filename}
+                        </div>
+                        <div className="mt-0.5 text-xs text-slate-500">
+                          {h.importedBy
+                            ? `${h.importedBy.name} (${h.importedBy.code})`
+                            : "N/A"}
                         </div>
                       </div>
-                    ),
-                  },
-                ]
-              : []),
-          ]}
-        />
-      </Card>
+                      <Popconfirm
+                        title="Bạn có chắc muốn xóa?"
+                        onConfirm={() => deleteImportHistory(h.id)}
+                        okText="Xóa"
+                        cancelText="Hủy"
+                      >
+                        <Button
+                          danger
+                          type="text"
+                          icon={<Trash2 size={16} />}
+                        />
+                      </Popconfirm>
+                    </div>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <Cell
+                        label="Ngày import"
+                        value={dayjs(h.importedAt)
+                          .tz(TZ)
+                          .format("DD/MM/YYYY HH:mm")}
+                      />
+                      <Cell label="Số bản ghi" value={h.recordCount} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }

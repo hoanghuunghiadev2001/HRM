@@ -1,252 +1,268 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Button, Select, Table } from "antd";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  AlarmClock,
+  CalendarCheck,
+  Clock,
+  RefreshCw,
+  TrendingUp,
+  UserX,
+} from "lucide-react";
+import dayjs from "dayjs";
+import quarterOfYear from "dayjs/plugin/quarterOfYear";
+import isoWeek from "dayjs/plugin/isoWeek";
 import { AttendanceOverview } from "@/components/attendance-overview";
+import { ReportSkeleton, SectionCard, StatCard } from "@/components/report-ui";
+
+dayjs.extend(quarterOfYear);
+dayjs.extend(isoWeek);
+
+const DATE_RANGES = [
+  { value: "week", label: "Tuần này" },
+  { value: "month", label: "Tháng này" },
+  { value: "quarter", label: "Quý này" },
+  { value: "year", label: "Năm nay" },
+];
+
+const GROUP_BY = [
+  { value: "day", label: "Theo ngày" },
+  { value: "week", label: "Theo tuần" },
+  { value: "month", label: "Theo tháng" },
+];
+
+// ⚠️ Giá trị này cần khớp với tham số `department` mà /api/report/attendance đang lọc
+const DEPARTMENTS = ["KD", "SCC", "ĐS", "HC", "CV", "PT", "KT", "IT", "CS"].map(
+  (v) => ({ value: v, label: v }),
+);
+
+// Dùng dayjs (giờ local) thay cho toISOString() — tránh lệch 1 ngày ở múi giờ UTC+7
+function getRange(range: string) {
+  const unit = range === "week" ? "isoWeek" : (range as any);
+  return {
+    startDate: dayjs().startOf(unit).format("YYYY-MM-DD"),
+    endDate: dayjs().format("YYYY-MM-DD"),
+  };
+}
+
+const num = (v: any) => Number(v) || 0;
+const fmt = (v: any) => (v === undefined || v === null ? "-" : v);
 
 export default function AttendanceReportPage() {
   const [dateRange, setDateRange] = useState("month");
-  const [department, setDepartment] = useState("all");
+  const [department, setDepartment] = useState<string | undefined>();
   const [groupBy, setGroupBy] = useState("day");
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let ignore = false; // bỏ qua kết quả của request cũ khi đổi bộ lọc nhanh
+
     async function fetchAttendanceReport() {
+      setLoading(true);
+      setError(false);
       try {
-        // Calculate date range based on selection
-        const today = new Date();
-        let startDate, endDate;
+        const { startDate, endDate } = getRange(dateRange);
+        const params = new URLSearchParams({ startDate, endDate, groupBy });
+        if (department) params.append("department", department);
 
-        if (dateRange === "week") {
-          // Get the start of the week (Monday)
-          const day = today.getDay();
-          const diff = today.getDate() - day + (day === 0 ? -6 : 1);
-          startDate = new Date(today.setDate(diff));
-          endDate = new Date();
-        } else if (dateRange === "month") {
-          startDate = new Date(today.getFullYear(), today.getMonth(), 1);
-          endDate = new Date();
-        } else if (dateRange === "quarter") {
-          const quarter = Math.floor(today.getMonth() / 3);
-          startDate = new Date(today.getFullYear(), quarter * 3, 1);
-          endDate = new Date();
-        } else if (dateRange === "year") {
-          startDate = new Date(today.getFullYear(), 0, 1);
-          endDate = new Date();
-        }
-
-        // Build query parameters
-        const params = new URLSearchParams();
-        if (startDate)
-          params.append("startDate", startDate.toISOString().split("T")[0]);
-        if (endDate)
-          params.append("endDate", endDate.toISOString().split("T")[0]);
-        if (department !== "all") params.append("department", department);
-        params.append("groupBy", groupBy);
-
-        const response = await fetch(
-          `/api/report/attendance?${params.toString()}`
-        );
-        const data = await response.json();
-        setReportData(data);
-      } catch (error) {
-        console.error("Error fetching attendance report:", error);
+        const res = await fetch(`/api/report/attendance?${params.toString()}`);
+        if (!res.ok) throw new Error("Failed");
+        const data = await res.json();
+        if (!ignore) setReportData(data);
+      } catch (err) {
+        console.error("Error fetching attendance report:", err);
+        if (!ignore) setError(true);
       } finally {
-        setLoading(false);
+        if (!ignore) setLoading(false);
       }
     }
 
     fetchAttendanceReport();
-  }, [dateRange, department, groupBy]);
+    return () => {
+      ignore = true;
+    };
+  }, [dateRange, department, groupBy, reloadKey]);
 
-  if (loading) {
-    return (
-      <div className="flex h-full items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-xl font-semibold">Đang tải dữ liệu...</h2>
-          <p className="text-muted-foreground">Vui lòng đợi trong giây lát</p>
-        </div>
-      </div>
-    );
-  }
+  const summary = reportData?.summary;
 
-  const summary = reportData?.summary || {
-    attendanceRate: 95.3,
-    punctualityRate: 89.7,
-    late: 5.6,
-    absent: 4.7,
-  };
+  const dataSource = useMemo(
+    () =>
+      (reportData?.data ?? []).map((item: any) => {
+        const emp = item.employee ?? item;
+        const att = emp.attendance ?? item.attendance ?? {};
+        return {
+          key: emp.employeeId ?? emp.employeeCode,
+          employeeCode: emp.employeeCode,
+          name: emp.name,
+          department: emp.workInfo?.department || "N/A",
+          total: att.total,
+          present: att.present,
+          onTime: att.onTime,
+          late: att.late,
+          absent: att.absent,
+        };
+      }),
+    [reportData],
+  );
+
+  const columns = [
+    {
+      title: "Mã NV",
+      dataIndex: "employeeCode",
+      key: "employeeCode",
+      width: 90,
+    },
+    {
+      title: "Tên nhân viên",
+      dataIndex: "name",
+      key: "name",
+      width: 180,
+      render: (t: string) => (
+        <span className="font-semibold text-slate-900">{t}</span>
+      ),
+    },
+    {
+      title: "Phòng ban",
+      dataIndex: "department",
+      key: "department",
+      width: 110,
+    },
+    ...(
+      [
+        ["Tổng ngày", "total"],
+        ["Đi làm", "present"],
+        ["Đúng giờ", "onTime"],
+        ["Đi muộn", "late"],
+        ["Vắng mặt", "absent"],
+      ] as const
+    ).map(([title, key]) => ({
+      title,
+      dataIndex: key,
+      key,
+      width: 90,
+      align: "center" as const,
+      render: (v: any) => <span className="text-slate-700">{fmt(v)}</span>,
+    })),
+  ];
 
   return (
-    <div className="container mx-auto py-8">
-      <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-sm md:text-3xl font-bold">Báo Cáo Chấm Công</h1>
-        <div className="flex gap-4">
-          <Select value={dateRange} onValueChange={setDateRange}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Chọn thời gian" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="week">Tuần này</SelectItem>
-              <SelectItem value="month">Tháng này</SelectItem>
-              <SelectItem value="quarter">Quý này</SelectItem>
-              <SelectItem value="year">Năm nay</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select value={department} onValueChange={setDepartment}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Chọn phòng ban" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Tất cả phòng ban</SelectItem>
-              <SelectItem value="tech">Kỹ thuật</SelectItem>
-              <SelectItem value="sales">Kinh doanh</SelectItem>
-              <SelectItem value="admin">Hành chính</SelectItem>
-              <SelectItem value="hr">Nhân sự</SelectItem>
-              <SelectItem value="accounting">Kế toán</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select value={groupBy} onValueChange={setGroupBy}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Nhóm theo" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="day">Theo ngày</SelectItem>
-              <SelectItem value="week">Theo tuần</SelectItem>
-              <SelectItem value="month">Theo tháng</SelectItem>
-            </SelectContent>
-          </Select>
+    <div className="mx-auto w-full max-w-[1200px]">
+      {/* Tiêu đề + bộ lọc */}
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-6">
+        <div>
+          <h2 className="m-0 text-xl font-bold text-slate-900 sm:text-2xl">
+            Báo cáo chấm công
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Tỷ lệ đi làm, đúng giờ và vắng mặt của nhân viên
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Select
+            value={dateRange}
+            onChange={setDateRange}
+            options={DATE_RANGES}
+            style={{ width: 140 }}
+          />
+          <Select
+            allowClear
+            value={department}
+            onChange={setDepartment}
+            options={DEPARTMENTS}
+            placeholder="Phòng ban"
+            style={{ width: 120 }}
+          />
+          <Select
+            value={groupBy}
+            onChange={setGroupBy}
+            options={GROUP_BY}
+            style={{ width: 130 }}
+          />
+          <Button
+            icon={<RefreshCw size={14} />}
+            loading={loading}
+            onClick={() => setReloadKey((k) => k + 1)}
+          >
+            Làm mới
+          </Button>
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Tỷ lệ đi làm</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {summary.attendanceRate.toFixed(1)}%
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Tổng số ngày làm việc
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Đúng giờ</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {summary.punctualityRate.toFixed(1)}%
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Tỷ lệ đi làm đúng giờ
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Đi muộn</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{summary.late.toFixed(1)}%</div>
-            <p className="text-xs text-muted-foreground">Tỷ lệ đi làm muộn</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Vắng mặt</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {summary.absent.toFixed(1)}%
-            </div>
-            <p className="text-xs text-muted-foreground">Tỷ lệ vắng mặt</p>
-          </CardContent>
-        </Card>
-      </div>
+      {loading && !reportData ? (
+        <ReportSkeleton />
+      ) : error && !reportData ? (
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-white py-16 text-slate-500">
+          <span className="text-sm">Không thể tải báo cáo chấm công</span>
+          <Button type="primary" onClick={() => setReloadKey((k) => k + 1)}>
+            Thử lại
+          </Button>
+        </div>
+      ) : (
+        <div
+          className={`space-y-4 transition-opacity sm:space-y-6 ${
+            loading ? "opacity-60" : ""
+          }`}
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard
+              label="Tỷ lệ đi làm"
+              value={`${num(summary?.attendanceRate).toFixed(1)}%`}
+              icon={<TrendingUp size={22} />}
+              tone="bg-indigo-50 text-indigo-600"
+              footer="Trên tổng số ngày làm việc"
+            />
+            <StatCard
+              label="Đúng giờ"
+              value={`${num(summary?.punctualityRate).toFixed(1)}%`}
+              icon={<Clock size={22} />}
+              tone="bg-emerald-50 text-emerald-600"
+              footer="Tỷ lệ đi làm đúng giờ"
+            />
+            <StatCard
+              label="Đi muộn"
+              value={`${num(summary?.late).toFixed(1)}%`}
+              icon={<AlarmClock size={22} />}
+              tone="bg-amber-50 text-amber-600"
+              footer="Tỷ lệ đi làm muộn"
+            />
+            <StatCard
+              label="Vắng mặt"
+              value={`${num(summary?.absent).toFixed(1)}%`}
+              icon={<UserX size={22} />}
+              tone="bg-red-50 text-red-600"
+              footer="Tỷ lệ vắng mặt"
+            />
+          </div>
 
-      <div className="mt-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Thống kê chấm công</CardTitle>
-            <CardDescription>Biểu đồ chấm công theo thời gian</CardDescription>
-          </CardHeader>
-          <CardContent>
+          <SectionCard
+            icon={<CalendarCheck size={20} />}
+            title="Thống kê chấm công"
+            subtitle="Biểu đồ chấm công theo thời gian"
+          >
             <AttendanceOverview />
-          </CardContent>
-        </Card>
-      </div>
+          </SectionCard>
 
-      <div className="mt-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Chi tiết chấm công</CardTitle>
-            <CardDescription>
-              Danh sách chi tiết chấm công nhân viên
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Mã NV</TableHead>
-                  <TableHead>Tên nhân viên</TableHead>
-                  <TableHead>Phòng ban</TableHead>
-                  <TableHead>Tổng ngày</TableHead>
-                  <TableHead>Đi làm</TableHead>
-                  <TableHead>Đúng giờ</TableHead>
-                  <TableHead>Đi muộn</TableHead>
-                  <TableHead>Vắng mặt</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {reportData?.data?.slice(0, 10).map((employee: any) => (
-                  <TableRow key={employee.employee.employeeId}>
-                    <TableCell>{employee.employee.employeeCode}</TableCell>
-                    <TableCell>{employee.employee.name}</TableCell>
-                    <TableCell>
-                      {employee.employee.workInfo.department || "N/A"}
-                    </TableCell>
-                    {/* <TableCell>{employee.employee.attendance.total}</TableCell>
-                    <TableCell>
-                      {employee.employee.attendance.present}
-                    </TableCell>
-                    <TableCell>{employee.employee.attendance.onTime}</TableCell>
-                    <TableCell>{employee.employee.attendance.late}</TableCell>
-                    <TableCell>{employee.employee.attendance.absent}</TableCell> */}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      </div>
+          <SectionCard
+            icon={<TrendingUp size={20} />}
+            title="Chi tiết chấm công"
+            subtitle="Danh sách chi tiết chấm công nhân viên"
+          >
+            <Table
+              columns={columns}
+              dataSource={dataSource}
+              pagination={{ pageSize: 10, hideOnSinglePage: true }}
+              locale={{ emptyText: "Không có dữ liệu" }}
+              scroll={{ x: 800 }}
+              size="middle"
+            />
+          </SectionCard>
+        </div>
+      )}
     </div>
   );
 }

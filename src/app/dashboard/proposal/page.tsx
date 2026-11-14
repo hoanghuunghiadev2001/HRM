@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
@@ -5,22 +6,15 @@
 import React, { useEffect, useState, useCallback } from "react";
 import {
   DatePicker,
-  Space,
   Timeline,
   Upload,
   Button,
   Input,
   Select,
-  Card,
-  Row,
-  Col,
-  Typography,
   Tag,
-  Divider,
   message,
   Form,
   Modal,
-  Statistic,
   Empty,
   Tooltip,
   Switch,
@@ -43,6 +37,7 @@ import {
   TeamOutlined,
   InfoCircleOutlined,
   WarningOutlined,
+  CloudUploadOutlined,
 } from "@ant-design/icons";
 import type { UploadFile, RcFile } from "antd/es/upload/interface";
 import dayjs from "dayjs";
@@ -52,7 +47,6 @@ import { useAppSelector } from "@/store/hook";
 import { logger } from "@/lib/logger";
 
 const { RangePicker } = DatePicker;
-const { Title, Text } = Typography;
 const { TextArea } = Input;
 
 dayjs.extend(isBetween);
@@ -93,11 +87,7 @@ const BOOKING_STATUS_META: Record<
   BookingStatus,
   { label: string; color: string; dotColor: string }
 > = {
-  approved: {
-    label: "Đã duyệt",
-    color: "red",
-    dotColor: "#ff4d4f",
-  },
+  approved: { label: "Đã duyệt", color: "red", dotColor: "#ff4d4f" },
   waiting_approval: {
     label: "Chờ phê duyệt",
     color: "orange",
@@ -109,6 +99,62 @@ const BOOKING_STATUS_META: Record<
     dotColor: "#fadb14",
   },
 };
+
+const TYPE_OPTIONS: {
+  value: ProposalTypeValue;
+  label: string;
+  sub: string;
+  icon: React.ReactNode;
+}[] = [
+  {
+    value: "REGULAR",
+    label: "Văn bản",
+    sub: "Đa file PDF/Ảnh",
+    icon: <FileTextOutlined />,
+  },
+  {
+    value: "VEHICLE",
+    label: "Sử dụng xe",
+    sub: "Xe nội bộ",
+    icon: <CarOutlined />,
+  },
+  {
+    value: "VEHICLE_GRAB",
+    label: "Đặt xe GSM",
+    sub: "Cá nhân / Khách",
+    icon: <EnvironmentOutlined />,
+  },
+];
+
+/* ---------- UI helpers ---------- */
+const L = ({ children }: { children: React.ReactNode }) => (
+  <span className="text-[13px] font-semibold text-slate-700">{children}</span>
+);
+
+const Section = ({
+  step,
+  title,
+  desc,
+  children,
+}: {
+  step: number;
+  title: string;
+  desc?: string;
+  children: React.ReactNode;
+}) => (
+  <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-6">
+    <div className="mb-4 flex items-center gap-3">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ff511a] text-sm font-bold text-white shadow-md shadow-orange-500/30">
+        {step}
+      </div>
+      <div className="min-w-0">
+        <h3 className="m-0 text-base font-bold text-slate-900">{title}</h3>
+        {desc && <p className="m-0 text-xs text-slate-500">{desc}</p>}
+      </div>
+    </div>
+    {children}
+  </section>
+);
 
 export default function ProposalCreatorProfessional() {
   const [form] = Form.useForm();
@@ -280,8 +326,6 @@ export default function ProposalCreatorProfessional() {
   );
 
   // ── 4. KIỂM TRA TRÙNG LỊCH XE ────────────────────────────────────────────────
-  // Trả về booking bị trùng (kèm trạng thái, tên người đề xuất) thay vì chỉ boolean,
-  // để có thể hiển thị thông báo chi tiết cho người dùng.
   const findOverlappingBooking = (
     start: dayjs.Dayjs,
     end: dayjs.Dayjs,
@@ -371,8 +415,7 @@ export default function ProposalCreatorProfessional() {
     )
       return message.warning("Không xác định được chi nhánh của bạn!");
 
-    // Kiểm tra lại lần cuối trước khi submit, phòng trường hợp dữ liệu
-    // đã thay đổi (người khác vừa đặt xe) kể từ lúc người dùng chọn giờ.
+    // Kiểm tra lại lần cuối trước khi submit
     if (proposalType === "VEHICLE" && rangeTime && selectedVehicle) {
       const currentBookings = vehicleBookings[selectedVehicle] || [];
       const conflict = findOverlappingBooking(
@@ -468,37 +511,59 @@ export default function ProposalCreatorProfessional() {
     setRoPercent(null);
   };
 
+  const changeType = (v: ProposalTypeValue) => {
+    setProposalType(v);
+    setGrabSubType("PERSONAL");
+    setIsException(false);
+    setAutoException(false);
+    setRoPercent(null);
+  };
+
+  const changeGrabSub = (v: GrabSubType) => {
+    setGrabSubType(v);
+    setIsException(false);
+    setAutoException(false);
+    setRoPercent(null);
+  };
+
   const signersWatch = Form.useWatch("signers", form) || [];
   const approversWatch = Form.useWatch("approvers", form) || [];
 
   const effectiveException = isException || autoException;
 
+  const moneyFormatter = (value: any) =>
+    value ? `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "";
+  const moneyParser = (value: any) =>
+    value ? Number(String(value).replace(/,/g, "")) : 0;
+
   // ── RENDER ────────────────────────────────────────────────────────────────────
   return (
-    <div className="max-w-[1600px] mx-auto p-3 sm:p-6 bg-[#f0f2f5] min-h-screen font-sans">
+    <div className="mx-auto w-full max-w-[1600px] pb-24 md:pb-0">
       <ModalLoading isOpen={loading || submitting} />
       {contextHolder}
 
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 bg-white p-4 rounded-xl shadow-sm gap-4">
-        <Space align="center" size="middle">
-          <div className="bg-blue-600 p-2 sm:p-3 rounded-lg shadow-lg">
-            <FileTextOutlined className="text-white text-xl sm:text-2xl" />
+      {/* ============ Header ============ */}
+      <div className="mb-4 flex items-center justify-between gap-4 sm:mb-6">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f2342] to-[#16325f] text-lg text-white shadow-lg shadow-slate-900/20">
+            <FileTextOutlined />
           </div>
           <div>
-            <Title level={4} className="!mb-0 text-base sm:text-lg">
-              Trình Ký Đề Xuất
-            </Title>
-            <Text type="secondary" className="text-xs hidden sm:block">
-              Toyota Binh Duong
-            </Text>
+            <h2 className="m-0 text-xl font-bold text-slate-900 sm:text-2xl">
+              Trình ký đề xuất
+            </h2>
+            <p className="m-0 text-sm text-slate-500">
+              Toyota Bình Dương · Tạo mới và gửi phê duyệt
+            </p>
           </div>
-        </Space>
-        <Space className="w-full md:w-auto">
+        </div>
+
+        <div className="hidden items-center gap-2 md:flex">
           <Button
             icon={<RedoOutlined />}
             onClick={handleReset}
-            className="flex-1 md:flex-none h-10 rounded-lg"
+            size="large"
+            className="rounded-xl"
           >
             Làm mới
           </Button>
@@ -507,116 +572,149 @@ export default function ProposalCreatorProfessional() {
             icon={<SendOutlined />}
             onClick={() => form.submit()}
             loading={submitting}
-            className="flex-1 md:flex-none bg-blue-600 h-10 px-6 rounded-lg shadow-md"
+            size="large"
+            className="rounded-xl px-6 font-semibold shadow-lg shadow-orange-500/25"
           >
-            Gửi
+            Gửi đề xuất
           </Button>
-        </Space>
+        </div>
       </div>
 
-      <Row gutter={[20, 20]}>
-        {/* ── CỘT TRÁI: FORM ────────────────────────────────────────────────── */}
-        <Col xs={24} lg={14} xl={15}>
-          <Card className="rounded-xl border-none shadow-sm overflow-hidden">
-            <Form
-              form={form}
-              layout="vertical"
-              onFinish={handleSubmit}
-              requiredMark={false}
-            >
-              {/* Tiêu đề & Loại hình */}
-              <Row gutter={16}>
-                <Col xs={24} md={16}>
-                  <Form.Item
-                    name="name"
-                    label={<Text strong>Tiêu đề đề xuất</Text>}
-                    rules={[{ required: true, message: "Nhập tiêu đề" }]}
-                  >
-                    <Input
-                      placeholder="Ví dụ: Đề xuất thanh toán..."
-                      size="large"
-                      className="rounded-md"
-                    />
-                  </Form.Item>
-                </Col>
-                <Col xs={24} md={8}>
-                  <Form.Item label={<Text strong>Loại hình</Text>}>
-                    <Select
-                      value={proposalType}
-                      onChange={(v) => {
-                        setProposalType(v);
-                        setGrabSubType("PERSONAL");
-                        setIsException(false);
-                        setAutoException(false);
-                        setRoPercent(null);
-                      }}
-                      size="large"
-                      className="w-full"
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6">
+        {/* ============ CỘT TRÁI: FORM ============ */}
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={handleSubmit}
+          requiredMark={false}
+          className="min-w-0 space-y-4 lg:space-y-6"
+        >
+          {/* ---- 1. Thông tin chung ---- */}
+          <Section
+            step={1}
+            title="Thông tin chung"
+            desc="Chọn loại hình và nhập nội dung"
+          >
+            <div className="mb-4">
+              <div className="mb-2">
+                <L>Loại hình</L>
+              </div>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                {TYPE_OPTIONS.map((opt) => {
+                  const active = proposalType === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => changeType(opt.value)}
+                      className={`flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-3 text-center transition active:scale-[0.97] ${
+                        active
+                          ? "border-[#ff511a] bg-orange-50 text-[#ff511a] shadow-sm"
+                          : "border-slate-200 bg-white text-slate-500 hover:border-slate-300"
+                      }`}
                     >
-                      <Select.Option value="REGULAR">
-                        Văn bản (Đa file)
-                      </Select.Option>
-                      <Select.Option value="VEHICLE">Sử dụng xe</Select.Option>
-                      <Select.Option value="VEHICLE_GRAB">
-                        Đặt xe GSM
-                      </Select.Option>
-                    </Select>
-                  </Form.Item>
-                </Col>
-              </Row>
+                      <span className="text-xl">{opt.icon}</span>
+                      <span className="text-[13px] font-semibold leading-tight">
+                        {opt.label}
+                      </span>
+                      <span
+                        className={`hidden text-[11px] leading-tight sm:block ${
+                          active ? "text-orange-400" : "text-slate-400"
+                        }`}
+                      >
+                        {opt.sub}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-              {/* Mô tả */}
+            <div className="space-y-4">
               <Form.Item
-                name="description"
-                label={<Text strong>Nội dung tóm tắt</Text>}
+                name="name"
+                label={<L>Tiêu đề đề xuất</L>}
+                rules={[{ required: true, message: "Nhập tiêu đề" }]}
               >
-                <TextArea
-                  rows={3}
-                  placeholder="Mô tả mục đích..."
-                  className="rounded-md"
+                <Input
+                  placeholder="Ví dụ: Đề xuất thanh toán..."
+                  size="large"
                 />
               </Form.Item>
+              <Form.Item name="description" label={<L>Nội dung tóm tắt</L>}>
+                <TextArea rows={3} placeholder="Mô tả mục đích..." />
+              </Form.Item>
+            </div>
+          </Section>
 
-              {/* ── REGULAR: Upload files ─────────────────────────────────── */}
-              {proposalType === "REGULAR" && (
-                <div className="mb-6">
-                  <Text strong className="block mb-2">
-                    Tài liệu đính kèm
-                  </Text>
-                  <Upload.Dragger
-                    multiple
-                    beforeUpload={handleBeforeUpload}
-                    fileList={[]}
-                    className="bg-gray-50 border-2 border-dashed border-blue-200 rounded-xl"
-                  >
-                    <div className="py-2">
-                      <PaperClipOutlined className="text-blue-500 text-2xl" />
-                      <p className="text-xs mt-1">
-                        Kéo thả hoặc nhấn để chọn tập tin (PDF/Ảnh)
-                      </p>
-                    </div>
-                  </Upload.Dragger>
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {/* ---- 2. Chi tiết ---- */}
+          <Section
+            step={2}
+            title={
+              proposalType === "REGULAR"
+                ? "Tài liệu đính kèm"
+                : proposalType === "VEHICLE"
+                  ? "Thông tin sử dụng xe"
+                  : "Thông tin đặt xe GSM"
+            }
+            desc={
+              proposalType === "REGULAR"
+                ? "Hỗ trợ nhiều file PDF hoặc hình ảnh"
+                : proposalType === "VEHICLE"
+                  ? "Chọn xe, thời gian và điểm đến"
+                  : "Chọn đối tượng và nhập lộ trình"
+            }
+          >
+            {/* REGULAR: Upload files */}
+            {proposalType === "REGULAR" && (
+              <div>
+                <Upload.Dragger
+                  multiple
+                  beforeUpload={handleBeforeUpload}
+                  fileList={[]}
+                  style={{ borderRadius: 16, background: "#f8fafc" }}
+                >
+                  <div className="py-3">
+                    <p className="m-0 text-3xl text-[#ff511a]">
+                      <CloudUploadOutlined />
+                    </p>
+                    <p className="m-0 mt-1 text-sm font-semibold text-slate-700">
+                      Kéo thả hoặc bấm để chọn tập tin
+                    </p>
+                    <p className="m-0 text-xs text-slate-400">PDF / Ảnh</p>
+                  </div>
+                </Upload.Dragger>
+
+                {previewFiles.length > 0 && (
+                  <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {previewFiles.map((file: any, idx: any) => (
                       <div
                         key={idx}
                         onClick={() => setActiveIndex(idx)}
-                        className={`flex items-center justify-between p-2 border rounded-lg cursor-pointer transition-all ${
+                        className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border p-2.5 transition ${
                           activeIndex === idx
-                            ? "border-blue-500 bg-blue-50"
-                            : "bg-white"
+                            ? "border-[#ff511a] bg-orange-50"
+                            : "border-slate-200 bg-white hover:bg-slate-50"
                         }`}
                       >
-                        <Space className="overflow-hidden">
-                          {file.type === "application/pdf" ? (
-                            <FilePdfOutlined className="text-red-500" />
-                          ) : (
-                            <FileImageOutlined className="text-green-500" />
-                          )}
-                          <Text ellipsis className="max-w-[120px] text-xs">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <div
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-base ${
+                              file.type === "application/pdf"
+                                ? "bg-red-50 text-red-500"
+                                : "bg-green-50 text-green-600"
+                            }`}
+                          >
+                            {file.type === "application/pdf" ? (
+                              <FilePdfOutlined />
+                            ) : (
+                              <FileImageOutlined />
+                            )}
+                          </div>
+                          <span className="truncate text-xs font-medium text-slate-700">
                             {file.name}
-                          </Text>
-                        </Space>
+                          </span>
+                        </div>
                         <Button
                           type="text"
                           danger
@@ -630,706 +728,616 @@ export default function ProposalCreatorProfessional() {
                       </div>
                     ))}
                   </div>
-                </div>
-              )}
+                )}
+              </div>
+            )}
 
-              {/* ── VEHICLE: Xe nội bộ ───────────────────────────────────── */}
-              {proposalType === "VEHICLE" && (
-                <div className="bg-blue-50/50 p-4 rounded-xl border border-blue-100 mb-6">
-                  <Row gutter={16}>
-                    <Col xs={24} md={12}>
-                      <Form.Item label={<Text strong>Chọn xe</Text>} required>
-                        <Select
-                          placeholder="Chọn xe..."
-                          value={selectedVehicle}
-                          onChange={(v) => {
-                            setSelectedVehicle(v);
-                            setRangeTime(null);
-                          }}
-                          size="large"
+            {/* VEHICLE: Xe nội bộ */}
+            {proposalType === "VEHICLE" && (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <Form.Item label={<L>Chọn xe</L>} required>
+                  <Select
+                    placeholder="Chọn xe..."
+                    value={selectedVehicle}
+                    onChange={(v) => {
+                      setSelectedVehicle(v);
+                      setRangeTime(null);
+                    }}
+                    size="large"
+                  >
+                    {vehicles.map((v) => (
+                      <Select.Option key={v.id} value={v.id}>
+                        <CarOutlined className="mr-2 text-[#ff511a]" />
+                        {v.plateNumber} - {v.name}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </Form.Item>
+                <Form.Item label={<L>Thời gian</L>} required>
+                  <RangePicker
+                    showTime
+                    format="DD/MM HH:mm"
+                    value={rangeTime}
+                    onChange={onVehicleTimeChange}
+                    size="large"
+                    className="w-full"
+                    disabled={!selectedVehicle}
+                  />
+                </Form.Item>
+                <div className="md:col-span-2">
+                  <Form.Item name="dropoffPlace" label={<L>Điểm đến</L>}>
+                    <Input
+                      prefix={<EnvironmentOutlined className="text-red-500" />}
+                      placeholder="Địa chỉ chi tiết..."
+                      size="large"
+                    />
+                  </Form.Item>
+                </div>
+              </div>
+            )}
+
+            {/* VEHICLE_GRAB: Đặt xe GSM */}
+            {proposalType === "VEHICLE_GRAB" && (
+              <div>
+                {/* Toggle Cá nhân / Khách hàng */}
+                <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+                  <button
+                    type="button"
+                    onClick={() => changeGrabSub("PERSONAL")}
+                    className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition ${
+                      grabSubType === "PERSONAL"
+                        ? "bg-white text-[#ff511a] shadow"
+                        : "text-slate-500 hover:text-slate-700"
+                    }`}
+                  >
+                    <UserOutlined />
+                    Cá nhân
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => changeGrabSub("CUSTOMER")}
+                    className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition ${
+                      grabSubType === "CUSTOMER"
+                        ? "bg-white text-[#ff511a] shadow"
+                        : "text-slate-500 hover:text-slate-700"
+                    }`}
+                  >
+                    <TeamOutlined />
+                    Khách hàng
+                  </button>
+                </div>
+
+                {/* Cá nhân */}
+                {grabSubType === "PERSONAL" && (
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <Form.Item
+                      name="pickupPlace"
+                      label={<L>Điểm bắt đầu</L>}
+                      rules={[{ required: true, message: "Nhập điểm đón" }]}
+                    >
+                      <Input
+                        prefix={
+                          <EnvironmentOutlined className="text-blue-500" />
+                        }
+                        placeholder="Nhập điểm đón..."
+                        size="large"
+                      />
+                    </Form.Item>
+                    <Form.Item
+                      name="dropoffPlace"
+                      label={<L>Điểm kết thúc</L>}
+                      rules={[{ required: true, message: "Nhập điểm đến" }]}
+                    >
+                      <Input
+                        prefix={
+                          <EnvironmentOutlined className="text-red-500" />
+                        }
+                        placeholder="Nhập điểm đến..."
+                        size="large"
+                      />
+                    </Form.Item>
+                    <Form.Item name="vehicleKm" label={<L>Số KM ước tính</L>}>
+                      <Input
+                        type="number"
+                        inputMode="decimal"
+                        suffix="km"
+                        placeholder="0"
+                        size="large"
+                      />
+                    </Form.Item>
+                    <Form.Item
+                      name="vehicleAmount"
+                      label={<L>Số tiền ước tính</L>}
+                    >
+                      <Input
+                        type="number"
+                        inputMode="decimal"
+                        prefix="₫"
+                        placeholder="0"
+                        size="large"
+                      />
+                    </Form.Item>
+                  </div>
+                )}
+
+                {/* Khách hàng */}
+                {grabSubType === "CUSTOMER" && (
+                  <div>
+                    {userBrand && (
+                      <div className="mb-4">
+                        <Tag
+                          color={userBrand === "TBD" ? "blue" : "purple"}
+                          className="rounded-full px-3 py-0.5 text-xs"
                         >
-                          {vehicles.map((v) => (
-                            <Select.Option key={v.id} value={v.id}>
-                              <CarOutlined className="mr-2 text-blue-500" />
-                              {v.plateNumber} - {v.name}
-                            </Select.Option>
-                          ))}
-                        </Select>
+                          Chi nhánh: {userBrand}
+                        </Tag>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      <Form.Item
+                        name="customerName"
+                        label={<L>Tên khách hàng</L>}
+                        rules={[
+                          { required: true, message: "Nhập tên khách hàng" },
+                        ]}
+                      >
+                        <Input placeholder="Tên khách..." size="large" />
                       </Form.Item>
-                    </Col>
-                    <Col xs={24} md={12}>
-                      <Form.Item label={<Text strong>Thời gian</Text>} required>
-                        <RangePicker
-                          showTime
-                          format="DD/MM HH:mm"
-                          value={rangeTime}
-                          onChange={onVehicleTimeChange}
+                      <Form.Item
+                        name="roNumber"
+                        label={<L>Số RO (Dịch vụ)</L>}
+                        rules={[
+                          { required: true, message: "Nhập Số RO (Dịch vụ)" },
+                        ]}
+                      >
+                        <Input placeholder="Nhập mã RO..." size="large" />
+                      </Form.Item>
+
+                      <Form.Item
+                        name="pickupPlace"
+                        label={<L>Điểm bắt đầu</L>}
+                        rules={[{ required: true, message: "Nhập điểm đón" }]}
+                      >
+                        <Input
+                          prefix={
+                            <EnvironmentOutlined className="text-blue-500" />
+                          }
+                          placeholder="Nhập điểm đón..."
                           size="large"
-                          className="w-full"
-                          disabled={!selectedVehicle}
                         />
                       </Form.Item>
-                    </Col>
-                    <Col span={24}>
                       <Form.Item
                         name="dropoffPlace"
-                        label={<Text strong>Điểm đến</Text>}
+                        label={<L>Điểm kết thúc</L>}
+                        rules={[{ required: true, message: "Nhập điểm đến" }]}
                       >
                         <Input
                           prefix={
                             <EnvironmentOutlined className="text-red-500" />
                           }
-                          placeholder="Địa chỉ chi tiết..."
+                          placeholder="Nhập điểm đến..."
                           size="large"
                         />
                       </Form.Item>
-                    </Col>
-                  </Row>
-                </div>
-              )}
 
-              {/* ── VEHICLE_GRAB: Đặt xe GSM ─────────────────────────────── */}
-              {proposalType === "VEHICLE_GRAB" && (
-                <div className="mb-6">
-                  {/* Toggle Cá nhân / Khách hàng */}
-                  <div className="flex rounded-lg overflow-hidden border border-gray-200 mb-4">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setGrabSubType("PERSONAL");
-                        setIsException(false);
-                        setAutoException(false);
-                        setRoPercent(null);
-                      }}
-                      className={`flex-1 py-2.5 text-sm font-medium flex items-center justify-center gap-2 transition-colors ${
-                        grabSubType === "PERSONAL"
-                          ? "bg-blue-600 text-white"
-                          : "bg-gray-50 text-gray-500 hover:bg-gray-100"
-                      }`}
-                    >
-                      <UserOutlined />
-                      Cá nhân
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setGrabSubType("CUSTOMER");
-                        setIsException(false);
-                        setAutoException(false);
-                        setRoPercent(null);
-                      }}
-                      className={`flex-1 py-2.5 text-sm font-medium flex items-center justify-center gap-2 transition-colors ${
-                        grabSubType === "CUSTOMER"
-                          ? "bg-green-600 text-white"
-                          : "bg-gray-50 text-gray-500 hover:bg-gray-100"
-                      }`}
-                    >
-                      <TeamOutlined />
-                      Khách hàng
-                    </button>
-                  </div>
+                      <Form.Item name="vehicleKm" label={<L>Số KM ước tính</L>}>
+                        <Input
+                          type="number"
+                          inputMode="decimal"
+                          suffix="km"
+                          placeholder="0"
+                          size="large"
+                        />
+                      </Form.Item>
+                      <Form.Item
+                        name="vehicleAmount"
+                        label={<L>Số tiền xe ước tính</L>}
+                      >
+                        <InputNumber
+                          prefix="₫"
+                          placeholder="0"
+                          size="large"
+                          style={{ width: "100%" }}
+                          formatter={moneyFormatter}
+                          parser={moneyParser}
+                          onChange={handleAmountChange}
+                        />
+                      </Form.Item>
 
-                  {/* ── Sub-form: Cá nhân ──────────────────────────────────── */}
-                  {grabSubType === "PERSONAL" && (
-                    <div className="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
-                      <Row gutter={16}>
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="pickupPlace"
-                            label={<Text strong>Điểm bắt đầu</Text>}
-                            rules={[
-                              { required: true, message: "Nhập điểm đón" },
-                            ]}
-                          >
-                            <Input
-                              prefix={
-                                <EnvironmentOutlined className="text-blue-500" />
-                              }
-                              placeholder="Nhập điểm đón..."
-                              size="large"
-                            />
-                          </Form.Item>
-                        </Col>
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="dropoffPlace"
-                            label={<Text strong>Điểm kết thúc</Text>}
-                            rules={[
-                              { required: true, message: "Nhập điểm đến" },
-                            ]}
-                          >
-                            <Input
-                              prefix={
-                                <EnvironmentOutlined className="text-red-500" />
-                              }
-                              placeholder="Nhập điểm đến..."
-                              size="large"
-                            />
-                          </Form.Item>
-                        </Col>
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="vehicleKm"
-                            label={<Text strong>Số KM ước tính</Text>}
-                          >
-                            <Input
-                              type="number"
-                              suffix="km"
-                              placeholder="0"
-                              size="large"
-                            />
-                          </Form.Item>
-                        </Col>
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="vehicleAmount"
-                            label={<Text strong>Số tiền ước tính</Text>}
-                          >
-                            <Input
-                              type="number"
-                              prefix="₫"
-                              placeholder="0"
-                              size="large"
-                            />
-                          </Form.Item>
-                        </Col>
-                      </Row>
-                    </div>
-                  )}
-
-                  {/* ── Sub-form: Khách hàng ───────────────────────────────── */}
-                  {grabSubType === "CUSTOMER" && (
-                    <div className="bg-green-50/50 p-4 rounded-xl border border-green-100">
-                      {/* Badge chi nhánh */}
-                      {userBrand && (
-                        <div className="mb-4">
-                          <Tag
-                            color={userBrand === "TBD" ? "blue" : "purple"}
-                            className="rounded-full px-3 py-0.5 text-xs"
-                          >
-                            Chi nhánh: {userBrand}
-                          </Tag>
+                      <Form.Item
+                        name="roAmount"
+                        label={<L>Số tiền RO</L>}
+                        rules={[{ required: true, message: "Nhập Số tiền RO" }]}
+                      >
+                        <InputNumber
+                          prefix="₫"
+                          placeholder="0"
+                          size="large"
+                          style={{ width: "100%" }}
+                          formatter={moneyFormatter}
+                          parser={moneyParser}
+                          onChange={handleAmountChange}
+                        />
+                      </Form.Item>
+                      <Form.Item
+                        label={
+                          <span className="inline-flex items-center gap-1.5">
+                            <L>% tiền xe / RO</L>
+                            <Tooltip title="Tự động tính từ (Tiền xe / Tiền RO) × 100. Nếu > 5% sẽ tự động thêm ngoại lệ.">
+                              <InfoCircleOutlined className="text-xs text-slate-400" />
+                            </Tooltip>
+                          </span>
+                        }
+                      >
+                        <div
+                          className={`flex h-10 items-center rounded-lg border px-3 text-sm font-semibold ${
+                            roPercent === null
+                              ? "border-slate-200 bg-slate-50 text-slate-400"
+                              : roPercent > EXCEPTION_THRESHOLD_PERCENT
+                                ? "border-red-200 bg-red-50 text-red-600"
+                                : "border-green-200 bg-green-50 text-green-700"
+                          }`}
+                        >
+                          {roPercent === null
+                            ? "— Nhập tiền xe & tiền RO"
+                            : `${roPercent.toFixed(2)}%`}
                         </div>
-                      )}
+                      </Form.Item>
+                    </div>
 
-                      <Row gutter={16}>
-                        {/* Thông tin khách & RO */}
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="customerName"
-                            label={<Text strong>Tên khách hàng</Text>}
-                            rules={[
-                              {
-                                required: true,
-                                message: "Nhập tên khách hàng",
-                              },
-                            ]}
-                          >
-                            <Input placeholder="Tên khách..." size="large" />
-                          </Form.Item>
-                        </Col>
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="roNumber"
-                            label={<Text strong>Số RO (Dịch vụ)</Text>}
-                            rules={[
-                              {
-                                required: true,
-                                message: "Nhập Số RO (Dịch vụ)",
-                              },
-                            ]}
-                          >
-                            <Input placeholder="Nhập mã RO..." size="large" />
-                          </Form.Item>
-                        </Col>
+                    {/* Alert ngoại lệ tự động */}
+                    {autoException && (
+                      <Alert
+                        type="warning"
+                        showIcon
+                        icon={<WarningOutlined />}
+                        className="!mt-4 !rounded-xl"
+                        message={
+                          <span className="text-sm">
+                            Tỷ lệ <strong>{roPercent?.toFixed(2)}%</strong> vượt
+                            ngưỡng {EXCEPTION_THRESHOLD_PERCENT}% — ngoại lệ
+                            được thêm tự động.
+                          </span>
+                        }
+                      />
+                    )}
 
-                        {/* Điểm đi / đến */}
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="pickupPlace"
-                            label={<Text strong>Điểm bắt đầu</Text>}
-                            rules={[
-                              { required: true, message: "Nhập điểm đón" },
-                            ]}
-                          >
-                            <Input
-                              prefix={
-                                <EnvironmentOutlined className="text-blue-500" />
-                              }
-                              placeholder="Nhập điểm đón..."
-                              size="large"
-                            />
-                          </Form.Item>
-                        </Col>
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="dropoffPlace"
-                            label={<Text strong>Điểm kết thúc</Text>}
-                            rules={[
-                              { required: true, message: "Nhập điểm đến" },
-                            ]}
-                          >
-                            <Input
-                              prefix={
-                                <EnvironmentOutlined className="text-red-500" />
-                              }
-                              placeholder="Nhập điểm đến..."
-                              size="large"
-                            />
-                          </Form.Item>
-                        </Col>
-
-                        {/* KM & tiền xe */}
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="vehicleKm"
-                            label={<Text strong>Số KM ước tính</Text>}
-                          >
-                            <Input
-                              type="number"
-                              suffix="km"
-                              placeholder="0"
-                              size="large"
-                            />
-                          </Form.Item>
-                        </Col>
-                        {/* Ô số tiền xe */}
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="vehicleAmount"
-                            label={<Text strong>Số tiền xe ước tính</Text>}
-                          >
-                            <InputNumber
-                              prefix="₫"
-                              placeholder="0"
-                              size="large"
-                              style={{ width: "100%" }}
-                              formatter={(value) =>
-                                value
-                                  ? `${value}`.replace(
-                                      /\B(?=(\d{3})+(?!\d))/g,
-                                      ",",
-                                    )
-                                  : ""
-                              }
-                              parser={(value) =>
-                                value ? Number(value.replace(/,/g, "")) : 0
-                              }
-                              onChange={handleAmountChange}
-                            />
-                          </Form.Item>
-                        </Col>
-
-                        {/* Ô số tiền RO */}
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            name="roAmount"
-                            label={<Text strong>Số tiền RO</Text>}
-                            rules={[
-                              {
-                                required: true,
-                                message: "Nhập Số tiền RO",
-                              },
-                            ]}
-                          >
-                            <InputNumber
-                              prefix="₫"
-                              placeholder="0"
-                              size="large"
-                              style={{ width: "100%" }}
-                              formatter={(value) =>
-                                value
-                                  ? `${value}`.replace(
-                                      /\B(?=(\d{3})+(?!\d))/g,
-                                      ",",
-                                    )
-                                  : ""
-                              }
-                              parser={(value) =>
-                                value ? Number(value.replace(/,/g, "")) : 0
-                              }
-                              onChange={handleAmountChange}
-                            />
-                          </Form.Item>
-                        </Col>
-                        <Col xs={24} md={12}>
-                          <Form.Item
-                            label={
-                              <Space size={4}>
-                                <Text strong>% tiền xe / RO</Text>
-                                <Tooltip title="Tự động tính từ (Tiền xe / Tiền RO) × 100. Nếu > 5% sẽ tự động thêm ngoại lệ.">
-                                  <InfoCircleOutlined className="text-gray-400 text-xs" />
-                                </Tooltip>
-                              </Space>
-                            }
-                          >
-                            <div
-                              className={`h-10 flex items-center px-3 rounded-md border text-sm font-medium ${
-                                roPercent === null
-                                  ? "bg-gray-50 text-gray-400 border-gray-200"
-                                  : roPercent > EXCEPTION_THRESHOLD_PERCENT
-                                    ? "bg-red-50 text-red-600 border-red-200"
-                                    : "bg-green-50 text-green-700 border-green-200"
-                              }`}
-                            >
-                              {roPercent === null
-                                ? "— Nhập tiền xe & tiền RO"
-                                : `${roPercent.toFixed(2)}%`}
-                            </div>
-                          </Form.Item>
-                        </Col>
-                      </Row>
-
-                      {/* Alert ngoại lệ tự động */}
-                      {autoException && (
-                        <Alert
-                          type="warning"
-                          showIcon
-                          icon={<WarningOutlined />}
-                          className="mb-4 rounded-lg"
-                          message={
-                            <span className="text-sm">
-                              Tỷ lệ <strong>{roPercent?.toFixed(2)}%</strong>{" "}
-                              vượt ngưỡng {EXCEPTION_THRESHOLD_PERCENT}% — ngoại
-                              lệ được thêm tự động.
-                            </span>
-                          }
+                    {/* Toggle ngoại lệ thủ công */}
+                    <div
+                      className={`mt-4 flex items-center justify-between gap-3 rounded-xl border p-3.5 ${
+                        effectiveException
+                          ? "border-amber-200 bg-amber-50"
+                          : "border-slate-200 bg-white"
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <WarningOutlined
+                          className={`text-lg ${
+                            effectiveException
+                              ? "text-amber-500"
+                              : "text-slate-400"
+                          }`}
                         />
-                      )}
-
-                      {/* Toggle ngoại lệ thủ công */}
-                      <div
-                        className={`flex items-center justify-between p-3 rounded-lg border ${
-                          effectiveException
-                            ? "bg-amber-50 border-amber-200"
-                            : "bg-white border-gray-200"
-                        }`}
-                      >
-                        <Space>
-                          <WarningOutlined
-                            className={
-                              effectiveException
-                                ? "text-amber-500"
-                                : "text-gray-400"
-                            }
-                          />
-                          <div>
-                            <Text strong className="text-sm block">
-                              Ngoại lệ
-                            </Text>
-                            <Text type="secondary" className="text-xs">
-                              {userBrand
-                                ? `Thêm giám đốc dịch vụ (Anh Sơn Lênh) (${userBrand})`
-                                : "Thêm người ký bổ sung"}
-                            </Text>
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold text-slate-800">
+                            Ngoại lệ
                           </div>
-                        </Space>
-                        <Switch
-                          checked={effectiveException}
-                          onChange={(checked) => {
-                            if (autoException && !checked) {
-                              message.info(
-                                "Ngoại lệ tự động do tỷ lệ > 5%. Giảm số tiền để tắt.",
-                              );
-                              return;
-                            }
-                            setIsException(checked);
-                          }}
-                          className={effectiveException ? "bg-amber-500" : ""}
-                        />
+                          <div className="text-xs text-slate-500">
+                            {userBrand
+                              ? `Thêm giám đốc dịch vụ (Anh Sơn Lênh) (${userBrand})`
+                              : "Thêm người ký bổ sung"}
+                          </div>
+                        </div>
                       </div>
+                      <Switch
+                        checked={effectiveException}
+                        onChange={(checked) => {
+                          if (autoException && !checked) {
+                            message.info(
+                              "Ngoại lệ tự động do tỷ lệ > 5%. Giảm số tiền để tắt.",
+                            );
+                            return;
+                          }
+                          setIsException(checked);
+                        }}
+                        className={effectiveException ? "!bg-amber-500" : ""}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </Section>
+
+          {/* ---- 3. Luồng phê duyệt ---- */}
+          <Section
+            step={3}
+            title="Luồng phê duyệt"
+            desc="Người kiểm duyệt và người phê duyệt / thực hiện"
+          >
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <Form.Item name="signers" label={<L>Kiểm duyệt</L>} required>
+                <Select
+                  mode="multiple"
+                  showSearch
+                  placeholder="Chọn người kiểm..."
+                  size="large"
+                  filterOption={(input, option) =>
+                    (option?.label ?? "")
+                      .toLowerCase()
+                      .includes(input.toLowerCase())
+                  }
+                  options={employees.map((e) => ({
+                    value: e.id,
+                    label: `${e.name} (${e.position}) `,
+                  }))}
+                />
+              </Form.Item>
+              <Form.Item
+                name="approvers"
+                label={
+                  <L>
+                    {proposalType === "VEHICLE_GRAB"
+                      ? "Người thực hiện"
+                      : "Phê duyệt"}
+                  </L>
+                }
+                required
+              >
+                <Select
+                  mode="multiple"
+                  showSearch
+                  placeholder="Chọn người duyệt..."
+                  size="large"
+                  filterOption={(input, option) =>
+                    (option?.label ?? "")
+                      .toLowerCase()
+                      .includes(input.toLowerCase())
+                  }
+                  options={employees.map((e) => ({
+                    value: e.id,
+                    label: `${e.name}${e.position ? ` (${e.position})` : ""}`,
+                  }))}
+                />
+              </Form.Item>
+            </div>
+          </Section>
+        </Form>
+
+        {/* ============ CỘT PHẢI: PREVIEW ============ */}
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start lg:space-y-6">
+          <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
+            <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3.5">
+              <EyeOutlined className="text-[#ff511a]" />
+              <span className="text-sm font-bold text-slate-900">
+                {proposalType === "VEHICLE"
+                  ? "Lịch xe"
+                  : proposalType === "VEHICLE_GRAB"
+                    ? "Tóm tắt đặt xe"
+                    : "Xem trước tài liệu"}
+              </span>
+            </div>
+
+            {proposalType === "REGULAR" ? (
+              previewFiles.length > 0 ? (
+                <div className="bg-slate-100">
+                  <div className="border-b bg-white px-4 py-2">
+                    <span className="block truncate text-[11px] italic text-slate-500">
+                      {previewFiles[activeIndex]?.name}
+                    </span>
+                  </div>
+                  {previewFiles[activeIndex]?.type === "application/pdf" ? (
+                    <iframe
+                      src={previewFiles[activeIndex].url}
+                      className="h-[420px] w-full border-none md:h-[560px]"
+                      title="Preview"
+                    />
+                  ) : (
+                    <div className="flex h-[420px] w-full items-center justify-center p-4 md:h-[560px]">
+                      <img
+                        src={previewFiles[activeIndex]?.url}
+                        alt="preview"
+                        className="max-h-full max-w-full object-contain"
+                      />
                     </div>
                   )}
                 </div>
-              )}
-
-              {/* ── LUỒNG PHÊ DUYỆT ─────────────────────────────────────── */}
-              <Divider orientation="left">
-                <Tag color="blue" className="rounded-full px-4">
-                  Luồng phê duyệt
-                </Tag>
-              </Divider>
-              <Row gutter={16}>
-                <Col xs={24} md={12}>
-                  <Form.Item
-                    name="signers"
-                    label={<Text strong>Kiểm duyệt</Text>}
-                    required
-                  >
-                    <Select
-                      mode="multiple"
-                      showSearch
-                      placeholder="Chọn người kiểm..."
-                      size="large"
-                      filterOption={(input, option) =>
-                        (option?.label ?? "")
-                          .toLowerCase()
-                          .includes(input.toLowerCase())
-                      }
-                      options={employees.map((e) => ({
-                        value: e.id,
-                        label: `${e.name} (${e.position}) `,
-                      }))}
-                    />
-                  </Form.Item>
-                </Col>
-                <Col xs={24} md={12}>
-                  <Form.Item
-                    name="approvers"
-                    label={
-                      <Text strong>
-                        {proposalType === "VEHICLE_GRAB"
-                          ? "Người thực hiện"
-                          : "Phê duyệt"}
-                      </Text>
-                    }
-                    required
-                  >
-                    <Select
-                      mode="multiple"
-                      showSearch
-                      placeholder="Chọn người duyệt..."
-                      size="large"
-                      filterOption={(input, option) =>
-                        (option?.label ?? "")
-                          .toLowerCase()
-                          .includes(input.toLowerCase())
-                      }
-                      options={employees.map((e) => ({
-                        value: e.id,
-                        label: `${e.name}${
-                          e.position ? ` (${e.position})` : ""
-                        }`,
-                      }))}
-                    />
-                  </Form.Item>
-                </Col>
-              </Row>
-            </Form>
-          </Card>
-        </Col>
-
-        {/* ── CỘT PHẢI: PREVIEW ───────────────────────────────────────────── */}
-        <Col xs={24} lg={10} xl={9}>
-          <Space direction="vertical" className="w-full" size="large">
-            <Card
-              title={
-                <Space>
-                  <EyeOutlined className="text-blue-500" />
-                  <Text strong>Xem trước tài liệu</Text>
-                </Space>
-              }
-              className="rounded-xl shadow-sm overflow-hidden"
-              bodyStyle={{ padding: 0 }}
-            >
-              {proposalType === "REGULAR" ? (
-                previewFiles.length > 0 ? (
-                  <div className="bg-gray-100">
-                    <div className="bg-white p-2 border-b px-4">
-                      <Text
-                        italic
-                        className="text-[10px] text-gray-500 truncate"
-                      >
-                        {previewFiles[activeIndex].name}
-                      </Text>
-                    </div>
-                    {previewFiles[activeIndex].type === "application/pdf" ? (
-                      <iframe
-                        src={previewFiles[activeIndex].url}
-                        className="w-full h-[450px] md:h-[600px] border-none"
-                        title="Preview"
-                      />
-                    ) : (
-                      <div className="w-full h-[450px] md:h-[600px] flex items-center justify-center p-4">
-                        <img
-                          src={previewFiles[activeIndex].url}
-                          alt="preview"
-                          className="max-w-full max-h-full object-contain"
+              ) : (
+                <div className="py-16">
+                  <Empty description="Chưa có tệp đính kèm" />
+                </div>
+              )
+            ) : proposalType === "VEHICLE" ? (
+              <div className="p-4 sm:p-5">
+                {/* Chú thích màu */}
+                <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
+                  {(Object.keys(BOOKING_STATUS_META) as BookingStatus[]).map(
+                    (key) => (
+                      <span key={key} className="flex items-center gap-1.5">
+                        <span
+                          className="inline-block h-2 w-2 rounded-full"
+                          style={{
+                            backgroundColor: BOOKING_STATUS_META[key].dotColor,
+                          }}
                         />
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="py-20 text-center bg-gray-50">
-                    <Empty description="Chưa có tệp đính kèm" />
-                  </div>
-                )
-              ) : proposalType === "VEHICLE" ? (
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <Text strong>Lịch xe hiện tại:</Text>
-                    {/* Chú thích màu trạng thái */}
-                    <Space size={10} className="text-[10px] text-gray-500">
-                      {(
-                        Object.keys(BOOKING_STATUS_META) as BookingStatus[]
-                      ).map((key) => (
-                        <span key={key} className="flex items-center gap-1">
-                          <span
-                            className="w-2 h-2 rounded-full inline-block"
-                            style={{
-                              backgroundColor:
-                                BOOKING_STATUS_META[key].dotColor,
-                            }}
-                          />
-                          {BOOKING_STATUS_META[key].label}
-                        </span>
-                      ))}
-                    </Space>
-                  </div>
+                        {BOOKING_STATUS_META[key].label}
+                      </span>
+                    ),
+                  )}
+                </div>
 
-                  {selectedVehicle &&
-                  (vehicleBookings[selectedVehicle] || []).length > 0 ? (
-                    <Timeline mode="left">
-                      {(vehicleBookings[selectedVehicle] || []).map(
-                        (b: VehicleBooking, i: number) => {
-                          const meta = BOOKING_STATUS_META[b.status];
-                          return (
-                            <Timeline.Item
-                              key={i}
-                              color={meta.color}
-                              dot={
-                                <ClockCircleTwoTone
-                                  twoToneColor={meta.dotColor}
-                                />
-                              }
-                            >
-                              <div className="text-[10px] text-gray-400">
+                {selectedVehicle &&
+                (vehicleBookings[selectedVehicle] || []).length > 0 ? (
+                  <Timeline
+                    mode="left"
+                    items={(vehicleBookings[selectedVehicle] || []).map(
+                      (b: VehicleBooking) => {
+                        const meta = BOOKING_STATUS_META[b.status];
+                        return {
+                          color: meta.color,
+                          dot: (
+                            <ClockCircleTwoTone twoToneColor={meta.dotColor} />
+                          ),
+                          children: (
+                            <div>
+                              <div className="text-[11px] text-slate-400">
                                 {b.startAt.format("DD/MM HH:mm")} -{" "}
                                 {b.endAt.format("HH:mm")}
                               </div>
-                              <div className="font-medium text-xs flex items-center gap-1.5">
+                              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
                                 {b.status === "approved"
                                   ? "Đã bận"
                                   : "Đã giữ chỗ"}
                                 <Tag
                                   color={meta.color}
-                                  className="!m-0 !text-[9px] !leading-4 !px-1.5"
+                                  className="!m-0 !px-1.5 !text-[10px] !leading-4"
                                 >
                                   {meta.label}
                                 </Tag>
                               </div>
                               {b.proposerName && (
-                                <div className="text-[10px] text-gray-400">
+                                <div className="text-[11px] text-slate-400">
                                   {b.proposerName}
                                 </div>
                               )}
-                            </Timeline.Item>
-                          );
-                        },
-                      )}
-                    </Timeline>
-                  ) : (
-                    <Empty
-                      description="Xe trống lịch"
-                      image={Empty.PRESENTED_IMAGE_SIMPLE}
-                    />
+                            </div>
+                          ),
+                        };
+                      },
+                    )}
+                  />
+                ) : (
+                  <Empty
+                    description={
+                      selectedVehicle ? "Xe trống lịch" : "Chọn xe để xem lịch"
+                    }
+                    image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  />
+                )}
+              </div>
+            ) : (
+              /* VEHICLE_GRAB preview */
+              <div className="space-y-4 p-4 sm:p-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Tag color={grabSubType === "PERSONAL" ? "blue" : "green"}>
+                    {grabSubType === "PERSONAL" ? "Cá nhân" : "Khách hàng"}
+                  </Tag>
+                  {grabSubType === "CUSTOMER" && userBrand && (
+                    <Tag color={userBrand === "TBD" ? "geekblue" : "purple"}>
+                      {userBrand}
+                    </Tag>
+                  )}
+                  {effectiveException && (
+                    <Tag color="warning" icon={<WarningOutlined />}>
+                      Ngoại lệ
+                    </Tag>
                   )}
                 </div>
-              ) : (
-                /* VEHICLE_GRAB preview: tóm tắt thông tin */
-                <div className="p-6 space-y-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Tag color={grabSubType === "PERSONAL" ? "blue" : "green"}>
-                      {grabSubType === "PERSONAL" ? "Cá nhân" : "Khách hàng"}
-                    </Tag>
-                    {grabSubType === "CUSTOMER" && userBrand && (
-                      <Tag color={userBrand === "TBD" ? "geekblue" : "purple"}>
-                        {userBrand}
-                      </Tag>
-                    )}
-                    {effectiveException && (
-                      <Tag color="warning" icon={<WarningOutlined />}>
-                        Ngoại lệ
-                      </Tag>
-                    )}
-                  </div>
 
-                  {grabSubType === "CUSTOMER" && roPercent !== null && (
+                {grabSubType === "CUSTOMER" && roPercent !== null && (
+                  <div
+                    className={`rounded-xl p-4 text-center ${
+                      roPercent > EXCEPTION_THRESHOLD_PERCENT
+                        ? "border border-red-200 bg-red-50"
+                        : "border border-green-200 bg-green-50"
+                    }`}
+                  >
                     <div
-                      className={`p-3 rounded-lg text-center ${
+                      className={`text-3xl font-bold ${
                         roPercent > EXCEPTION_THRESHOLD_PERCENT
-                          ? "bg-red-50 border border-red-200"
-                          : "bg-green-50 border border-green-200"
+                          ? "text-red-600"
+                          : "text-green-700"
                       }`}
                     >
-                      <div
-                        className={`text-2xl font-semibold ${
-                          roPercent > EXCEPTION_THRESHOLD_PERCENT
-                            ? "text-red-600"
-                            : "text-green-700"
-                        }`}
-                      >
-                        {roPercent.toFixed(2)}%
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">
-                        Tỷ lệ tiền xe / RO
-                      </div>
+                      {roPercent.toFixed(2)}%
                     </div>
-                  )}
+                    <div className="mt-1 text-xs text-slate-500">
+                      Tỷ lệ tiền xe / RO
+                    </div>
+                  </div>
+                )}
 
-                  {grabSubType === "CUSTOMER" && userBrand && (
-                    <div className="text-xs space-y-2 bg-gray-50 p-3 rounded-lg">
-                      <div className="font-medium text-gray-600 mb-1">
-                        Luồng duyệt ({userBrand}):
-                      </div>
-                      <div className="flex gap-1 flex-wrap">
-                        <span className="text-gray-400">Ký:</span>
-                        {(effectiveException
-                          ? BRANCH_APPROVER_CONFIG[userBrand]
-                              .signerIdsWithException
-                          : BRANCH_APPROVER_CONFIG[userBrand].signerIds
-                        ).map((id) => (
-                          <Tag key={id} color="blue" className="text-xs m-0">
+                {grabSubType === "CUSTOMER" && userBrand && (
+                  <div className="space-y-2 rounded-xl bg-slate-50 p-3.5 text-xs">
+                    <div className="font-semibold text-slate-600">
+                      Luồng duyệt ({userBrand})
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="text-slate-400">Ký:</span>
+                      {(effectiveException
+                        ? BRANCH_APPROVER_CONFIG[userBrand]
+                            .signerIdsWithException
+                        : BRANCH_APPROVER_CONFIG[userBrand].signerIds
+                      ).map((id) => (
+                        <Tag key={id} color="blue" className="!m-0 text-xs">
+                          #{id}
+                        </Tag>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="text-slate-400">Duyệt:</span>
+                      {BRANCH_APPROVER_CONFIG[userBrand].approverIds.map(
+                        (id) => (
+                          <Tag key={id} color="green" className="!m-0 text-xs">
                             #{id}
                           </Tag>
-                        ))}
-                      </div>
-                      <div className="flex gap-1 flex-wrap">
-                        <span className="text-gray-400">Duyệt:</span>
-                        {BRANCH_APPROVER_CONFIG[userBrand].approverIds.map(
-                          (id) => (
-                            <Tag key={id} color="green" className="text-xs m-0">
-                              #{id}
-                            </Tag>
-                          ),
-                        )}
-                      </div>
+                        ),
+                      )}
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  {grabSubType === "PERSONAL" && (
-                    <div className="text-xs bg-blue-50 p-3 rounded-lg text-blue-700">
-                      Luồng duyệt giống xe nội bộ (theo manager)
-                    </div>
-                  )}
-                </div>
-              )}
-            </Card>
+                {grabSubType === "PERSONAL" && (
+                  <div className="rounded-xl bg-blue-50 p-3.5 text-xs text-blue-700">
+                    Luồng duyệt giống xe nội bộ (theo manager)
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
-            <Card className="bg-slate-900 rounded-xl border-none p-2">
-              <Row gutter={16}>
-                <Col span={12}>
-                  <Statistic
-                    title={<span className="text-slate-400 text-xs">Tệp</span>}
-                    value={fileList.length}
-                    prefix={<PaperClipOutlined />}
-                    valueStyle={{ color: "#fff", fontSize: "1.2rem" }}
-                  />
-                </Col>
-                <Col span={12}>
-                  <Statistic
-                    title={
-                      <span className="text-slate-400 text-xs">Người ký</span>
-                    }
-                    value={signersWatch.length + approversWatch.length}
-                    valueStyle={{ color: "#fff", fontSize: "1.2rem" }}
-                  />
-                </Col>
-              </Row>
-            </Card>
-          </Space>
-        </Col>
-      </Row>
+          {/* Thống kê nhanh */}
+          <div className="grid grid-cols-2 gap-3 rounded-2xl bg-gradient-to-br from-[#0f2342] to-[#16325f] p-4 text-white shadow-lg shadow-slate-900/10">
+            <div>
+              <div className="flex items-center gap-1.5 text-xs text-white/60">
+                <PaperClipOutlined /> Tệp đính kèm
+              </div>
+              <div className="mt-1 text-2xl font-bold">{fileList.length}</div>
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5 text-xs text-white/60">
+                <TeamOutlined /> Người ký / duyệt
+              </div>
+              <div className="mt-1 text-2xl font-bold">
+                {signersWatch.length + approversWatch.length}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ============ Thanh hành động cố định (mobile) ============ */}
+      <div className="fixed inset-x-0 bottom-0 z-20 flex gap-2 border-t border-slate-200 bg-white/90 p-3 backdrop-blur-md md:hidden">
+        <Button
+          icon={<RedoOutlined />}
+          onClick={handleReset}
+          size="large"
+          className="flex-1 rounded-xl"
+        >
+          Làm mới
+        </Button>
+        <Button
+          type="primary"
+          icon={<SendOutlined />}
+          onClick={() => form.submit()}
+          loading={submitting}
+          size="large"
+          className="flex-[2] rounded-xl font-semibold"
+        >
+          Gửi đề xuất
+        </Button>
+      </div>
     </div>
   );
 }

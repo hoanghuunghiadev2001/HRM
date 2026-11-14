@@ -2,25 +2,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import {
-  Button,
-  DatePicker,
-  Drawer,
-  Form,
-  InputNumber,
-  Select,
-  message,
-} from "antd";
+import { Button, DatePicker, Drawer, InputNumber, Select, message } from "antd";
 import dayjs, { Dayjs } from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
-import Image from "next/image";
-import { Key, useEffect, useState } from "react";
-import InfoPersonal from "./infoPersonal";
-// import { RequestLeave } from "./api";
+import { useEffect, useState } from "react";
 import { StatusLeave } from "./function";
 import { useAppSelector } from "@/store/hook";
 import { DownloadOutlined } from "@ant-design/icons";
+import {
+  Briefcase,
+  Building2,
+  FileText,
+  History,
+  IdCard,
+  Paperclip,
+} from "lucide-react";
 
 // Extend plugin
 dayjs.extend(utc);
@@ -51,6 +48,14 @@ const statusMap: Record<string, string> = {
   approved: "Đã duyệt",
   rejected: "Từ chối",
   pending: "Đang chờ",
+  revoked: "Đã rút đơn",
+};
+
+const statusStyle: Record<string, { dot: string; pill: string }> = {
+  approved: { dot: "bg-green-500", pill: "bg-green-50 text-green-700" },
+  rejected: { dot: "bg-red-500", pill: "bg-red-50 text-red-600" },
+  pending: { dot: "bg-orange-400", pill: "bg-orange-50 text-orange-600" },
+  revoked: { dot: "bg-slate-400", pill: "bg-slate-100 text-slate-600" },
 };
 
 const leaveOptions = [
@@ -63,6 +68,56 @@ const leaveOptions = [
   { value: "PR", label: "PR - Phép riêng" },
   { value: "PT", label: "PT - Phép tang" },
 ];
+
+const Section = ({
+  icon,
+  title,
+  children,
+}: {
+  icon?: React.ReactNode;
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <section className="mt-6">
+    <h4 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+      {icon}
+      {title}
+    </h4>
+    {children}
+  </section>
+);
+
+const InfoTile = ({
+  label,
+  value,
+}: {
+  label: string;
+  value?: React.ReactNode;
+}) => (
+  <div className="rounded-xl bg-slate-50 px-3.5 py-2.5 ring-1 ring-slate-100">
+    <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+      {label}
+    </div>
+    <div className="mt-0.5 break-words text-sm font-semibold text-slate-800">
+      {value || "-"}
+    </div>
+  </div>
+);
+
+const EditField = ({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) => (
+  <div>
+    <label className="mb-1.5 block text-[13px] font-semibold text-slate-700">
+      {label}
+    </label>
+    {children}
+  </div>
+);
 
 const ModalDetailLeave = ({
   onClose,
@@ -89,8 +144,6 @@ const ModalDetailLeave = ({
   const [totalHours, setTotalHours] = useState<number>(
     infoRequetLeave?.totalHours || 0,
   );
-
-  // const { employeeCode } = useAppSelector((state) => state.user);
 
   const [original, rejectPart] = (infoRequetLeave?.reason || "").split("---");
 
@@ -193,8 +246,11 @@ const ModalDetailLeave = ({
     : null;
 
   const isOwner = employeeCode === infoRequetLeave?.employee?.employeeCode;
-
   const isSpecialUser = employeeCode === "01375";
+  const isEditor =
+    employeeCode === "01375" ||
+    employeeCode === "00898" ||
+    employeeCode === "01558";
 
   const canRevoke =
     (isOwner || isSpecialUser) &&
@@ -203,303 +259,282 @@ const ModalDetailLeave = ({
     start &&
     start.isAfter(now);
 
+  const fmtFull = (d?: string) =>
+    d ? dayjs.utc(d).tz("Asia/Ho_Chi_Minh").format("HH:mm - DD/MM/YYYY") : "-";
+
+  // File bàn giao
+  const file = infoRequetLeave?.handoverFile ?? null;
+  const fileId = infoRequetLeave?.handoverFileId ?? file?.id ?? null;
+  const filename = file?.filename ?? file?.name ?? `File-${fileId}`;
+  const fileUrl = fileId ? `/api/files/handoverFile/${fileId}` : null;
+
   return (
     <Drawer
       title={
-        <div className="flex items-center gap-4 w-full justify-between">
-          <p>{title}</p>
+        <div className="flex w-full items-center justify-between gap-3">
+          <span className="truncate text-base font-bold text-slate-900">
+            {title}
+          </span>
           <StatusLeave status={infoRequetLeave?.status ?? "pending"} />
         </div>
       }
       closable
       onClose={onClose}
       open={open}
-      width={600}
+      width="min(640px, 100vw)"
+      styles={{
+        body: { padding: "16px 16px 24px", background: "#fff" },
+        footer: { padding: "12px 16px" },
+      }}
       footer={
-        <div className="flex gap-4 justify-end items-center">
-          {canRevoke && (
-            <button
-              onClick={handleRevoke}
-              disabled={loading}
-              className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 mt-4"
-            >
-              {loading ? "Đang rút đơn..." : "Rút đơn"}
-            </button>
-          )}
-          {/* Nút cập nhật và rút/xóa đơn */}
-          {(employeeCode === "01375" ||
-            employeeCode === "00898" ||
-            employeeCode === "01558") && (
-            <div className="mt-4 flex  gap-2">
-              <button
-                onClick={handleUpdate}
+        canRevoke || isEditor ? (
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {canRevoke && (
+              <Button
+                danger
+                type="primary"
+                size="large"
+                onClick={handleRevoke}
                 disabled={loading}
-                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+                className="flex-1 sm:flex-none"
               >
-                {loading ? "Đang cập nhật..." : "Cập nhật"}
-              </button>
-
-              <button
-                onClick={handleDelete}
-                disabled={loading}
-                className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"
-              >
-                {loading ? "Đang xóa..." : "Xóa đơn"}
-              </button>
-            </div>
-          )}
-        </div>
+                {loading ? "Đang rút đơn..." : "Rút đơn"}
+              </Button>
+            )}
+            {isEditor && (
+              <>
+                <Button
+                  size="large"
+                  danger
+                  onClick={handleDelete}
+                  disabled={loading}
+                  className="flex-1 sm:flex-none"
+                >
+                  {loading ? "Đang xóa..." : "Xóa đơn"}
+                </Button>
+                <Button
+                  size="large"
+                  type="primary"
+                  onClick={handleUpdate}
+                  disabled={loading}
+                  className="flex-1 sm:flex-none"
+                >
+                  {loading ? "Đang cập nhật..." : "Cập nhật"}
+                </Button>
+              </>
+            )}
+          </div>
+        ) : null
       }
     >
-      <div>
-        {/* Thông tin nhân viên */}
-        <div className="flex justify-between items-center">
-          <p className="text-xl font-bold">Thông tin:</p>
-          <p className="text-base font-medium italic">
-            Ngày tạo: {createdAt?.format("HH:mm DD-MM-YYYY ")}
-          </p>
-        </div>
-        <div className="flex justify-center mt-2">
-          <Image
-            loading="lazy"
-            width={100}
-            height={100}
-            quality={70}
+      {/* Người tạo đơn */}
+      <div className="rounded-2xl bg-gradient-to-br from-[#0f2342] to-[#16325f] p-4 text-white shadow-lg shadow-slate-900/10">
+        <div className="flex items-center gap-4">
+          <img
             src={
-              infoRequetLeave?.employee.avatar || "/storage/avt-default.webp"
+              infoRequetLeave?.employee?.avatar || "/storage/avt-default.webp"
             }
             alt="avatar"
-            className="h-[100px] w-[100px] rounded-[50%] object-cover border-2 border-[#4a4a6a] mt-2"
+            className="h-16 w-16 shrink-0 rounded-full border-2 border-white/80 object-cover"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = "/storage/avt-default.webp";
+            }}
           />
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-lg font-bold">
+              {infoRequetLeave?.employee?.name || "-"}
+            </div>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/75">
+              <span className="inline-flex items-center gap-1.5">
+                <IdCard size={13} />
+                {infoRequetLeave?.employee?.employeeCode || "-"}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Building2 size={13} />
+                {infoRequetLeave?.employee?.workInfo?.department?.name || "-"}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Briefcase size={13} />
+                {infoRequetLeave?.employee?.workInfo?.position?.name || "-"}
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="pl-4 mt-2">
-          <InfoPersonal
-            titleValue="Họ và tên"
-            value={infoRequetLeave?.employee.name}
-          />
-          <InfoPersonal
-            titleValue="MSNV"
-            value={infoRequetLeave?.employee.employeeCode}
-          />
-          <InfoPersonal
-            titleValue="Bộ phận"
-            value={infoRequetLeave?.employee.workInfo.department?.name}
-          />
-          <InfoPersonal
-            titleValue="Chức vụ"
-            value={infoRequetLeave?.employee.workInfo.position?.name}
-          />
+        <div className="mt-3 border-t border-white/10 pt-2.5 text-xs italic text-white/60">
+          Ngày tạo: {createdAt?.format("HH:mm DD-MM-YYYY")}
         </div>
+      </div>
 
-        {/* Chi tiết đơn nghỉ */}
-        <p className="text-xl font-bold mt-4">Chi tiết:</p>
-        <div className="pl-4 mt-1">
-          {employeeCode === "01375" ||
-          employeeCode === "00898" ||
-          employeeCode === "01558" ? (
-            <>
-              <Form.Item label="Loại phép">
+      {/* Chi tiết đơn */}
+      <Section icon={<FileText size={15} />} title="Chi tiết đơn">
+        {isEditor ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <EditField label="Loại phép">
                 <Select
+                  size="large"
                   value={leaveType}
                   onChange={setLeaveType}
                   options={leaveOptions}
+                  style={{ width: "100%" }}
                 />
-              </Form.Item>
-              <Form.Item label="Bắt đầu" className="!mt-2">
-                <DatePicker
-                  showTime
-                  value={startDate}
-                  onChange={(val) => setStartDate(val)}
-                  format="DD/MM/YYYY HH:mm"
-                />
-              </Form.Item>
-              <Form.Item label="Kết thúc" className="!mt-2">
-                <DatePicker
-                  showTime
-                  value={endDate}
-                  onChange={(val) => setEndDate(val)}
-                  format="DD/MM/YYYY HH:mm"
-                />
-              </Form.Item>
-              <Form.Item label="Tổng thời gian (Giờ)" className="!mt-2">
-                <InputNumber
-                  min={0}
-                  value={totalHours}
-                  onChange={(val) => setTotalHours(val || 0)}
-                  disabled={loading}
-                />
-              </Form.Item>
-            </>
-          ) : (
-            <>
-              <InfoPersonal
-                titleValue="Loại phép"
-                value={infoRequetLeave?.leaveType}
-              />
-              <InfoPersonal
-                titleValue="Bắt đầu"
-                value={dayjs
-                  .utc(infoRequetLeave?.startDate)
-                  .tz("Asia/Ho_Chi_Minh")
-                  .format("HH:mm giờ, ngày DD/MM/YYYY")}
-              />
-              <InfoPersonal
-                titleValue="Kết thúc"
-                value={dayjs
-                  .utc(infoRequetLeave?.endDate)
-                  .tz("Asia/Ho_Chi_Minh")
-                  .format("HH:mm giờ, ngày DD/MM/YYYY")}
-              />
-              <InfoPersonal
-                titleValue="Tổng thời gian"
-                value={`${infoRequetLeave?.totalHours} Giờ`}
-              />
-            </>
-          )}
-
-          <div className="!mt-2">
-            <div className="flex gap-2">
-              <p className="font-bold flex-shrink-0 text-[#242424] flex gap-2 items-center">
-                Lý do:
-              </p>
-              <div>{original?.trim()}</div>
+              </EditField>
             </div>
-            <div className="mt-4">
-              {infoRequetLeave?.handoverFile ||
-              infoRequetLeave?.handoverFileId ? (
-                (() => {
-                  const file = infoRequetLeave?.handoverFile ?? null;
-                  const fileId =
-                    infoRequetLeave?.handoverFileId ?? file?.id ?? null;
-                  const filename =
-                    file?.filename ?? file?.name ?? `File-${fileId}`;
+            <EditField label="Bắt đầu">
+              <DatePicker
+                size="large"
+                showTime
+                value={startDate}
+                onChange={(val) => setStartDate(val)}
+                format="DD/MM/YYYY HH:mm"
+                style={{ width: "100%" }}
+              />
+            </EditField>
+            <EditField label="Kết thúc">
+              <DatePicker
+                size="large"
+                showTime
+                value={endDate}
+                onChange={(val) => setEndDate(val)}
+                format="DD/MM/YYYY HH:mm"
+                style={{ width: "100%" }}
+              />
+            </EditField>
+            <EditField label="Tổng thời gian (giờ)">
+              <InputNumber
+                size="large"
+                min={0}
+                value={totalHours}
+                onChange={(val) => setTotalHours(val || 0)}
+                disabled={loading}
+                style={{ width: "100%" }}
+              />
+            </EditField>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <InfoTile label="Loại phép" value={infoRequetLeave?.leaveType} />
+            <InfoTile
+              label="Tổng thời gian"
+              value={`${infoRequetLeave?.totalHours ?? 0} giờ`}
+            />
+            <InfoTile
+              label="Bắt đầu"
+              value={fmtFull(infoRequetLeave?.startDate)}
+            />
+            <InfoTile
+              label="Kết thúc"
+              value={fmtFull(infoRequetLeave?.endDate)}
+            />
+          </div>
+        )}
 
-                  // URL để tải / xem — endpoint bạn đã có: /api/files/:id
-                  const fileUrl = fileId
-                    ? `/api/files/handoverFile/${fileId}`
-                    : null;
-                  return (
-                    <div className="mt-2">
-                      <div className="flex justify-between items-center">
-                        <p className="font-bold">Biên bản bàn giao:</p>
-
-                        <a
-                          href={fileUrl ?? ""}
-                          download={filename}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <Button icon={<DownloadOutlined />}>Tải xuống</Button>
-                        </a>
-                      </div>
-                      <div className="">
-                        {fileUrl ? (
-                          <>
-                            <div style={{ marginTop: 12 }}>
-                              <iframe
-                                src={`/api/files/view/${fileId}`}
-                                style={{
-                                  width: "100%",
-                                  height: "50vh",
-                                  border: "none",
-                                }}
-                              />
-                            </div>
-                          </>
-                        ) : (
-                          <span className="text-xs text-gray-500">
-                            Không có link file
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })()
-              ) : (
-                <div className="text-sm text-gray-500 mt-2">
-                  Không có biên bản bàn giao đính kèm.
-                </div>
-              )}
-            </div>
-            {rejectPart && (
-              <p className="text-red-600 mt-2">
-                <b>Lý do từ chối:</b>{" "}
-                {rejectPart.replace("Lý do từ chối:", "").trim()}
-              </p>
-            )}
+        <div className="mt-3 rounded-xl bg-slate-50 px-3.5 py-3 ring-1 ring-slate-100">
+          <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+            Lý do
+          </div>
+          <div className="mt-0.5 whitespace-pre-wrap break-words text-sm text-slate-800">
+            {original?.trim() || "-"}
           </div>
         </div>
 
-        {/* Kết quả */}
-        <p className="text-xl font-bold mt-4">Kết quả:</p>
-        <div className="px-4">
-          <div className="flex gap-2 mt-2 mb-2 items-center">
-            <p className="font-bold text-[#242424] flex gap-2 items-center">
+        {rejectPart && (
+          <div className="mt-3 rounded-xl bg-red-50 px-3.5 py-3 text-sm text-red-600 ring-1 ring-red-100">
+            <b>Lý do từ chối:</b>{" "}
+            {rejectPart.replace("Lý do từ chối:", "").trim()}
+          </div>
+        )}
+      </Section>
+
+      {/* Biên bản bàn giao */}
+      <Section icon={<Paperclip size={15} />} title="Biên bản bàn giao">
+        {fileUrl ? (
+          <div className="overflow-hidden rounded-xl ring-1 ring-slate-200">
+            <div className="flex items-center justify-between gap-3 bg-slate-50 px-3.5 py-2.5">
+              <span className="truncate text-sm font-medium text-slate-700">
+                {filename}
+              </span>
+              <a
+                href={fileUrl}
+                download={filename}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Button size="small" icon={<DownloadOutlined />}>
+                  Tải xuống
+                </Button>
+              </a>
+            </div>
+            <iframe
+              src={`/api/files/view/${fileId}`}
+              className="block h-[45vh] w-full border-0"
+            />
+          </div>
+        ) : (
+          <div className="rounded-xl border border-dashed border-slate-200 py-6 text-center text-sm text-slate-400">
+            Không có biên bản bàn giao đính kèm.
+          </div>
+        )}
+      </Section>
+
+      {/* Kết quả */}
+      <Section icon={<History size={15} />} title="Kết quả phê duyệt">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5 ring-1 ring-slate-100">
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
               Trạng thái
-            </p>
+            </span>
             <StatusLeave status={infoRequetLeave?.status ?? "pending"} />
           </div>
           {infoRequetLeave?.approvedBy && (
-            <InfoPersonal
-              titleValue="Người phê duyệt"
-              value={infoRequetLeave?.approvedBy}
+            <InfoTile
+              label="Người phê duyệt"
+              value={infoRequetLeave.approvedBy}
             />
           )}
-          {/* ===== Biên bản bàn giao (nếu có) ===== */}
-
-          {/* --- Lịch sử phê duyệt --- */}
-          {infoRequetLeave?.approvalHistory?.length > 0 && (
-            <div className="mt-4">
-              <p className="font-bold text-xl">Lịch sử phê duyệt:</p>
-              <ul className="pl-4 mt-2 space-y-2">
-                {infoRequetLeave.approvalHistory.map(
-                  (step: {
-                    approverId: Key | null | undefined;
-                    name: any;
-                    employeeCode: any;
-                    level: any;
-                    status: string;
-                    approvedAt?: string | null;
-                  }) => {
-                    const time =
-                      step.approvedAt &&
-                      dayjs
-                        .utc(step.approvedAt)
-                        .tz("Asia/Ho_Chi_Minh")
-                        .format("DD/MM/YYYY HH:mm");
-                    return (
-                      <li
-                        key={step.approverId}
-                        className="flex justify-between items-center"
-                      >
-                        <div className="flex flex-col">
-                          <span>{`${step.name} (${step.employeeCode}) - Cấp ${step.level}`}</span>
-                          {time && (
-                            <span className="text-sm text-gray-500">
-                              {`Thời gian: ${time}`}
-                            </span>
-                          )}
-                        </div>
-                        <span
-                          className={`font-semibold ${
-                            step.status === "approved"
-                              ? "text-green-600"
-                              : step.status === "rejected"
-                                ? "text-red-600"
-                                : "text-orange-500"
-                          }`}
-                        >
-                          {statusMap[step.status]}
-                        </span>
-                      </li>
-                    );
-                  },
-                )}
-              </ul>
-            </div>
-          )}
         </div>
-      </div>
+
+        {/* Lịch sử phê duyệt */}
+        {infoRequetLeave?.approvalHistory?.length > 0 && (
+          <ol className="relative mt-4 space-y-4 border-l-2 border-slate-100 pl-5">
+            {infoRequetLeave.approvalHistory.map((step: any) => {
+              const time =
+                step.approvedAt &&
+                dayjs
+                  .utc(step.approvedAt)
+                  .tz("Asia/Ho_Chi_Minh")
+                  .format("DD/MM/YYYY HH:mm");
+              const st = statusStyle[step.status] ?? statusStyle.pending;
+              return (
+                <li key={step.approverId} className="relative">
+                  <span
+                    className={`absolute -left-[27px] top-1.5 h-3 w-3 rounded-full ring-4 ring-white ${st.dot}`}
+                  />
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-slate-800">
+                        {step.name}{" "}
+                        <span className="font-normal text-slate-400">
+                          ({step.employeeCode})
+                        </span>
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        Cấp {step.level}
+                        {time ? ` · ${time}` : ""}
+                      </div>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${st.pill}`}
+                    >
+                      {statusMap[step.status] ?? step.status}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </Section>
     </Drawer>
   );
 };

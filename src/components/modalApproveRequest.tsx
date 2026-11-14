@@ -1,15 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
-import {
-  Avatar,
-  Button,
-  Calendar,
-  DatePicker,
-  Drawer,
-  Spin,
-  Tag,
-  Timeline,
-} from "antd";
+import { Button, Calendar, Drawer, Spin } from "antd";
 import dayjs, { Dayjs } from "dayjs";
 import TextArea from "antd/es/input/TextArea";
 
@@ -34,9 +25,6 @@ dayjs.extend(isSameOrBefore);
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-// ⬇️ Thêm vào file app/dashboard/allRequests/page.tsx
-// (chỉ phần interface, KHÔNG thay cả file — bạn chỉ cần chèn/sửa như bên dưới)
-
 export interface ApproverInfo {
   name: string | null;
   employeeCode: string | null;
@@ -46,7 +34,7 @@ export interface ApproverInfo {
   approvedAt: string | null; // ISO string
 }
 
-// 🆕 Một người duyệt trong 1 cấp (kèm trạng thái pending/approved/rejected/revoked)
+// Một người duyệt trong 1 cấp (kèm trạng thái pending/approved/rejected/revoked)
 export interface ApprovalChainApprover {
   name: string | null;
   employeeCode: string | null;
@@ -56,7 +44,7 @@ export interface ApprovalChainApprover {
   approvedAt: string | null;
 }
 
-// 🆕 Một cấp duyệt (level) trong chuỗi phê duyệt, gồm nhiều người duyệt song song
+// Một cấp duyệt (level) trong chuỗi phê duyệt, gồm nhiều người duyệt song song
 export interface ApprovalChainStep {
   stepId: number;
   level: number;
@@ -82,7 +70,7 @@ export interface PendingApprovalItem {
   currentStepLevel: number; // Level step hiện tại
   handoverFileId: string | null;
   approversWhoApproved?: ApproverInfo[]; // (giữ lại để tương thích ngược)
-  approvalChain?: ApprovalChainStep[]; // 🆕 toàn bộ chuỗi phê duyệt, mọi cấp
+  approvalChain?: ApprovalChainStep[]; // toàn bộ chuỗi phê duyệt, mọi cấp
 }
 
 interface ModalApproveRequestProps {
@@ -114,75 +102,66 @@ const LEAVE_TYPE_LABELS: Record<string, string> = {
 
 const APPROVER_STATUS_CONFIG: Record<
   string,
-  { color: string; text: string; icon: React.ReactNode }
+  { dot: string; pill: string; text: string; icon: React.ReactNode }
 > = {
   approved: {
-    color: "#52c41a",
+    dot: "text-green-500",
+    pill: "bg-green-50 text-green-700",
     text: "Đã duyệt",
     icon: <CheckCircleFilled />,
   },
   pending: {
-    color: "#d4b106",
+    dot: "text-amber-500",
+    pill: "bg-amber-50 text-amber-700",
     text: "Đang chờ",
     icon: <ClockCircleFilled />,
   },
   rejected: {
-    color: "#ff4d4f",
+    dot: "text-red-500",
+    pill: "bg-red-50 text-red-600",
     text: "Từ chối",
     icon: <CloseCircleFilled />,
   },
   revoked: {
-    color: "#8c8c8c",
+    dot: "text-slate-400",
+    pill: "bg-slate-100 text-slate-600",
     text: "Thu hồi",
     icon: <ClockCircleFilled />,
   },
 };
 
-const InfoField = ({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value?: string | null;
-}) => (
-  <div className="flex items-start gap-2.5">
-    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#eef3f7] text-[#4c809e]">
-      {icon}
-    </div>
-    <div className="min-w-0">
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
-        {label}
-      </p>
-      <p className="truncate text-sm font-semibold text-[#242424]">
-        {value || "—"}
-      </p>
-    </div>
-  </div>
-);
-
 const SectionCard = ({
   title,
   icon,
   children,
-  className = "",
 }: {
   title: string;
   icon?: React.ReactNode;
   children: React.ReactNode;
-  className?: string;
 }) => (
-  <div
-    className={`rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5 ${className}`}
-  >
-    <div className="mb-3 flex items-center gap-2">
-      {icon}
-      <h3 className="text-sm font-bold uppercase tracking-wide text-[#4a4a6a]">
-        {title}
-      </h3>
-    </div>
+  <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-5">
+    <h3 className="mb-3 flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-slate-500">
+      <span className="text-[#ff511a]">{icon}</span>
+      {title}
+    </h3>
     {children}
+  </section>
+);
+
+const InfoTile = ({
+  label,
+  value,
+}: {
+  label: string;
+  value?: React.ReactNode;
+}) => (
+  <div className="rounded-xl bg-slate-50 px-3.5 py-2.5 ring-1 ring-slate-100">
+    <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+      {label}
+    </div>
+    <div className="mt-0.5 break-words text-sm font-semibold text-slate-800">
+      {value || "—"}
+    </div>
   </div>
 );
 
@@ -192,12 +171,7 @@ const ModalApproveRequest = ({
   putApprovedRequest,
   onClose,
 }: ModalApproveRequestProps) => {
-  const { RangePicker } = DatePicker;
   const [rejectedReason, setRejectedReason] = useState("");
-
-  const disabledDate = (currentDate: dayjs.Dayjs) => {
-    return currentDate && currentDate.isBefore(dayjs().startOf("day"));
-  };
 
   const rangeValue: [dayjs.Dayjs, dayjs.Dayjs] = [
     dayjs.utc(requestApprove?.startDate).tz("Asia/Ho_Chi_Minh"),
@@ -240,7 +214,7 @@ const ModalApproveRequest = ({
     return (
       <div
         className={`relative flex h-full items-end justify-end rounded-md p-1 ${
-          inRange ? "bg-yellow-500" : ""
+          inRange ? "bg-orange-200/80" : ""
         }`}
       >
         {found && (
@@ -252,7 +226,7 @@ const ModalApproveRequest = ({
 
   // Ưu tiên chuỗi phê duyệt đầy đủ (approvalChain); nếu API cũ chưa trả về,
   // fallback dựng từ approversWhoApproved để không vỡ giao diện.
-  const approvalChain =
+  const approvalChain: ApprovalChainStep[] =
     requestApprove?.approvalChain ??
     (requestApprove?.approversWhoApproved?.length
       ? [
@@ -273,25 +247,36 @@ const ModalApproveRequest = ({
         ]
       : []);
 
+  const sortedChain = [...approvalChain].sort((a, b) => a.level - b.level);
+
   const employeeInitial = requestApprove?.employeeName?.charAt(0) ?? "?";
+  const fmt = (d?: string) =>
+    d ? dayjs.utc(d).tz("Asia/Ho_Chi_Minh").format("HH:mm - DD/MM/YYYY") : "—";
+
+  const fileId = requestApprove?.handoverFileId ?? null;
+  const fileUrl = fileId ? `/api/files/${fileId}` : null;
 
   return (
     <Drawer
       title={
-        <p className="text-xl font-bold text-[#242424]">
+        <span className="text-base font-bold text-slate-900 sm:text-lg">
           Chi tiết phiếu yêu cầu nghỉ phép
-        </p>
+        </span>
       }
-      width={640}
+      width="min(640px, 100vw)"
       open={open}
       onClose={onClose}
       closable={{ "aria-label": "Close Button" }}
-      styles={{ body: { background: "#f7f8fa", padding: 16 } }}
+      styles={{
+        body: { background: "#f1f5f9", padding: 12 },
+        footer: { padding: "12px 16px" },
+      }}
       footer={
-        <div className="flex justify-end gap-3">
+        <div className="flex gap-3 sm:justify-end">
           <Button
             danger
             size="large"
+            className="flex-1 sm:flex-none"
             onClick={() => putApprovedRequest("rejected", rejectedReason)}
           >
             Từ chối
@@ -299,7 +284,7 @@ const ModalApproveRequest = ({
           <Button
             type="primary"
             size="large"
-            className="!bg-gradient-to-r !from-[#4c809e] !to-[#001935]"
+            className="flex-[2] font-semibold sm:flex-none sm:px-8"
             onClick={() => putApprovedRequest("approved")}
           >
             Chấp nhận
@@ -307,157 +292,130 @@ const ModalApproveRequest = ({
         </div>
       }
     >
-      <div className="flex flex-col gap-4">
-        {/* ===== Thông tin nhân viên ===== */}
-        <SectionCard title="Người yêu cầu" icon={<UserOutlined />}>
-          <div className="mb-4 flex items-center gap-3">
-            <Avatar
-              size={48}
-              style={{
-                background: "linear-gradient(135deg, #4c809e 0%, #001935 100%)",
-                fontWeight: 700,
-              }}
-            >
+      <div className="flex flex-col gap-3 sm:gap-4">
+        {/* ===== Người yêu cầu ===== */}
+        <div className="rounded-2xl bg-gradient-to-br from-[#0f2342] to-[#16325f] p-4 text-white shadow-lg shadow-slate-900/10">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-white/70 bg-white/10 text-xl font-bold">
               {employeeInitial}
-            </Avatar>
-            <div className="min-w-0">
-              <p className="truncate text-base font-bold text-[#242424]">
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="m-0 truncate text-lg font-bold">
                 {requestApprove?.employeeName || "—"}
               </p>
-              <p className="text-sm text-gray-500">
-                MSNV: {requestApprove?.employeeCode || "—"}
-              </p>
+              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/75">
+                <span className="inline-flex items-center gap-1.5">
+                  <IdcardOutlined />
+                  {requestApprove?.employeeCode || "—"}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <TeamOutlined />
+                  {requestApprove?.department || "—"}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <UserOutlined />
+                  {requestApprove?.position || "—"}
+                </span>
+              </div>
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <InfoField
-              icon={<TeamOutlined />}
-              label="Bộ phận"
-              value={requestApprove?.department}
-            />
-            <InfoField
-              icon={<IdcardOutlined />}
-              label="Chức vụ"
-              value={requestApprove?.position}
-            />
-          </div>
-        </SectionCard>
+        </div>
 
         {/* ===== Thông tin nghỉ phép ===== */}
         <SectionCard title="Thông tin nghỉ phép" icon={<CalendarOutlined />}>
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <Tag color="blue" className="!rounded-full !px-3 !py-1 !text-sm">
-              {LEAVE_TYPE_LABELS[requestApprove?.leaveType ?? ""] ??
-                requestApprove?.leaveType}
-            </Tag>
-            <Tag color="purple" className="!rounded-full !px-3 !py-1 !text-sm">
-              {requestApprove?.totalHours ?? 0} giờ
-            </Tag>
+          <div className="grid grid-cols-2 gap-2.5">
+            <InfoTile
+              label="Loại phép"
+              value={
+                LEAVE_TYPE_LABELS[requestApprove?.leaveType ?? ""] ??
+                requestApprove?.leaveType
+              }
+            />
+            <InfoTile
+              label="Tổng thời gian"
+              value={`${requestApprove?.totalHours ?? 0} giờ`}
+            />
+            <InfoTile label="Bắt đầu" value={fmt(requestApprove?.startDate)} />
+            <InfoTile label="Kết thúc" value={fmt(requestApprove?.endDate)} />
           </div>
-          <RangePicker
-            className="w-full"
-            disabledDate={disabledDate}
-            placeholder={["Ngày bắt đầu", "Ngày kết thúc"]}
-            showTime={{
-              hideDisabledOptions: true,
-              defaultValue: [dayjs("00:00", "HH:mm"), dayjs("00:00", "HH:mm")],
-            }}
-            format="DD/MM/YYYY HH:mm"
-            value={rangeValue}
-            disabled
-          />
 
-          <div className="mt-4">
-            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-gray-400">
+          <div className="mt-3 rounded-xl bg-slate-50 px-3.5 py-3 ring-1 ring-slate-100">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
               Lý do
-            </p>
-            <p className="rounded-lg bg-gray-50 p-3 text-sm text-[#3a3a3a]">
+            </div>
+            <div className="mt-0.5 whitespace-pre-wrap break-words text-sm text-slate-800">
               {requestApprove?.reason || "Không có lý do"}
-            </p>
+            </div>
           </div>
         </SectionCard>
 
         {/* ===== Danh sách người duyệt ===== */}
         <SectionCard title="Danh sách người duyệt" icon={<TeamOutlined />}>
-          {approvalChain.length === 0 ? (
-            <p className="text-sm text-gray-400">
+          {sortedChain.length === 0 ? (
+            <p className="m-0 text-sm text-slate-400">
               Chưa có dữ liệu chuỗi phê duyệt.
             </p>
           ) : (
-            <Timeline
-              items={approvalChain
-                .sort(
-                  (a: { level: number }, b: { level: number }) =>
-                    a.level - b.level,
-                )
-                .map((step: any) => {
-                  const stepConfig =
-                    APPROVER_STATUS_CONFIG[step.status] ??
-                    APPROVER_STATUS_CONFIG.pending;
-                  return {
-                    color: stepConfig.color,
-                    dot: (
-                      <span style={{ color: stepConfig.color }}>
-                        {stepConfig.icon}
-                      </span>
-                    ),
-                    children: (
-                      <div className="pb-1">
-                        <p className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                          Cấp {step.level}
-                        </p>
-                        <div className="mt-1.5 flex flex-col gap-2">
-                          {step.approvers.map(
-                            (
-                              approver: any,
-                              idx: React.Key | null | undefined,
-                            ) => {
-                              const config =
-                                APPROVER_STATUS_CONFIG[approver.status] ??
-                                APPROVER_STATUS_CONFIG.pending;
-                              return (
-                                <div
-                                  key={idx}
-                                  className="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-gray-50/60 px-3 py-2"
-                                >
-                                  <div className="min-w-0">
-                                    <p className="truncate text-sm font-semibold text-[#242424]">
-                                      {approver.name || "—"}
-                                    </p>
-                                    <p className="truncate text-xs text-gray-500">
-                                      {[
-                                        approver.positionName,
-                                        approver.departmentName,
-                                      ]
-                                        .filter(Boolean)
-                                        .join(" · ")}
-                                    </p>
-                                  </div>
-                                  <div className="flex shrink-0 flex-col items-end gap-0.5">
-                                    <Tag
-                                      color={config.color}
-                                      className="!m-0 !rounded-full !text-xs"
-                                    >
-                                      {config.text}
-                                    </Tag>
-                                    {approver.approvedAt && (
-                                      <span className="text-[11px] text-gray-400">
-                                        {dayjs(approver.approvedAt).format(
-                                          "DD/MM/YYYY HH:mm",
-                                        )}
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
-                              );
-                            },
-                          )}
-                        </div>
-                      </div>
-                    ),
-                  };
-                })}
-            />
+            <ol className="relative m-0 list-none space-y-4 border-l-2 border-slate-100 p-0 pl-5">
+              {sortedChain.map((step) => {
+                const sc =
+                  APPROVER_STATUS_CONFIG[step.status] ??
+                  APPROVER_STATUS_CONFIG.pending;
+                return (
+                  <li key={`${step.stepId}-${step.level}`} className="relative">
+                    <span
+                      className={`absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-white text-base ${sc.dot}`}
+                    >
+                      {sc.icon}
+                    </span>
+                    <p className="m-0 text-xs font-bold uppercase tracking-wide text-slate-400">
+                      Cấp {step.level}
+                    </p>
+                    <div className="mt-1.5 flex flex-col gap-2">
+                      {step.approvers.map((approver, idx) => {
+                        const c =
+                          APPROVER_STATUS_CONFIG[approver.status] ??
+                          APPROVER_STATUS_CONFIG.pending;
+                        return (
+                          <div
+                            key={idx}
+                            className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 ring-1 ring-slate-100"
+                          >
+                            <div className="min-w-0">
+                              <p className="m-0 truncate text-sm font-semibold text-slate-900">
+                                {approver.name || "—"}
+                              </p>
+                              <p className="m-0 truncate text-xs text-slate-500">
+                                {[
+                                  approver.positionName,
+                                  approver.departmentName,
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </p>
+                            </div>
+                            <div className="flex shrink-0 flex-col items-end gap-1">
+                              <span
+                                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.pill}`}
+                              >
+                                {c.text}
+                              </span>
+                              {approver.approvedAt && (
+                                <span className="text-[11px] text-slate-400">
+                                  {dayjs(approver.approvedAt).format(
+                                    "DD/MM/YYYY HH:mm",
+                                  )}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           )}
         </SectionCard>
 
@@ -466,6 +424,9 @@ const ModalApproveRequest = ({
           title="Lịch nghỉ phép đã duyệt"
           icon={<CalendarOutlined />}
         >
+          <p className="mb-2 mt-0 text-xs text-slate-400">
+            Ô cam là thời gian nghỉ của phiếu này, số đỏ là số người đã nghỉ.
+          </p>
           {loading ? (
             <div className="flex justify-center py-10">
               <Spin size="large" />
@@ -473,7 +434,9 @@ const ModalApproveRequest = ({
           ) : (
             <Calendar
               fullscreen={false}
-              dateCellRender={dateCellRender}
+              cellRender={(current, info) =>
+                info.type === "date" ? dateCellRender(current) : info.originNode
+              }
               className="!p-0"
             />
           )}
@@ -481,33 +444,28 @@ const ModalApproveRequest = ({
 
         {/* ===== Biên bản bàn giao ===== */}
         <SectionCard title="Biên bản bàn giao" icon={<FileTextOutlined />}>
-          {requestApprove?.handoverFileId ? (
-            (() => {
-              const fileId = requestApprove?.handoverFileId ?? null;
-              const fileUrl = fileId ? `/api/files/${fileId}` : null;
-              return (
-                <div>
-                  <div className="mb-2 flex items-center justify-end">
-                    <a href={fileUrl ?? ""} target="_blank" rel="noreferrer">
-                      <Button icon={<DownloadOutlined />} size="small">
-                        Tải xuống
-                      </Button>
-                    </a>
-                  </div>
-                  {fileUrl && (
-                    <iframe
-                      src={`/api/files/view/${fileId}`}
-                      className="w-full rounded-lg border border-gray-100"
-                      style={{ height: "40vh" }}
-                    />
-                  )}
-                </div>
-              );
-            })()
+          {fileUrl ? (
+            <div className="overflow-hidden rounded-xl ring-1 ring-slate-200">
+              <div className="flex items-center justify-between gap-3 bg-slate-50 px-3.5 py-2.5">
+                <span className="text-sm font-medium text-slate-700">
+                  File đính kèm
+                </span>
+                <a href={fileUrl} target="_blank" rel="noreferrer">
+                  <Button icon={<DownloadOutlined />} size="small">
+                    Tải xuống
+                  </Button>
+                </a>
+              </div>
+              <iframe
+                src={`/api/files/view/${fileId}`}
+                className="block w-full border-0"
+                style={{ height: "40vh" }}
+              />
+            </div>
           ) : (
-            <p className="text-sm text-gray-400">
+            <div className="rounded-xl border border-dashed border-slate-200 py-6 text-center text-sm text-slate-400">
               Không có biên bản bàn giao đính kèm.
-            </p>
+            </div>
           )}
         </SectionCard>
 

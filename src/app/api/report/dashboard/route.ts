@@ -1,189 +1,173 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+const CACHE_TTL_MS = 60_000; // cache 60s mỗi instance server
+
+let cache: { data: unknown; expires: number } | null = null;
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+// Đếm ngày làm việc (bỏ Chủ nhật, tính thứ 7) — tính theo UTC để không lệch múi giờ
+function countWorkingDays(start: Date, end: Date) {
+  let count = 0;
+  for (let t = start.getTime(); t <= end.getTime(); t += 24 * 60 * 60 * 1000) {
+    if (new Date(t).getUTCDay() !== 0) count++;
+  }
+  return count;
+}
+
+async function buildDashboard() {
+  // Mốc thời gian theo giờ Việt Nam (dùng UTC làm "lịch" để tránh lệch ngày)
+  const nowVN = new Date(Date.now() + VN_OFFSET_MS);
+  const y = nowVN.getUTCFullYear();
+  const m = nowVN.getUTCMonth();
+  const d = nowVN.getUTCDate();
+
+  const startPrev = new Date(Date.UTC(y, m - 1, 1));
+  const startCur = new Date(Date.UTC(y, m, 1));
+  const startNext = new Date(Date.UTC(y, m + 1, 1));
+  const today = new Date(Date.UTC(y, m, d));
+  const endPrev = new Date(Date.UTC(y, m, 0)); // ngày cuối tháng trước
+
+  // Chạy song song toàn bộ truy vấn, chỉ dùng count/select thay vì findMany toàn bảng
+  const [
+    totalEmployees,
+    newEmployees,
+    newEmployeesPrev,
+    attendanceCur,
+    attendancePrev,
+    pendingLeave,
+    totalLeave,
+    departments,
+    noDepartment,
+    recentLeaveRequests,
+  ] = await Promise.all([
+    prisma.employee.count(),
+
+    prisma.employee.count({
+      where: { workInfo: { joinedTeSCC: { gte: startCur, lt: startNext } } },
+    }),
+
+    prisma.employee.count({
+      where: { workInfo: { joinedTeSCC: { gte: startPrev, lt: startCur } } },
+    }),
+
+    prisma.attendance.count({
+      where: {
+        date: { gte: startCur, lte: today },
+        checkInTime: { not: null },
+      },
+    }),
+
+    prisma.attendance.count({
+      where: {
+        date: { gte: startPrev, lt: startCur },
+        checkInTime: { not: null },
+      },
+    }),
+
+    prisma.leaveRequest.count({ where: { status: "pending" } }),
+
+    prisma.leaveRequest.count({
+      where: { createdAt: { gte: startCur, lt: startNext } },
+    }),
+
+    // 1 query lấy luôn số nhân viên theo phòng ban (thay cho groupBy + findMany)
+    prisma.department.findMany({
+      select: {
+        id: true,
+        name: true,
+        _count: { select: { workInfos: true } },
+      },
+    }),
+
+    prisma.workInfo.count({ where: { departmentId: null } }),
+
+    // Chỉ lấy field cần thiết — KHÔNG trả password của employee ra client
+    prisma.leaveRequest.findMany({
+      take: 5,
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        employeeId: true,
+        leaveType: true,
+        startDate: true,
+        endDate: true,
+        totalHours: true,
+        reason: true,
+        status: true,
+        approvedBy: true,
+        approvedAt: true,
+        createdAt: true,
+        employee: {
+          select: { id: true, name: true, employeeCode: true, avatar: true },
+        },
+      },
+    }),
+  ]);
+
+  const rate = (actual: number, workingDays: number) => {
+    const expected = totalEmployees * workingDays;
+    return expected > 0 ? (actual / expected) * 100 : 0;
+  };
+
+  const attendanceRate = rate(attendanceCur, countWorkingDays(startCur, today));
+  const prevAttendanceRate = rate(
+    attendancePrev,
+    countWorkingDays(startPrev, endPrev),
+  );
+
+  const departmentDistribution = departments
+    .map((dep) => ({
+      departmentId: dep.id,
+      departmentName: dep.name,
+      totalEmployees: dep._count.workInfos,
+    }))
+    .filter((dep) => dep.totalEmployees > 0);
+
+  if (noDepartment > 0) {
+    departmentDistribution.push({
+      departmentId: null as unknown as number,
+      departmentName: "Không xác định",
+      totalEmployees: noDepartment,
+    });
+  }
+
+  return {
+    totalEmployees,
+    newEmployees,
+    newEmployeesChange: newEmployees - newEmployeesPrev,
+    attendanceRate: round1(attendanceRate),
+    attendanceRateChange: round1(attendanceRate - prevAttendanceRate),
+    leaveRequests: { total: totalLeave, pending: pendingLeave },
+    departmentDistribution,
+    recentLeaveRequests,
+  };
+}
+
 export async function GET() {
   try {
-    // Get current date info
-    const today = new Date();
-    const nowVietnam = new Date(today.getTime() + 7 * 60 * 60 * 1000);
-    const currentMonth = nowVietnam.getMonth();
-    const currentYear = nowVietnam.getFullYear();
-    const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
-    const lastDayOfMonth = new Date(currentYear, currentMonth + 1, 0);
+    if (cache && cache.expires > Date.now()) {
+      return NextResponse.json(cache.data, {
+        headers: { "X-Cache": "HIT" },
+      });
+    }
 
-    // Get previous month for comparison
-    const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
-    const prevMonthYear = currentMonth === 0 ? currentYear - 1 : currentYear;
-    const firstDayOfPrevMonth = new Date(prevMonthYear, prevMonth, 1);
-    const lastDayOfPrevMonth = new Date(currentYear, currentMonth, 0);
+    const data = await buildDashboard();
+    cache = { data, expires: Date.now() + CACHE_TTL_MS };
 
-    // 1. Total employees count
-    const totalEmployees = await prisma.employee.count();
-
-    // 2. New employees this month
-    const newEmployees = await prisma.employee.count({
-      where: {
-        workInfo: {
-          joinedTeSCC: {
-            gte: firstDayOfMonth,
-            lte: lastDayOfMonth,
-          },
-        },
+    return NextResponse.json(data, {
+      headers: {
+        "Cache-Control": "private, max-age=30, stale-while-revalidate=60",
+        "X-Cache": "MISS",
       },
-    });
-
-    // 3. New employees last month (for comparison)
-    const newEmployeesPrevMonth = await prisma.employee.count({
-      where: {
-        workInfo: {
-          joinedTeSCC: {
-            gte: firstDayOfPrevMonth,
-            lte: lastDayOfPrevMonth,
-          },
-        },
-      },
-    });
-
-    // 4. Attendance rate for current month
-    const attendanceRecords = await prisma.attendance.findMany({
-      where: {
-        date: {
-          gte: firstDayOfMonth,
-          lte: nowVietnam,
-        },
-      },
-    });
-
-    const workingDaysCount = getWorkingDaysCount(firstDayOfMonth, today);
-    const expectedAttendance = totalEmployees * workingDaysCount;
-    const actualAttendance = attendanceRecords.filter(
-      (record: any) => record.checkInTime
-    ).length;
-    const attendanceRate =
-      expectedAttendance > 0
-        ? (actualAttendance / expectedAttendance) * 100
-        : 0;
-
-    // 5. Attendance rate for previous month
-    const prevMonthAttendanceRecords = await prisma.attendance.findMany({
-      where: {
-        date: {
-          gte: firstDayOfPrevMonth,
-          lte: lastDayOfPrevMonth,
-        },
-      },
-    });
-
-    const prevMonthWorkingDays = getWorkingDaysCount(
-      firstDayOfPrevMonth,
-      lastDayOfPrevMonth
-    );
-    const prevMonthExpectedAttendance = totalEmployees * prevMonthWorkingDays;
-    const prevMonthActualAttendance = prevMonthAttendanceRecords.filter(
-      (record: any) => record.checkInTime
-    ).length;
-    const prevMonthAttendanceRate =
-      prevMonthExpectedAttendance > 0
-        ? (prevMonthActualAttendance / prevMonthExpectedAttendance) * 100
-        : 0;
-
-    // 6. Leave requests stats
-    const pendingLeaveRequests = await prisma.leaveRequest.count({
-      where: {
-        status: "pending",
-      },
-    });
-
-    const totalLeaveRequests = await prisma.leaveRequest.count({
-      where: {
-        createdAt: {
-          gte: firstDayOfMonth,
-          lte: lastDayOfMonth,
-        },
-      },
-    });
-
-    // 8. Department distribution
-    const departmentDistributionRaw = await prisma.workInfo.groupBy({
-      by: ["departmentId"], // ✅ Dùng departmentId
-      _count: {
-        employeeId: true,
-      },
-    });
-
-    // Lấy thông tin tên phòng ban
-    const departmentIds = departmentDistributionRaw
-      .map((item: any) => item.departmentId)
-      .filter((id: any): id is number => id !== null); // 🛡️ Chắc chắn là number[]
-
-    const departments = await prisma.department.findMany({
-      where: { id: { in: departmentIds } },
-    });
-
-    // Gộp tên phòng ban vào kết quả
-    const departmentDistribution = departmentDistributionRaw.map(
-      (item: any) => {
-        const department = departments.find(
-          (d: any) => d.id === item.departmentId
-        );
-        return {
-          departmentId: item.departmentId,
-          departmentName: department?.name || "Không xác định",
-          totalEmployees: item._count.employeeId,
-        };
-      }
-    );
-
-    // 9. Recent leave requests
-    const recentLeaveRequests = await prisma.leaveRequest.findMany({
-      take: 5,
-      orderBy: {
-        createdAt: "desc",
-      },
-      include: {
-        employee: true,
-      },
-    });
-
-    return NextResponse.json({
-      totalEmployees,
-      newEmployees,
-      newEmployeesChange: newEmployees - newEmployeesPrevMonth,
-      attendanceRate: attendanceRate.toFixed(1),
-      attendanceRateChange: (attendanceRate - prevMonthAttendanceRate).toFixed(
-        1
-      ),
-      leaveRequests: {
-        total: totalLeaveRequests,
-        pending: pendingLeaveRequests,
-      },
-      departmentDistribution,
-      recentLeaveRequests,
     });
   } catch (error) {
     console.error("Error fetching dashboard data:", error);
     return NextResponse.json(
       { error: "Failed to fetch dashboard data" },
-      { status: 500 }
+      { status: 500 },
     );
   }
-}
-
-// Helper function to count working days (excluding weekends)
-function getWorkingDaysCount(startDate: Date, endDate: Date) {
-  let count = 0;
-  const currentDate = new Date(startDate);
-
-  while (currentDate <= endDate) {
-    // Bỏ Chủ nhật (0), tính thứ 7 (6) là ngày làm việc
-    const day = currentDate.getDay();
-    if (day !== 0) {
-      count++;
-    }
-    currentDate.setDate(currentDate.getDate() + 1);
-  }
-
-  return count;
 }

@@ -37,61 +37,26 @@ nextjs-portal {
 }
 
 .shadow-form-login {
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
-    rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
-    rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  box-shadow:
+    rgba(0, 0, 0, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px,
+    rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px,
+    rgba(0, 0, 0, 0.09) 0px -3px 5px;
 }
 
 .modal-loading .ant-modal-content {
   background: transparent;
   box-shadow: none;
 }
-.ant-menu {
-  border: none !important;
-}
 
-.ant-menu-item,
-.ant-menu-submenu-title {
-  margin: 0 !important;
-  width: 100% !important;
-  color: #001231 !important;
-  font-size: 18px !important;
-  border-radius: 0 !important;
-  border-bottom: none;
-  padding: 0 !important;
-}
+/*
+ * ĐÃ XÓA các rule global ghi đè .ant-menu-item / .ant-menu-submenu-title
+ * (color #001231, font-size 18px, padding 0, hover/selected transparent...)
+ * vì chúng làm hỏng sidebar mới. Style menu giờ nằm trong ClientDashboard
+ * (class .pro-menu + ConfigProvider).
+ */
 
-.ant-menu-submenu > ul > li {
-  border-bottom: 1px solid transparent !important;
-}
-
-.ant-menu-item:hover {
-  border-radius: 0 !important;
-  color: #ff511a !important;
-  background-color: transparent !important;
-  font-weight: bold;
-}
-.ant-menu-item.ant-menu-item-selected {
-  border-radius: 0 !important;
-  color: #ff511a !important;
-  background-color: transparent !important;
-  font-weight: bold;
-}
-.ant-menu-submenu-title:hover {
-  border-radius: 0 !important;
-  color: #ff511a !important;
-  background-color: transparent !important;
-  font-weight: bold;
-}
-.ant-menu-submenu-selected .ant-menu-submenu-title {
-  border-radius: 0 !important;
-  color: #ff511a !important;
-  background-color: transparent !important;
-  font-weight: bold;
-}
-.ant-menu {
-  background-color: transparent;
-}
 .avatar-uploader .ant-upload {
   padding: 2px;
   height: 150px !important;
@@ -116,54 +81,30 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6);
-  background-color: #cecece;
-  border-radius: 16px;
+/* Scrollbar gọn, hiện đại (thay cho bản cũ có viền đen inset) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c4ccd6 transparent;
 }
 
 ::-webkit-scrollbar {
   width: 7px;
-  background-color: #cecece;
+  height: 7px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
   border-radius: 16px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #a6c2cd;
-  background-image: -webkit-linear-gradient(
-    90deg,
-    #cecece 0%,
-    #cecece 25%,
-    transparent 100%,
-    #cecece 75%,
-    transparent
-  );
+  background-color: #c4ccd6;
   border-radius: 16px;
 }
 
-div::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6);
-  background-color: #cecece;
-  border-radius: 16px;
-}
-
-div::-webkit-scrollbar {
-  width: 7px;
-  background-color: #cecece;
-  border-radius: 16px;
-}
-
-div::-webkit-scrollbar-thumb {
-  background-color: #cecece;
-  background-image: -webkit-linear-gradient(
-    90deg,
-    #cecece 0%,
-    #cecece 25%,
-    transparent 100%,
-    #cecece 75%,
-    transparent
-  );
-  border-radius: 16px;
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a9b4c2;
 }
 
 .shadow-card-report {
@@ -216,8 +157,6 @@ div::-webkit-scrollbar-thumb {
   }
 }
 
-/* global.css */
-
 /* Cố định nền trắng, chữ đen */
 html,
 body {
@@ -225,13 +164,6 @@ body {
   color: #000000 !important;
   transition: none !important; /* tránh animation khi dark/light */
 }
-
-/* Các thẻ cơ bản */
-
-/* button {
-  background-color: #ffffff;
-  color: #000000;
-} */
 
 /* Ngăn trình duyệt dark mode */
 @media (prefers-color-scheme: dark) {
@@ -257,10 +189,6 @@ body {
   height: 30px !important;
 }
 
-/* .reponsive-menu li .ant-menu-title-content {
-  display: none !important;
-} */
-
 .reponsive-menu li {
   width: auto !important;
   padding-right: 16px;
@@ -278,22 +206,3 @@ body {
 .animate-marquee {
   animation: marquee 20s linear infinite;
 }
-
-/* Tuỳ chỉnh Menu Ant Design để trông hiện đại hơn */
-/* .ant-menu-inline,
-.ant-menu-vertical {
-  border-right: none !important;
-}
-.ant-menu-item {
-  border-radius: 8px !important;
-  margin: 4px 8px !important;
-  width: calc(100% - 16px) !important;
-}
-.ant-menu-item-selected {
-  background-color: #fff1f0 !important;
-  color: #eb0a1e !important;
-}
-.ant-menu-item-selected a {
-  color: #eb0a1e !important;
-  font-weight: 600;
-} */

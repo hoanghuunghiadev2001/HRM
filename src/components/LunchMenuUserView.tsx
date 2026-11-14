@@ -1,11 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useState } from "react";
-import { Skeleton, Tabs, ConfigProvider, Segmented } from "antd";
-
+import React, { useEffect, useState } from "react";
+import { Skeleton } from "antd";
+import {
+  Building2,
+  CalendarDays,
+  Cake,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  Utensils,
+} from "lucide-react";
 import dayjs from "dayjs";
 import weekOfYear from "dayjs/plugin/weekOfYear";
-import { useEffect } from "react";
 import { buildMenuItems } from "@/lib/lunch-menu";
 
 dayjs.extend(weekOfYear);
@@ -13,18 +20,21 @@ dayjs.extend(weekOfYear);
 const DAYS_OF_WEEK = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
 type Brand = "TBD" | "TMP";
 
-const BRAND_INFO: Record<Brand, { label: string; note: string }> = {
+const BRAND_INFO: Record<
+  Brand,
+  { label: string; short: string; note: string }
+> = {
   TBD: {
     label: "Toyota Bình Dương",
+    short: "Bình Dương (TBD)",
     note: "Chỉ áp dụng cho Trụ sở chính Toyota Bình Dương",
   },
   TMP: {
     label: "Toyota Mỹ Phước",
+    short: "Mỹ Phước (TMP)",
     note: "Chỉ áp dụng cho chi nhánh Toyota Mỹ Phước",
   },
 };
-
-const ACCENT = "#7A3B34";
 
 const formatWeekRange = (start: dayjs.Dayjs, end: dayjs.Dayjs) => {
   if (start.month() === end.month()) {
@@ -40,8 +50,9 @@ const DayContent = ({ menu }: { menu: any }) => {
   // Chưa có dòng nào, hoặc có dòng nhưng không nhập món nào
   if (items.length === 0) {
     return (
-      <div className="text-center italic text-[13px] text-[#8A8577] opacity-75 py-10">
-        Chưa cập nhật
+      <div className="flex flex-col items-center gap-2 py-10 text-slate-300">
+        <Utensils size={28} />
+        <span className="text-[13px] text-slate-400">Chưa cập nhật</span>
       </div>
     );
   }
@@ -50,25 +61,27 @@ const DayContent = ({ menu }: { menu: any }) => {
   const dessert = items.find((i) => i.key === "dessert");
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-2.5">
       {mains.map(({ key, label, value }) => (
-        <div key={key}>
-          <span className="block italic text-[11.5px] text-[#8A8577]">
+        <div
+          key={key}
+          className="rounded-xl bg-slate-50 px-3.5 py-2.5 ring-1 ring-slate-100"
+        >
+          <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">
             {label}
           </span>
-          <span className="block text-[14px] leading-snug mt-0.5 text-[#262420]">
+          <span className="mt-0.5 block break-words text-sm font-medium leading-snug text-slate-800">
             {value}
           </span>
         </div>
       ))}
       {dessert && (
-        <div
-          className={mains.length ? "pt-4 mt-4 border-t border-[#D9D2BF]" : ""}
-        >
-          <span className="block italic text-[11.5px] text-[#8A8577]">
+        <div className="rounded-xl bg-orange-50 px-3.5 py-2.5 ring-1 ring-orange-100">
+          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#ff511a]">
+            <Cake size={12} />
             {dessert.label}
           </span>
-          <span className="block text-[14px] leading-snug mt-0.5 text-[#262420]">
+          <span className="mt-0.5 block break-words text-sm font-medium leading-snug text-slate-800">
             {dessert.value}
           </span>
         </div>
@@ -86,7 +99,6 @@ export const LunchMenuUserView = ({
   const [loading, setLoading] = useState(true);
   const [viewDate, setViewDate] = useState(dayjs());
   const [brand, setBrand] = useState<Brand>(defaultBrand);
-  console.log(defaultBrand);
 
   // Ngày đang chọn trên mobile — mặc định là hôm nay nếu đang xem tuần hiện tại
   const [mobileDayIdx, setMobileDayIdx] = useState(() => {
@@ -130,168 +142,211 @@ export const LunchMenuUserView = ({
 
   if (loading && data.length === 0) {
     return (
-      <div className="min-h-[calc(100vh-80px)] bg-[#EAE4D6] py-10 px-5">
-        <div className="max-w-[1180px] mx-auto bg-[#FDFBF6] border border-[#D9D2BF] rounded-sm p-10">
+      <div className="mx-auto w-full max-w-[1400px]">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70 sm:p-10">
           <Skeleton active round paragraph={{ rows: 8 }} />
         </div>
       </div>
     );
   }
 
-  return (
-    <div
-      className="min-h-[calc(100vh-80px)] bg-[#EAE4D6] text-[#262420]"
-      style={{ fontFamily: "'Lora', Georgia, serif" }}
-    >
-      {/* Chuyển vào layout.tsx / next/font nếu muốn dùng ổn định hơn */}
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');`}</style>
+  const mIdx = mobileDayIdx;
+  const mDay = DAYS_OF_WEEK[mIdx];
+  const mDate = viewDate.day(mIdx + 1);
+  const mIsToday = isCurrentWeek && dayjs().isSame(mDate, "day");
 
-      <div className="max-w-[1180px] mx-auto px-4 md:px-5 py-10 pb-16">
-        <div className="bg-[#FDFBF6] border border-[#D9D2BF] rounded-sm shadow-[0_24px_46px_-30px_rgba(38,36,32,0.35)] px-5 pt-8 pb-8 md:px-10 md:pt-11">
-          {/* Header */}
-          <header className="text-center">
-            <div className="flex items-center justify-center gap-2">
+  return (
+    <div className="mx-auto w-full max-w-[1400px]">
+      {/* ================= Header ================= */}
+      <div className="mb-4 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70 sm:mb-6">
+        <div className="h-1 bg-gradient-to-r from-[#ff511a] via-[#ff8a4c] to-[#ffc107]" />
+        <div className="flex flex-col gap-4 p-4 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+          {/* Tuần */}
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff511a] to-[#ff8a4c] text-white shadow-lg shadow-orange-500/25">
+              <Utensils size={22} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h1 className="m-0 text-xl font-bold text-slate-900 sm:text-2xl">
+                Thực đơn tuần {currentWeek}
+              </h1>
+              <p className="m-0 mt-0.5 inline-flex items-center gap-1.5 text-sm text-slate-500">
+                <CalendarDays size={14} />
+                {formatWeekRange(weekStart, weekEnd)}
+              </p>
+            </div>
+          </div>
+
+          {/* Điều khiển */}
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Chọn chi nhánh */}
+            <div className="grid flex-1 grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 sm:flex-none">
+              {(["TBD", "TMP"] as Brand[]).map((b) => (
+                <button
+                  key={b}
+                  onClick={() => setBrand(b)}
+                  className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition sm:px-4 sm:text-[13px] ${
+                    brand === b
+                      ? "bg-white text-[#ff511a] shadow"
+                      : "text-slate-500 hover:text-slate-700"
+                  }`}
+                >
+                  {BRAND_INFO[b].short}
+                </button>
+              ))}
+            </div>
+
+            {/* Chuyển tuần */}
+            <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
               <button
                 onClick={handlePrevWeek}
                 aria-label="Tuần trước"
-                className="w-9 h-9 flex items-center justify-center text-2xl leading-none text-[#8A8577] hover:bg-black/5 rounded-full transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:shadow active:scale-95"
               >
-                ‹
+                <ChevronLeft size={18} />
               </button>
-              <h1 className="text-xl md:text-[28px] font-semibold px-2">
-                Thực đơn tuần {currentWeek}
-              </h1>
+              <button
+                onClick={handleCurrentWeek}
+                disabled={isCurrentWeek}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-slate-600 transition hover:bg-white hover:shadow disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:shadow-none"
+              >
+                <RotateCcw size={13} />
+                Tuần này
+              </button>
               <button
                 onClick={handleNextWeek}
                 aria-label="Tuần sau"
-                className="w-9 h-9 flex items-center justify-center text-2xl leading-none text-[#8A8577] hover:bg-black/5 rounded-full transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:shadow active:scale-95"
               >
-                ›
+                <ChevronRight size={18} />
               </button>
             </div>
+          </div>
+        </div>
 
-            <p className="italic text-[#8A8577] text-sm md:text-[15px] mt-1">
-              {formatWeekRange(weekStart, weekEnd)}
-            </p>
-            <div className="mt-3 flex justify-center">
-              <ConfigProvider theme={{ token: { colorPrimary: ACCENT } }}>
-                <Segmented
-                  size="small"
-                  value={brand}
-                  onChange={(v) => setBrand(v as Brand)}
-                  options={[
-                    { label: "Bình Dương (TBD)", value: "TBD" },
-                    { label: "Mỹ Phước (TMP)", value: "TMP" },
-                  ]}
-                />
-              </ConfigProvider>
+        <div className="flex items-center gap-2 border-t border-slate-100 bg-slate-50/70 px-4 py-2.5 text-xs text-slate-500 sm:px-6">
+          <Building2 size={14} className="shrink-0 text-slate-400" />
+          <span>
+            <b className="font-semibold text-slate-700">
+              {BRAND_INFO[brand].label}
+            </b>{" "}
+            · {BRAND_INFO[brand].note}
+          </span>
+        </div>
+      </div>
+
+      {/* ================= Desktop / tablet: lưới ngày ================= */}
+      <div
+        className={`hidden gap-3 transition-opacity md:grid md:grid-cols-3 lg:grid-cols-6 ${
+          loading ? "opacity-50" : "opacity-100"
+        }`}
+      >
+        {DAYS_OF_WEEK.map((day, idx) => {
+          const menu = getMenuByDay(day);
+          const date = viewDate.day(idx + 1);
+          const isToday = isCurrentWeek && dayjs().isSame(date, "day");
+
+          return (
+            <div
+              key={day}
+              className={`flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ${
+                isToday
+                  ? "ring-2 ring-[#ff511a] shadow-orange-500/10"
+                  : "ring-1 ring-slate-200/70"
+              }`}
+            >
+              <div
+                className={`px-4 py-3 text-center ${
+                  isToday
+                    ? "bg-gradient-to-br from-[#ff511a] to-[#ff8a4c] text-white"
+                    : "border-b border-slate-100 bg-slate-50"
+                }`}
+              >
+                <span className="block text-[15px] font-bold">{day}</span>
+                <span
+                  className={`block text-xs ${
+                    isToday ? "text-white/80" : "text-slate-400"
+                  }`}
+                >
+                  {date.format("DD/MM")}
+                </span>
+                {isToday && (
+                  <span className="mt-1 inline-block rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+                    Hôm nay
+                  </span>
+                )}
+              </div>
+              <div className="flex-1 p-3">
+                <DayContent menu={menu} />
+              </div>
             </div>
+          );
+        })}
+      </div>
 
-            <p className="text-[12.5px] text-[#8A8577] mt-2">
-              {BRAND_INFO[brand].note}
-              {!isCurrentWeek && (
-                <>
-                  {" · "}
-                  <button
-                    onClick={handleCurrentWeek}
-                    className="text-[#7A3B34] underline"
-                  >
-                    về tuần này
-                  </button>
-                </>
-              )}
-            </p>
-          </header>
+      {/* ================= Mobile: chọn ngày + 1 thẻ ================= */}
+      <div className="md:hidden">
+        <div className="-mx-3 mb-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {DAYS_OF_WEEK.map((day, idx) => {
+            const date = viewDate.day(idx + 1);
+            const isToday = isCurrentWeek && dayjs().isSame(date, "day");
+            const active = idx === mIdx;
+            return (
+              <button
+                key={day}
+                onClick={() => setMobileDayIdx(idx)}
+                className={`relative flex min-w-[64px] shrink-0 flex-col items-center rounded-xl px-3 py-2 transition active:scale-95 ${
+                  active
+                    ? "bg-[#ff511a] text-white shadow-lg shadow-orange-500/30"
+                    : "bg-white text-slate-600 ring-1 ring-slate-200"
+                }`}
+              >
+                <span className="text-[11px] font-medium">{day}</span>
+                <span className="text-base font-bold leading-tight">
+                  {date.format("DD")}
+                </span>
+                {isToday && (
+                  <span
+                    className={`absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full ${
+                      active ? "bg-white" : "bg-[#ff511a]"
+                    }`}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-          {/* ===== Desktop / tablet: lưới 6 cột ===== */}
+        <div
+          className={`overflow-hidden rounded-2xl bg-white shadow-sm transition-opacity ${
+            mIsToday ? "ring-2 ring-[#ff511a]" : "ring-1 ring-slate-200/70"
+          } ${loading ? "opacity-50" : "opacity-100"}`}
+        >
           <div
-            className={`hidden md:grid md:grid-cols-3 lg:grid-cols-6 mt-9 transition-opacity ${
-              loading ? "opacity-50" : "opacity-100"
+            className={`flex items-center justify-between px-4 py-3 ${
+              mIsToday
+                ? "bg-gradient-to-br from-[#ff511a] to-[#ff8a4c] text-white"
+                : "border-b border-slate-100 bg-slate-50"
             }`}
           >
-            {DAYS_OF_WEEK.map((day, idx) => {
-              const menu = getMenuByDay(day);
-              const date = viewDate.day(idx + 1);
-              const isToday = isCurrentWeek && dayjs().isSame(date, "day");
-
-              return (
-                <div
-                  key={day}
-                  className={`px-5 pb-2 border-t border-[#D9D2BF] md:border-t-0
-                    ${idx % 3 !== 0 ? "md:border-l md:border-[#D9D2BF]" : ""}
-                    lg:border-l lg:border-[#D9D2BF]
-                    ${idx === 0 ? "lg:border-l-0" : ""}
-                    ${idx >= 3 ? "mt-8 pt-8 border-t md:border-t md:border-[#D9D2BF] lg:mt-0 lg:pt-0 lg:border-t-0" : ""}
-                    ${isToday ? "bg-[#F2E7E2] -mt-px" : ""}
-                  `}
-                >
-                  <div
-                    className={`text-center pb-3 mb-4 border-b ${
-                      isToday ? "border-[#7A3B34]" : "border-[#D9D2BF]"
-                    }`}
-                  >
-                    <span
-                      className={`block font-semibold text-[15px] ${isToday ? "text-[#7A3B34]" : ""}`}
-                    >
-                      {day}
-                    </span>
-                    <span className="block text-xs text-[#8A8577] mt-0.5">
-                      {date.format("DD/MM")}
-                    </span>
-                    {isToday && (
-                      <span className="inline-block italic text-[11px] text-[#7A3B34] mt-1">
-                        hôm nay
-                      </span>
-                    )}
-                  </div>
-                  <DayContent menu={menu} />
-                </div>
-              );
-            })}
+            <div>
+              <span className="block text-base font-bold">{mDay}</span>
+              <span
+                className={`block text-xs ${
+                  mIsToday ? "text-white/80" : "text-slate-400"
+                }`}
+              >
+                {mDate.format("DD/MM/YYYY")}
+              </span>
+            </div>
+            {mIsToday && (
+              <span className="rounded-full bg-white/25 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide">
+                Hôm nay
+              </span>
+            )}
           </div>
-
-          {/* ===== Mobile: chọn ngày bằng Tabs ===== */}
-          <div className="md:hidden mt-6">
-            <ConfigProvider theme={{ token: { colorPrimary: ACCENT } }}>
-              <Tabs
-                centered
-                size="small"
-                activeKey={String(mobileDayIdx)}
-                onChange={(k) => setMobileDayIdx(Number(k))}
-                items={DAYS_OF_WEEK.map((day, idx) => ({
-                  key: String(idx),
-                  label: day,
-                }))}
-              />
-            </ConfigProvider>
-
-            {(() => {
-              const idx = mobileDayIdx;
-              const day = DAYS_OF_WEEK[idx];
-              const menu = getMenuByDay(day);
-              const date = viewDate.day(idx + 1);
-              const isToday = isCurrentWeek && dayjs().isSame(date, "day");
-
-              return (
-                <div
-                  className={`mt-2 px-3 py-4 rounded-sm ${isToday ? "bg-[#F2E7E2]" : ""}`}
-                >
-                  <div
-                    className={`text-center pb-3 mb-4 border-b ${isToday ? "border-[#7A3B34]" : "border-[#D9D2BF]"}`}
-                  >
-                    <span className="block text-xs text-[#8A8577]">
-                      {date.format("DD/MM")}
-                    </span>
-                    {isToday && (
-                      <span className="inline-block italic text-[11px] text-[#7A3B34] mt-1">
-                        hôm nay
-                      </span>
-                    )}
-                  </div>
-                  <DayContent menu={menu} />
-                </div>
-              );
-            })()}
+          <div className="p-3">
+            <DayContent menu={getMenuByDay(mDay)} />
           </div>
         </div>
       </div>
