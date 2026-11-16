@@ -7,12 +7,6 @@ import { prisma } from "./prisma";
 import type { Prisma } from "../../generated/prisma/client";
 import { generateActionToken } from "@/utils/actionLink";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// OPTIONAL: Nếu deploy trên Vercel, import waitUntil để giữ process sống
-// sau khi response đã trả về. Nếu không dùng Vercel, xóa 2 dòng này.
-// ─────────────────────────────────────────────────────────────────────────────
-// import { waitUntil } from "@vercel/functions";
-
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -72,8 +66,8 @@ async function persistFailedEmail(
 
 // ─────────────────────────────────────────────────────────────────────────────
 // runBackground: Bọc toàn bộ tác vụ nền.
-//  - Nếu dùng Vercel: uncomment dòng waitUntil ở trên và dùng nó.
-//  - Nếu dùng Node.js standalone: Promise tự chạy, process không bị kill.
+//  - Vercel: dùng waitUntil để giữ process sống sau khi response đã trả về.
+//  - Node.js standalone: Promise tự chạy trong event loop.
 // ─────────────────────────────────────────────────────────────────────────────
 function runBackground(label: string, task: () => Promise<void>): void {
   // Thực thi task và bắt lỗi để không làm sập process chính
@@ -81,8 +75,7 @@ function runBackground(label: string, task: () => Promise<void>): void {
     console.error(`[Background] Tác vụ "${label}" thất bại hoàn toàn:`, err),
   );
 
-  // Kiểm tra nếu đang chạy trên môi trường Vercel thì mới dùng waitUntil
-  // Vercel tự động set VERCEL=1 khi bạn deploy
+  // Vercel tự động set VERCEL=1 khi deploy
   if (process.env.VERCEL || process.env.NEXT_PUBLIC_VERCEL_ENV) {
     try {
       waitUntil(promise);
@@ -125,10 +118,25 @@ function buildActionLinks(
 export class ProposalService {
   // ── Selects ──────────────────────────────────────────────────────────────
 
+  /**
+   * ⭐ Chỉ metadata của file, KHÔNG lấy `data` (Bytes - nội dung file).
+   * Nội dung file được lấy riêng qua /api/files/[id] khi người dùng bấm xem/tải.
+   */
+  static FILE_META_SELECT: Prisma.FileSelect = {
+    id: true,
+    filename: true,
+    mimeType: true,
+    fileSize: true,
+    createdAt: true,
+    proposalId: true,
+  } as Prisma.FileSelect;
+
   static FULL_EMPLOYEE_SELECT: Prisma.EmployeeSelect = {
     id: true,
     name: true,
     employeeCode: true,
+    brand: true,
+
     avatar: true,
     contactInfo: {
       select: {
@@ -151,7 +159,8 @@ export class ProposalService {
   } as Prisma.EmployeeSelect;
 
   static FULL_PROPOSAL_INCLUDE: Prisma.ProposalInclude = {
-    files: true,
+    // ⭐ Trước đây là `files: true` => kéo cả cột `data` của mọi file
+    files: { select: ProposalService.FILE_META_SELECT },
     vehicle: true,
     proposer: { select: ProposalService.FULL_EMPLOYEE_SELECT },
     createdBy: { select: ProposalService.FULL_EMPLOYEE_SELECT },
@@ -245,11 +254,12 @@ export class ProposalService {
             })),
           },
         },
-        include: {
-          ...this.FULL_PROPOSAL_INCLUDE,
-          files: true,
-          proposer: { include: { contactInfo: { select: { email: true } } } },
-        },
+        // ⭐ Dùng thẳng FULL_PROPOSAL_INCLUDE.
+        // Trước đây ghi đè `files: true` và `proposer: { include: ... }`
+        // => kéo cả nội dung file và password (hash) của người đề xuất,
+        // rồi còn trả về client qua `data: newProposal`.
+        // FULL_EMPLOYEE_SELECT đã có contactInfo.email nên email vẫn hoạt động.
+        include: this.FULL_PROPOSAL_INCLUDE,
       });
 
       const filePayload = {
@@ -263,10 +273,13 @@ export class ProposalService {
         await sendWithRetry(
           `proposal-created-confirm [proposalId=${newProposal.id}]`,
           () =>
-            EmailService.sendProposalCreatedConfirmation(newProposal.proposer, {
-              ...newProposal,
-              ...filePayload,
-            }),
+            EmailService.sendProposalCreatedConfirmation(
+              (newProposal as any).proposer,
+              {
+                ...newProposal,
+                ...filePayload,
+              },
+            ),
         );
 
         // 3b. Thông báo cho signer level 1
@@ -330,16 +343,18 @@ export class ProposalService {
     try {
       const proposal = await prisma.proposal.findUnique({
         where: { id: proposalId },
-        include: { ...this.getFullIncludeObject(), files: true },
+        // ⭐ Bỏ `files: true` ghi đè (nó làm mất tác dụng của select metadata)
+        include: this.getFullIncludeObject(),
       });
 
       if (!proposal) return { success: false, error: "Không tìm thấy đề xuất" };
 
-      // Dự phòng file cũ (1-1)
-      let finalFiles = proposal.files || [];
+      // Dự phòng file cũ (1-1) - cũng chỉ lấy metadata
+      let finalFiles: any[] = proposal.files || [];
       if (finalFiles.length === 0 && (proposal as any).fileId) {
         const legacyFile = await prisma.file.findUnique({
           where: { id: (proposal as any).fileId },
+          select: this.FILE_META_SELECT,
         });
         if (legacyFile) finalFiles = [legacyFile];
       }
@@ -736,7 +751,12 @@ export class ProposalService {
     try {
       const proposal = await prisma.proposal.findUnique({
         where: { id: proposalId },
-        include: { files: true, signers: true, approvers: true },
+        // ⭐ Chỉ cần id file để xoá, không tải nội dung file
+        include: {
+          files: { select: { id: true } },
+          signers: true,
+          approvers: true,
+        },
       });
 
       if (!proposal) {

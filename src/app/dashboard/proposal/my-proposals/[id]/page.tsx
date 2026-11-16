@@ -1,58 +1,226 @@
-"use client";
+/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useEffect, useState } from "react";
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
-  Card,
-  Typography,
   Avatar,
-  Tag,
   Button,
-  Spin,
-  message,
-  Row,
-  Col,
-  Descriptions,
-  Progress,
-  Modal,
-  Input,
-  Form,
-  Select,
   DatePicker,
-  Divider,
-  Timeline,
-  Space,
-  List,
+  Form,
+  Input,
   InputNumber,
+  Modal,
+  Progress,
+  Select,
+  message,
 } from "antd";
+import { UserOutlined } from "@ant-design/icons";
 import {
-  FileTextOutlined,
-  UserOutlined,
-  CheckOutlined,
-  CloseOutlined,
-  ArrowLeftOutlined,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  ExclamationCircleOutlined,
-  CalendarOutlined,
-  DownloadOutlined,
-  EditOutlined,
-  EyeOutlined,
-  FilePdfOutlined,
-  FileUnknownOutlined,
-  BellOutlined,
-} from "@ant-design/icons";
+  AlertCircle,
+  ArrowLeft,
+  Bell,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Download,
+  ExternalLink,
+  Eye,
+  File as FileIcon,
+  FileText,
+  Pencil,
+  Users,
+  UserPlus,
+  XCircle,
+  Info,
+} from "lucide-react";
 import axios from "axios";
 import dayjs, { Dayjs } from "dayjs";
 import { useAppSelector } from "@/store/hook";
-import TextArea from "antd/es/input/TextArea";
 import { formatCurrency } from "@/components/function";
 
-const { Title, Text, Paragraph } = Typography;
 const { RangePicker } = DatePicker;
 
-export default function ProposalDetailTailwind() {
+// ⚠️ Các mã cố định theo nghiệp vụ hiện tại (giữ nguyên như bản cũ)
+const DIRECTOR_SIGNER_ID = 18; // GĐ Dịch vụ
+const GRAB_EDITOR_IDS = [201, 317, 318]; // Người được sửa thông tin GSM
+const REMINDER_EMPLOYEE_CODE = "01375"; // Luôn được bấm "Nhắc duyệt"
+
+const PRIMARY_BTN =
+  "!border-none !bg-[#ff511a] !font-semibold !text-white !shadow-lg !shadow-orange-500/25 hover:!bg-[#e8460f]";
+
+const toVietnamTime = (iso?: string) =>
+  iso ? dayjs(iso).format("HH:mm DD/MM/YYYY") : "";
+
+/* ---------- Thành phần nhỏ dùng lại ---------- */
+const Section = ({
+  icon,
+  title,
+  subtitle,
+  right,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  subtitle?: string;
+  right?: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-6">
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#ff511a]">
+          {icon}
+        </div>
+        <div>
+          <h3 className="m-0 text-base font-bold text-slate-900 sm:text-lg">
+            {title}
+          </h3>
+          {subtitle && <p className="m-0 text-xs text-slate-500">{subtitle}</p>}
+        </div>
+      </div>
+      {right}
+    </div>
+    {children}
+  </div>
+);
+
+const InfoRow = ({
+  label,
+  value,
+  full,
+}: {
+  label: string;
+  value: React.ReactNode;
+  full?: boolean;
+}) => (
+  <div
+    className={`rounded-xl bg-slate-50 px-4 py-3 ${full ? "col-span-full" : ""}`}
+  >
+    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+      {label}
+    </div>
+    <div className="mt-0.5 whitespace-pre-wrap break-words text-sm font-medium text-slate-800">
+      {value}
+    </div>
+  </div>
+);
+
+const StatusChip = ({ status }: { status: string }) => {
+  const map: Record<
+    string,
+    { cls: string; text: string; icon: React.ReactNode }
+  > = {
+    pending_signatures: {
+      cls: "bg-orange-50 text-orange-600",
+      text: "Đang chờ ký",
+      icon: <Clock size={13} />,
+    },
+    waiting_approval: {
+      cls: "bg-blue-50 text-blue-600",
+      text: "Đang chờ duyệt",
+      icon: <Clock size={13} />,
+    },
+    approved: {
+      cls: "bg-emerald-50 text-emerald-600",
+      text: "Đã duyệt",
+      icon: <CheckCircle2 size={13} />,
+    },
+    rejected: {
+      cls: "bg-red-50 text-red-600",
+      text: "Đã từ chối",
+      icon: <XCircle size={13} />,
+    },
+  };
+  const c = map[status] ?? {
+    cls: "bg-slate-100 text-slate-600",
+    text: status,
+    icon: <AlertCircle size={13} />,
+  };
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${c.cls}`}
+    >
+      {c.icon}
+      {c.text}
+    </span>
+  );
+};
+
+const PersonCard = ({
+  person,
+  reason,
+  status,
+  date,
+  isCurrent,
+  doneLabel = "Đã ký",
+}: {
+  person: any;
+  reason?: string;
+  status?: string;
+  date?: string;
+  isCurrent?: boolean;
+  doneLabel?: string;
+}) => {
+  const tag =
+    status === "approved"
+      ? { text: doneLabel, cls: "bg-emerald-50 text-emerald-600" }
+      : status === "pending"
+        ? { text: "Đang chờ", cls: "bg-orange-50 text-orange-600" }
+        : status
+          ? { text: "Đã từ chối", cls: "bg-red-50 text-red-600" }
+          : null;
+
+  return (
+    <div
+      className={`flex items-start gap-3 rounded-xl p-3 ${
+        isCurrent ? "bg-orange-50 ring-2 ring-orange-300" : "bg-slate-50"
+      }`}
+    >
+      <Avatar size={40} src={person?.avatar} icon={<UserOutlined />} />
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-sm font-semibold text-slate-900">
+          {person?.name || "—"}
+        </div>
+        <div className="text-xs text-slate-500">
+          {person?.employeeCode || ""}
+        </div>
+        {reason && (
+          <div
+            className={`mt-1 break-words text-xs ${
+              status === "approved" ? "text-emerald-700" : "text-red-500"
+            }`}
+          >
+            Lý do: {reason}
+          </div>
+        )}
+        {isCurrent && (
+          <div className="mt-1 text-[11px] font-semibold text-[#ff511a]">
+            Đang đến lượt
+          </div>
+        )}
+      </div>
+      <div className="shrink-0 text-right">
+        {tag && (
+          <span
+            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${tag.cls}`}
+          >
+            {tag.text}
+          </span>
+        )}
+        {date && (
+          <div className="mt-1 text-[11px] text-slate-400">
+            {toVietnamTime(date)}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/* ---------- Trang chính ---------- */
+export default function ProposalDetailPage() {
   const params = useParams();
   const router = useRouter();
   const proposalId = Number(params.id);
@@ -60,17 +228,14 @@ export default function ProposalDetailTailwind() {
   const isAdmin = role === "ADMIN";
 
   const [proposal, setProposal] = useState<any | null>(null);
-
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [vehicles, setVehicles] = useState<any[]>([]);
 
-  // Modal states
   const [rejectModalVisible, setRejectModalVisible] = useState(false);
   const [approveModalVisible, setApproveModalVisible] = useState(false);
   const [previewModalVisible, setPreviewModalVisible] = useState(false);
   const [previewFile, setPreviewFile] = useState<any>(null);
-
   const [rejectReason, setRejectReason] = useState("");
   const [approveReason, setApproveReason] = useState("");
   const [currentAction, setCurrentAction] = useState<"sign" | "approve" | null>(
@@ -89,15 +254,45 @@ export default function ProposalDetailTailwind() {
   const [editGrabKm, setEditGrabKm] = useState<number | null>(null);
   const [addSignerLoading, setAddSignerLoading] = useState(false);
 
-  useEffect(() => {
-    fetchData();
+  const fetchData = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [pRes, vRes] = await Promise.all([
+        fetch(`/api/proposals?id=${proposalId}`),
+        fetch(`/api/vehicles`),
+      ]);
+      const pJson = await pRes.json();
+
+      console.log(pJson);
+
+      if (pRes.ok) {
+        setProposal(pJson);
+        if (pJson.vehicle) setEditVehicleId(pJson.vehicle.id);
+        if (pJson.startAt && pJson.endAt)
+          setEditTimeRange([dayjs(pJson.startAt), dayjs(pJson.endAt)]);
+        if (pJson.vehicleAmount != null) setEditGrabAmount(pJson.vehicleAmount);
+        if (pJson.vehicleKm != null) setEditGrabKm(pJson.vehicleKm);
+      } else {
+        message.error(pJson.error || "Không thể tải đề xuất");
+      }
+      if (vRes.ok) setVehicles((await vRes.json()).vehicles || []);
+    } catch {
+      message.error("Không thể tải dữ liệu");
+    } finally {
+      setLoading(false);
+    }
   }, [proposalId]);
 
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  /* ----- Hành động ----- */
   const handleAddDirectorSigner = async () => {
     setAddSignerLoading(true);
     try {
-      const res = await axios.post(`/api/proposals/${proposalId}/add-signer`, {
-        signerId: 18,
+      await axios.post(`/api/proposals/${proposalId}/add-signer`, {
+        signerId: DIRECTOR_SIGNER_ID,
       });
       message.success("Đã thêm Giám đốc Dịch vụ vào danh sách ký");
       await fetchData();
@@ -107,11 +302,11 @@ export default function ProposalDetailTailwind() {
       setAddSignerLoading(false);
     }
   };
+
   const handleRemind = async () => {
     setRemindLoading(true);
     try {
       const res = await axios.post(`/api/proposals/${proposalId}/remind`);
-
       if (res.data.success) {
         const names = res.data.remindedTo?.map((r: any) => r.name).join(", ");
         message.success(`Đã gửi nhắc nhở đến: ${names}`);
@@ -119,9 +314,9 @@ export default function ProposalDetailTailwind() {
         message.error(res.data.error || "Không thể gửi nhắc nhở");
       }
     } catch (e: any) {
-      const errorMsg =
-        e.response?.data?.error || "Có lỗi xảy ra khi gửi nhắc nhở";
-      message.error(errorMsg);
+      message.error(
+        e.response?.data?.error || "Có lỗi xảy ra khi gửi nhắc nhở",
+      );
     } finally {
       setRemindLoading(false);
     }
@@ -139,144 +334,8 @@ export default function ProposalDetailTailwind() {
       message.success("Cập nhật thành công");
       setEditGrabModalVisible(false);
       await fetchData();
-    } catch (e) {
+    } catch {
       message.error("Cập nhật thất bại");
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const fetchData = async () => {
-    setLoading(true);
-    try {
-      const [pRes, vRes] = await Promise.all([
-        fetch(`/api/proposals?id=${proposalId}`),
-        fetch(`/api/vehicles`),
-      ]);
-      const pJson = await pRes.json();
-      const vJson = await vRes.json();
-      if (pRes.ok) {
-        setProposal(pJson);
-
-        if (pJson.vehicle) setEditVehicleId(pJson.vehicle.id);
-        if (pJson.startAt && pJson.endAt)
-          setEditTimeRange([dayjs(pJson.startAt), dayjs(pJson.endAt)]);
-
-        if (pJson.vehicleAmount !== undefined)
-          setEditGrabAmount(pJson.vehicleAmount);
-        if (pJson.vehicleKm !== undefined) setEditGrabKm(pJson.vehicleKm);
-      } else {
-        message.error(pJson.error || "Không thể tải đề xuất");
-      }
-      if (vRes.ok) setVehicles(vJson.vehicles || []);
-    } catch (e) {
-      message.error("Không thể tải dữ liệu");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const toVietnamTime = (isoString?: string) => {
-    if (!isoString) return "";
-    return dayjs(isoString).format("HH:mm DD/MM/YYYY");
-  };
-
-  const getStatusConfig = (status: string) => {
-    switch (status) {
-      case "pending_signatures":
-        return {
-          color: "orange",
-          text: "Đang chờ ký",
-          icon: <ClockCircleOutlined />,
-        };
-      case "waiting_approval":
-        return {
-          color: "blue",
-          text: "Đang chờ duyệt",
-          icon: <ClockCircleOutlined />,
-        };
-      case "approved":
-        return {
-          color: "green",
-          text: "Đã duyệt",
-          icon: <CheckCircleOutlined />,
-        };
-      case "rejected":
-        return { color: "red", text: "Đã từ chối", icon: <CloseOutlined /> };
-      default:
-        return {
-          color: "default",
-          text: status,
-          icon: <ExclamationCircleOutlined />,
-        };
-    }
-  };
-
-  const getProgress = () => {
-    if (!proposal) return { percent: 0, status: "normal" as const };
-
-    // 1. Đếm số lượng đã hoàn thành
-    const approvedSigners =
-      proposal.signers?.filter((s: any) => s.status === "approved").length || 0;
-    const approvedApprovers =
-      proposal.approvers?.filter((a: any) => a.status === "approved").length ||
-      0;
-
-    // 2. Tính tổng số người cần tham gia
-    const totalPeople =
-      (proposal.signers?.length || 0) + (proposal.approvers?.length || 0);
-
-    // 3. Xử lý các trạng thái đặc biệt trước
-    if (proposal.status === "rejected")
-      return { percent: 100, status: "exception" as const };
-    if (proposal.status === "approved")
-      return { percent: 100, status: "success" as const };
-
-    // Nếu chưa có ai ký/duyệt và tổng bằng 0 để tránh lỗi chia cho 0
-    if (totalPeople === 0) return { percent: 0, status: "active" as const };
-
-    // 4. Tính toán % thực tế
-    const currentDone = approvedSigners + approvedApprovers;
-    const rawPercent = Math.round((currentDone / totalPeople) * 100);
-
-    // Đảm bảo nếu đang xử lý (active) thì ít nhất phải hiện 5-10% cho đẹp, không để 0%
-    const finalPercent = rawPercent === 0 ? 5 : rawPercent;
-
-    return {
-      percent: finalPercent,
-      status: "active" as const,
-    };
-  };
-
-  const handleApprove = async () => {
-    setActionLoading(true);
-    try {
-      await axios.post(`/api/proposals/${proposalId}/${currentAction}`, {
-        status: "approved",
-        reason: approveReason,
-      });
-      message.success("Đồng ý thành công");
-      await fetchData();
-      setApproveModalVisible(false);
-    } catch (e) {
-      message.error("Có lỗi khi xử lý");
-    } finally {
-      setActionLoading(false);
-    }
-  };
-
-  const confirmReject = async () => {
-    setActionLoading(true);
-    try {
-      await axios.post(`/api/proposals/${proposalId}/${currentAction}`, {
-        status: "rejected",
-        reason: rejectReason,
-      });
-      message.success("Từ chối thành công");
-      setRejectModalVisible(false);
-      await fetchData();
-    } catch (e) {
-      message.error("Không thể gửi từ chối");
     } finally {
       setActionLoading(false);
     }
@@ -295,405 +354,437 @@ export default function ProposalDetailTailwind() {
       message.success("Cập nhật đề xuất thành công");
       setEditModalVisible(false);
       await fetchData();
-    } catch (e) {
+    } catch {
       message.error("Cập nhật thất bại");
     } finally {
       setActionLoading(false);
     }
   };
 
-  const PersonCard: React.FC<{
-    person: any;
-    reason: string;
-    status?: string;
-    date?: string;
-    isCurrent?: boolean;
-  }> = ({ person, reason, status, date, isCurrent }) => (
-    <div
-      className={`flex gap-3 items-center p-3 rounded-lg ${isCurrent ? "border-2 border-orange-400 bg-orange-50" : "border border-gray-100 bg-white"}`}
-    >
-      <Avatar size={48} src={person?.avatar} icon={<UserOutlined />} />
-      <div className="flex-1">
-        <div className="flex justify-between items-start">
-          <div>
-            <div className="font-medium text-sm">{person?.name || "—"}</div>
-            <div className="text-xs text-gray-500">
-              {person?.employeeCode || ""}
-            </div>
-            {reason && (
-              <div
-                className={`text-xs ${status === "approved" ? "text-green-700" : "text-red-500"}`}
-              >
-                Lý do: {reason}
-              </div>
-            )}
-          </div>
-          <div className="text-right">
-            {status && (
-              <Tag
-                color={
-                  status === "approved"
-                    ? "green"
-                    : status === "pending"
-                      ? "orange"
-                      : "red"
-                }
-              >
-                {status === "approved"
-                  ? "Đã ký"
-                  : status === "pending"
-                    ? "Đang chờ"
-                    : "Đã từ chối"}
-              </Tag>
-            )}
-            {date && (
-              <div className="text-xs text-gray-400 mt-1">
-                {toVietnamTime(date)}
-              </div>
-            )}
-          </div>
+  const handleApprove = async () => {
+    setActionLoading(true);
+    try {
+      await axios.post(`/api/proposals/${proposalId}/${currentAction}`, {
+        status: "approved",
+        reason: approveReason,
+      });
+      message.success("Đồng ý thành công");
+      setApproveModalVisible(false);
+      setApproveReason("");
+      await fetchData();
+    } catch {
+      message.error("Có lỗi khi xử lý");
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const confirmReject = async () => {
+    setActionLoading(true);
+    try {
+      await axios.post(`/api/proposals/${proposalId}/${currentAction}`, {
+        status: "rejected",
+        reason: rejectReason,
+      });
+      message.success("Từ chối thành công");
+      setRejectModalVisible(false);
+      setRejectReason("");
+      await fetchData();
+    } catch {
+      message.error("Không thể gửi từ chối");
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  /* ----- Loading / không tìm thấy ----- */
+  if (loading && !proposal)
+    return (
+      <div className="mx-auto w-full max-w-[1200px] animate-pulse space-y-4">
+        <div className="h-48 rounded-2xl bg-slate-100" />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="h-80 rounded-2xl bg-slate-100 lg:col-span-5" />
+          <div className="h-80 rounded-2xl bg-slate-100 lg:col-span-7" />
         </div>
       </div>
-    </div>
-  );
-
-  if (loading)
-    return (
-      <div className="flex justify-center items-center min-h-[420px]">
-        <Spin size="large" tip="Đang tải..." />
-      </div>
     );
+
   if (!proposal)
     return (
-      <div className="text-center p-6">
-        <Title level={3}>Không tìm thấy đề xuất</Title>
-        <Button onClick={() => router.back()}>Quay lại</Button>
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-white py-16 text-slate-500">
+        <span className="text-sm">Không tìm thấy đề xuất</span>
+        <Button
+          type="primary"
+          className={PRIMARY_BTN}
+          onClick={() => router.back()}
+        >
+          Quay lại
+        </Button>
       </div>
     );
 
-  const statusCfg = getStatusConfig(proposal.status);
-  const progress = getProgress();
+  /* ----- Dữ liệu dẫn xuất ----- */
+  const signers: any[] = proposal.signers ?? [];
+  const approvers: any[] = proposal.approvers ?? [];
+  const files: any[] = proposal.files ?? [];
+  const type = proposal.proposalType;
+  const isGrab = type === "VEHICLE_GRAB";
+  const isVehicle = type === "VEHICLE";
+
+  const totalPeople = signers.length + approvers.length;
+  const done =
+    signers.filter((s) => s.status === "approved").length +
+    approvers.filter((a) => a.status === "approved").length;
+  const progress =
+    proposal.status === "rejected"
+      ? { percent: 100, status: "exception" as const }
+      : proposal.status === "approved"
+        ? { percent: 100, status: "success" as const }
+        : totalPeople === 0
+          ? { percent: 0, status: "active" as const }
+          : {
+              percent: Math.max(5, Math.round((done / totalPeople) * 100)),
+              status: "active" as const,
+            };
+
+  const canAct = !!(proposal.statusSign || proposal.statusApprove);
+  const canGrabEdit = GRAB_EDITOR_IDS.includes(Number(id)) && isGrab;
+  const canAddDirector =
+    canGrabEdit && !signers.some((s) => s.signer?.id === DIRECTOR_SIGNER_ID);
+  const canRemind =
+    employeeCode === REMINDER_EMPLOYEE_CODE ||
+    ((Number(proposal.proposerId) === Number(id) || isAdmin) &&
+      ["pending_signatures", "waiting_approval"].includes(proposal.status));
+
+  const openAction = (kind: "approve" | "reject") => {
+    setCurrentAction(proposal.statusSign ? "sign" : "approve");
+    kind === "approve"
+      ? setApproveModalVisible(true)
+      : setRejectModalVisible(true);
+  };
+
+  const ActionButtons = ({ block }: { block?: boolean }) => (
+    <>
+      <Button
+        danger
+        size="large"
+        loading={actionLoading}
+        onClick={() => openAction("reject")}
+        className={`!rounded-xl ${block ? "flex-1" : ""}`}
+      >
+        Từ chối
+      </Button>
+      <Button
+        type="primary"
+        size="large"
+        loading={actionLoading}
+        onClick={() => openAction("approve")}
+        className={`!rounded-xl ${PRIMARY_BTN} ${block ? "flex-1" : ""}`}
+      >
+        Đồng ý
+      </Button>
+    </>
+  );
+
+  const typeText = isGrab
+    ? "Đặt xe dịch vụ (Grab/Taxi)"
+    : isVehicle
+      ? "Điều xe nội bộ"
+      : "Đề xuất chung";
 
   return (
-    <div className="p-4 max-w-[1200px] mx-auto">
-      <Button
-        icon={<ArrowLeftOutlined />}
+    <div
+      className={`mx-auto w-full max-w-[1200px] ${canAct ? "pb-24 md:pb-0" : ""}`}
+    >
+      <button
         onClick={() => router.back()}
-        className="mb-4"
+        className="mb-3 inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200/70 transition hover:bg-slate-50 active:scale-[0.98]"
       >
+        <ArrowLeft size={16} />
         Quay lại
-      </Button>
+      </button>
 
-      {/* Header & Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div>
-          <h2 className="text-2xl font-semibold">{proposal.name}</h2>
-          <div className="flex flex-wrap items-center gap-3 mt-2">
-            <Tag color={statusCfg.color}>
-              {statusCfg.icon} <span className="ml-2">{statusCfg.text}</span>
-            </Tag>
-            <span className="text-sm text-gray-500">
-              <CalendarOutlined /> {toVietnamTime(proposal.createdAt)}
-            </span>
-          </div>
+      {/* ===== Thẻ tiêu đề ===== */}
+      <div className="mb-4 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70 sm:mb-6">
+        <div className="relative h-16 bg-gradient-to-r from-[#0f2342] via-[#16325f] to-[#ff511a] sm:h-24">
+          <div className="absolute inset-0 opacity-20 [background:radial-gradient(circle_at_20%_20%,#fff_0,transparent_40%)]" />
         </div>
-        <div className="flex flex-col items-end gap-3">
-          <div className="flex items-center gap-2">
-            {/* Nút Tải tất cả (Ví dụ: nén zip hoặc tải file đầu tiên) */}
-            {proposal.files && proposal.files.length > 0 && (
+
+        <div className="p-4 sm:p-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0">
+              <h2 className="m-0 break-words text-xl font-bold text-slate-900 sm:text-2xl">
+                {proposal.name}
+              </h2>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <StatusChip status={proposal.status} />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+                  <Calendar size={13} className="text-slate-400" />
+                  {toVietnamTime(proposal.createdAt)}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+                  <Info size={13} className="text-slate-400" />
+                  {typeText}
+                </span>
+              </div>
+            </div>
+
+            {/* Tiến độ */}
+            <div className="w-full lg:w-72">
+              <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>Tiến độ ký duyệt</span>
+                <span>
+                  {done}/{totalPeople}
+                </span>
+              </div>
+              <Progress
+                percent={progress.percent}
+                status={progress.status}
+                strokeColor={
+                  progress.status === "active" ? "#ff511a" : undefined
+                }
+              />
+            </div>
+          </div>
+
+          {/* Nút thao tác */}
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+            {files.length > 0 && (
               <Button
-                icon={<DownloadOutlined />}
-                onClick={() => {
-                  // Ví dụ: Tải file đầu tiên hoặc mở link danh sách file
-                  window.open(`/api/files/${proposal.id}`, "_blank");
-                }}
+                icon={<Download size={15} />}
+                className="!rounded-xl"
+                onClick={() =>
+                  window.open(`/api/files/${proposal.id}`, "_blank")
+                }
               >
-                Tải tài liệu ({proposal.files.length})
+                Tải tài liệu ({files.length})
               </Button>
             )}
-
-            {isAdmin && proposal.proposalType !== "REGULAR" && (
+            {isAdmin && type !== "REGULAR" && (
               <Button
-                icon={<EditOutlined />}
+                icon={<Pencil size={15} />}
+                className="!rounded-xl"
                 onClick={() => setEditModalVisible(true)}
               >
                 Chỉnh sửa
               </Button>
             )}
-
-            {[201, 317, 318].includes(Number(id)) &&
-              proposal.proposalType === "VEHICLE_GRAB" && (
-                <Button
-                  icon={<EditOutlined />}
-                  onClick={() => setEditGrabModalVisible(true)}
-                >
-                  Chỉnh sửa GSM
-                </Button>
-              )}
-
-            {[201, 317, 318].includes(Number(id)) &&
-              proposal.proposalType === "VEHICLE_GRAB" &&
-              // Chỉ hiện nếu GĐ DV (id=18) chưa có trong danh sách ký
-              !proposal.signers?.some((s: any) => s.signer?.id === 18) && (
-                <Button
-                  icon={<UserOutlined />}
-                  onClick={handleAddDirectorSigner}
-                  loading={addSignerLoading}
-                  className="border-purple-400 text-purple-500 hover:text-purple-600 hover:border-purple-600"
-                >
-                  Thêm GĐ DV ký
-                </Button>
-              )}
-          </div>
-          <div className="w-full flex items-center justify-end gap-3">
-            <span className="text-sm font-medium">Tiến độ</span>
-            <div className="w-36">
-              <Progress percent={progress.percent} status={progress.status} />
-            </div>
-          </div>
-          {employeeCode === "01375" && (
-            <Button
-              icon={<BellOutlined />}
-              onClick={handleRemind}
-              loading={remindLoading}
-              className="border-orange-400 text-orange-500 hover:text-orange-600 hover:border-orange-600"
-            >
-              Nhắc duyệt
-            </Button>
-          )}
-          {(proposal.proposerId === id || role === "ADMIN") &&
-            ["pending_signatures", "waiting_approval"].includes(
-              proposal.status,
-            ) && (
+            {canGrabEdit && (
               <Button
-                icon={<BellOutlined />}
-                onClick={handleRemind}
+                icon={<Pencil size={15} />}
+                className="!rounded-xl"
+                onClick={() => setEditGrabModalVisible(true)}
+              >
+                Chỉnh sửa GSM
+              </Button>
+            )}
+            {canAddDirector && (
+              <Button
+                icon={<UserPlus size={15} />}
+                loading={addSignerLoading}
+                onClick={handleAddDirectorSigner}
+                className="!rounded-xl !border-violet-300 !text-violet-600 hover:!border-violet-500"
+              >
+                Thêm GĐ DV ký
+              </Button>
+            )}
+            {canRemind && (
+              <Button
+                icon={<Bell size={15} />}
                 loading={remindLoading}
-                className="border-orange-400 text-orange-500 hover:text-orange-600 hover:border-orange-600"
+                onClick={handleRemind}
+                className="!rounded-xl !border-orange-300 !text-[#ff511a] hover:!border-[#ff511a]"
               >
                 Nhắc duyệt
               </Button>
             )}
 
-          {(proposal.statusSign || proposal.statusApprove) && (
-            <Space>
-              <Button
-                type="primary"
-                loading={actionLoading}
-                onClick={() => {
-                  setCurrentAction(proposal.statusSign ? "sign" : "approve");
-                  setApproveModalVisible(true);
-                }}
-              >
-                Đồng ý
-              </Button>
-              <Button
-                danger
-                loading={actionLoading}
-                onClick={() => {
-                  setCurrentAction(proposal.statusSign ? "sign" : "approve");
-                  setRejectModalVisible(true);
-                }}
-              >
-                Từ chối
-              </Button>
-            </Space>
-          )}
+            {canAct && (
+              <div className="ml-auto hidden gap-2 md:flex">
+                <ActionButtons />
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Left Column */}
-        <div className="lg:col-span-5 space-y-4">
-          <Card className="rounded-xl shadow-sm" title="Thông tin đề xuất">
-            <Descriptions column={1} size="small" bordered>
-              <Descriptions.Item
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
+        {/* ===== Cột trái: thông tin ===== */}
+        <div className="lg:col-span-5">
+          <Section
+            icon={<FileText size={20} />}
+            title="Thông tin đề xuất"
+            subtitle="Chi tiết nội dung đề xuất"
+          >
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <InfoRow
+                full
                 label="Mô tả"
-                contentStyle={{ whiteSpace: "pre-wrap" }}
-              >
-                {proposal.description || "Không có mô tả"}
-              </Descriptions.Item>
+                value={proposal.description || "Không có mô tả"}
+              />
 
-              <Descriptions.Item label="Loại">
-                {proposal.proposalType === "VEHICLE_GRAB"
-                  ? "Đặt xe dịch vụ (Grab/Taxi)"
-                  : proposal.proposalType === "VEHICLE"
-                    ? "Điều xe nội bộ"
-                    : "Đề xuất chung"}
-              </Descriptions.Item>
-
-              {/* Hiển thị chi tiết cho Đặt xe */}
-              {(proposal.proposalType === "VEHICLE_GRAB" ||
-                proposal.proposalType === "VEHICLE") && (
+              {(isGrab || isVehicle) && (
                 <>
-                  <Descriptions.Item label="Lộ trình">
-                    {proposal.pickupPlace || "..."} ➔{" "}
-                    {proposal.dropoffPlace || "..."}
-                  </Descriptions.Item>
-                  {proposal.proposalType === "VEHICLE_GRAB" ? (
+                  <InfoRow
+                    full
+                    label="Lộ trình"
+                    value={`${proposal.pickupPlace || proposal.createdBy.brand} → ${proposal.dropoffPlace || "..."}`}
+                  />
+                  {isGrab ? (
                     <>
-                      <Descriptions.Item label="Khách hàng">
-                        {proposal.customerName || "N/A"}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="Mã RO">
-                        {proposal.roNumber || "N/A"}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="Tiền RO">
-                        {proposal.roAmount
-                          ? formatCurrency(proposal.roAmount)
-                          : "N/A"}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="Km dự kiến">
-                        {proposal.vehicleKm !== undefined
-                          ? `${proposal.vehicleKm} km`
-                          : "N/A"}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="Tiền dự kiến">
-                        {proposal.vehicleAmount
-                          ? formatCurrency(proposal.vehicleAmount)
-                          : "N/A"}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="% tiền thực tế so với RO">
-                        {proposal.roAmount &&
-                        proposal.vehicleAmount !== undefined
-                          ? `${((proposal.vehicleAmount / proposal.roAmount) * 100).toFixed(2)}%`
-                          : "N/A"}
-                      </Descriptions.Item>
+                      <InfoRow
+                        label="Khách hàng"
+                        value={proposal.customerName || "N/A"}
+                      />
+                      <InfoRow
+                        label="Mã RO"
+                        value={proposal.roNumber || "N/A"}
+                      />
+                      <InfoRow
+                        label="Tiền RO"
+                        value={
+                          proposal.roAmount
+                            ? formatCurrency(proposal.roAmount)
+                            : "N/A"
+                        }
+                      />
+                      <InfoRow
+                        label="Km dự kiến"
+                        value={
+                          proposal.vehicleKm != null
+                            ? `${proposal.vehicleKm} km`
+                            : "N/A"
+                        }
+                      />
+                      <InfoRow
+                        label="Tiền dự kiến"
+                        value={
+                          proposal.vehicleAmount
+                            ? formatCurrency(proposal.vehicleAmount)
+                            : "N/A"
+                        }
+                      />
+                      <InfoRow
+                        label="% tiền thực tế so với RO"
+                        value={
+                          proposal.roAmount && proposal.vehicleAmount != null
+                            ? `${((proposal.vehicleAmount / proposal.roAmount) * 100).toFixed(2)}%`
+                            : "N/A"
+                        }
+                      />
                     </>
                   ) : (
                     <>
-                      <Descriptions.Item label="Thời gian">
-                        {toVietnamTime(proposal.startAt)} →{" "}
-                        {toVietnamTime(proposal.endAt)}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="Xe">
-                        {proposal.vehicle?.name || "Đang chờ điều phối"} (
-                        {proposal.vehicle?.plateNumber || "..."})
-                      </Descriptions.Item>
+                      <InfoRow
+                        full
+                        label="Thời gian"
+                        value={`${toVietnamTime(proposal.startAt)} → ${toVietnamTime(proposal.endAt)}`}
+                      />
+                      <InfoRow
+                        full
+                        label="Xe"
+                        value={`${proposal.vehicle?.name || "Đang chờ điều phối"} (${proposal.vehicle?.plateNumber || "..."})`}
+                      />
                     </>
                   )}
                 </>
               )}
-            </Descriptions>
-          </Card>
-
-          {/* <Card className="rounded-xl shadow-sm mt-2!" title="Quá trình xử lý">
-            <Timeline>
-              {[...(proposal.signers || []), ...(proposal.approvers || [])].map(
-                (item: any, idx: number) => (
-                  <Timeline.Item
-                    key={idx}
-                    color={
-                      item.status === "approved"
-                        ? "green"
-                        : item.status === "rejected"
-                          ? "red"
-                          : "orange"
-                    }
-                  >
-                    <div className="font-medium">
-                      {item.signer?.name || item.approver?.name}
-                    </div>
-                    <div className="text-xs text-gray-500">
-                      {item.status === "pending"
-                        ? "đang chờ"
-                        : item.status === "approved"
-                          ? "Đã ký"
-                          : "Đã từ chối"}{" "}
-                      {item.signedAt || item.approvedAt
-                        ? `• ${toVietnamTime(item.signedAt || item.approvedAt)}`
-                        : ""}
-                    </div>
-                  </Timeline.Item>
-                ),
-              )}
-            </Timeline>
-          </Card> */}
+            </div>
+          </Section>
         </div>
-
-        {/* Right Column - File List & Signers */}
-        <div className="lg:col-span-7 space-y-4">
-          {/* HIỂN THỊ DANH SÁCH FILE */}
-          <Card
-            className="rounded-xl shadow-sm"
-            title={
-              <span>
-                <FileTextOutlined className="mr-2" />
-                Danh sách tài liệu đính kèm
-              </span>
-            }
-          >
-            {proposal.files && proposal.files.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {proposal.files.map((file: any, index: number) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between p-3 border rounded-lg bg-gray-50 hover:bg-white transition-all shadow-sm"
-                  >
-                    <div className="flex items-center gap-3 overflow-hidden">
-                      {file.mimeType === "application/pdf" ? (
-                        <FilePdfOutlined className="text-red-500 text-xl flex-shrink-0" />
-                      ) : (
-                        <FileUnknownOutlined className="text-gray-400 text-xl flex-shrink-0" />
-                      )}
-                      <div className="overflow-hidden">
-                        <div
-                          className="text-sm font-medium truncate w-full"
-                          title={file.filename}
-                        >
-                          {file.filename || `Tài liệu ${index + 1}`}
+        <div className="space-y-4 sm:space-y-6 lg:col-span-7">
+          {type === "REGULAR" && (
+            <Section
+              icon={<FileText size={20} />}
+              title="Tài liệu đính kèm"
+              subtitle="Chạm vào biểu tượng mắt để xem PDF"
+              right={
+                <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                  {files.length} tệp
+                </span>
+              }
+            >
+              {files.length > 0 ? (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {files.map((file, index) => {
+                    const isPdf = file.mimeType === "application/pdf";
+                    return (
+                      <div
+                        key={file.id ?? index}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-3"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                              isPdf
+                                ? "bg-red-50 text-red-500"
+                                : "bg-slate-100 text-slate-400"
+                            }`}
+                          >
+                            {isPdf ? (
+                              <FileText size={20} />
+                            ) : (
+                              <FileIcon size={20} />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div
+                              className="truncate text-sm font-semibold text-slate-900"
+                              title={file.filename}
+                            >
+                              {file.filename || `Tài liệu ${index + 1}`}
+                            </div>
+                            <div className="text-[11px] uppercase text-slate-400">
+                              {file.mimeType?.split("/")[1] || "Unknown"}
+                            </div>
+                          </div>
                         </div>
-                        <div className="text-[10px] text-gray-400 uppercase">
-                          {file.mimeType?.split("/")[1] || "Unknown"}
-                        </div>
+                        {isPdf && (
+                          <Button
+                            type="text"
+                            icon={<Eye size={17} className="text-[#ff511a]" />}
+                            onClick={() => {
+                              setPreviewFile(file);
+                              setPreviewModalVisible(true);
+                            }}
+                          />
+                        )}
                       </div>
-                    </div>
-                    <Space size="small">
-                      {file.mimeType === "application/pdf" && (
-                        <Button
-                          type="text"
-                          size="small"
-                          icon={<EyeOutlined className="text-blue-500" />}
-                          onClick={() => {
-                            setPreviewFile(file);
-                            setPreviewModalVisible(true);
-                          }}
-                        />
-                      )}
-                    </Space>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-8 bg-gray-50 rounded-lg border-dashed border-2 border-gray-200">
-                <Text type="secondary">Không có tệp đính kèm</Text>
-              </div>
-            )}
-          </Card>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-200 py-10 text-slate-400">
+                  <FileText size={32} />
+                  <span className="text-sm">Không có tệp đính kèm</span>
+                </div>
+              )}
+            </Section>
+          )}
 
-          <Card
-            className="rounded-xl shadow-sm mt-2!"
+          <Section
+            icon={<Users size={20} />}
             title="Nhân sự liên quan"
+            subtitle="Người đề xuất, người ký và người duyệt"
           >
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div>
-                <div className="text-sm font-medium mb-2 text-gray-400 uppercase tracking-wider text-[11px]">
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                   Người đề xuất
                 </div>
                 <PersonCard
                   person={proposal.proposer}
-                  reason=""
                   date={proposal.createdAt}
                 />
               </div>
-              <Divider className="my-2" />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
-                  <div className="text-sm font-medium mb-2 text-gray-400 uppercase tracking-wider text-[11px]">
-                    Người ký ({proposal.signers?.length || 0})
+                  <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                    Người ký ({signers.length})
                   </div>
                   <div className="space-y-2">
-                    {proposal.signers?.map((s: any) => (
+                    {signers.map((s) => (
                       <PersonCard
                         key={s.signer.id}
                         person={s.signer}
@@ -706,59 +797,90 @@ export default function ProposalDetailTailwind() {
                         }
                       />
                     ))}
+                    {signers.length === 0 && (
+                      <div className="text-sm text-slate-400">
+                        Chưa có người ký
+                      </div>
+                    )}
                   </div>
                 </div>
+
                 <div>
-                  <div className="text-sm font-medium mb-2 text-gray-400 uppercase tracking-wider text-[11px]">
-                    Người duyệt ({proposal.approvers?.length || 0})
+                  <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                    Người duyệt ({approvers.length})
                   </div>
                   <div className="space-y-2">
-                    {proposal.approvers?.map((a: any) => (
+                    {approvers.map((a) => (
                       <PersonCard
                         key={a.approver.id}
                         person={a.approver}
                         reason={a.reason}
                         status={a.status}
                         date={a.approvedAt}
+                        doneLabel="Đã duyệt"
                         isCurrent={
                           String(proposal.currentStep?.userId) ===
                           String(a.approver.id)
                         }
                       />
                     ))}
+                    {approvers.length === 0 && (
+                      <div className="text-sm text-slate-400">
+                        Chưa có người duyệt
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
-          </Card>
+          </Section>
         </div>
       </div>
 
-      {/* Preview File Modal */}
+      {/* Thanh thao tác cố định (mobile) */}
+      {canAct && (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(15,23,42,0.06)] md:hidden">
+          <ActionButtons block />
+        </div>
+      )}
+
+      {/* ===== Modals ===== */}
       <Modal
-        title={previewFile?.name || "Xem trước tài liệu"}
+        title={previewFile?.filename || "Xem trước tài liệu"}
         open={previewModalVisible}
         onCancel={() => {
           setPreviewModalVisible(false);
           setPreviewFile(null);
         }}
         footer={[
+          previewFile && (
+            <Button
+              key="open"
+              icon={<ExternalLink size={14} />}
+              onClick={() =>
+                window.open(`/api/files/view/${previewFile.id}`, "_blank")
+              }
+            >
+              Mở tab mới
+            </Button>
+          ),
           <Button key="close" onClick={() => setPreviewModalVisible(false)}>
             Đóng
           </Button>,
         ]}
-        width="85vw"
-        style={{ top: 20 }}
+        width="min(1000px, calc(100vw - 16px))"
+        style={{ top: 12 }}
+        destroyOnClose
       >
         {previewFile && (
           <iframe
             src={`/api/files/view/${previewFile.id}`}
-            style={{ width: "100%", height: "75vh", border: "none" }}
+            title="preview"
+            style={{ width: "100%", height: "72vh", border: "none" }}
           />
         )}
       </Modal>
 
-      {/* Các Modal Reject/Approve/Edit giữ nguyên logic cũ... */}
       <Modal
         title="Nhập lý do từ chối"
         open={rejectModalVisible}
@@ -766,7 +888,9 @@ export default function ProposalDetailTailwind() {
         onCancel={() => setRejectModalVisible(false)}
         okText="Xác nhận"
         cancelText="Hủy"
+        okButtonProps={{ danger: true }}
         confirmLoading={actionLoading}
+        centered
       >
         <Input.TextArea
           rows={4}
@@ -777,19 +901,20 @@ export default function ProposalDetailTailwind() {
       </Modal>
 
       <Modal
-        title="Nhập lý do đồng ý (Nếu có)"
+        title="Nhập lý do đồng ý (nếu có)"
         open={approveModalVisible}
         onOk={handleApprove}
         onCancel={() => setApproveModalVisible(false)}
         okText="Xác nhận"
         cancelText="Hủy"
         confirmLoading={actionLoading}
+        centered
       >
         <Input.TextArea
           rows={4}
           value={approveReason}
           onChange={(e) => setApproveReason(e.target.value)}
-          placeholder="Nhập lý do Đồng ý..."
+          placeholder="Nhập lý do đồng ý..."
         />
       </Modal>
 
@@ -802,27 +927,28 @@ export default function ProposalDetailTailwind() {
           okText="Lưu"
           cancelText="Hủy"
           confirmLoading={actionLoading}
+          centered
         >
           <Form layout="vertical">
             <Form.Item label="Chọn xe" required>
               <Select
+                size="large"
                 value={editVehicleId ?? undefined}
                 onChange={(v) => setEditVehicleId(v)}
                 placeholder="Chọn xe"
-              >
-                {vehicles.map((v) => (
-                  <Select.Option key={v.id} value={v.id}>
-                    {v.name} ({v.plateNumber})
-                  </Select.Option>
-                ))}
-              </Select>
+                options={vehicles.map((v) => ({
+                  value: v.id,
+                  label: `${v.name} (${v.plateNumber})`,
+                }))}
+              />
             </Form.Item>
             <Form.Item label="Thời gian" required>
               <RangePicker
+                size="large"
                 showTime
                 value={editTimeRange ?? undefined}
                 onChange={(d) => setEditTimeRange(d as [Dayjs, Dayjs])}
-                className="w-full"
+                className="!w-full"
               />
             </Form.Item>
           </Form>
@@ -837,11 +963,13 @@ export default function ProposalDetailTailwind() {
         okText="Lưu"
         cancelText="Hủy"
         confirmLoading={actionLoading}
+        centered
       >
         <Form layout="vertical">
           <Form.Item label="Số km thực tế" required>
             <InputNumber
-              className="w-full"
+              size="large"
+              className="!w-full"
               min={0}
               value={editGrabKm ?? undefined}
               onChange={(v) => setEditGrabKm(v)}
@@ -850,7 +978,8 @@ export default function ProposalDetailTailwind() {
           </Form.Item>
           <Form.Item label="Tiền trên app" required>
             <InputNumber
-              className="w-full"
+              size="large"
+              className="!w-full"
               min={0}
               value={editGrabAmount ?? undefined}
               onChange={(v) => setEditGrabAmount(v)}
@@ -859,11 +988,10 @@ export default function ProposalDetailTailwind() {
               addonAfter="₫"
             />
           </Form.Item>
-          {/* Preview tỷ lệ so với RO */}
           {proposal?.roAmount && editGrabAmount !== null && (
-            <div className="text-sm text-gray-500 bg-gray-50 p-2 rounded">
+            <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-500">
               Tỷ lệ so với tiền RO:{" "}
-              <span className="font-medium text-blue-600">
+              <span className="font-semibold text-[#ff511a]">
                 {((editGrabAmount / proposal.roAmount) * 100).toFixed(2)}%
               </span>
             </div>
