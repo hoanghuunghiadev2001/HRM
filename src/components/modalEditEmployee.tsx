@@ -105,7 +105,13 @@ const ModalEditEmployee = ({
     }
   }, [open, employeeInfo]);
 
-  const { role } = useAppSelector((state) => state.user);
+  // `global` có thể chưa có trong redux user type => đọc an toàn
+  const currentUser = useAppSelector((state) => state.user) as any;
+  const role: string = currentUser?.role;
+  const isGlobalUser: boolean = currentUser?.global === true;
+
+  // Chỉ Global Admin mới được cấp / bỏ quyền Global
+  const isGlobalAdmin = role === "ADMIN" && isGlobalUser;
 
   const maxDate = dayjs();
 
@@ -119,9 +125,8 @@ const ModalEditEmployee = ({
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const onFinish = async (formData: any) => {
-    // Convert avatar File -> base64 nếu có
     // Chuẩn hóa object gửi đi
-    const payload = {
+    const payload: Record<string, any> = {
       employeeCode: formData.employeeCode,
       name: formData.name,
       gender: formData.gender,
@@ -131,8 +136,6 @@ const ModalEditEmployee = ({
       avatar: imageUrl ?? null,
 
       brand: formData.brand,
-
-      global: formData.global ?? false,
 
       workInfo: {
         department: formData.department,
@@ -168,6 +171,12 @@ const ModalEditEmployee = ({
         email: formData.email,
       },
     };
+
+    // ⭐ Chỉ gửi `global` khi là Global Admin.
+    // ADMIN chi nhánh / MANAGER không gửi => backend không chặn oan.
+    if (isGlobalAdmin) {
+      payload.global = formData.global ?? false;
+    }
 
     //   Gửi API
     if (employeeInfo?.employeeCode) {
@@ -300,6 +309,7 @@ const ModalEditEmployee = ({
   useEffect(() => {
     fetchData();
     setIsMounted(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -433,7 +443,11 @@ const ModalEditEmployee = ({
                   label="Vai trò"
                   rules={[{ required: true }]}
                 >
-                  <Select placeholder="Vai trò" allowClear>
+                  <Select
+                    placeholder="Vai trò"
+                    allowClear
+                    disabled={role !== "ADMIN"}
+                  >
                     {role === "ADMIN" ? (
                       <Option value="ADMIN">ADMIN</Option>
                     ) : (
@@ -487,7 +501,7 @@ const ModalEditEmployee = ({
                 </Form.Item>
               </div>
 
-              {/* PHẦN 3: THÔNG TIN CÔNG VIỆC (ĐÃ SỬA THÀNH GRID 3 CỘT ĐỂ THÊM CHI NHÁNH) */}
+              {/* PHẦN 3: THÔNG TIN CÔNG VIỆC */}
               <div className="mb-2 mt-4">
                 <p className="text-xl ">3. Thông Tin Công việc:</p>
               </div>
@@ -499,7 +513,12 @@ const ModalEditEmployee = ({
                     { required: true, message: "Vui lòng chọn chi nhánh" },
                   ]}
                 >
-                  <Select placeholder="Chọn chi nhánh" allowClear>
+                  {/* Chỉ ADMIN mới được đổi chi nhánh (backend cũng chặn) */}
+                  <Select
+                    placeholder="Chọn chi nhánh"
+                    allowClear
+                    disabled={role !== "ADMIN"}
+                  >
                     <Option value="TBD">Toyota Bình Dương (TBD)</Option>
                     <Option value="TMP">Toyota Mỹ Phước (TMP)</Option>
                   </Select>
@@ -509,7 +528,12 @@ const ModalEditEmployee = ({
                   label="Toàn hệ thống"
                   valuePropName="checked"
                 >
-                  <Switch checkedChildren="GLOBAL" unCheckedChildren="CN" />
+                  {/* Chỉ Global Admin mới được bật / tắt */}
+                  <Switch
+                    disabled={!isGlobalAdmin}
+                    checkedChildren="GLOBAL"
+                    unCheckedChildren="CN"
+                  />
                 </Form.Item>
 
                 <Form.Item

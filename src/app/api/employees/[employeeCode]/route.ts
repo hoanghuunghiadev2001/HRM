@@ -88,6 +88,29 @@ function parseDateToDB(value: unknown): Date | null {
   return null;
 }
 
+/**
+ * Ngày tuỳ chọn:
+ * - undefined (client không gửi) => undefined (Prisma bỏ qua, giữ dữ liệu cũ)
+ * - có gửi => parse (rỗng/null => null để xoá)
+ */
+function optDate(value: unknown): Date | null | undefined {
+  if (value === undefined) return undefined;
+  return parseDateToDB(value);
+}
+
+/**
+ * ID tuỳ chọn (Int):
+ * - undefined / null / "" => undefined (giữ nguyên)
+ * - còn lại => Number
+ */
+function optId(value: unknown): number | undefined {
+  if (value === undefined || value === null || value === "") return undefined;
+
+  const n = Number(value);
+
+  return Number.isFinite(n) ? n : undefined;
+}
+
 function isBase64Image(str: string): boolean {
   return /^data:image\/\w+;base64,/.test(str);
 }
@@ -298,22 +321,21 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
+    const isAdmin = user.role === "ADMIN";
+    const isManager = user.role === "MANAGER";
+    const isSelf = employee.id === user.id;
+
     /**
      * ==========================
      * QUYỀN SỬA
      * ==========================
      *
-     * ADMIN global:
-     *   sửa tất cả
-     *
-     * ADMIN thường:
-     *   chỉ cùng brand
-     *
-     * MANAGER:
-     *   chỉ tự sửa chính mình
-     *   hoặc tùy nghiệp vụ hiện tại
+     * ADMIN global:    sửa tất cả
+     * ADMIN chi nhánh: chỉ cùng brand
+     * MANAGER:         sửa nhân viên cùng brand (không sửa ADMIN), hoặc tự sửa mình
+     * USER:            chỉ tự sửa mình
      */
-    if (user.role === "ADMIN") {
+    if (isAdmin) {
       if (!canAccessEmployee(user, employee)) {
         return NextResponse.json(
           {
@@ -324,21 +346,39 @@ export async function PATCH(req: NextRequest) {
           },
         );
       }
-    } else {
-      /**
-       * Giữ nguyên logic cũ:
-       * Manager/User chỉ tự sửa mình
-       */
-      if (employee.id !== user.id) {
-        return NextResponse.json(
-          {
-            message: "Không có quyền sửa nhân viên này",
-          },
-          {
-            status: 403,
-          },
-        );
+    } else if (isManager) {
+      if (!isSelf) {
+        if (!canAccessEmployee(user, employee)) {
+          return NextResponse.json(
+            {
+              message: "Bạn không có quyền sửa nhân viên thuộc chi nhánh này",
+            },
+            {
+              status: 403,
+            },
+          );
+        }
+
+        if (employee.role === "ADMIN") {
+          return NextResponse.json(
+            {
+              message: "Manager không có quyền sửa tài khoản ADMIN",
+            },
+            {
+              status: 403,
+            },
+          );
+        }
       }
+    } else if (!isSelf) {
+      return NextResponse.json(
+        {
+          message: "Không có quyền sửa nhân viên này",
+        },
+        {
+          status: 403,
+        },
+      );
     }
 
     const body = await req.json();
@@ -351,27 +391,9 @@ export async function PATCH(req: NextRequest) {
     const newBrand = body.brand ?? employee.brand;
 
     /**
-     * Admin thường không được
-     * chuyển người sang chi nhánh khác
+     * Không phải ADMIN thì không được đổi brand
      */
-    if (user.role === "ADMIN" && user.global !== true) {
-      if (newBrand !== user.brand) {
-        return NextResponse.json(
-          {
-            message:
-              "Admin chi nhánh không được chuyển nhân viên sang chi nhánh khác",
-          },
-          {
-            status: 403,
-          },
-        );
-      }
-    }
-
-    /**
-     * Manager không được đổi brand
-     */
-    if (user.role !== "ADMIN" && newBrand !== employee.brand) {
+    if (!isAdmin && newBrand !== employee.brand) {
       return NextResponse.json(
         {
           message: "Bạn không có quyền thay đổi chi nhánh",
@@ -386,15 +408,18 @@ export async function PATCH(req: NextRequest) {
      * ==========================
      * ⭐ GLOBAL
      * ==========================
+     *
+     * Chỉ chặn khi giá trị THỰC SỰ thay đổi.
+     * (Frontend có thể luôn gửi global, không được 403 oan.)
      */
     let newGlobal = employee.global;
 
-    if (typeof body.global === "boolean") {
+    if (typeof body.global === "boolean" && body.global !== employee.global) {
       /**
        * Chỉ Global Admin
        * mới được cấp / bỏ global
        */
-      if (user.role !== "ADMIN" || user.global !== true) {
+      if (!isAdmin || user.global !== true) {
         return NextResponse.json(
           {
             message: "Chỉ Global Admin mới có quyền thay đổi quyền Global",
@@ -428,10 +453,6 @@ export async function PATCH(req: NextRequest) {
     } else if (typeof avatar === "string" && !avatar.startsWith("http")) {
       avatar = undefined;
     }
-    console.log("=======================");
-    console.log(body.birthDate);
-
-    console.log(parseDateToDB(body.birthDate));
 
     /**
      * ==========================
@@ -450,15 +471,14 @@ export async function PATCH(req: NextRequest) {
 
         name: body.name ?? employee.name,
 
-        birthDate: parseDateToDB(body.birthDate),
+        birthDate: optDate(body.birthDate),
 
         /**
          * Chỉ ADMIN được đổi role
          */
-        ...(user.role === "ADMIN" &&
-          canAccessEmployee(user, employee) && {
-            role: body.role ?? employee.role,
-          }),
+        ...(isAdmin && {
+          role: body.role ?? employee.role,
+        }),
 
         gender: body.gender ?? employee.gender,
 
@@ -506,27 +526,33 @@ export async function PATCH(req: NextRequest) {
      */
     if (body.workInfo) {
       await upsert(prisma.workInfo, {
-        departmentId: body.workInfo.department,
+        /**
+         * Chỉ ADMIN được đổi bộ phận / chức vụ
+         * (frontend chỉ disable, nên chặn thêm ở backend)
+         */
+        ...(isAdmin && {
+          departmentId: optId(body.workInfo.department),
 
-        positionId: body.workInfo.position,
+          positionId: optId(body.workInfo.position),
+        }),
 
         specialization: body.workInfo.specialization,
 
-        joinedTBD: parseDateToDB(body.workInfo.joinedTBD),
+        joinedTBD: optDate(body.workInfo.joinedTBD),
 
-        joinedTeSCC: parseDateToDB(body.workInfo.joinedTeSCC),
+        joinedTeSCC: optDate(body.workInfo.joinedTeSCC),
 
-        seniorityStart: parseDateToDB(body.workInfo.seniorityStart),
+        seniorityStart: optDate(body.workInfo.seniorityStart),
 
         seniority: body.workInfo.seniority,
 
         contractNumber: body.workInfo.contractNumber,
 
-        contractDate: parseDateToDB(body.workInfo.contractDate),
+        contractDate: optDate(body.workInfo.contractDate),
 
         contractType: body.workInfo.contractType,
 
-        contractEndDate: parseDateToDB(body.workInfo.contractEndDate),
+        contractEndDate: optDate(body.workInfo.contractEndDate),
       });
     }
 
