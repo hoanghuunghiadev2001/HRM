@@ -95,6 +95,17 @@ export default withAnalyzer(
     skipWaiting: true,
     // Xử lý thông báo nổi (Web Push) — xem public/push-sw.js
     importScripts: ["/push-sw.js"],
+    // Không precache file lỗi: 1 file 404/redirect làm service worker cài thất bại
+    // → thông báo nổi không bật được (nút xoay mãi).
+    buildExcludes: [/app-build-manifest\.json$/],
+    publicExcludes: [
+      "!noprecache/**/*",
+      "!fonts/**/*",
+      "!templates/**/*",
+      "!*.svg",
+      "!zalo_*.html",
+      "!push-sw.js",
+    ],
     disable: process.env.NODE_ENV === "development",
-  })(nextConfig as any),
+  } as any)(nextConfig as any),
 );

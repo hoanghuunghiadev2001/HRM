@@ -21,6 +21,49 @@ type State =
 const SW_URL =
   process.env.NODE_ENV === "production" ? "/sw.js" : "/push-sw.js";
 
+const SW_TIMEOUT = 20000;
+
+function withTimeout<T>(p: Promise<T>, ms: number, msg: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(msg)), ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
+  });
+}
+
+/** Đăng ký service worker và chờ nó chạy (active). Lỗi cài đặt → reject rõ ràng. */
+async function getActiveRegistration(): Promise<ServiceWorkerRegistration> {
+  const reg = await navigator.serviceWorker.register(SW_URL);
+  if (reg.active) return reg;
+  const worker = reg.installing || reg.waiting;
+  if (!worker) return navigator.serviceWorker.ready;
+  return withTimeout(
+    new Promise<ServiceWorkerRegistration>((resolve, reject) => {
+      const check = () => {
+        if (worker.state === "activated") resolve(reg);
+        else if (worker.state === "redundant")
+          reject(
+            new Error(
+              "Service worker cài thất bại (có file không tải được). Báo IT kiểm tra /sw.js.",
+            ),
+          );
+      };
+      worker.addEventListener("statechange", check);
+      check();
+    }),
+    SW_TIMEOUT,
+    "Service worker khởi động quá lâu. Tải lại trang rồi thử lại.",
+  );
+}
+
 function urlBase64ToUint8Array(base64: string) {
   const padding = "=".repeat((4 - (base64.length % 4)) % 4);
   const raw = atob((base64 + padding).replace(/-/g, "+").replace(/_/g, "/"));
@@ -113,7 +156,7 @@ export default function PushDeviceToggle({
 
     let reg: ServiceWorkerRegistration;
     try {
-      reg = await navigator.serviceWorker.register(SW_URL);
+      reg = await getActiveRegistration();
     } catch (e) {
       setDetail(e instanceof Error ? e.message : String(e));
       return setState("sw-failed");
@@ -154,13 +197,17 @@ export default function PushDeviceToggle({
         setState(permission === "denied" ? "denied" : "off");
         return;
       }
-      const reg = await navigator.serviceWorker.ready;
+      const reg = await getActiveRegistration();
       const sub =
         (await reg.pushManager.getSubscription()) ??
-        (await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(publicKey),
-        }));
+        (await withTimeout(
+          reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(publicKey),
+          }),
+          SW_TIMEOUT,
+          "Trình duyệt không phản hồi khi đăng ký thông báo. Thử lại sau.",
+        ));
       const res = await fetch("/api/push/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -179,8 +226,8 @@ export default function PushDeviceToggle({
   const disable = async () => {
     setBusy(true);
     try {
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.getSubscription();
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = await reg?.pushManager.getSubscription();
       if (sub) {
         await fetch("/api/push/subscribe", {
           method: "DELETE",
@@ -190,6 +237,8 @@ export default function PushDeviceToggle({
         await sub.unsubscribe();
       }
       setState("off");
+    } catch (e) {
+      message.error(e instanceof Error ? e.message : "Không tắt được thông báo");
     } finally {
       setBusy(false);
     }
