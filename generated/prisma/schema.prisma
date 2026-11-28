@@ -84,6 +84,9 @@ model Employee {
   assetsReceived                AssetAssignment[]           @relation("EmployeeAsset")
   assetsIssued                  AssetAssignment[]           @relation("IssuedAssets")
   compensatoryLeaves            CompensatoryLeave[]
+  leaveBalances                 LeaveBalance[]
+  pushSubscriptions             PushSubscription[]
+  notificationPreference        NotificationPreference?
   salaries                      Salary[]
   salaryBatches                 SalaryBatch[]
   salaryViewPermissionsAsViewer SalaryViewPermission[]      @relation("SalaryViewer")
@@ -170,6 +173,7 @@ model LeaveRequest {
   createdAt     DateTime            @default(now())
   updatedAt     DateTime            @updatedAt
   approvalSteps LeaveApprovalStep[]
+  days          LeaveRequestDay[]
   employee      Employee            @relation(fields: [employeeId], references: [id])
 
   // ⭐ New: chỉ một file biên bản bàn giao
@@ -179,6 +183,38 @@ model LeaveRequest {
   @@index([employeeId])
   @@index([status])
   @@index([startDate, endDate])
+}
+
+// Chi tiết từng ngày nghỉ trong 1 đơn (cho phép nghỉ cách ngày, mỗi ngày 1 loại phép)
+model LeaveRequestDay {
+  id             Int           @id @default(autoincrement())
+  leaveRequestId Int
+  date           DateTime      @db.Date
+  session        LeaveSession  @default(FULL)
+  startTime      String?       @db.VarChar(5) // HH:mm giờ VN
+  endTime        String?       @db.VarChar(5) // HH:mm giờ VN
+  leaveType      LeaveTypeEnum
+  hours          Float
+  leaveRequest   LeaveRequest  @relation(fields: [leaveRequestId], references: [id], onDelete: Cascade)
+
+  @@index([leaveRequestId])
+  @@index([date])
+}
+
+// Số ngày phép năm HR cấp cho nhân viên theo từng năm (không cộng dồn)
+model LeaveBalance {
+  id         Int      @id @default(autoincrement())
+  employeeId Int
+  year       Int
+  annualDays Float    @default(0)
+  note       String?
+  updatedBy  Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, year])
+  @@index([year])
 }
 
 model LeaveApprovalStep {
@@ -417,6 +453,12 @@ enum LeaveTypeEnum {
   PR
 }
 
+enum LeaveSession {
+  FULL
+  AM
+  PM
+}
+
 enum LeaveStatus {
   pending
   approved
@@ -618,4 +660,30 @@ model SalaryViewPermission {
   @@index([viewerId])
   @@index([targetId])
   @@index([isActive])
+}
+
+// Thiết bị đăng ký nhận thông báo nổi (Web Push) — mỗi trình duyệt/điện thoại 1 dòng
+model PushSubscription {
+  id         Int       @id @default(autoincrement())
+  employeeId Int
+  endpoint   String    @unique @db.VarChar(500)
+  p256dh     String    @db.VarChar(200)
+  auth       String    @db.VarChar(100)
+  userAgent  String?   @db.VarChar(300)
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  failCount  Int       @default(0)
+  employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
+}
+
+// Cài đặt nhận thông báo của nhân viên (chưa có dòng = bật cả hai)
+model NotificationPreference {
+  id           Int      @id @default(autoincrement())
+  employeeId   Int      @unique
+  emailEnabled Boolean  @default(true)
+  pushEnabled  Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+  employee     Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
 }

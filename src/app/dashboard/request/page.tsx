@@ -21,6 +21,13 @@ import ModalCreateNewRequest from "@/components/modalCreateNewRequest";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import LeaveStatsPanel from "@/components/LeaveStatsPanel";
+import {
+  LEAVE_LABEL,
+  LeaveDayInput,
+  leaveTypesOf,
+  summarizeLeaveDays,
+} from "@/lib/leave-shared";
 
 // Extend plugin cho dayjs
 dayjs.extend(utc);
@@ -35,30 +42,18 @@ interface DataType {
   endDate: string;
   totalHours: string;
   leaveType: string;
+  leaveTypes: string[];
+  daysSummary: string;
   status: string;
 }
 
 export interface CreateLeavePayload {
   employeeId: number;
-  leaveType: string;
-  startDateTime: string;
-  endDateTime: string;
+  days: LeaveDayInput[];
   reason: string;
-  totalHours: string;
   approverIds: number[];
   handoverFile?: File | null; // ← thêm file
 }
-
-const LEAVE_LABEL: Record<string, string> = {
-  PN: "Phép năm",
-  NB: "Nghỉ bù",
-  PC: "Phép cưới",
-  Cgt: "Công tác",
-  PB: "Phép bệnh",
-  TS: "Thai sản",
-  PR: "Phép riêng",
-  PT: "Phép tang",
-};
 
 const STATUS_FILTERS = [
   { key: "all", label: "Tất cả" },
@@ -76,6 +71,7 @@ export default function RequestPage() {
   const [createRequest, setCreateRequest] = useState<boolean>(false);
   const [filter, setFilter] = useState<string>("all");
   const [messageApi, contextHolder] = message.useMessage();
+  const [statsKey, setStatsKey] = useState(0);
 
   // API lấy thông tin nghỉ
   const getRequestsLeave = async () => {
@@ -84,6 +80,7 @@ export default function RequestPage() {
     if (res.ok) {
       const data = await res.json();
       setMyRequetsLeave(data);
+      setStatsKey((k) => k + 1);
     } else {
       console.error("Lỗi khi lấy dữ liệu:", res.statusText);
     }
@@ -107,6 +104,8 @@ export default function RequestPage() {
           .format("HH:mm DD/MM/YYYY"),
         totalHours: item.totalHours.toString(),
         leaveType: item.leaveType,
+        leaveTypes: leaveTypesOf(item as any),
+        daysSummary: summarizeLeaveDays((item as any).days),
         status: item.status,
       })) || [],
     [myRequestsLeave],
@@ -144,19 +143,39 @@ export default function RequestPage() {
     },
     {
       title: "Loại phép",
-      dataIndex: "leaveType",
-      width: 150,
-      render: (v) => (
-        <div className="flex items-center gap-2">
-          <span className="rounded-md bg-orange-50 px-2 py-0.5 text-xs font-bold text-[#ff511a]">
-            {v}
-          </span>
-          <span className="text-slate-500">{LEAVE_LABEL[v] ?? ""}</span>
+      dataIndex: "leaveTypes",
+      width: 170,
+      render: (types: string[]) => (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {types.map((t) => (
+            <span
+              key={t}
+              className="rounded-md bg-orange-50 px-2 py-0.5 text-xs font-bold text-[#ff511a]"
+              title={LEAVE_LABEL[t]}
+            >
+              {t}
+            </span>
+          ))}
+          {types.length === 1 && (
+            <span className="text-slate-500">
+              {LEAVE_LABEL[types[0]] ?? ""}
+            </span>
+          )}
         </div>
       ),
     },
-    { title: "Từ", dataIndex: "startDate", width: 150 },
-    { title: "Đến", dataIndex: "endDate", width: 150 },
+    {
+      title: "Ngày nghỉ",
+      width: 300,
+      render: (_, r) =>
+        r.daysSummary ? (
+          <span className="text-slate-700">{r.daysSummary}</span>
+        ) : (
+          <span className="text-slate-600">
+            {r.startDate} → {r.endDate}
+          </span>
+        ),
+    },
     {
       title: "Giờ",
       dataIndex: "totalHours",
@@ -210,7 +229,7 @@ export default function RequestPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        messageApi.error(data.message || "Gửi đơn nghỉ thất bại");
+        messageApi.error(data.error || data.message || "Gửi đơn nghỉ thất bại");
       } else {
         messageApi.success("Gửi đơn nghỉ thành công");
         setCreateRequest(false);
@@ -272,6 +291,8 @@ export default function RequestPage() {
           Tạo phiếu yêu cầu
         </button>
       </div>
+
+      <LeaveStatsPanel refreshKey={statsKey} />
 
       {/* Bộ lọc trạng thái */}
       <div className="-mx-3 mb-4 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -335,11 +356,13 @@ export default function RequestPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-sm font-bold text-[#ff511a]">
-                      {item.leaveType}
+                      {item.leaveTypes.length > 1 ? "+" : item.leaveType}
                     </div>
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold text-slate-900">
-                        {LEAVE_LABEL[item.leaveType] ?? item.leaveType}
+                        {item.leaveTypes
+                          .map((t) => LEAVE_LABEL[t] ?? t)
+                          .join(", ")}
                       </div>
                       <div className="truncate text-xs text-slate-500">
                         {item.name}
@@ -350,14 +373,23 @@ export default function RequestPage() {
                 </div>
 
                 <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-600">
-                  <div className="flex items-center gap-2">
-                    <CalendarDays size={13} className="text-slate-400" />
-                    <span>Từ {item.startDate}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CalendarDays size={13} className="text-slate-400" />
-                    <span>Đến {item.endDate}</span>
-                  </div>
+                  {item.daysSummary ? (
+                    <div className="flex items-center gap-2">
+                      <CalendarDays size={13} className="text-slate-400" />
+                      <span>{item.daysSummary}</span>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <CalendarDays size={13} className="text-slate-400" />
+                        <span>Từ {item.startDate}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CalendarDays size={13} className="text-slate-400" />
+                        <span>Đến {item.endDate}</span>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 <div className="mt-3 flex items-center justify-between text-xs">

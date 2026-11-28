@@ -54,6 +54,16 @@ export type ContactInfo = $Result.DefaultSelection<Prisma.$ContactInfoPayload>
  */
 export type LeaveRequest = $Result.DefaultSelection<Prisma.$LeaveRequestPayload>
 /**
+ * Model LeaveRequestDay
+ * 
+ */
+export type LeaveRequestDay = $Result.DefaultSelection<Prisma.$LeaveRequestDayPayload>
+/**
+ * Model LeaveBalance
+ * 
+ */
+export type LeaveBalance = $Result.DefaultSelection<Prisma.$LeaveBalancePayload>
+/**
  * Model LeaveApprovalStep
  * 
  */
@@ -148,6 +158,16 @@ export type SalaryBatch = $Result.DefaultSelection<Prisma.$SalaryBatchPayload>
  * 
  */
 export type SalaryViewPermission = $Result.DefaultSelection<Prisma.$SalaryViewPermissionPayload>
+/**
+ * Model PushSubscription
+ * 
+ */
+export type PushSubscription = $Result.DefaultSelection<Prisma.$PushSubscriptionPayload>
+/**
+ * Model NotificationPreference
+ * 
+ */
+export type NotificationPreference = $Result.DefaultSelection<Prisma.$NotificationPreferencePayload>
 
 /**
  * Enums
@@ -210,6 +230,15 @@ export const LeaveTypeEnum: {
 export type LeaveTypeEnum = (typeof LeaveTypeEnum)[keyof typeof LeaveTypeEnum]
 
 
+export const LeaveSession: {
+  FULL: 'FULL',
+  AM: 'AM',
+  PM: 'PM'
+};
+
+export type LeaveSession = (typeof LeaveSession)[keyof typeof LeaveSession]
+
+
 export const LeaveStatus: {
   pending: 'pending',
   approved: 'approved',
@@ -266,6 +295,10 @@ export const WorkStatus: typeof $Enums.WorkStatus
 export type LeaveTypeEnum = $Enums.LeaveTypeEnum
 
 export const LeaveTypeEnum: typeof $Enums.LeaveTypeEnum
+
+export type LeaveSession = $Enums.LeaveSession
+
+export const LeaveSession: typeof $Enums.LeaveSession
 
 export type LeaveStatus = $Enums.LeaveStatus
 
@@ -478,6 +511,26 @@ export class PrismaClient<
   get leaveRequest(): Prisma.LeaveRequestDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.leaveRequestDay`: Exposes CRUD operations for the **LeaveRequestDay** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeaveRequestDays
+    * const leaveRequestDays = await prisma.leaveRequestDay.findMany()
+    * ```
+    */
+  get leaveRequestDay(): Prisma.LeaveRequestDayDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leaveBalance`: Exposes CRUD operations for the **LeaveBalance** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeaveBalances
+    * const leaveBalances = await prisma.leaveBalance.findMany()
+    * ```
+    */
+  get leaveBalance(): Prisma.LeaveBalanceDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.leaveApprovalStep`: Exposes CRUD operations for the **LeaveApprovalStep** model.
     * Example usage:
     * ```ts
@@ -666,6 +719,26 @@ export class PrismaClient<
     * ```
     */
   get salaryViewPermission(): Prisma.SalaryViewPermissionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pushSubscription`: Exposes CRUD operations for the **PushSubscription** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PushSubscriptions
+    * const pushSubscriptions = await prisma.pushSubscription.findMany()
+    * ```
+    */
+  get pushSubscription(): Prisma.PushSubscriptionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.notificationPreference`: Exposes CRUD operations for the **NotificationPreference** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NotificationPreferences
+    * const notificationPreferences = await prisma.notificationPreference.findMany()
+    * ```
+    */
+  get notificationPreference(): Prisma.NotificationPreferenceDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1115,6 +1188,8 @@ export namespace Prisma {
     WorkInfo: 'WorkInfo',
     ContactInfo: 'ContactInfo',
     LeaveRequest: 'LeaveRequest',
+    LeaveRequestDay: 'LeaveRequestDay',
+    LeaveBalance: 'LeaveBalance',
     LeaveApprovalStep: 'LeaveApprovalStep',
     LeaveApprovalStepApprover: 'LeaveApprovalStepApprover',
     AttendanceImportLog: 'AttendanceImportLog',
@@ -1133,7 +1208,9 @@ export namespace Prisma {
     LunchMenu: 'LunchMenu',
     Salary: 'Salary',
     SalaryBatch: 'SalaryBatch',
-    SalaryViewPermission: 'SalaryViewPermission'
+    SalaryViewPermission: 'SalaryViewPermission',
+    PushSubscription: 'PushSubscription',
+    NotificationPreference: 'NotificationPreference'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1152,7 +1229,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission"
+      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1681,6 +1758,138 @@ export namespace Prisma {
           count: {
             args: Prisma.LeaveRequestCountArgs<ExtArgs>
             result: $Utils.Optional<LeaveRequestCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeaveRequestDay: {
+        payload: Prisma.$LeaveRequestDayPayload<ExtArgs>
+        fields: Prisma.LeaveRequestDayFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeaveRequestDayFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeaveRequestDayFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload>
+          }
+          findFirst: {
+            args: Prisma.LeaveRequestDayFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeaveRequestDayFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload>
+          }
+          findMany: {
+            args: Prisma.LeaveRequestDayFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload>[]
+          }
+          create: {
+            args: Prisma.LeaveRequestDayCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload>
+          }
+          createMany: {
+            args: Prisma.LeaveRequestDayCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.LeaveRequestDayDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload>
+          }
+          update: {
+            args: Prisma.LeaveRequestDayUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeaveRequestDayDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeaveRequestDayUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LeaveRequestDayUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveRequestDayPayload>
+          }
+          aggregate: {
+            args: Prisma.LeaveRequestDayAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeaveRequestDay>
+          }
+          groupBy: {
+            args: Prisma.LeaveRequestDayGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeaveRequestDayGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeaveRequestDayCountArgs<ExtArgs>
+            result: $Utils.Optional<LeaveRequestDayCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeaveBalance: {
+        payload: Prisma.$LeaveBalancePayload<ExtArgs>
+        fields: Prisma.LeaveBalanceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeaveBalanceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeaveBalanceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload>
+          }
+          findFirst: {
+            args: Prisma.LeaveBalanceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeaveBalanceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload>
+          }
+          findMany: {
+            args: Prisma.LeaveBalanceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload>[]
+          }
+          create: {
+            args: Prisma.LeaveBalanceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload>
+          }
+          createMany: {
+            args: Prisma.LeaveBalanceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.LeaveBalanceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload>
+          }
+          update: {
+            args: Prisma.LeaveBalanceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload>
+          }
+          deleteMany: {
+            args: Prisma.LeaveBalanceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeaveBalanceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LeaveBalanceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveBalancePayload>
+          }
+          aggregate: {
+            args: Prisma.LeaveBalanceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeaveBalance>
+          }
+          groupBy: {
+            args: Prisma.LeaveBalanceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeaveBalanceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeaveBalanceCountArgs<ExtArgs>
+            result: $Utils.Optional<LeaveBalanceCountAggregateOutputType> | number
           }
         }
       }
@@ -2938,6 +3147,138 @@ export namespace Prisma {
           }
         }
       }
+      PushSubscription: {
+        payload: Prisma.$PushSubscriptionPayload<ExtArgs>
+        fields: Prisma.PushSubscriptionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PushSubscriptionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PushSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+          }
+          findFirst: {
+            args: Prisma.PushSubscriptionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PushSubscriptionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+          }
+          findMany: {
+            args: Prisma.PushSubscriptionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+          }
+          create: {
+            args: Prisma.PushSubscriptionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+          }
+          createMany: {
+            args: Prisma.PushSubscriptionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PushSubscriptionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+          }
+          update: {
+            args: Prisma.PushSubscriptionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PushSubscriptionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PushSubscriptionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PushSubscriptionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+          }
+          aggregate: {
+            args: Prisma.PushSubscriptionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePushSubscription>
+          }
+          groupBy: {
+            args: Prisma.PushSubscriptionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PushSubscriptionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PushSubscriptionCountArgs<ExtArgs>
+            result: $Utils.Optional<PushSubscriptionCountAggregateOutputType> | number
+          }
+        }
+      }
+      NotificationPreference: {
+        payload: Prisma.$NotificationPreferencePayload<ExtArgs>
+        fields: Prisma.NotificationPreferenceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationPreferenceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationPreferenceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationPreferenceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationPreferenceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          findMany: {
+            args: Prisma.NotificationPreferenceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>[]
+          }
+          create: {
+            args: Prisma.NotificationPreferenceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          createMany: {
+            args: Prisma.NotificationPreferenceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.NotificationPreferenceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          update: {
+            args: Prisma.NotificationPreferenceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationPreferenceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationPreferenceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.NotificationPreferenceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPreferencePayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationPreferenceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotificationPreference>
+          }
+          groupBy: {
+            args: Prisma.NotificationPreferenceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationPreferenceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NotificationPreferenceCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationPreferenceCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3042,6 +3383,8 @@ export namespace Prisma {
     workInfo?: WorkInfoOmit
     contactInfo?: ContactInfoOmit
     leaveRequest?: LeaveRequestOmit
+    leaveRequestDay?: LeaveRequestDayOmit
+    leaveBalance?: LeaveBalanceOmit
     leaveApprovalStep?: LeaveApprovalStepOmit
     leaveApprovalStepApprover?: LeaveApprovalStepApproverOmit
     attendanceImportLog?: AttendanceImportLogOmit
@@ -3061,6 +3404,8 @@ export namespace Prisma {
     salary?: SalaryOmit
     salaryBatch?: SalaryBatchOmit
     salaryViewPermission?: SalaryViewPermissionOmit
+    pushSubscription?: PushSubscriptionOmit
+    notificationPreference?: NotificationPreferenceOmit
   }
 
   /* Types for Logging */
@@ -3216,6 +3561,8 @@ export namespace Prisma {
     assetsReceived: number
     assetsIssued: number
     compensatoryLeaves: number
+    leaveBalances: number
+    pushSubscriptions: number
     salaries: number
     salaryBatches: number
     salaryViewPermissionsAsViewer: number
@@ -3237,6 +3584,8 @@ export namespace Prisma {
     assetsReceived?: boolean | EmployeeCountOutputTypeCountAssetsReceivedArgs
     assetsIssued?: boolean | EmployeeCountOutputTypeCountAssetsIssuedArgs
     compensatoryLeaves?: boolean | EmployeeCountOutputTypeCountCompensatoryLeavesArgs
+    leaveBalances?: boolean | EmployeeCountOutputTypeCountLeaveBalancesArgs
+    pushSubscriptions?: boolean | EmployeeCountOutputTypeCountPushSubscriptionsArgs
     salaries?: boolean | EmployeeCountOutputTypeCountSalariesArgs
     salaryBatches?: boolean | EmployeeCountOutputTypeCountSalaryBatchesArgs
     salaryViewPermissionsAsViewer?: boolean | EmployeeCountOutputTypeCountSalaryViewPermissionsAsViewerArgs
@@ -3344,6 +3693,20 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountCompensatoryLeavesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CompensatoryLeaveWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountLeaveBalancesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveBalanceWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PushSubscriptionWhereInput
   }
 
   /**
@@ -3459,10 +3822,12 @@ export namespace Prisma {
 
   export type LeaveRequestCountOutputType = {
     approvalSteps: number
+    days: number
   }
 
   export type LeaveRequestCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     approvalSteps?: boolean | LeaveRequestCountOutputTypeCountApprovalStepsArgs
+    days?: boolean | LeaveRequestCountOutputTypeCountDaysArgs
   }
 
   // Custom InputTypes
@@ -3481,6 +3846,13 @@ export namespace Prisma {
    */
   export type LeaveRequestCountOutputTypeCountApprovalStepsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LeaveApprovalStepWhereInput
+  }
+
+  /**
+   * LeaveRequestCountOutputType without action
+   */
+  export type LeaveRequestCountOutputTypeCountDaysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveRequestDayWhereInput
   }
 
 
@@ -6079,6 +6451,9 @@ export namespace Prisma {
     assetsReceived?: boolean | Employee$assetsReceivedArgs<ExtArgs>
     assetsIssued?: boolean | Employee$assetsIssuedArgs<ExtArgs>
     compensatoryLeaves?: boolean | Employee$compensatoryLeavesArgs<ExtArgs>
+    leaveBalances?: boolean | Employee$leaveBalancesArgs<ExtArgs>
+    pushSubscriptions?: boolean | Employee$pushSubscriptionsArgs<ExtArgs>
+    notificationPreference?: boolean | Employee$notificationPreferenceArgs<ExtArgs>
     salaries?: boolean | Employee$salariesArgs<ExtArgs>
     salaryBatches?: boolean | Employee$salaryBatchesArgs<ExtArgs>
     salaryViewPermissionsAsViewer?: boolean | Employee$salaryViewPermissionsAsViewerArgs<ExtArgs>
@@ -6126,6 +6501,9 @@ export namespace Prisma {
     assetsReceived?: boolean | Employee$assetsReceivedArgs<ExtArgs>
     assetsIssued?: boolean | Employee$assetsIssuedArgs<ExtArgs>
     compensatoryLeaves?: boolean | Employee$compensatoryLeavesArgs<ExtArgs>
+    leaveBalances?: boolean | Employee$leaveBalancesArgs<ExtArgs>
+    pushSubscriptions?: boolean | Employee$pushSubscriptionsArgs<ExtArgs>
+    notificationPreference?: boolean | Employee$notificationPreferenceArgs<ExtArgs>
     salaries?: boolean | Employee$salariesArgs<ExtArgs>
     salaryBatches?: boolean | Employee$salaryBatchesArgs<ExtArgs>
     salaryViewPermissionsAsViewer?: boolean | Employee$salaryViewPermissionsAsViewerArgs<ExtArgs>
@@ -6155,6 +6533,9 @@ export namespace Prisma {
       assetsReceived: Prisma.$AssetAssignmentPayload<ExtArgs>[]
       assetsIssued: Prisma.$AssetAssignmentPayload<ExtArgs>[]
       compensatoryLeaves: Prisma.$CompensatoryLeavePayload<ExtArgs>[]
+      leaveBalances: Prisma.$LeaveBalancePayload<ExtArgs>[]
+      pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
+      notificationPreference: Prisma.$NotificationPreferencePayload<ExtArgs> | null
       salaries: Prisma.$SalaryPayload<ExtArgs>[]
       salaryBatches: Prisma.$SalaryBatchPayload<ExtArgs>[]
       salaryViewPermissionsAsViewer: Prisma.$SalaryViewPermissionPayload<ExtArgs>[]
@@ -6534,6 +6915,9 @@ export namespace Prisma {
     assetsReceived<T extends Employee$assetsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$assetsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assetsIssued<T extends Employee$assetsIssuedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$assetsIssuedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     compensatoryLeaves<T extends Employee$compensatoryLeavesArgs<ExtArgs> = {}>(args?: Subset<T, Employee$compensatoryLeavesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompensatoryLeavePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leaveBalances<T extends Employee$leaveBalancesArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pushSubscriptions<T extends Employee$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notificationPreference<T extends Employee$notificationPreferenceArgs<ExtArgs> = {}>(args?: Subset<T, Employee$notificationPreferenceArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     salaries<T extends Employee$salariesArgs<ExtArgs> = {}>(args?: Subset<T, Employee$salariesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     salaryBatches<T extends Employee$salaryBatchesArgs<ExtArgs> = {}>(args?: Subset<T, Employee$salaryBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     salaryViewPermissionsAsViewer<T extends Employee$salaryViewPermissionsAsViewerArgs<ExtArgs> = {}>(args?: Subset<T, Employee$salaryViewPermissionsAsViewerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7329,6 +7713,73 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CompensatoryLeaveScalarFieldEnum | CompensatoryLeaveScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.leaveBalances
+   */
+  export type Employee$leaveBalancesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    where?: LeaveBalanceWhereInput
+    orderBy?: LeaveBalanceOrderByWithRelationInput | LeaveBalanceOrderByWithRelationInput[]
+    cursor?: LeaveBalanceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveBalanceScalarFieldEnum | LeaveBalanceScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.pushSubscriptions
+   */
+  export type Employee$pushSubscriptionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    where?: PushSubscriptionWhereInput
+    orderBy?: PushSubscriptionOrderByWithRelationInput | PushSubscriptionOrderByWithRelationInput[]
+    cursor?: PushSubscriptionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PushSubscriptionScalarFieldEnum | PushSubscriptionScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.notificationPreference
+   */
+  export type Employee$notificationPreferenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    where?: NotificationPreferenceWhereInput
   }
 
   /**
@@ -11970,6 +12421,7 @@ export namespace Prisma {
     updatedAt?: boolean
     handoverFileId?: boolean
     approvalSteps?: boolean | LeaveRequest$approvalStepsArgs<ExtArgs>
+    days?: boolean | LeaveRequest$daysArgs<ExtArgs>
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
     handoverFile?: boolean | LeaveRequest$handoverFileArgs<ExtArgs>
     _count?: boolean | LeaveRequestCountOutputTypeDefaultArgs<ExtArgs>
@@ -11996,6 +12448,7 @@ export namespace Prisma {
   export type LeaveRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "leaveType" | "startDate" | "endDate" | "totalHours" | "reason" | "status" | "approvedBy" | "approvedAt" | "createdAt" | "updatedAt" | "handoverFileId", ExtArgs["result"]["leaveRequest"]>
   export type LeaveRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     approvalSteps?: boolean | LeaveRequest$approvalStepsArgs<ExtArgs>
+    days?: boolean | LeaveRequest$daysArgs<ExtArgs>
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
     handoverFile?: boolean | LeaveRequest$handoverFileArgs<ExtArgs>
     _count?: boolean | LeaveRequestCountOutputTypeDefaultArgs<ExtArgs>
@@ -12005,6 +12458,7 @@ export namespace Prisma {
     name: "LeaveRequest"
     objects: {
       approvalSteps: Prisma.$LeaveApprovalStepPayload<ExtArgs>[]
+      days: Prisma.$LeaveRequestDayPayload<ExtArgs>[]
       employee: Prisma.$EmployeePayload<ExtArgs>
       handoverFile: Prisma.$FilePayload<ExtArgs> | null
     }
@@ -12363,6 +12817,7 @@ export namespace Prisma {
   export interface Prisma__LeaveRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     approvalSteps<T extends LeaveRequest$approvalStepsArgs<ExtArgs> = {}>(args?: Subset<T, LeaveRequest$approvalStepsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveApprovalStepPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    days<T extends LeaveRequest$daysArgs<ExtArgs> = {}>(args?: Subset<T, LeaveRequest$daysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     handoverFile<T extends LeaveRequest$handoverFileArgs<ExtArgs> = {}>(args?: Subset<T, LeaveRequest$handoverFileArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
@@ -12774,6 +13229,30 @@ export namespace Prisma {
   }
 
   /**
+   * LeaveRequest.days
+   */
+  export type LeaveRequest$daysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    where?: LeaveRequestDayWhereInput
+    orderBy?: LeaveRequestDayOrderByWithRelationInput | LeaveRequestDayOrderByWithRelationInput[]
+    cursor?: LeaveRequestDayWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveRequestDayScalarFieldEnum | LeaveRequestDayScalarFieldEnum[]
+  }
+
+  /**
    * LeaveRequest.handoverFile
    */
   export type LeaveRequest$handoverFileArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12808,6 +13287,2022 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: LeaveRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeaveRequestDay
+   */
+
+  export type AggregateLeaveRequestDay = {
+    _count: LeaveRequestDayCountAggregateOutputType | null
+    _avg: LeaveRequestDayAvgAggregateOutputType | null
+    _sum: LeaveRequestDaySumAggregateOutputType | null
+    _min: LeaveRequestDayMinAggregateOutputType | null
+    _max: LeaveRequestDayMaxAggregateOutputType | null
+  }
+
+  export type LeaveRequestDayAvgAggregateOutputType = {
+    id: number | null
+    leaveRequestId: number | null
+    hours: number | null
+  }
+
+  export type LeaveRequestDaySumAggregateOutputType = {
+    id: number | null
+    leaveRequestId: number | null
+    hours: number | null
+  }
+
+  export type LeaveRequestDayMinAggregateOutputType = {
+    id: number | null
+    leaveRequestId: number | null
+    date: Date | null
+    session: $Enums.LeaveSession | null
+    startTime: string | null
+    endTime: string | null
+    leaveType: $Enums.LeaveTypeEnum | null
+    hours: number | null
+  }
+
+  export type LeaveRequestDayMaxAggregateOutputType = {
+    id: number | null
+    leaveRequestId: number | null
+    date: Date | null
+    session: $Enums.LeaveSession | null
+    startTime: string | null
+    endTime: string | null
+    leaveType: $Enums.LeaveTypeEnum | null
+    hours: number | null
+  }
+
+  export type LeaveRequestDayCountAggregateOutputType = {
+    id: number
+    leaveRequestId: number
+    date: number
+    session: number
+    startTime: number
+    endTime: number
+    leaveType: number
+    hours: number
+    _all: number
+  }
+
+
+  export type LeaveRequestDayAvgAggregateInputType = {
+    id?: true
+    leaveRequestId?: true
+    hours?: true
+  }
+
+  export type LeaveRequestDaySumAggregateInputType = {
+    id?: true
+    leaveRequestId?: true
+    hours?: true
+  }
+
+  export type LeaveRequestDayMinAggregateInputType = {
+    id?: true
+    leaveRequestId?: true
+    date?: true
+    session?: true
+    startTime?: true
+    endTime?: true
+    leaveType?: true
+    hours?: true
+  }
+
+  export type LeaveRequestDayMaxAggregateInputType = {
+    id?: true
+    leaveRequestId?: true
+    date?: true
+    session?: true
+    startTime?: true
+    endTime?: true
+    leaveType?: true
+    hours?: true
+  }
+
+  export type LeaveRequestDayCountAggregateInputType = {
+    id?: true
+    leaveRequestId?: true
+    date?: true
+    session?: true
+    startTime?: true
+    endTime?: true
+    leaveType?: true
+    hours?: true
+    _all?: true
+  }
+
+  export type LeaveRequestDayAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveRequestDay to aggregate.
+     */
+    where?: LeaveRequestDayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveRequestDays to fetch.
+     */
+    orderBy?: LeaveRequestDayOrderByWithRelationInput | LeaveRequestDayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeaveRequestDayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveRequestDays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveRequestDays.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeaveRequestDays
+    **/
+    _count?: true | LeaveRequestDayCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeaveRequestDayAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeaveRequestDaySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeaveRequestDayMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeaveRequestDayMaxAggregateInputType
+  }
+
+  export type GetLeaveRequestDayAggregateType<T extends LeaveRequestDayAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeaveRequestDay]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeaveRequestDay[P]>
+      : GetScalarType<T[P], AggregateLeaveRequestDay[P]>
+  }
+
+
+
+
+  export type LeaveRequestDayGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveRequestDayWhereInput
+    orderBy?: LeaveRequestDayOrderByWithAggregationInput | LeaveRequestDayOrderByWithAggregationInput[]
+    by: LeaveRequestDayScalarFieldEnum[] | LeaveRequestDayScalarFieldEnum
+    having?: LeaveRequestDayScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeaveRequestDayCountAggregateInputType | true
+    _avg?: LeaveRequestDayAvgAggregateInputType
+    _sum?: LeaveRequestDaySumAggregateInputType
+    _min?: LeaveRequestDayMinAggregateInputType
+    _max?: LeaveRequestDayMaxAggregateInputType
+  }
+
+  export type LeaveRequestDayGroupByOutputType = {
+    id: number
+    leaveRequestId: number
+    date: Date
+    session: $Enums.LeaveSession
+    startTime: string | null
+    endTime: string | null
+    leaveType: $Enums.LeaveTypeEnum
+    hours: number
+    _count: LeaveRequestDayCountAggregateOutputType | null
+    _avg: LeaveRequestDayAvgAggregateOutputType | null
+    _sum: LeaveRequestDaySumAggregateOutputType | null
+    _min: LeaveRequestDayMinAggregateOutputType | null
+    _max: LeaveRequestDayMaxAggregateOutputType | null
+  }
+
+  type GetLeaveRequestDayGroupByPayload<T extends LeaveRequestDayGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeaveRequestDayGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeaveRequestDayGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeaveRequestDayGroupByOutputType[P]>
+            : GetScalarType<T[P], LeaveRequestDayGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeaveRequestDaySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    leaveRequestId?: boolean
+    date?: boolean
+    session?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    leaveType?: boolean
+    hours?: boolean
+    leaveRequest?: boolean | LeaveRequestDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leaveRequestDay"]>
+
+
+
+  export type LeaveRequestDaySelectScalar = {
+    id?: boolean
+    leaveRequestId?: boolean
+    date?: boolean
+    session?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    leaveType?: boolean
+    hours?: boolean
+  }
+
+  export type LeaveRequestDayOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leaveRequestId" | "date" | "session" | "startTime" | "endTime" | "leaveType" | "hours", ExtArgs["result"]["leaveRequestDay"]>
+  export type LeaveRequestDayInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    leaveRequest?: boolean | LeaveRequestDefaultArgs<ExtArgs>
+  }
+
+  export type $LeaveRequestDayPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeaveRequestDay"
+    objects: {
+      leaveRequest: Prisma.$LeaveRequestPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      leaveRequestId: number
+      date: Date
+      session: $Enums.LeaveSession
+      startTime: string | null
+      endTime: string | null
+      leaveType: $Enums.LeaveTypeEnum
+      hours: number
+    }, ExtArgs["result"]["leaveRequestDay"]>
+    composites: {}
+  }
+
+  type LeaveRequestDayGetPayload<S extends boolean | null | undefined | LeaveRequestDayDefaultArgs> = $Result.GetResult<Prisma.$LeaveRequestDayPayload, S>
+
+  type LeaveRequestDayCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeaveRequestDayFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeaveRequestDayCountAggregateInputType | true
+    }
+
+  export interface LeaveRequestDayDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeaveRequestDay'], meta: { name: 'LeaveRequestDay' } }
+    /**
+     * Find zero or one LeaveRequestDay that matches the filter.
+     * @param {LeaveRequestDayFindUniqueArgs} args - Arguments to find a LeaveRequestDay
+     * @example
+     * // Get one LeaveRequestDay
+     * const leaveRequestDay = await prisma.leaveRequestDay.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeaveRequestDayFindUniqueArgs>(args: SelectSubset<T, LeaveRequestDayFindUniqueArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeaveRequestDay that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeaveRequestDayFindUniqueOrThrowArgs} args - Arguments to find a LeaveRequestDay
+     * @example
+     * // Get one LeaveRequestDay
+     * const leaveRequestDay = await prisma.leaveRequestDay.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeaveRequestDayFindUniqueOrThrowArgs>(args: SelectSubset<T, LeaveRequestDayFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveRequestDay that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveRequestDayFindFirstArgs} args - Arguments to find a LeaveRequestDay
+     * @example
+     * // Get one LeaveRequestDay
+     * const leaveRequestDay = await prisma.leaveRequestDay.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeaveRequestDayFindFirstArgs>(args?: SelectSubset<T, LeaveRequestDayFindFirstArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveRequestDay that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveRequestDayFindFirstOrThrowArgs} args - Arguments to find a LeaveRequestDay
+     * @example
+     * // Get one LeaveRequestDay
+     * const leaveRequestDay = await prisma.leaveRequestDay.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeaveRequestDayFindFirstOrThrowArgs>(args?: SelectSubset<T, LeaveRequestDayFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeaveRequestDays that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveRequestDayFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeaveRequestDays
+     * const leaveRequestDays = await prisma.leaveRequestDay.findMany()
+     * 
+     * // Get first 10 LeaveRequestDays
+     * const leaveRequestDays = await prisma.leaveRequestDay.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leaveRequestDayWithIdOnly = await prisma.leaveRequestDay.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeaveRequestDayFindManyArgs>(args?: SelectSubset<T, LeaveRequestDayFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeaveRequestDay.
+     * @param {LeaveRequestDayCreateArgs} args - Arguments to create a LeaveRequestDay.
+     * @example
+     * // Create one LeaveRequestDay
+     * const LeaveRequestDay = await prisma.leaveRequestDay.create({
+     *   data: {
+     *     // ... data to create a LeaveRequestDay
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeaveRequestDayCreateArgs>(args: SelectSubset<T, LeaveRequestDayCreateArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeaveRequestDays.
+     * @param {LeaveRequestDayCreateManyArgs} args - Arguments to create many LeaveRequestDays.
+     * @example
+     * // Create many LeaveRequestDays
+     * const leaveRequestDay = await prisma.leaveRequestDay.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeaveRequestDayCreateManyArgs>(args?: SelectSubset<T, LeaveRequestDayCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a LeaveRequestDay.
+     * @param {LeaveRequestDayDeleteArgs} args - Arguments to delete one LeaveRequestDay.
+     * @example
+     * // Delete one LeaveRequestDay
+     * const LeaveRequestDay = await prisma.leaveRequestDay.delete({
+     *   where: {
+     *     // ... filter to delete one LeaveRequestDay
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeaveRequestDayDeleteArgs>(args: SelectSubset<T, LeaveRequestDayDeleteArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeaveRequestDay.
+     * @param {LeaveRequestDayUpdateArgs} args - Arguments to update one LeaveRequestDay.
+     * @example
+     * // Update one LeaveRequestDay
+     * const leaveRequestDay = await prisma.leaveRequestDay.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeaveRequestDayUpdateArgs>(args: SelectSubset<T, LeaveRequestDayUpdateArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeaveRequestDays.
+     * @param {LeaveRequestDayDeleteManyArgs} args - Arguments to filter LeaveRequestDays to delete.
+     * @example
+     * // Delete a few LeaveRequestDays
+     * const { count } = await prisma.leaveRequestDay.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeaveRequestDayDeleteManyArgs>(args?: SelectSubset<T, LeaveRequestDayDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeaveRequestDays.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveRequestDayUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeaveRequestDays
+     * const leaveRequestDay = await prisma.leaveRequestDay.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeaveRequestDayUpdateManyArgs>(args: SelectSubset<T, LeaveRequestDayUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LeaveRequestDay.
+     * @param {LeaveRequestDayUpsertArgs} args - Arguments to update or create a LeaveRequestDay.
+     * @example
+     * // Update or create a LeaveRequestDay
+     * const leaveRequestDay = await prisma.leaveRequestDay.upsert({
+     *   create: {
+     *     // ... data to create a LeaveRequestDay
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeaveRequestDay we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeaveRequestDayUpsertArgs>(args: SelectSubset<T, LeaveRequestDayUpsertArgs<ExtArgs>>): Prisma__LeaveRequestDayClient<$Result.GetResult<Prisma.$LeaveRequestDayPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeaveRequestDays.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveRequestDayCountArgs} args - Arguments to filter LeaveRequestDays to count.
+     * @example
+     * // Count the number of LeaveRequestDays
+     * const count = await prisma.leaveRequestDay.count({
+     *   where: {
+     *     // ... the filter for the LeaveRequestDays we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeaveRequestDayCountArgs>(
+      args?: Subset<T, LeaveRequestDayCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeaveRequestDayCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeaveRequestDay.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveRequestDayAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeaveRequestDayAggregateArgs>(args: Subset<T, LeaveRequestDayAggregateArgs>): Prisma.PrismaPromise<GetLeaveRequestDayAggregateType<T>>
+
+    /**
+     * Group by LeaveRequestDay.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveRequestDayGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeaveRequestDayGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeaveRequestDayGroupByArgs['orderBy'] }
+        : { orderBy?: LeaveRequestDayGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeaveRequestDayGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeaveRequestDayGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeaveRequestDay model
+   */
+  readonly fields: LeaveRequestDayFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeaveRequestDay.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeaveRequestDayClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    leaveRequest<T extends LeaveRequestDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LeaveRequestDefaultArgs<ExtArgs>>): Prisma__LeaveRequestClient<$Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeaveRequestDay model
+   */
+  interface LeaveRequestDayFieldRefs {
+    readonly id: FieldRef<"LeaveRequestDay", 'Int'>
+    readonly leaveRequestId: FieldRef<"LeaveRequestDay", 'Int'>
+    readonly date: FieldRef<"LeaveRequestDay", 'DateTime'>
+    readonly session: FieldRef<"LeaveRequestDay", 'LeaveSession'>
+    readonly startTime: FieldRef<"LeaveRequestDay", 'String'>
+    readonly endTime: FieldRef<"LeaveRequestDay", 'String'>
+    readonly leaveType: FieldRef<"LeaveRequestDay", 'LeaveTypeEnum'>
+    readonly hours: FieldRef<"LeaveRequestDay", 'Float'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeaveRequestDay findUnique
+   */
+  export type LeaveRequestDayFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveRequestDay to fetch.
+     */
+    where: LeaveRequestDayWhereUniqueInput
+  }
+
+  /**
+   * LeaveRequestDay findUniqueOrThrow
+   */
+  export type LeaveRequestDayFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveRequestDay to fetch.
+     */
+    where: LeaveRequestDayWhereUniqueInput
+  }
+
+  /**
+   * LeaveRequestDay findFirst
+   */
+  export type LeaveRequestDayFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveRequestDay to fetch.
+     */
+    where?: LeaveRequestDayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveRequestDays to fetch.
+     */
+    orderBy?: LeaveRequestDayOrderByWithRelationInput | LeaveRequestDayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveRequestDays.
+     */
+    cursor?: LeaveRequestDayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveRequestDays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveRequestDays.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveRequestDays.
+     */
+    distinct?: LeaveRequestDayScalarFieldEnum | LeaveRequestDayScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveRequestDay findFirstOrThrow
+   */
+  export type LeaveRequestDayFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveRequestDay to fetch.
+     */
+    where?: LeaveRequestDayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveRequestDays to fetch.
+     */
+    orderBy?: LeaveRequestDayOrderByWithRelationInput | LeaveRequestDayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveRequestDays.
+     */
+    cursor?: LeaveRequestDayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveRequestDays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveRequestDays.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveRequestDays.
+     */
+    distinct?: LeaveRequestDayScalarFieldEnum | LeaveRequestDayScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveRequestDay findMany
+   */
+  export type LeaveRequestDayFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveRequestDays to fetch.
+     */
+    where?: LeaveRequestDayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveRequestDays to fetch.
+     */
+    orderBy?: LeaveRequestDayOrderByWithRelationInput | LeaveRequestDayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeaveRequestDays.
+     */
+    cursor?: LeaveRequestDayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveRequestDays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveRequestDays.
+     */
+    skip?: number
+    distinct?: LeaveRequestDayScalarFieldEnum | LeaveRequestDayScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveRequestDay create
+   */
+  export type LeaveRequestDayCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeaveRequestDay.
+     */
+    data: XOR<LeaveRequestDayCreateInput, LeaveRequestDayUncheckedCreateInput>
+  }
+
+  /**
+   * LeaveRequestDay createMany
+   */
+  export type LeaveRequestDayCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeaveRequestDays.
+     */
+    data: LeaveRequestDayCreateManyInput | LeaveRequestDayCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeaveRequestDay update
+   */
+  export type LeaveRequestDayUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeaveRequestDay.
+     */
+    data: XOR<LeaveRequestDayUpdateInput, LeaveRequestDayUncheckedUpdateInput>
+    /**
+     * Choose, which LeaveRequestDay to update.
+     */
+    where: LeaveRequestDayWhereUniqueInput
+  }
+
+  /**
+   * LeaveRequestDay updateMany
+   */
+  export type LeaveRequestDayUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeaveRequestDays.
+     */
+    data: XOR<LeaveRequestDayUpdateManyMutationInput, LeaveRequestDayUncheckedUpdateManyInput>
+    /**
+     * Filter which LeaveRequestDays to update
+     */
+    where?: LeaveRequestDayWhereInput
+    /**
+     * Limit how many LeaveRequestDays to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveRequestDay upsert
+   */
+  export type LeaveRequestDayUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeaveRequestDay to update in case it exists.
+     */
+    where: LeaveRequestDayWhereUniqueInput
+    /**
+     * In case the LeaveRequestDay found by the `where` argument doesn't exist, create a new LeaveRequestDay with this data.
+     */
+    create: XOR<LeaveRequestDayCreateInput, LeaveRequestDayUncheckedCreateInput>
+    /**
+     * In case the LeaveRequestDay was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeaveRequestDayUpdateInput, LeaveRequestDayUncheckedUpdateInput>
+  }
+
+  /**
+   * LeaveRequestDay delete
+   */
+  export type LeaveRequestDayDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+    /**
+     * Filter which LeaveRequestDay to delete.
+     */
+    where: LeaveRequestDayWhereUniqueInput
+  }
+
+  /**
+   * LeaveRequestDay deleteMany
+   */
+  export type LeaveRequestDayDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveRequestDays to delete
+     */
+    where?: LeaveRequestDayWhereInput
+    /**
+     * Limit how many LeaveRequestDays to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveRequestDay without action
+   */
+  export type LeaveRequestDayDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveRequestDay
+     */
+    select?: LeaveRequestDaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveRequestDay
+     */
+    omit?: LeaveRequestDayOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveRequestDayInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeaveBalance
+   */
+
+  export type AggregateLeaveBalance = {
+    _count: LeaveBalanceCountAggregateOutputType | null
+    _avg: LeaveBalanceAvgAggregateOutputType | null
+    _sum: LeaveBalanceSumAggregateOutputType | null
+    _min: LeaveBalanceMinAggregateOutputType | null
+    _max: LeaveBalanceMaxAggregateOutputType | null
+  }
+
+  export type LeaveBalanceAvgAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    year: number | null
+    annualDays: number | null
+    updatedBy: number | null
+  }
+
+  export type LeaveBalanceSumAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    year: number | null
+    annualDays: number | null
+    updatedBy: number | null
+  }
+
+  export type LeaveBalanceMinAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    year: number | null
+    annualDays: number | null
+    note: string | null
+    updatedBy: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeaveBalanceMaxAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    year: number | null
+    annualDays: number | null
+    note: string | null
+    updatedBy: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeaveBalanceCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    year: number
+    annualDays: number
+    note: number
+    updatedBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeaveBalanceAvgAggregateInputType = {
+    id?: true
+    employeeId?: true
+    year?: true
+    annualDays?: true
+    updatedBy?: true
+  }
+
+  export type LeaveBalanceSumAggregateInputType = {
+    id?: true
+    employeeId?: true
+    year?: true
+    annualDays?: true
+    updatedBy?: true
+  }
+
+  export type LeaveBalanceMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    year?: true
+    annualDays?: true
+    note?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeaveBalanceMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    year?: true
+    annualDays?: true
+    note?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeaveBalanceCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    year?: true
+    annualDays?: true
+    note?: true
+    updatedBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeaveBalanceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveBalance to aggregate.
+     */
+    where?: LeaveBalanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveBalances to fetch.
+     */
+    orderBy?: LeaveBalanceOrderByWithRelationInput | LeaveBalanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeaveBalanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveBalances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveBalances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeaveBalances
+    **/
+    _count?: true | LeaveBalanceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeaveBalanceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeaveBalanceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeaveBalanceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeaveBalanceMaxAggregateInputType
+  }
+
+  export type GetLeaveBalanceAggregateType<T extends LeaveBalanceAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeaveBalance]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeaveBalance[P]>
+      : GetScalarType<T[P], AggregateLeaveBalance[P]>
+  }
+
+
+
+
+  export type LeaveBalanceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveBalanceWhereInput
+    orderBy?: LeaveBalanceOrderByWithAggregationInput | LeaveBalanceOrderByWithAggregationInput[]
+    by: LeaveBalanceScalarFieldEnum[] | LeaveBalanceScalarFieldEnum
+    having?: LeaveBalanceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeaveBalanceCountAggregateInputType | true
+    _avg?: LeaveBalanceAvgAggregateInputType
+    _sum?: LeaveBalanceSumAggregateInputType
+    _min?: LeaveBalanceMinAggregateInputType
+    _max?: LeaveBalanceMaxAggregateInputType
+  }
+
+  export type LeaveBalanceGroupByOutputType = {
+    id: number
+    employeeId: number
+    year: number
+    annualDays: number
+    note: string | null
+    updatedBy: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: LeaveBalanceCountAggregateOutputType | null
+    _avg: LeaveBalanceAvgAggregateOutputType | null
+    _sum: LeaveBalanceSumAggregateOutputType | null
+    _min: LeaveBalanceMinAggregateOutputType | null
+    _max: LeaveBalanceMaxAggregateOutputType | null
+  }
+
+  type GetLeaveBalanceGroupByPayload<T extends LeaveBalanceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeaveBalanceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeaveBalanceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeaveBalanceGroupByOutputType[P]>
+            : GetScalarType<T[P], LeaveBalanceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeaveBalanceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    year?: boolean
+    annualDays?: boolean
+    note?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leaveBalance"]>
+
+
+
+  export type LeaveBalanceSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    year?: boolean
+    annualDays?: boolean
+    note?: boolean
+    updatedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeaveBalanceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "year" | "annualDays" | "note" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["leaveBalance"]>
+  export type LeaveBalanceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $LeaveBalancePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeaveBalance"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      employeeId: number
+      year: number
+      annualDays: number
+      note: string | null
+      updatedBy: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["leaveBalance"]>
+    composites: {}
+  }
+
+  type LeaveBalanceGetPayload<S extends boolean | null | undefined | LeaveBalanceDefaultArgs> = $Result.GetResult<Prisma.$LeaveBalancePayload, S>
+
+  type LeaveBalanceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeaveBalanceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeaveBalanceCountAggregateInputType | true
+    }
+
+  export interface LeaveBalanceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeaveBalance'], meta: { name: 'LeaveBalance' } }
+    /**
+     * Find zero or one LeaveBalance that matches the filter.
+     * @param {LeaveBalanceFindUniqueArgs} args - Arguments to find a LeaveBalance
+     * @example
+     * // Get one LeaveBalance
+     * const leaveBalance = await prisma.leaveBalance.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeaveBalanceFindUniqueArgs>(args: SelectSubset<T, LeaveBalanceFindUniqueArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeaveBalance that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeaveBalanceFindUniqueOrThrowArgs} args - Arguments to find a LeaveBalance
+     * @example
+     * // Get one LeaveBalance
+     * const leaveBalance = await prisma.leaveBalance.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeaveBalanceFindUniqueOrThrowArgs>(args: SelectSubset<T, LeaveBalanceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveBalance that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveBalanceFindFirstArgs} args - Arguments to find a LeaveBalance
+     * @example
+     * // Get one LeaveBalance
+     * const leaveBalance = await prisma.leaveBalance.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeaveBalanceFindFirstArgs>(args?: SelectSubset<T, LeaveBalanceFindFirstArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveBalance that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveBalanceFindFirstOrThrowArgs} args - Arguments to find a LeaveBalance
+     * @example
+     * // Get one LeaveBalance
+     * const leaveBalance = await prisma.leaveBalance.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeaveBalanceFindFirstOrThrowArgs>(args?: SelectSubset<T, LeaveBalanceFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeaveBalances that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveBalanceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeaveBalances
+     * const leaveBalances = await prisma.leaveBalance.findMany()
+     * 
+     * // Get first 10 LeaveBalances
+     * const leaveBalances = await prisma.leaveBalance.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leaveBalanceWithIdOnly = await prisma.leaveBalance.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeaveBalanceFindManyArgs>(args?: SelectSubset<T, LeaveBalanceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeaveBalance.
+     * @param {LeaveBalanceCreateArgs} args - Arguments to create a LeaveBalance.
+     * @example
+     * // Create one LeaveBalance
+     * const LeaveBalance = await prisma.leaveBalance.create({
+     *   data: {
+     *     // ... data to create a LeaveBalance
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeaveBalanceCreateArgs>(args: SelectSubset<T, LeaveBalanceCreateArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeaveBalances.
+     * @param {LeaveBalanceCreateManyArgs} args - Arguments to create many LeaveBalances.
+     * @example
+     * // Create many LeaveBalances
+     * const leaveBalance = await prisma.leaveBalance.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeaveBalanceCreateManyArgs>(args?: SelectSubset<T, LeaveBalanceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a LeaveBalance.
+     * @param {LeaveBalanceDeleteArgs} args - Arguments to delete one LeaveBalance.
+     * @example
+     * // Delete one LeaveBalance
+     * const LeaveBalance = await prisma.leaveBalance.delete({
+     *   where: {
+     *     // ... filter to delete one LeaveBalance
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeaveBalanceDeleteArgs>(args: SelectSubset<T, LeaveBalanceDeleteArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeaveBalance.
+     * @param {LeaveBalanceUpdateArgs} args - Arguments to update one LeaveBalance.
+     * @example
+     * // Update one LeaveBalance
+     * const leaveBalance = await prisma.leaveBalance.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeaveBalanceUpdateArgs>(args: SelectSubset<T, LeaveBalanceUpdateArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeaveBalances.
+     * @param {LeaveBalanceDeleteManyArgs} args - Arguments to filter LeaveBalances to delete.
+     * @example
+     * // Delete a few LeaveBalances
+     * const { count } = await prisma.leaveBalance.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeaveBalanceDeleteManyArgs>(args?: SelectSubset<T, LeaveBalanceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeaveBalances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveBalanceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeaveBalances
+     * const leaveBalance = await prisma.leaveBalance.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeaveBalanceUpdateManyArgs>(args: SelectSubset<T, LeaveBalanceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LeaveBalance.
+     * @param {LeaveBalanceUpsertArgs} args - Arguments to update or create a LeaveBalance.
+     * @example
+     * // Update or create a LeaveBalance
+     * const leaveBalance = await prisma.leaveBalance.upsert({
+     *   create: {
+     *     // ... data to create a LeaveBalance
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeaveBalance we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeaveBalanceUpsertArgs>(args: SelectSubset<T, LeaveBalanceUpsertArgs<ExtArgs>>): Prisma__LeaveBalanceClient<$Result.GetResult<Prisma.$LeaveBalancePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeaveBalances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveBalanceCountArgs} args - Arguments to filter LeaveBalances to count.
+     * @example
+     * // Count the number of LeaveBalances
+     * const count = await prisma.leaveBalance.count({
+     *   where: {
+     *     // ... the filter for the LeaveBalances we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeaveBalanceCountArgs>(
+      args?: Subset<T, LeaveBalanceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeaveBalanceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeaveBalance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveBalanceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeaveBalanceAggregateArgs>(args: Subset<T, LeaveBalanceAggregateArgs>): Prisma.PrismaPromise<GetLeaveBalanceAggregateType<T>>
+
+    /**
+     * Group by LeaveBalance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveBalanceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeaveBalanceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeaveBalanceGroupByArgs['orderBy'] }
+        : { orderBy?: LeaveBalanceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeaveBalanceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeaveBalanceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeaveBalance model
+   */
+  readonly fields: LeaveBalanceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeaveBalance.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeaveBalanceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeaveBalance model
+   */
+  interface LeaveBalanceFieldRefs {
+    readonly id: FieldRef<"LeaveBalance", 'Int'>
+    readonly employeeId: FieldRef<"LeaveBalance", 'Int'>
+    readonly year: FieldRef<"LeaveBalance", 'Int'>
+    readonly annualDays: FieldRef<"LeaveBalance", 'Float'>
+    readonly note: FieldRef<"LeaveBalance", 'String'>
+    readonly updatedBy: FieldRef<"LeaveBalance", 'Int'>
+    readonly createdAt: FieldRef<"LeaveBalance", 'DateTime'>
+    readonly updatedAt: FieldRef<"LeaveBalance", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeaveBalance findUnique
+   */
+  export type LeaveBalanceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveBalance to fetch.
+     */
+    where: LeaveBalanceWhereUniqueInput
+  }
+
+  /**
+   * LeaveBalance findUniqueOrThrow
+   */
+  export type LeaveBalanceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveBalance to fetch.
+     */
+    where: LeaveBalanceWhereUniqueInput
+  }
+
+  /**
+   * LeaveBalance findFirst
+   */
+  export type LeaveBalanceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveBalance to fetch.
+     */
+    where?: LeaveBalanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveBalances to fetch.
+     */
+    orderBy?: LeaveBalanceOrderByWithRelationInput | LeaveBalanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveBalances.
+     */
+    cursor?: LeaveBalanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveBalances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveBalances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveBalances.
+     */
+    distinct?: LeaveBalanceScalarFieldEnum | LeaveBalanceScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveBalance findFirstOrThrow
+   */
+  export type LeaveBalanceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveBalance to fetch.
+     */
+    where?: LeaveBalanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveBalances to fetch.
+     */
+    orderBy?: LeaveBalanceOrderByWithRelationInput | LeaveBalanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveBalances.
+     */
+    cursor?: LeaveBalanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveBalances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveBalances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveBalances.
+     */
+    distinct?: LeaveBalanceScalarFieldEnum | LeaveBalanceScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveBalance findMany
+   */
+  export type LeaveBalanceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveBalances to fetch.
+     */
+    where?: LeaveBalanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveBalances to fetch.
+     */
+    orderBy?: LeaveBalanceOrderByWithRelationInput | LeaveBalanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeaveBalances.
+     */
+    cursor?: LeaveBalanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveBalances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveBalances.
+     */
+    skip?: number
+    distinct?: LeaveBalanceScalarFieldEnum | LeaveBalanceScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveBalance create
+   */
+  export type LeaveBalanceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeaveBalance.
+     */
+    data: XOR<LeaveBalanceCreateInput, LeaveBalanceUncheckedCreateInput>
+  }
+
+  /**
+   * LeaveBalance createMany
+   */
+  export type LeaveBalanceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeaveBalances.
+     */
+    data: LeaveBalanceCreateManyInput | LeaveBalanceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeaveBalance update
+   */
+  export type LeaveBalanceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeaveBalance.
+     */
+    data: XOR<LeaveBalanceUpdateInput, LeaveBalanceUncheckedUpdateInput>
+    /**
+     * Choose, which LeaveBalance to update.
+     */
+    where: LeaveBalanceWhereUniqueInput
+  }
+
+  /**
+   * LeaveBalance updateMany
+   */
+  export type LeaveBalanceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeaveBalances.
+     */
+    data: XOR<LeaveBalanceUpdateManyMutationInput, LeaveBalanceUncheckedUpdateManyInput>
+    /**
+     * Filter which LeaveBalances to update
+     */
+    where?: LeaveBalanceWhereInput
+    /**
+     * Limit how many LeaveBalances to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveBalance upsert
+   */
+  export type LeaveBalanceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeaveBalance to update in case it exists.
+     */
+    where: LeaveBalanceWhereUniqueInput
+    /**
+     * In case the LeaveBalance found by the `where` argument doesn't exist, create a new LeaveBalance with this data.
+     */
+    create: XOR<LeaveBalanceCreateInput, LeaveBalanceUncheckedCreateInput>
+    /**
+     * In case the LeaveBalance was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeaveBalanceUpdateInput, LeaveBalanceUncheckedUpdateInput>
+  }
+
+  /**
+   * LeaveBalance delete
+   */
+  export type LeaveBalanceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
+    /**
+     * Filter which LeaveBalance to delete.
+     */
+    where: LeaveBalanceWhereUniqueInput
+  }
+
+  /**
+   * LeaveBalance deleteMany
+   */
+  export type LeaveBalanceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveBalances to delete
+     */
+    where?: LeaveBalanceWhereInput
+    /**
+     * Limit how many LeaveBalances to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveBalance without action
+   */
+  export type LeaveBalanceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveBalance
+     */
+    select?: LeaveBalanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveBalance
+     */
+    omit?: LeaveBalanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveBalanceInclude<ExtArgs> | null
   }
 
 
@@ -32972,6 +35467,1988 @@ export namespace Prisma {
 
 
   /**
+   * Model PushSubscription
+   */
+
+  export type AggregatePushSubscription = {
+    _count: PushSubscriptionCountAggregateOutputType | null
+    _avg: PushSubscriptionAvgAggregateOutputType | null
+    _sum: PushSubscriptionSumAggregateOutputType | null
+    _min: PushSubscriptionMinAggregateOutputType | null
+    _max: PushSubscriptionMaxAggregateOutputType | null
+  }
+
+  export type PushSubscriptionAvgAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    failCount: number | null
+  }
+
+  export type PushSubscriptionSumAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    failCount: number | null
+  }
+
+  export type PushSubscriptionMinAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    endpoint: string | null
+    p256dh: string | null
+    auth: string | null
+    userAgent: string | null
+    createdAt: Date | null
+    lastUsedAt: Date | null
+    failCount: number | null
+  }
+
+  export type PushSubscriptionMaxAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    endpoint: string | null
+    p256dh: string | null
+    auth: string | null
+    userAgent: string | null
+    createdAt: Date | null
+    lastUsedAt: Date | null
+    failCount: number | null
+  }
+
+  export type PushSubscriptionCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    endpoint: number
+    p256dh: number
+    auth: number
+    userAgent: number
+    createdAt: number
+    lastUsedAt: number
+    failCount: number
+    _all: number
+  }
+
+
+  export type PushSubscriptionAvgAggregateInputType = {
+    id?: true
+    employeeId?: true
+    failCount?: true
+  }
+
+  export type PushSubscriptionSumAggregateInputType = {
+    id?: true
+    employeeId?: true
+    failCount?: true
+  }
+
+  export type PushSubscriptionMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    endpoint?: true
+    p256dh?: true
+    auth?: true
+    userAgent?: true
+    createdAt?: true
+    lastUsedAt?: true
+    failCount?: true
+  }
+
+  export type PushSubscriptionMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    endpoint?: true
+    p256dh?: true
+    auth?: true
+    userAgent?: true
+    createdAt?: true
+    lastUsedAt?: true
+    failCount?: true
+  }
+
+  export type PushSubscriptionCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    endpoint?: true
+    p256dh?: true
+    auth?: true
+    userAgent?: true
+    createdAt?: true
+    lastUsedAt?: true
+    failCount?: true
+    _all?: true
+  }
+
+  export type PushSubscriptionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PushSubscription to aggregate.
+     */
+    where?: PushSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushSubscriptions to fetch.
+     */
+    orderBy?: PushSubscriptionOrderByWithRelationInput | PushSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PushSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushSubscriptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PushSubscriptions
+    **/
+    _count?: true | PushSubscriptionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PushSubscriptionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PushSubscriptionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PushSubscriptionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PushSubscriptionMaxAggregateInputType
+  }
+
+  export type GetPushSubscriptionAggregateType<T extends PushSubscriptionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePushSubscription]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePushSubscription[P]>
+      : GetScalarType<T[P], AggregatePushSubscription[P]>
+  }
+
+
+
+
+  export type PushSubscriptionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PushSubscriptionWhereInput
+    orderBy?: PushSubscriptionOrderByWithAggregationInput | PushSubscriptionOrderByWithAggregationInput[]
+    by: PushSubscriptionScalarFieldEnum[] | PushSubscriptionScalarFieldEnum
+    having?: PushSubscriptionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PushSubscriptionCountAggregateInputType | true
+    _avg?: PushSubscriptionAvgAggregateInputType
+    _sum?: PushSubscriptionSumAggregateInputType
+    _min?: PushSubscriptionMinAggregateInputType
+    _max?: PushSubscriptionMaxAggregateInputType
+  }
+
+  export type PushSubscriptionGroupByOutputType = {
+    id: number
+    employeeId: number
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent: string | null
+    createdAt: Date
+    lastUsedAt: Date | null
+    failCount: number
+    _count: PushSubscriptionCountAggregateOutputType | null
+    _avg: PushSubscriptionAvgAggregateOutputType | null
+    _sum: PushSubscriptionSumAggregateOutputType | null
+    _min: PushSubscriptionMinAggregateOutputType | null
+    _max: PushSubscriptionMaxAggregateOutputType | null
+  }
+
+  type GetPushSubscriptionGroupByPayload<T extends PushSubscriptionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PushSubscriptionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PushSubscriptionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PushSubscriptionGroupByOutputType[P]>
+            : GetScalarType<T[P], PushSubscriptionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PushSubscriptionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    endpoint?: boolean
+    p256dh?: boolean
+    auth?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    lastUsedAt?: boolean
+    failCount?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pushSubscription"]>
+
+
+
+  export type PushSubscriptionSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    endpoint?: boolean
+    p256dh?: boolean
+    auth?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    lastUsedAt?: boolean
+    failCount?: boolean
+  }
+
+  export type PushSubscriptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "endpoint" | "p256dh" | "auth" | "userAgent" | "createdAt" | "lastUsedAt" | "failCount", ExtArgs["result"]["pushSubscription"]>
+  export type PushSubscriptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $PushSubscriptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PushSubscription"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      employeeId: number
+      endpoint: string
+      p256dh: string
+      auth: string
+      userAgent: string | null
+      createdAt: Date
+      lastUsedAt: Date | null
+      failCount: number
+    }, ExtArgs["result"]["pushSubscription"]>
+    composites: {}
+  }
+
+  type PushSubscriptionGetPayload<S extends boolean | null | undefined | PushSubscriptionDefaultArgs> = $Result.GetResult<Prisma.$PushSubscriptionPayload, S>
+
+  type PushSubscriptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PushSubscriptionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PushSubscriptionCountAggregateInputType | true
+    }
+
+  export interface PushSubscriptionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PushSubscription'], meta: { name: 'PushSubscription' } }
+    /**
+     * Find zero or one PushSubscription that matches the filter.
+     * @param {PushSubscriptionFindUniqueArgs} args - Arguments to find a PushSubscription
+     * @example
+     * // Get one PushSubscription
+     * const pushSubscription = await prisma.pushSubscription.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PushSubscriptionFindUniqueArgs>(args: SelectSubset<T, PushSubscriptionFindUniqueArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PushSubscription that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PushSubscriptionFindUniqueOrThrowArgs} args - Arguments to find a PushSubscription
+     * @example
+     * // Get one PushSubscription
+     * const pushSubscription = await prisma.pushSubscription.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PushSubscriptionFindUniqueOrThrowArgs>(args: SelectSubset<T, PushSubscriptionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PushSubscription that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushSubscriptionFindFirstArgs} args - Arguments to find a PushSubscription
+     * @example
+     * // Get one PushSubscription
+     * const pushSubscription = await prisma.pushSubscription.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PushSubscriptionFindFirstArgs>(args?: SelectSubset<T, PushSubscriptionFindFirstArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PushSubscription that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushSubscriptionFindFirstOrThrowArgs} args - Arguments to find a PushSubscription
+     * @example
+     * // Get one PushSubscription
+     * const pushSubscription = await prisma.pushSubscription.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PushSubscriptionFindFirstOrThrowArgs>(args?: SelectSubset<T, PushSubscriptionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PushSubscriptions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushSubscriptionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PushSubscriptions
+     * const pushSubscriptions = await prisma.pushSubscription.findMany()
+     * 
+     * // Get first 10 PushSubscriptions
+     * const pushSubscriptions = await prisma.pushSubscription.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pushSubscriptionWithIdOnly = await prisma.pushSubscription.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PushSubscriptionFindManyArgs>(args?: SelectSubset<T, PushSubscriptionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PushSubscription.
+     * @param {PushSubscriptionCreateArgs} args - Arguments to create a PushSubscription.
+     * @example
+     * // Create one PushSubscription
+     * const PushSubscription = await prisma.pushSubscription.create({
+     *   data: {
+     *     // ... data to create a PushSubscription
+     *   }
+     * })
+     * 
+     */
+    create<T extends PushSubscriptionCreateArgs>(args: SelectSubset<T, PushSubscriptionCreateArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PushSubscriptions.
+     * @param {PushSubscriptionCreateManyArgs} args - Arguments to create many PushSubscriptions.
+     * @example
+     * // Create many PushSubscriptions
+     * const pushSubscription = await prisma.pushSubscription.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PushSubscriptionCreateManyArgs>(args?: SelectSubset<T, PushSubscriptionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PushSubscription.
+     * @param {PushSubscriptionDeleteArgs} args - Arguments to delete one PushSubscription.
+     * @example
+     * // Delete one PushSubscription
+     * const PushSubscription = await prisma.pushSubscription.delete({
+     *   where: {
+     *     // ... filter to delete one PushSubscription
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PushSubscriptionDeleteArgs>(args: SelectSubset<T, PushSubscriptionDeleteArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PushSubscription.
+     * @param {PushSubscriptionUpdateArgs} args - Arguments to update one PushSubscription.
+     * @example
+     * // Update one PushSubscription
+     * const pushSubscription = await prisma.pushSubscription.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PushSubscriptionUpdateArgs>(args: SelectSubset<T, PushSubscriptionUpdateArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PushSubscriptions.
+     * @param {PushSubscriptionDeleteManyArgs} args - Arguments to filter PushSubscriptions to delete.
+     * @example
+     * // Delete a few PushSubscriptions
+     * const { count } = await prisma.pushSubscription.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PushSubscriptionDeleteManyArgs>(args?: SelectSubset<T, PushSubscriptionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PushSubscriptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushSubscriptionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PushSubscriptions
+     * const pushSubscription = await prisma.pushSubscription.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PushSubscriptionUpdateManyArgs>(args: SelectSubset<T, PushSubscriptionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PushSubscription.
+     * @param {PushSubscriptionUpsertArgs} args - Arguments to update or create a PushSubscription.
+     * @example
+     * // Update or create a PushSubscription
+     * const pushSubscription = await prisma.pushSubscription.upsert({
+     *   create: {
+     *     // ... data to create a PushSubscription
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PushSubscription we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PushSubscriptionUpsertArgs>(args: SelectSubset<T, PushSubscriptionUpsertArgs<ExtArgs>>): Prisma__PushSubscriptionClient<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PushSubscriptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushSubscriptionCountArgs} args - Arguments to filter PushSubscriptions to count.
+     * @example
+     * // Count the number of PushSubscriptions
+     * const count = await prisma.pushSubscription.count({
+     *   where: {
+     *     // ... the filter for the PushSubscriptions we want to count
+     *   }
+     * })
+    **/
+    count<T extends PushSubscriptionCountArgs>(
+      args?: Subset<T, PushSubscriptionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PushSubscriptionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PushSubscription.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushSubscriptionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PushSubscriptionAggregateArgs>(args: Subset<T, PushSubscriptionAggregateArgs>): Prisma.PrismaPromise<GetPushSubscriptionAggregateType<T>>
+
+    /**
+     * Group by PushSubscription.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushSubscriptionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PushSubscriptionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PushSubscriptionGroupByArgs['orderBy'] }
+        : { orderBy?: PushSubscriptionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PushSubscriptionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPushSubscriptionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PushSubscription model
+   */
+  readonly fields: PushSubscriptionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PushSubscription.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PushSubscriptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PushSubscription model
+   */
+  interface PushSubscriptionFieldRefs {
+    readonly id: FieldRef<"PushSubscription", 'Int'>
+    readonly employeeId: FieldRef<"PushSubscription", 'Int'>
+    readonly endpoint: FieldRef<"PushSubscription", 'String'>
+    readonly p256dh: FieldRef<"PushSubscription", 'String'>
+    readonly auth: FieldRef<"PushSubscription", 'String'>
+    readonly userAgent: FieldRef<"PushSubscription", 'String'>
+    readonly createdAt: FieldRef<"PushSubscription", 'DateTime'>
+    readonly lastUsedAt: FieldRef<"PushSubscription", 'DateTime'>
+    readonly failCount: FieldRef<"PushSubscription", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PushSubscription findUnique
+   */
+  export type PushSubscriptionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which PushSubscription to fetch.
+     */
+    where: PushSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * PushSubscription findUniqueOrThrow
+   */
+  export type PushSubscriptionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which PushSubscription to fetch.
+     */
+    where: PushSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * PushSubscription findFirst
+   */
+  export type PushSubscriptionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which PushSubscription to fetch.
+     */
+    where?: PushSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushSubscriptions to fetch.
+     */
+    orderBy?: PushSubscriptionOrderByWithRelationInput | PushSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PushSubscriptions.
+     */
+    cursor?: PushSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushSubscriptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PushSubscriptions.
+     */
+    distinct?: PushSubscriptionScalarFieldEnum | PushSubscriptionScalarFieldEnum[]
+  }
+
+  /**
+   * PushSubscription findFirstOrThrow
+   */
+  export type PushSubscriptionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which PushSubscription to fetch.
+     */
+    where?: PushSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushSubscriptions to fetch.
+     */
+    orderBy?: PushSubscriptionOrderByWithRelationInput | PushSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PushSubscriptions.
+     */
+    cursor?: PushSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushSubscriptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PushSubscriptions.
+     */
+    distinct?: PushSubscriptionScalarFieldEnum | PushSubscriptionScalarFieldEnum[]
+  }
+
+  /**
+   * PushSubscription findMany
+   */
+  export type PushSubscriptionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter, which PushSubscriptions to fetch.
+     */
+    where?: PushSubscriptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushSubscriptions to fetch.
+     */
+    orderBy?: PushSubscriptionOrderByWithRelationInput | PushSubscriptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PushSubscriptions.
+     */
+    cursor?: PushSubscriptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushSubscriptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushSubscriptions.
+     */
+    skip?: number
+    distinct?: PushSubscriptionScalarFieldEnum | PushSubscriptionScalarFieldEnum[]
+  }
+
+  /**
+   * PushSubscription create
+   */
+  export type PushSubscriptionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PushSubscription.
+     */
+    data: XOR<PushSubscriptionCreateInput, PushSubscriptionUncheckedCreateInput>
+  }
+
+  /**
+   * PushSubscription createMany
+   */
+  export type PushSubscriptionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PushSubscriptions.
+     */
+    data: PushSubscriptionCreateManyInput | PushSubscriptionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PushSubscription update
+   */
+  export type PushSubscriptionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PushSubscription.
+     */
+    data: XOR<PushSubscriptionUpdateInput, PushSubscriptionUncheckedUpdateInput>
+    /**
+     * Choose, which PushSubscription to update.
+     */
+    where: PushSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * PushSubscription updateMany
+   */
+  export type PushSubscriptionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PushSubscriptions.
+     */
+    data: XOR<PushSubscriptionUpdateManyMutationInput, PushSubscriptionUncheckedUpdateManyInput>
+    /**
+     * Filter which PushSubscriptions to update
+     */
+    where?: PushSubscriptionWhereInput
+    /**
+     * Limit how many PushSubscriptions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PushSubscription upsert
+   */
+  export type PushSubscriptionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PushSubscription to update in case it exists.
+     */
+    where: PushSubscriptionWhereUniqueInput
+    /**
+     * In case the PushSubscription found by the `where` argument doesn't exist, create a new PushSubscription with this data.
+     */
+    create: XOR<PushSubscriptionCreateInput, PushSubscriptionUncheckedCreateInput>
+    /**
+     * In case the PushSubscription was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PushSubscriptionUpdateInput, PushSubscriptionUncheckedUpdateInput>
+  }
+
+  /**
+   * PushSubscription delete
+   */
+  export type PushSubscriptionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+    /**
+     * Filter which PushSubscription to delete.
+     */
+    where: PushSubscriptionWhereUniqueInput
+  }
+
+  /**
+   * PushSubscription deleteMany
+   */
+  export type PushSubscriptionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PushSubscriptions to delete
+     */
+    where?: PushSubscriptionWhereInput
+    /**
+     * Limit how many PushSubscriptions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PushSubscription without action
+   */
+  export type PushSubscriptionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushSubscription
+     */
+    select?: PushSubscriptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushSubscription
+     */
+    omit?: PushSubscriptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushSubscriptionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NotificationPreference
+   */
+
+  export type AggregateNotificationPreference = {
+    _count: NotificationPreferenceCountAggregateOutputType | null
+    _avg: NotificationPreferenceAvgAggregateOutputType | null
+    _sum: NotificationPreferenceSumAggregateOutputType | null
+    _min: NotificationPreferenceMinAggregateOutputType | null
+    _max: NotificationPreferenceMaxAggregateOutputType | null
+  }
+
+  export type NotificationPreferenceAvgAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+  }
+
+  export type NotificationPreferenceSumAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+  }
+
+  export type NotificationPreferenceMinAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    emailEnabled: boolean | null
+    pushEnabled: boolean | null
+    updatedAt: Date | null
+  }
+
+  export type NotificationPreferenceMaxAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    emailEnabled: boolean | null
+    pushEnabled: boolean | null
+    updatedAt: Date | null
+  }
+
+  export type NotificationPreferenceCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    emailEnabled: number
+    pushEnabled: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type NotificationPreferenceAvgAggregateInputType = {
+    id?: true
+    employeeId?: true
+  }
+
+  export type NotificationPreferenceSumAggregateInputType = {
+    id?: true
+    employeeId?: true
+  }
+
+  export type NotificationPreferenceMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    emailEnabled?: true
+    pushEnabled?: true
+    updatedAt?: true
+  }
+
+  export type NotificationPreferenceMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    emailEnabled?: true
+    pushEnabled?: true
+    updatedAt?: true
+  }
+
+  export type NotificationPreferenceCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    emailEnabled?: true
+    pushEnabled?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type NotificationPreferenceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NotificationPreference to aggregate.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NotificationPreferences
+    **/
+    _count?: true | NotificationPreferenceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: NotificationPreferenceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: NotificationPreferenceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationPreferenceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationPreferenceMaxAggregateInputType
+  }
+
+  export type GetNotificationPreferenceAggregateType<T extends NotificationPreferenceAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotificationPreference]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotificationPreference[P]>
+      : GetScalarType<T[P], AggregateNotificationPreference[P]>
+  }
+
+
+
+
+  export type NotificationPreferenceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationPreferenceWhereInput
+    orderBy?: NotificationPreferenceOrderByWithAggregationInput | NotificationPreferenceOrderByWithAggregationInput[]
+    by: NotificationPreferenceScalarFieldEnum[] | NotificationPreferenceScalarFieldEnum
+    having?: NotificationPreferenceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationPreferenceCountAggregateInputType | true
+    _avg?: NotificationPreferenceAvgAggregateInputType
+    _sum?: NotificationPreferenceSumAggregateInputType
+    _min?: NotificationPreferenceMinAggregateInputType
+    _max?: NotificationPreferenceMaxAggregateInputType
+  }
+
+  export type NotificationPreferenceGroupByOutputType = {
+    id: number
+    employeeId: number
+    emailEnabled: boolean
+    pushEnabled: boolean
+    updatedAt: Date
+    _count: NotificationPreferenceCountAggregateOutputType | null
+    _avg: NotificationPreferenceAvgAggregateOutputType | null
+    _sum: NotificationPreferenceSumAggregateOutputType | null
+    _min: NotificationPreferenceMinAggregateOutputType | null
+    _max: NotificationPreferenceMaxAggregateOutputType | null
+  }
+
+  type GetNotificationPreferenceGroupByPayload<T extends NotificationPreferenceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationPreferenceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationPreferenceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationPreferenceGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationPreferenceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationPreferenceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    emailEnabled?: boolean
+    pushEnabled?: boolean
+    updatedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notificationPreference"]>
+
+
+
+  export type NotificationPreferenceSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    emailEnabled?: boolean
+    pushEnabled?: boolean
+    updatedAt?: boolean
+  }
+
+  export type NotificationPreferenceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "emailEnabled" | "pushEnabled" | "updatedAt", ExtArgs["result"]["notificationPreference"]>
+  export type NotificationPreferenceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $NotificationPreferencePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NotificationPreference"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      employeeId: number
+      emailEnabled: boolean
+      pushEnabled: boolean
+      updatedAt: Date
+    }, ExtArgs["result"]["notificationPreference"]>
+    composites: {}
+  }
+
+  type NotificationPreferenceGetPayload<S extends boolean | null | undefined | NotificationPreferenceDefaultArgs> = $Result.GetResult<Prisma.$NotificationPreferencePayload, S>
+
+  type NotificationPreferenceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NotificationPreferenceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NotificationPreferenceCountAggregateInputType | true
+    }
+
+  export interface NotificationPreferenceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NotificationPreference'], meta: { name: 'NotificationPreference' } }
+    /**
+     * Find zero or one NotificationPreference that matches the filter.
+     * @param {NotificationPreferenceFindUniqueArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationPreferenceFindUniqueArgs>(args: SelectSubset<T, NotificationPreferenceFindUniqueArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NotificationPreference that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NotificationPreferenceFindUniqueOrThrowArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationPreferenceFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationPreferenceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NotificationPreference that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceFindFirstArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationPreferenceFindFirstArgs>(args?: SelectSubset<T, NotificationPreferenceFindFirstArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NotificationPreference that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceFindFirstOrThrowArgs} args - Arguments to find a NotificationPreference
+     * @example
+     * // Get one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationPreferenceFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationPreferenceFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NotificationPreferences that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NotificationPreferences
+     * const notificationPreferences = await prisma.notificationPreference.findMany()
+     * 
+     * // Get first 10 NotificationPreferences
+     * const notificationPreferences = await prisma.notificationPreference.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationPreferenceWithIdOnly = await prisma.notificationPreference.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationPreferenceFindManyArgs>(args?: SelectSubset<T, NotificationPreferenceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NotificationPreference.
+     * @param {NotificationPreferenceCreateArgs} args - Arguments to create a NotificationPreference.
+     * @example
+     * // Create one NotificationPreference
+     * const NotificationPreference = await prisma.notificationPreference.create({
+     *   data: {
+     *     // ... data to create a NotificationPreference
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationPreferenceCreateArgs>(args: SelectSubset<T, NotificationPreferenceCreateArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NotificationPreferences.
+     * @param {NotificationPreferenceCreateManyArgs} args - Arguments to create many NotificationPreferences.
+     * @example
+     * // Create many NotificationPreferences
+     * const notificationPreference = await prisma.notificationPreference.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationPreferenceCreateManyArgs>(args?: SelectSubset<T, NotificationPreferenceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a NotificationPreference.
+     * @param {NotificationPreferenceDeleteArgs} args - Arguments to delete one NotificationPreference.
+     * @example
+     * // Delete one NotificationPreference
+     * const NotificationPreference = await prisma.notificationPreference.delete({
+     *   where: {
+     *     // ... filter to delete one NotificationPreference
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationPreferenceDeleteArgs>(args: SelectSubset<T, NotificationPreferenceDeleteArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NotificationPreference.
+     * @param {NotificationPreferenceUpdateArgs} args - Arguments to update one NotificationPreference.
+     * @example
+     * // Update one NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationPreferenceUpdateArgs>(args: SelectSubset<T, NotificationPreferenceUpdateArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NotificationPreferences.
+     * @param {NotificationPreferenceDeleteManyArgs} args - Arguments to filter NotificationPreferences to delete.
+     * @example
+     * // Delete a few NotificationPreferences
+     * const { count } = await prisma.notificationPreference.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationPreferenceDeleteManyArgs>(args?: SelectSubset<T, NotificationPreferenceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NotificationPreferences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NotificationPreferences
+     * const notificationPreference = await prisma.notificationPreference.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationPreferenceUpdateManyArgs>(args: SelectSubset<T, NotificationPreferenceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one NotificationPreference.
+     * @param {NotificationPreferenceUpsertArgs} args - Arguments to update or create a NotificationPreference.
+     * @example
+     * // Update or create a NotificationPreference
+     * const notificationPreference = await prisma.notificationPreference.upsert({
+     *   create: {
+     *     // ... data to create a NotificationPreference
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NotificationPreference we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationPreferenceUpsertArgs>(args: SelectSubset<T, NotificationPreferenceUpsertArgs<ExtArgs>>): Prisma__NotificationPreferenceClient<$Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NotificationPreferences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceCountArgs} args - Arguments to filter NotificationPreferences to count.
+     * @example
+     * // Count the number of NotificationPreferences
+     * const count = await prisma.notificationPreference.count({
+     *   where: {
+     *     // ... the filter for the NotificationPreferences we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationPreferenceCountArgs>(
+      args?: Subset<T, NotificationPreferenceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationPreferenceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NotificationPreference.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationPreferenceAggregateArgs>(args: Subset<T, NotificationPreferenceAggregateArgs>): Prisma.PrismaPromise<GetNotificationPreferenceAggregateType<T>>
+
+    /**
+     * Group by NotificationPreference.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationPreferenceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationPreferenceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationPreferenceGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationPreferenceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationPreferenceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationPreferenceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NotificationPreference model
+   */
+  readonly fields: NotificationPreferenceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NotificationPreference.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationPreferenceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NotificationPreference model
+   */
+  interface NotificationPreferenceFieldRefs {
+    readonly id: FieldRef<"NotificationPreference", 'Int'>
+    readonly employeeId: FieldRef<"NotificationPreference", 'Int'>
+    readonly emailEnabled: FieldRef<"NotificationPreference", 'Boolean'>
+    readonly pushEnabled: FieldRef<"NotificationPreference", 'Boolean'>
+    readonly updatedAt: FieldRef<"NotificationPreference", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NotificationPreference findUnique
+   */
+  export type NotificationPreferenceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference findUniqueOrThrow
+   */
+  export type NotificationPreferenceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference findFirst
+   */
+  export type NotificationPreferenceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NotificationPreferences.
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NotificationPreferences.
+     */
+    distinct?: NotificationPreferenceScalarFieldEnum | NotificationPreferenceScalarFieldEnum[]
+  }
+
+  /**
+   * NotificationPreference findFirstOrThrow
+   */
+  export type NotificationPreferenceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreference to fetch.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NotificationPreferences.
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NotificationPreferences.
+     */
+    distinct?: NotificationPreferenceScalarFieldEnum | NotificationPreferenceScalarFieldEnum[]
+  }
+
+  /**
+   * NotificationPreference findMany
+   */
+  export type NotificationPreferenceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter, which NotificationPreferences to fetch.
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NotificationPreferences to fetch.
+     */
+    orderBy?: NotificationPreferenceOrderByWithRelationInput | NotificationPreferenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NotificationPreferences.
+     */
+    cursor?: NotificationPreferenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NotificationPreferences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NotificationPreferences.
+     */
+    skip?: number
+    distinct?: NotificationPreferenceScalarFieldEnum | NotificationPreferenceScalarFieldEnum[]
+  }
+
+  /**
+   * NotificationPreference create
+   */
+  export type NotificationPreferenceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NotificationPreference.
+     */
+    data: XOR<NotificationPreferenceCreateInput, NotificationPreferenceUncheckedCreateInput>
+  }
+
+  /**
+   * NotificationPreference createMany
+   */
+  export type NotificationPreferenceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NotificationPreferences.
+     */
+    data: NotificationPreferenceCreateManyInput | NotificationPreferenceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NotificationPreference update
+   */
+  export type NotificationPreferenceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NotificationPreference.
+     */
+    data: XOR<NotificationPreferenceUpdateInput, NotificationPreferenceUncheckedUpdateInput>
+    /**
+     * Choose, which NotificationPreference to update.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference updateMany
+   */
+  export type NotificationPreferenceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NotificationPreferences.
+     */
+    data: XOR<NotificationPreferenceUpdateManyMutationInput, NotificationPreferenceUncheckedUpdateManyInput>
+    /**
+     * Filter which NotificationPreferences to update
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * Limit how many NotificationPreferences to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NotificationPreference upsert
+   */
+  export type NotificationPreferenceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NotificationPreference to update in case it exists.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+    /**
+     * In case the NotificationPreference found by the `where` argument doesn't exist, create a new NotificationPreference with this data.
+     */
+    create: XOR<NotificationPreferenceCreateInput, NotificationPreferenceUncheckedCreateInput>
+    /**
+     * In case the NotificationPreference was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationPreferenceUpdateInput, NotificationPreferenceUncheckedUpdateInput>
+  }
+
+  /**
+   * NotificationPreference delete
+   */
+  export type NotificationPreferenceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+    /**
+     * Filter which NotificationPreference to delete.
+     */
+    where: NotificationPreferenceWhereUniqueInput
+  }
+
+  /**
+   * NotificationPreference deleteMany
+   */
+  export type NotificationPreferenceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NotificationPreferences to delete
+     */
+    where?: NotificationPreferenceWhereInput
+    /**
+     * Limit how many NotificationPreferences to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NotificationPreference without action
+   */
+  export type NotificationPreferenceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NotificationPreference
+     */
+    select?: NotificationPreferenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NotificationPreference
+     */
+    omit?: NotificationPreferenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationPreferenceInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -33108,6 +37585,34 @@ export namespace Prisma {
   };
 
   export type LeaveRequestScalarFieldEnum = (typeof LeaveRequestScalarFieldEnum)[keyof typeof LeaveRequestScalarFieldEnum]
+
+
+  export const LeaveRequestDayScalarFieldEnum: {
+    id: 'id',
+    leaveRequestId: 'leaveRequestId',
+    date: 'date',
+    session: 'session',
+    startTime: 'startTime',
+    endTime: 'endTime',
+    leaveType: 'leaveType',
+    hours: 'hours'
+  };
+
+  export type LeaveRequestDayScalarFieldEnum = (typeof LeaveRequestDayScalarFieldEnum)[keyof typeof LeaveRequestDayScalarFieldEnum]
+
+
+  export const LeaveBalanceScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    year: 'year',
+    annualDays: 'annualDays',
+    note: 'note',
+    updatedBy: 'updatedBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeaveBalanceScalarFieldEnum = (typeof LeaveBalanceScalarFieldEnum)[keyof typeof LeaveBalanceScalarFieldEnum]
 
 
   export const LeaveApprovalStepScalarFieldEnum: {
@@ -33432,6 +37937,32 @@ export namespace Prisma {
   export type SalaryViewPermissionScalarFieldEnum = (typeof SalaryViewPermissionScalarFieldEnum)[keyof typeof SalaryViewPermissionScalarFieldEnum]
 
 
+  export const PushSubscriptionScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    endpoint: 'endpoint',
+    p256dh: 'p256dh',
+    auth: 'auth',
+    userAgent: 'userAgent',
+    createdAt: 'createdAt',
+    lastUsedAt: 'lastUsedAt',
+    failCount: 'failCount'
+  };
+
+  export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
+
+
+  export const NotificationPreferenceScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    emailEnabled: 'emailEnabled',
+    pushEnabled: 'pushEnabled',
+    updatedAt: 'updatedAt'
+  };
+
+  export type NotificationPreferenceScalarFieldEnum = (typeof NotificationPreferenceScalarFieldEnum)[keyof typeof NotificationPreferenceScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -33519,6 +38050,21 @@ export namespace Prisma {
   };
 
   export type LeaveRequestOrderByRelevanceFieldEnum = (typeof LeaveRequestOrderByRelevanceFieldEnum)[keyof typeof LeaveRequestOrderByRelevanceFieldEnum]
+
+
+  export const LeaveRequestDayOrderByRelevanceFieldEnum: {
+    startTime: 'startTime',
+    endTime: 'endTime'
+  };
+
+  export type LeaveRequestDayOrderByRelevanceFieldEnum = (typeof LeaveRequestDayOrderByRelevanceFieldEnum)[keyof typeof LeaveRequestDayOrderByRelevanceFieldEnum]
+
+
+  export const LeaveBalanceOrderByRelevanceFieldEnum: {
+    note: 'note'
+  };
+
+  export type LeaveBalanceOrderByRelevanceFieldEnum = (typeof LeaveBalanceOrderByRelevanceFieldEnum)[keyof typeof LeaveBalanceOrderByRelevanceFieldEnum]
 
 
   export const AttendanceImportLogOrderByRelevanceFieldEnum: {
@@ -33654,6 +38200,16 @@ export namespace Prisma {
   export type SalaryViewPermissionOrderByRelevanceFieldEnum = (typeof SalaryViewPermissionOrderByRelevanceFieldEnum)[keyof typeof SalaryViewPermissionOrderByRelevanceFieldEnum]
 
 
+  export const PushSubscriptionOrderByRelevanceFieldEnum: {
+    endpoint: 'endpoint',
+    p256dh: 'p256dh',
+    auth: 'auth',
+    userAgent: 'userAgent'
+  };
+
+  export type PushSubscriptionOrderByRelevanceFieldEnum = (typeof PushSubscriptionOrderByRelevanceFieldEnum)[keyof typeof PushSubscriptionOrderByRelevanceFieldEnum]
+
+
   /**
    * Field references
    */
@@ -33733,6 +38289,13 @@ export namespace Prisma {
    * Reference to a field of type 'LeaveStatus'
    */
   export type EnumLeaveStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeaveStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeaveSession'
+   */
+  export type EnumLeaveSessionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeaveSession'>
     
 
 
@@ -33940,6 +38503,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentListRelationFilter
     assetsIssued?: AssetAssignmentListRelationFilter
     compensatoryLeaves?: CompensatoryLeaveListRelationFilter
+    leaveBalances?: LeaveBalanceListRelationFilter
+    pushSubscriptions?: PushSubscriptionListRelationFilter
+    notificationPreference?: XOR<NotificationPreferenceNullableScalarRelationFilter, NotificationPreferenceWhereInput> | null
     salaries?: SalaryListRelationFilter
     salaryBatches?: SalaryBatchListRelationFilter
     salaryViewPermissionsAsViewer?: SalaryViewPermissionListRelationFilter
@@ -33980,6 +38546,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentOrderByRelationAggregateInput
     assetsIssued?: AssetAssignmentOrderByRelationAggregateInput
     compensatoryLeaves?: CompensatoryLeaveOrderByRelationAggregateInput
+    leaveBalances?: LeaveBalanceOrderByRelationAggregateInput
+    pushSubscriptions?: PushSubscriptionOrderByRelationAggregateInput
+    notificationPreference?: NotificationPreferenceOrderByWithRelationInput
     salaries?: SalaryOrderByRelationAggregateInput
     salaryBatches?: SalaryBatchOrderByRelationAggregateInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionOrderByRelationAggregateInput
@@ -34024,6 +38593,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentListRelationFilter
     assetsIssued?: AssetAssignmentListRelationFilter
     compensatoryLeaves?: CompensatoryLeaveListRelationFilter
+    leaveBalances?: LeaveBalanceListRelationFilter
+    pushSubscriptions?: PushSubscriptionListRelationFilter
+    notificationPreference?: XOR<NotificationPreferenceNullableScalarRelationFilter, NotificationPreferenceWhereInput> | null
     salaries?: SalaryListRelationFilter
     salaryBatches?: SalaryBatchListRelationFilter
     salaryViewPermissionsAsViewer?: SalaryViewPermissionListRelationFilter
@@ -34416,6 +38988,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"LeaveRequest"> | Date | string
     handoverFileId?: IntNullableFilter<"LeaveRequest"> | number | null
     approvalSteps?: LeaveApprovalStepListRelationFilter
+    days?: LeaveRequestDayListRelationFilter
     employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
     handoverFile?: XOR<FileNullableScalarRelationFilter, FileWhereInput> | null
   }
@@ -34435,6 +39008,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     handoverFileId?: SortOrderInput | SortOrder
     approvalSteps?: LeaveApprovalStepOrderByRelationAggregateInput
+    days?: LeaveRequestDayOrderByRelationAggregateInput
     employee?: EmployeeOrderByWithRelationInput
     handoverFile?: FileOrderByWithRelationInput
     _relevance?: LeaveRequestOrderByRelevanceInput
@@ -34458,6 +39032,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"LeaveRequest"> | Date | string
     handoverFileId?: IntNullableFilter<"LeaveRequest"> | number | null
     approvalSteps?: LeaveApprovalStepListRelationFilter
+    days?: LeaveRequestDayListRelationFilter
     employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
     handoverFile?: XOR<FileNullableScalarRelationFilter, FileWhereInput> | null
   }, "id">
@@ -34500,6 +39075,153 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"LeaveRequest"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LeaveRequest"> | Date | string
     handoverFileId?: IntNullableWithAggregatesFilter<"LeaveRequest"> | number | null
+  }
+
+  export type LeaveRequestDayWhereInput = {
+    AND?: LeaveRequestDayWhereInput | LeaveRequestDayWhereInput[]
+    OR?: LeaveRequestDayWhereInput[]
+    NOT?: LeaveRequestDayWhereInput | LeaveRequestDayWhereInput[]
+    id?: IntFilter<"LeaveRequestDay"> | number
+    leaveRequestId?: IntFilter<"LeaveRequestDay"> | number
+    date?: DateTimeFilter<"LeaveRequestDay"> | Date | string
+    session?: EnumLeaveSessionFilter<"LeaveRequestDay"> | $Enums.LeaveSession
+    startTime?: StringNullableFilter<"LeaveRequestDay"> | string | null
+    endTime?: StringNullableFilter<"LeaveRequestDay"> | string | null
+    leaveType?: EnumLeaveTypeEnumFilter<"LeaveRequestDay"> | $Enums.LeaveTypeEnum
+    hours?: FloatFilter<"LeaveRequestDay"> | number
+    leaveRequest?: XOR<LeaveRequestScalarRelationFilter, LeaveRequestWhereInput>
+  }
+
+  export type LeaveRequestDayOrderByWithRelationInput = {
+    id?: SortOrder
+    leaveRequestId?: SortOrder
+    date?: SortOrder
+    session?: SortOrder
+    startTime?: SortOrderInput | SortOrder
+    endTime?: SortOrderInput | SortOrder
+    leaveType?: SortOrder
+    hours?: SortOrder
+    leaveRequest?: LeaveRequestOrderByWithRelationInput
+    _relevance?: LeaveRequestDayOrderByRelevanceInput
+  }
+
+  export type LeaveRequestDayWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: LeaveRequestDayWhereInput | LeaveRequestDayWhereInput[]
+    OR?: LeaveRequestDayWhereInput[]
+    NOT?: LeaveRequestDayWhereInput | LeaveRequestDayWhereInput[]
+    leaveRequestId?: IntFilter<"LeaveRequestDay"> | number
+    date?: DateTimeFilter<"LeaveRequestDay"> | Date | string
+    session?: EnumLeaveSessionFilter<"LeaveRequestDay"> | $Enums.LeaveSession
+    startTime?: StringNullableFilter<"LeaveRequestDay"> | string | null
+    endTime?: StringNullableFilter<"LeaveRequestDay"> | string | null
+    leaveType?: EnumLeaveTypeEnumFilter<"LeaveRequestDay"> | $Enums.LeaveTypeEnum
+    hours?: FloatFilter<"LeaveRequestDay"> | number
+    leaveRequest?: XOR<LeaveRequestScalarRelationFilter, LeaveRequestWhereInput>
+  }, "id">
+
+  export type LeaveRequestDayOrderByWithAggregationInput = {
+    id?: SortOrder
+    leaveRequestId?: SortOrder
+    date?: SortOrder
+    session?: SortOrder
+    startTime?: SortOrderInput | SortOrder
+    endTime?: SortOrderInput | SortOrder
+    leaveType?: SortOrder
+    hours?: SortOrder
+    _count?: LeaveRequestDayCountOrderByAggregateInput
+    _avg?: LeaveRequestDayAvgOrderByAggregateInput
+    _max?: LeaveRequestDayMaxOrderByAggregateInput
+    _min?: LeaveRequestDayMinOrderByAggregateInput
+    _sum?: LeaveRequestDaySumOrderByAggregateInput
+  }
+
+  export type LeaveRequestDayScalarWhereWithAggregatesInput = {
+    AND?: LeaveRequestDayScalarWhereWithAggregatesInput | LeaveRequestDayScalarWhereWithAggregatesInput[]
+    OR?: LeaveRequestDayScalarWhereWithAggregatesInput[]
+    NOT?: LeaveRequestDayScalarWhereWithAggregatesInput | LeaveRequestDayScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"LeaveRequestDay"> | number
+    leaveRequestId?: IntWithAggregatesFilter<"LeaveRequestDay"> | number
+    date?: DateTimeWithAggregatesFilter<"LeaveRequestDay"> | Date | string
+    session?: EnumLeaveSessionWithAggregatesFilter<"LeaveRequestDay"> | $Enums.LeaveSession
+    startTime?: StringNullableWithAggregatesFilter<"LeaveRequestDay"> | string | null
+    endTime?: StringNullableWithAggregatesFilter<"LeaveRequestDay"> | string | null
+    leaveType?: EnumLeaveTypeEnumWithAggregatesFilter<"LeaveRequestDay"> | $Enums.LeaveTypeEnum
+    hours?: FloatWithAggregatesFilter<"LeaveRequestDay"> | number
+  }
+
+  export type LeaveBalanceWhereInput = {
+    AND?: LeaveBalanceWhereInput | LeaveBalanceWhereInput[]
+    OR?: LeaveBalanceWhereInput[]
+    NOT?: LeaveBalanceWhereInput | LeaveBalanceWhereInput[]
+    id?: IntFilter<"LeaveBalance"> | number
+    employeeId?: IntFilter<"LeaveBalance"> | number
+    year?: IntFilter<"LeaveBalance"> | number
+    annualDays?: FloatFilter<"LeaveBalance"> | number
+    note?: StringNullableFilter<"LeaveBalance"> | string | null
+    updatedBy?: IntNullableFilter<"LeaveBalance"> | number | null
+    createdAt?: DateTimeFilter<"LeaveBalance"> | Date | string
+    updatedAt?: DateTimeFilter<"LeaveBalance"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type LeaveBalanceOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    year?: SortOrder
+    annualDays?: SortOrder
+    note?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    _relevance?: LeaveBalanceOrderByRelevanceInput
+  }
+
+  export type LeaveBalanceWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    employeeId_year?: LeaveBalanceEmployeeIdYearCompoundUniqueInput
+    AND?: LeaveBalanceWhereInput | LeaveBalanceWhereInput[]
+    OR?: LeaveBalanceWhereInput[]
+    NOT?: LeaveBalanceWhereInput | LeaveBalanceWhereInput[]
+    employeeId?: IntFilter<"LeaveBalance"> | number
+    year?: IntFilter<"LeaveBalance"> | number
+    annualDays?: FloatFilter<"LeaveBalance"> | number
+    note?: StringNullableFilter<"LeaveBalance"> | string | null
+    updatedBy?: IntNullableFilter<"LeaveBalance"> | number | null
+    createdAt?: DateTimeFilter<"LeaveBalance"> | Date | string
+    updatedAt?: DateTimeFilter<"LeaveBalance"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "employeeId_year">
+
+  export type LeaveBalanceOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    year?: SortOrder
+    annualDays?: SortOrder
+    note?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LeaveBalanceCountOrderByAggregateInput
+    _avg?: LeaveBalanceAvgOrderByAggregateInput
+    _max?: LeaveBalanceMaxOrderByAggregateInput
+    _min?: LeaveBalanceMinOrderByAggregateInput
+    _sum?: LeaveBalanceSumOrderByAggregateInput
+  }
+
+  export type LeaveBalanceScalarWhereWithAggregatesInput = {
+    AND?: LeaveBalanceScalarWhereWithAggregatesInput | LeaveBalanceScalarWhereWithAggregatesInput[]
+    OR?: LeaveBalanceScalarWhereWithAggregatesInput[]
+    NOT?: LeaveBalanceScalarWhereWithAggregatesInput | LeaveBalanceScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"LeaveBalance"> | number
+    employeeId?: IntWithAggregatesFilter<"LeaveBalance"> | number
+    year?: IntWithAggregatesFilter<"LeaveBalance"> | number
+    annualDays?: FloatWithAggregatesFilter<"LeaveBalance"> | number
+    note?: StringNullableWithAggregatesFilter<"LeaveBalance"> | string | null
+    updatedBy?: IntNullableWithAggregatesFilter<"LeaveBalance"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"LeaveBalance"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LeaveBalance"> | Date | string
   }
 
   export type LeaveApprovalStepWhereInput = {
@@ -36223,6 +40945,141 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"SalaryViewPermission"> | Date | string
   }
 
+  export type PushSubscriptionWhereInput = {
+    AND?: PushSubscriptionWhereInput | PushSubscriptionWhereInput[]
+    OR?: PushSubscriptionWhereInput[]
+    NOT?: PushSubscriptionWhereInput | PushSubscriptionWhereInput[]
+    id?: IntFilter<"PushSubscription"> | number
+    employeeId?: IntFilter<"PushSubscription"> | number
+    endpoint?: StringFilter<"PushSubscription"> | string
+    p256dh?: StringFilter<"PushSubscription"> | string
+    auth?: StringFilter<"PushSubscription"> | string
+    userAgent?: StringNullableFilter<"PushSubscription"> | string | null
+    createdAt?: DateTimeFilter<"PushSubscription"> | Date | string
+    lastUsedAt?: DateTimeNullableFilter<"PushSubscription"> | Date | string | null
+    failCount?: IntFilter<"PushSubscription"> | number
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type PushSubscriptionOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    endpoint?: SortOrder
+    p256dh?: SortOrder
+    auth?: SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    failCount?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    _relevance?: PushSubscriptionOrderByRelevanceInput
+  }
+
+  export type PushSubscriptionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    endpoint?: string
+    AND?: PushSubscriptionWhereInput | PushSubscriptionWhereInput[]
+    OR?: PushSubscriptionWhereInput[]
+    NOT?: PushSubscriptionWhereInput | PushSubscriptionWhereInput[]
+    employeeId?: IntFilter<"PushSubscription"> | number
+    p256dh?: StringFilter<"PushSubscription"> | string
+    auth?: StringFilter<"PushSubscription"> | string
+    userAgent?: StringNullableFilter<"PushSubscription"> | string | null
+    createdAt?: DateTimeFilter<"PushSubscription"> | Date | string
+    lastUsedAt?: DateTimeNullableFilter<"PushSubscription"> | Date | string | null
+    failCount?: IntFilter<"PushSubscription"> | number
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "endpoint">
+
+  export type PushSubscriptionOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    endpoint?: SortOrder
+    p256dh?: SortOrder
+    auth?: SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    failCount?: SortOrder
+    _count?: PushSubscriptionCountOrderByAggregateInput
+    _avg?: PushSubscriptionAvgOrderByAggregateInput
+    _max?: PushSubscriptionMaxOrderByAggregateInput
+    _min?: PushSubscriptionMinOrderByAggregateInput
+    _sum?: PushSubscriptionSumOrderByAggregateInput
+  }
+
+  export type PushSubscriptionScalarWhereWithAggregatesInput = {
+    AND?: PushSubscriptionScalarWhereWithAggregatesInput | PushSubscriptionScalarWhereWithAggregatesInput[]
+    OR?: PushSubscriptionScalarWhereWithAggregatesInput[]
+    NOT?: PushSubscriptionScalarWhereWithAggregatesInput | PushSubscriptionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PushSubscription"> | number
+    employeeId?: IntWithAggregatesFilter<"PushSubscription"> | number
+    endpoint?: StringWithAggregatesFilter<"PushSubscription"> | string
+    p256dh?: StringWithAggregatesFilter<"PushSubscription"> | string
+    auth?: StringWithAggregatesFilter<"PushSubscription"> | string
+    userAgent?: StringNullableWithAggregatesFilter<"PushSubscription"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PushSubscription"> | Date | string
+    lastUsedAt?: DateTimeNullableWithAggregatesFilter<"PushSubscription"> | Date | string | null
+    failCount?: IntWithAggregatesFilter<"PushSubscription"> | number
+  }
+
+  export type NotificationPreferenceWhereInput = {
+    AND?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    OR?: NotificationPreferenceWhereInput[]
+    NOT?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    id?: IntFilter<"NotificationPreference"> | number
+    employeeId?: IntFilter<"NotificationPreference"> | number
+    emailEnabled?: BoolFilter<"NotificationPreference"> | boolean
+    pushEnabled?: BoolFilter<"NotificationPreference"> | boolean
+    updatedAt?: DateTimeFilter<"NotificationPreference"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type NotificationPreferenceOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    emailEnabled?: SortOrder
+    pushEnabled?: SortOrder
+    updatedAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+  }
+
+  export type NotificationPreferenceWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    employeeId?: number
+    AND?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    OR?: NotificationPreferenceWhereInput[]
+    NOT?: NotificationPreferenceWhereInput | NotificationPreferenceWhereInput[]
+    emailEnabled?: BoolFilter<"NotificationPreference"> | boolean
+    pushEnabled?: BoolFilter<"NotificationPreference"> | boolean
+    updatedAt?: DateTimeFilter<"NotificationPreference"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "employeeId">
+
+  export type NotificationPreferenceOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    emailEnabled?: SortOrder
+    pushEnabled?: SortOrder
+    updatedAt?: SortOrder
+    _count?: NotificationPreferenceCountOrderByAggregateInput
+    _avg?: NotificationPreferenceAvgOrderByAggregateInput
+    _max?: NotificationPreferenceMaxOrderByAggregateInput
+    _min?: NotificationPreferenceMinOrderByAggregateInput
+    _sum?: NotificationPreferenceSumOrderByAggregateInput
+  }
+
+  export type NotificationPreferenceScalarWhereWithAggregatesInput = {
+    AND?: NotificationPreferenceScalarWhereWithAggregatesInput | NotificationPreferenceScalarWhereWithAggregatesInput[]
+    OR?: NotificationPreferenceScalarWhereWithAggregatesInput[]
+    NOT?: NotificationPreferenceScalarWhereWithAggregatesInput | NotificationPreferenceScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"NotificationPreference"> | number
+    employeeId?: IntWithAggregatesFilter<"NotificationPreference"> | number
+    emailEnabled?: BoolWithAggregatesFilter<"NotificationPreference"> | boolean
+    pushEnabled?: BoolWithAggregatesFilter<"NotificationPreference"> | boolean
+    updatedAt?: DateTimeWithAggregatesFilter<"NotificationPreference"> | Date | string
+  }
+
   export type FileCreateInput = {
     filename: string
     mimeType: string
@@ -36402,6 +41259,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -36441,6 +41301,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -36479,6 +41342,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -36518,6 +41384,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -36908,6 +41777,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     approvalSteps?: LeaveApprovalStepCreateNestedManyWithoutLeaveRequestInput
+    days?: LeaveRequestDayCreateNestedManyWithoutLeaveRequestInput
     employee: EmployeeCreateNestedOneWithoutLeaveRequestInput
     handoverFile?: FileCreateNestedOneWithoutLeaveRequestsInput
   }
@@ -36927,6 +41797,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     handoverFileId?: number | null
     approvalSteps?: LeaveApprovalStepUncheckedCreateNestedManyWithoutLeaveRequestInput
+    days?: LeaveRequestDayUncheckedCreateNestedManyWithoutLeaveRequestInput
   }
 
   export type LeaveRequestUpdateInput = {
@@ -36941,6 +41812,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalSteps?: LeaveApprovalStepUpdateManyWithoutLeaveRequestNestedInput
+    days?: LeaveRequestDayUpdateManyWithoutLeaveRequestNestedInput
     employee?: EmployeeUpdateOneRequiredWithoutLeaveRequestNestedInput
     handoverFile?: FileUpdateOneWithoutLeaveRequestsNestedInput
   }
@@ -36960,6 +41832,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     handoverFileId?: NullableIntFieldUpdateOperationsInput | number | null
     approvalSteps?: LeaveApprovalStepUncheckedUpdateManyWithoutLeaveRequestNestedInput
+    days?: LeaveRequestDayUncheckedUpdateManyWithoutLeaveRequestNestedInput
   }
 
   export type LeaveRequestCreateManyInput = {
@@ -37005,6 +41878,152 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     handoverFileId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type LeaveRequestDayCreateInput = {
+    date: Date | string
+    session?: $Enums.LeaveSession
+    startTime?: string | null
+    endTime?: string | null
+    leaveType: $Enums.LeaveTypeEnum
+    hours: number
+    leaveRequest: LeaveRequestCreateNestedOneWithoutDaysInput
+  }
+
+  export type LeaveRequestDayUncheckedCreateInput = {
+    id?: number
+    leaveRequestId: number
+    date: Date | string
+    session?: $Enums.LeaveSession
+    startTime?: string | null
+    endTime?: string | null
+    leaveType: $Enums.LeaveTypeEnum
+    hours: number
+  }
+
+  export type LeaveRequestDayUpdateInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: EnumLeaveSessionFieldUpdateOperationsInput | $Enums.LeaveSession
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    hours?: FloatFieldUpdateOperationsInput | number
+    leaveRequest?: LeaveRequestUpdateOneRequiredWithoutDaysNestedInput
+  }
+
+  export type LeaveRequestDayUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    leaveRequestId?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: EnumLeaveSessionFieldUpdateOperationsInput | $Enums.LeaveSession
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    hours?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type LeaveRequestDayCreateManyInput = {
+    id?: number
+    leaveRequestId: number
+    date: Date | string
+    session?: $Enums.LeaveSession
+    startTime?: string | null
+    endTime?: string | null
+    leaveType: $Enums.LeaveTypeEnum
+    hours: number
+  }
+
+  export type LeaveRequestDayUpdateManyMutationInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: EnumLeaveSessionFieldUpdateOperationsInput | $Enums.LeaveSession
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    hours?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type LeaveRequestDayUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    leaveRequestId?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: EnumLeaveSessionFieldUpdateOperationsInput | $Enums.LeaveSession
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    hours?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type LeaveBalanceCreateInput = {
+    year: number
+    annualDays?: number
+    note?: string | null
+    updatedBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutLeaveBalancesInput
+  }
+
+  export type LeaveBalanceUncheckedCreateInput = {
+    id?: number
+    employeeId: number
+    year: number
+    annualDays?: number
+    note?: string | null
+    updatedBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveBalanceUpdateInput = {
+    year?: IntFieldUpdateOperationsInput | number
+    annualDays?: FloatFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutLeaveBalancesNestedInput
+  }
+
+  export type LeaveBalanceUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    annualDays?: FloatFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveBalanceCreateManyInput = {
+    id?: number
+    employeeId: number
+    year: number
+    annualDays?: number
+    note?: string | null
+    updatedBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveBalanceUpdateManyMutationInput = {
+    year?: IntFieldUpdateOperationsInput | number
+    annualDays?: FloatFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveBalanceUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    annualDays?: FloatFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LeaveApprovalStepCreateInput = {
@@ -38815,6 +43834,138 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PushSubscriptionCreateInput = {
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent?: string | null
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+    failCount?: number
+    employee: EmployeeCreateNestedOneWithoutPushSubscriptionsInput
+  }
+
+  export type PushSubscriptionUncheckedCreateInput = {
+    id?: number
+    employeeId: number
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent?: string | null
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+    failCount?: number
+  }
+
+  export type PushSubscriptionUpdateInput = {
+    endpoint?: StringFieldUpdateOperationsInput | string
+    p256dh?: StringFieldUpdateOperationsInput | string
+    auth?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failCount?: IntFieldUpdateOperationsInput | number
+    employee?: EmployeeUpdateOneRequiredWithoutPushSubscriptionsNestedInput
+  }
+
+  export type PushSubscriptionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    endpoint?: StringFieldUpdateOperationsInput | string
+    p256dh?: StringFieldUpdateOperationsInput | string
+    auth?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failCount?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PushSubscriptionCreateManyInput = {
+    id?: number
+    employeeId: number
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent?: string | null
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+    failCount?: number
+  }
+
+  export type PushSubscriptionUpdateManyMutationInput = {
+    endpoint?: StringFieldUpdateOperationsInput | string
+    p256dh?: StringFieldUpdateOperationsInput | string
+    auth?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failCount?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PushSubscriptionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    endpoint?: StringFieldUpdateOperationsInput | string
+    p256dh?: StringFieldUpdateOperationsInput | string
+    auth?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failCount?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type NotificationPreferenceCreateInput = {
+    emailEnabled?: boolean
+    pushEnabled?: boolean
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutNotificationPreferenceInput
+  }
+
+  export type NotificationPreferenceUncheckedCreateInput = {
+    id?: number
+    employeeId: number
+    emailEnabled?: boolean
+    pushEnabled?: boolean
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceUpdateInput = {
+    emailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    pushEnabled?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutNotificationPreferenceNestedInput
+  }
+
+  export type NotificationPreferenceUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    emailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    pushEnabled?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationPreferenceCreateManyInput = {
+    id?: number
+    employeeId: number
+    emailEnabled?: boolean
+    pushEnabled?: boolean
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceUpdateManyMutationInput = {
+    emailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    pushEnabled?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationPreferenceUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    emailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    pushEnabled?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -39221,6 +44372,23 @@ export namespace Prisma {
     none?: CompensatoryLeaveWhereInput
   }
 
+  export type LeaveBalanceListRelationFilter = {
+    every?: LeaveBalanceWhereInput
+    some?: LeaveBalanceWhereInput
+    none?: LeaveBalanceWhereInput
+  }
+
+  export type PushSubscriptionListRelationFilter = {
+    every?: PushSubscriptionWhereInput
+    some?: PushSubscriptionWhereInput
+    none?: PushSubscriptionWhereInput
+  }
+
+  export type NotificationPreferenceNullableScalarRelationFilter = {
+    is?: NotificationPreferenceWhereInput | null
+    isNot?: NotificationPreferenceWhereInput | null
+  }
+
   export type SalaryListRelationFilter = {
     every?: SalaryWhereInput
     some?: SalaryWhereInput
@@ -39272,6 +44440,14 @@ export namespace Prisma {
   }
 
   export type CompensatoryLeaveOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeaveBalanceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PushSubscriptionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -39677,12 +44853,22 @@ export namespace Prisma {
     none?: LeaveApprovalStepWhereInput
   }
 
+  export type LeaveRequestDayListRelationFilter = {
+    every?: LeaveRequestDayWhereInput
+    some?: LeaveRequestDayWhereInput
+    none?: LeaveRequestDayWhereInput
+  }
+
   export type FileNullableScalarRelationFilter = {
     is?: FileWhereInput | null
     isNot?: FileWhereInput | null
   }
 
   export type LeaveApprovalStepOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeaveRequestDayOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -39790,9 +44976,164 @@ export namespace Prisma {
     _max?: NestedEnumLeaveStatusFilter<$PrismaModel>
   }
 
+  export type EnumLeaveSessionFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeaveSession | EnumLeaveSessionFieldRefInput<$PrismaModel>
+    in?: $Enums.LeaveSession[]
+    notIn?: $Enums.LeaveSession[]
+    not?: NestedEnumLeaveSessionFilter<$PrismaModel> | $Enums.LeaveSession
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type LeaveRequestScalarRelationFilter = {
     is?: LeaveRequestWhereInput
     isNot?: LeaveRequestWhereInput
+  }
+
+  export type LeaveRequestDayOrderByRelevanceInput = {
+    fields: LeaveRequestDayOrderByRelevanceFieldEnum | LeaveRequestDayOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type LeaveRequestDayCountOrderByAggregateInput = {
+    id?: SortOrder
+    leaveRequestId?: SortOrder
+    date?: SortOrder
+    session?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    leaveType?: SortOrder
+    hours?: SortOrder
+  }
+
+  export type LeaveRequestDayAvgOrderByAggregateInput = {
+    id?: SortOrder
+    leaveRequestId?: SortOrder
+    hours?: SortOrder
+  }
+
+  export type LeaveRequestDayMaxOrderByAggregateInput = {
+    id?: SortOrder
+    leaveRequestId?: SortOrder
+    date?: SortOrder
+    session?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    leaveType?: SortOrder
+    hours?: SortOrder
+  }
+
+  export type LeaveRequestDayMinOrderByAggregateInput = {
+    id?: SortOrder
+    leaveRequestId?: SortOrder
+    date?: SortOrder
+    session?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    leaveType?: SortOrder
+    hours?: SortOrder
+  }
+
+  export type LeaveRequestDaySumOrderByAggregateInput = {
+    id?: SortOrder
+    leaveRequestId?: SortOrder
+    hours?: SortOrder
+  }
+
+  export type EnumLeaveSessionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeaveSession | EnumLeaveSessionFieldRefInput<$PrismaModel>
+    in?: $Enums.LeaveSession[]
+    notIn?: $Enums.LeaveSession[]
+    not?: NestedEnumLeaveSessionWithAggregatesFilter<$PrismaModel> | $Enums.LeaveSession
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeaveSessionFilter<$PrismaModel>
+    _max?: NestedEnumLeaveSessionFilter<$PrismaModel>
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type LeaveBalanceOrderByRelevanceInput = {
+    fields: LeaveBalanceOrderByRelevanceFieldEnum | LeaveBalanceOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type LeaveBalanceEmployeeIdYearCompoundUniqueInput = {
+    employeeId: number
+    year: number
+  }
+
+  export type LeaveBalanceCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    year?: SortOrder
+    annualDays?: SortOrder
+    note?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeaveBalanceAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    year?: SortOrder
+    annualDays?: SortOrder
+    updatedBy?: SortOrder
+  }
+
+  export type LeaveBalanceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    year?: SortOrder
+    annualDays?: SortOrder
+    note?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeaveBalanceMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    year?: SortOrder
+    annualDays?: SortOrder
+    note?: SortOrder
+    updatedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeaveBalanceSumOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    year?: SortOrder
+    annualDays?: SortOrder
+    updatedBy?: SortOrder
   }
 
   export type LeaveApprovalStepLeaveRequestIdLevelCompoundUniqueInput = {
@@ -40073,17 +45414,6 @@ export namespace Prisma {
     employeeId?: SortOrder
   }
 
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type KPIEmployeeScalarRelationFilter = {
     is?: KPIEmployeeWhereInput
     isNot?: KPIEmployeeWhereInput
@@ -40150,22 +45480,6 @@ export namespace Prisma {
     targetValue?: SortOrder
     achievedValue?: SortOrder
     weight?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type EnumProposalStatusFilter<$PrismaModel = never> = {
@@ -41219,6 +46533,94 @@ export namespace Prisma {
     grantedById?: SortOrder
   }
 
+  export type PushSubscriptionOrderByRelevanceInput = {
+    fields: PushSubscriptionOrderByRelevanceFieldEnum | PushSubscriptionOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PushSubscriptionCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    endpoint?: SortOrder
+    p256dh?: SortOrder
+    auth?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrder
+    failCount?: SortOrder
+  }
+
+  export type PushSubscriptionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    failCount?: SortOrder
+  }
+
+  export type PushSubscriptionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    endpoint?: SortOrder
+    p256dh?: SortOrder
+    auth?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrder
+    failCount?: SortOrder
+  }
+
+  export type PushSubscriptionMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    endpoint?: SortOrder
+    p256dh?: SortOrder
+    auth?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+    lastUsedAt?: SortOrder
+    failCount?: SortOrder
+  }
+
+  export type PushSubscriptionSumOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    failCount?: SortOrder
+  }
+
+  export type NotificationPreferenceCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    emailEnabled?: SortOrder
+    pushEnabled?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type NotificationPreferenceAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+  }
+
+  export type NotificationPreferenceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    emailEnabled?: SortOrder
+    pushEnabled?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type NotificationPreferenceMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    emailEnabled?: SortOrder
+    pushEnabled?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type NotificationPreferenceSumOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+  }
+
   export type ProposalCreateNestedOneWithoutFilesInput = {
     create?: XOR<ProposalCreateWithoutFilesInput, ProposalUncheckedCreateWithoutFilesInput>
     connectOrCreate?: ProposalCreateOrConnectWithoutFilesInput
@@ -41476,6 +46878,26 @@ export namespace Prisma {
     connect?: CompensatoryLeaveWhereUniqueInput | CompensatoryLeaveWhereUniqueInput[]
   }
 
+  export type LeaveBalanceCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<LeaveBalanceCreateWithoutEmployeeInput, LeaveBalanceUncheckedCreateWithoutEmployeeInput> | LeaveBalanceCreateWithoutEmployeeInput[] | LeaveBalanceUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: LeaveBalanceCreateOrConnectWithoutEmployeeInput | LeaveBalanceCreateOrConnectWithoutEmployeeInput[]
+    createMany?: LeaveBalanceCreateManyEmployeeInputEnvelope
+    connect?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+  }
+
+  export type PushSubscriptionCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PushSubscriptionCreateWithoutEmployeeInput, PushSubscriptionUncheckedCreateWithoutEmployeeInput> | PushSubscriptionCreateWithoutEmployeeInput[] | PushSubscriptionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PushSubscriptionCreateOrConnectWithoutEmployeeInput | PushSubscriptionCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PushSubscriptionCreateManyEmployeeInputEnvelope
+    connect?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+  }
+
+  export type NotificationPreferenceCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutEmployeeInput, NotificationPreferenceUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutEmployeeInput
+    connect?: NotificationPreferenceWhereUniqueInput
+  }
+
   export type SalaryCreateNestedManyWithoutEmployeeInput = {
     create?: XOR<SalaryCreateWithoutEmployeeInput, SalaryUncheckedCreateWithoutEmployeeInput> | SalaryCreateWithoutEmployeeInput[] | SalaryUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: SalaryCreateOrConnectWithoutEmployeeInput | SalaryCreateOrConnectWithoutEmployeeInput[]
@@ -41624,6 +47046,26 @@ export namespace Prisma {
     connectOrCreate?: CompensatoryLeaveCreateOrConnectWithoutEmployeeInput | CompensatoryLeaveCreateOrConnectWithoutEmployeeInput[]
     createMany?: CompensatoryLeaveCreateManyEmployeeInputEnvelope
     connect?: CompensatoryLeaveWhereUniqueInput | CompensatoryLeaveWhereUniqueInput[]
+  }
+
+  export type LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<LeaveBalanceCreateWithoutEmployeeInput, LeaveBalanceUncheckedCreateWithoutEmployeeInput> | LeaveBalanceCreateWithoutEmployeeInput[] | LeaveBalanceUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: LeaveBalanceCreateOrConnectWithoutEmployeeInput | LeaveBalanceCreateOrConnectWithoutEmployeeInput[]
+    createMany?: LeaveBalanceCreateManyEmployeeInputEnvelope
+    connect?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+  }
+
+  export type PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PushSubscriptionCreateWithoutEmployeeInput, PushSubscriptionUncheckedCreateWithoutEmployeeInput> | PushSubscriptionCreateWithoutEmployeeInput[] | PushSubscriptionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PushSubscriptionCreateOrConnectWithoutEmployeeInput | PushSubscriptionCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PushSubscriptionCreateManyEmployeeInputEnvelope
+    connect?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+  }
+
+  export type NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutEmployeeInput, NotificationPreferenceUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutEmployeeInput
+    connect?: NotificationPreferenceWhereUniqueInput
   }
 
   export type SalaryUncheckedCreateNestedManyWithoutEmployeeInput = {
@@ -41907,6 +47349,44 @@ export namespace Prisma {
     update?: CompensatoryLeaveUpdateWithWhereUniqueWithoutEmployeeInput | CompensatoryLeaveUpdateWithWhereUniqueWithoutEmployeeInput[]
     updateMany?: CompensatoryLeaveUpdateManyWithWhereWithoutEmployeeInput | CompensatoryLeaveUpdateManyWithWhereWithoutEmployeeInput[]
     deleteMany?: CompensatoryLeaveScalarWhereInput | CompensatoryLeaveScalarWhereInput[]
+  }
+
+  export type LeaveBalanceUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<LeaveBalanceCreateWithoutEmployeeInput, LeaveBalanceUncheckedCreateWithoutEmployeeInput> | LeaveBalanceCreateWithoutEmployeeInput[] | LeaveBalanceUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: LeaveBalanceCreateOrConnectWithoutEmployeeInput | LeaveBalanceCreateOrConnectWithoutEmployeeInput[]
+    upsert?: LeaveBalanceUpsertWithWhereUniqueWithoutEmployeeInput | LeaveBalanceUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: LeaveBalanceCreateManyEmployeeInputEnvelope
+    set?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    disconnect?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    delete?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    connect?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    update?: LeaveBalanceUpdateWithWhereUniqueWithoutEmployeeInput | LeaveBalanceUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: LeaveBalanceUpdateManyWithWhereWithoutEmployeeInput | LeaveBalanceUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: LeaveBalanceScalarWhereInput | LeaveBalanceScalarWhereInput[]
+  }
+
+  export type PushSubscriptionUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PushSubscriptionCreateWithoutEmployeeInput, PushSubscriptionUncheckedCreateWithoutEmployeeInput> | PushSubscriptionCreateWithoutEmployeeInput[] | PushSubscriptionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PushSubscriptionCreateOrConnectWithoutEmployeeInput | PushSubscriptionCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PushSubscriptionUpsertWithWhereUniqueWithoutEmployeeInput | PushSubscriptionUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PushSubscriptionCreateManyEmployeeInputEnvelope
+    set?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    disconnect?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    delete?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    connect?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    update?: PushSubscriptionUpdateWithWhereUniqueWithoutEmployeeInput | PushSubscriptionUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PushSubscriptionUpdateManyWithWhereWithoutEmployeeInput | PushSubscriptionUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PushSubscriptionScalarWhereInput | PushSubscriptionScalarWhereInput[]
+  }
+
+  export type NotificationPreferenceUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutEmployeeInput, NotificationPreferenceUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutEmployeeInput
+    upsert?: NotificationPreferenceUpsertWithoutEmployeeInput
+    disconnect?: NotificationPreferenceWhereInput | boolean
+    delete?: NotificationPreferenceWhereInput | boolean
+    connect?: NotificationPreferenceWhereUniqueInput
+    update?: XOR<XOR<NotificationPreferenceUpdateToOneWithWhereWithoutEmployeeInput, NotificationPreferenceUpdateWithoutEmployeeInput>, NotificationPreferenceUncheckedUpdateWithoutEmployeeInput>
   }
 
   export type SalaryUpdateManyWithoutEmployeeNestedInput = {
@@ -42199,6 +47679,44 @@ export namespace Prisma {
     update?: CompensatoryLeaveUpdateWithWhereUniqueWithoutEmployeeInput | CompensatoryLeaveUpdateWithWhereUniqueWithoutEmployeeInput[]
     updateMany?: CompensatoryLeaveUpdateManyWithWhereWithoutEmployeeInput | CompensatoryLeaveUpdateManyWithWhereWithoutEmployeeInput[]
     deleteMany?: CompensatoryLeaveScalarWhereInput | CompensatoryLeaveScalarWhereInput[]
+  }
+
+  export type LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<LeaveBalanceCreateWithoutEmployeeInput, LeaveBalanceUncheckedCreateWithoutEmployeeInput> | LeaveBalanceCreateWithoutEmployeeInput[] | LeaveBalanceUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: LeaveBalanceCreateOrConnectWithoutEmployeeInput | LeaveBalanceCreateOrConnectWithoutEmployeeInput[]
+    upsert?: LeaveBalanceUpsertWithWhereUniqueWithoutEmployeeInput | LeaveBalanceUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: LeaveBalanceCreateManyEmployeeInputEnvelope
+    set?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    disconnect?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    delete?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    connect?: LeaveBalanceWhereUniqueInput | LeaveBalanceWhereUniqueInput[]
+    update?: LeaveBalanceUpdateWithWhereUniqueWithoutEmployeeInput | LeaveBalanceUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: LeaveBalanceUpdateManyWithWhereWithoutEmployeeInput | LeaveBalanceUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: LeaveBalanceScalarWhereInput | LeaveBalanceScalarWhereInput[]
+  }
+
+  export type PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PushSubscriptionCreateWithoutEmployeeInput, PushSubscriptionUncheckedCreateWithoutEmployeeInput> | PushSubscriptionCreateWithoutEmployeeInput[] | PushSubscriptionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PushSubscriptionCreateOrConnectWithoutEmployeeInput | PushSubscriptionCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PushSubscriptionUpsertWithWhereUniqueWithoutEmployeeInput | PushSubscriptionUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PushSubscriptionCreateManyEmployeeInputEnvelope
+    set?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    disconnect?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    delete?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    connect?: PushSubscriptionWhereUniqueInput | PushSubscriptionWhereUniqueInput[]
+    update?: PushSubscriptionUpdateWithWhereUniqueWithoutEmployeeInput | PushSubscriptionUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PushSubscriptionUpdateManyWithWhereWithoutEmployeeInput | PushSubscriptionUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PushSubscriptionScalarWhereInput | PushSubscriptionScalarWhereInput[]
+  }
+
+  export type NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<NotificationPreferenceCreateWithoutEmployeeInput, NotificationPreferenceUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: NotificationPreferenceCreateOrConnectWithoutEmployeeInput
+    upsert?: NotificationPreferenceUpsertWithoutEmployeeInput
+    disconnect?: NotificationPreferenceWhereInput | boolean
+    delete?: NotificationPreferenceWhereInput | boolean
+    connect?: NotificationPreferenceWhereUniqueInput
+    update?: XOR<XOR<NotificationPreferenceUpdateToOneWithWhereWithoutEmployeeInput, NotificationPreferenceUpdateWithoutEmployeeInput>, NotificationPreferenceUncheckedUpdateWithoutEmployeeInput>
   }
 
   export type SalaryUncheckedUpdateManyWithoutEmployeeNestedInput = {
@@ -42510,6 +48028,13 @@ export namespace Prisma {
     connect?: LeaveApprovalStepWhereUniqueInput | LeaveApprovalStepWhereUniqueInput[]
   }
 
+  export type LeaveRequestDayCreateNestedManyWithoutLeaveRequestInput = {
+    create?: XOR<LeaveRequestDayCreateWithoutLeaveRequestInput, LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput> | LeaveRequestDayCreateWithoutLeaveRequestInput[] | LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput[]
+    connectOrCreate?: LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput | LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput[]
+    createMany?: LeaveRequestDayCreateManyLeaveRequestInputEnvelope
+    connect?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+  }
+
   export type EmployeeCreateNestedOneWithoutLeaveRequestInput = {
     create?: XOR<EmployeeCreateWithoutLeaveRequestInput, EmployeeUncheckedCreateWithoutLeaveRequestInput>
     connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveRequestInput
@@ -42527,6 +48052,13 @@ export namespace Prisma {
     connectOrCreate?: LeaveApprovalStepCreateOrConnectWithoutLeaveRequestInput | LeaveApprovalStepCreateOrConnectWithoutLeaveRequestInput[]
     createMany?: LeaveApprovalStepCreateManyLeaveRequestInputEnvelope
     connect?: LeaveApprovalStepWhereUniqueInput | LeaveApprovalStepWhereUniqueInput[]
+  }
+
+  export type LeaveRequestDayUncheckedCreateNestedManyWithoutLeaveRequestInput = {
+    create?: XOR<LeaveRequestDayCreateWithoutLeaveRequestInput, LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput> | LeaveRequestDayCreateWithoutLeaveRequestInput[] | LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput[]
+    connectOrCreate?: LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput | LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput[]
+    createMany?: LeaveRequestDayCreateManyLeaveRequestInputEnvelope
+    connect?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
   }
 
   export type EnumLeaveTypeEnumFieldUpdateOperationsInput = {
@@ -42559,6 +48091,20 @@ export namespace Prisma {
     deleteMany?: LeaveApprovalStepScalarWhereInput | LeaveApprovalStepScalarWhereInput[]
   }
 
+  export type LeaveRequestDayUpdateManyWithoutLeaveRequestNestedInput = {
+    create?: XOR<LeaveRequestDayCreateWithoutLeaveRequestInput, LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput> | LeaveRequestDayCreateWithoutLeaveRequestInput[] | LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput[]
+    connectOrCreate?: LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput | LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput[]
+    upsert?: LeaveRequestDayUpsertWithWhereUniqueWithoutLeaveRequestInput | LeaveRequestDayUpsertWithWhereUniqueWithoutLeaveRequestInput[]
+    createMany?: LeaveRequestDayCreateManyLeaveRequestInputEnvelope
+    set?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    disconnect?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    delete?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    connect?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    update?: LeaveRequestDayUpdateWithWhereUniqueWithoutLeaveRequestInput | LeaveRequestDayUpdateWithWhereUniqueWithoutLeaveRequestInput[]
+    updateMany?: LeaveRequestDayUpdateManyWithWhereWithoutLeaveRequestInput | LeaveRequestDayUpdateManyWithWhereWithoutLeaveRequestInput[]
+    deleteMany?: LeaveRequestDayScalarWhereInput | LeaveRequestDayScalarWhereInput[]
+  }
+
   export type EmployeeUpdateOneRequiredWithoutLeaveRequestNestedInput = {
     create?: XOR<EmployeeCreateWithoutLeaveRequestInput, EmployeeUncheckedCreateWithoutLeaveRequestInput>
     connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveRequestInput
@@ -42589,6 +48135,60 @@ export namespace Prisma {
     update?: LeaveApprovalStepUpdateWithWhereUniqueWithoutLeaveRequestInput | LeaveApprovalStepUpdateWithWhereUniqueWithoutLeaveRequestInput[]
     updateMany?: LeaveApprovalStepUpdateManyWithWhereWithoutLeaveRequestInput | LeaveApprovalStepUpdateManyWithWhereWithoutLeaveRequestInput[]
     deleteMany?: LeaveApprovalStepScalarWhereInput | LeaveApprovalStepScalarWhereInput[]
+  }
+
+  export type LeaveRequestDayUncheckedUpdateManyWithoutLeaveRequestNestedInput = {
+    create?: XOR<LeaveRequestDayCreateWithoutLeaveRequestInput, LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput> | LeaveRequestDayCreateWithoutLeaveRequestInput[] | LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput[]
+    connectOrCreate?: LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput | LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput[]
+    upsert?: LeaveRequestDayUpsertWithWhereUniqueWithoutLeaveRequestInput | LeaveRequestDayUpsertWithWhereUniqueWithoutLeaveRequestInput[]
+    createMany?: LeaveRequestDayCreateManyLeaveRequestInputEnvelope
+    set?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    disconnect?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    delete?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    connect?: LeaveRequestDayWhereUniqueInput | LeaveRequestDayWhereUniqueInput[]
+    update?: LeaveRequestDayUpdateWithWhereUniqueWithoutLeaveRequestInput | LeaveRequestDayUpdateWithWhereUniqueWithoutLeaveRequestInput[]
+    updateMany?: LeaveRequestDayUpdateManyWithWhereWithoutLeaveRequestInput | LeaveRequestDayUpdateManyWithWhereWithoutLeaveRequestInput[]
+    deleteMany?: LeaveRequestDayScalarWhereInput | LeaveRequestDayScalarWhereInput[]
+  }
+
+  export type LeaveRequestCreateNestedOneWithoutDaysInput = {
+    create?: XOR<LeaveRequestCreateWithoutDaysInput, LeaveRequestUncheckedCreateWithoutDaysInput>
+    connectOrCreate?: LeaveRequestCreateOrConnectWithoutDaysInput
+    connect?: LeaveRequestWhereUniqueInput
+  }
+
+  export type EnumLeaveSessionFieldUpdateOperationsInput = {
+    set?: $Enums.LeaveSession
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type LeaveRequestUpdateOneRequiredWithoutDaysNestedInput = {
+    create?: XOR<LeaveRequestCreateWithoutDaysInput, LeaveRequestUncheckedCreateWithoutDaysInput>
+    connectOrCreate?: LeaveRequestCreateOrConnectWithoutDaysInput
+    upsert?: LeaveRequestUpsertWithoutDaysInput
+    connect?: LeaveRequestWhereUniqueInput
+    update?: XOR<XOR<LeaveRequestUpdateToOneWithWhereWithoutDaysInput, LeaveRequestUpdateWithoutDaysInput>, LeaveRequestUncheckedUpdateWithoutDaysInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutLeaveBalancesInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveBalancesInput, EmployeeUncheckedCreateWithoutLeaveBalancesInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveBalancesInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutLeaveBalancesNestedInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveBalancesInput, EmployeeUncheckedCreateWithoutLeaveBalancesInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveBalancesInput
+    upsert?: EmployeeUpsertWithoutLeaveBalancesInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutLeaveBalancesInput, EmployeeUpdateWithoutLeaveBalancesInput>, EmployeeUncheckedUpdateWithoutLeaveBalancesInput>
   }
 
   export type LeaveRequestCreateNestedOneWithoutApprovalStepsInput = {
@@ -42879,14 +48479,6 @@ export namespace Prisma {
     create?: XOR<KPIEmployeeCreateWithoutEntriesInput, KPIEmployeeUncheckedCreateWithoutEntriesInput>
     connectOrCreate?: KPIEmployeeCreateOrConnectWithoutEntriesInput
     connect?: KPIEmployeeWhereUniqueInput
-  }
-
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type KPIEmployeeUpdateOneRequiredWithoutEntriesNestedInput = {
@@ -43367,6 +48959,34 @@ export namespace Prisma {
     update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutSalaryViewPermissionsInput, EmployeeUpdateWithoutSalaryViewPermissionsInput>, EmployeeUncheckedUpdateWithoutSalaryViewPermissionsInput>
   }
 
+  export type EmployeeCreateNestedOneWithoutPushSubscriptionsInput = {
+    create?: XOR<EmployeeCreateWithoutPushSubscriptionsInput, EmployeeUncheckedCreateWithoutPushSubscriptionsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPushSubscriptionsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutPushSubscriptionsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutPushSubscriptionsInput, EmployeeUncheckedCreateWithoutPushSubscriptionsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPushSubscriptionsInput
+    upsert?: EmployeeUpsertWithoutPushSubscriptionsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPushSubscriptionsInput, EmployeeUpdateWithoutPushSubscriptionsInput>, EmployeeUncheckedUpdateWithoutPushSubscriptionsInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutNotificationPreferenceInput = {
+    create?: XOR<EmployeeCreateWithoutNotificationPreferenceInput, EmployeeUncheckedCreateWithoutNotificationPreferenceInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutNotificationPreferenceInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutNotificationPreferenceNestedInput = {
+    create?: XOR<EmployeeCreateWithoutNotificationPreferenceInput, EmployeeUncheckedCreateWithoutNotificationPreferenceInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutNotificationPreferenceInput
+    upsert?: EmployeeUpsertWithoutNotificationPreferenceInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutNotificationPreferenceInput, EmployeeUpdateWithoutNotificationPreferenceInput>, EmployeeUncheckedUpdateWithoutNotificationPreferenceInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -43690,6 +49310,23 @@ export namespace Prisma {
     _max?: NestedEnumLeaveStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumLeaveSessionFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeaveSession | EnumLeaveSessionFieldRefInput<$PrismaModel>
+    in?: $Enums.LeaveSession[]
+    notIn?: $Enums.LeaveSession[]
+    not?: NestedEnumLeaveSessionFilter<$PrismaModel> | $Enums.LeaveSession
+  }
+
+  export type NestedEnumLeaveSessionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeaveSession | EnumLeaveSessionFieldRefInput<$PrismaModel>
+    in?: $Enums.LeaveSession[]
+    notIn?: $Enums.LeaveSession[]
+    not?: NestedEnumLeaveSessionWithAggregatesFilter<$PrismaModel> | $Enums.LeaveSession
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeaveSessionFilter<$PrismaModel>
+    _max?: NestedEnumLeaveSessionFilter<$PrismaModel>
+  }
+
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[]
@@ -43842,6 +49479,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     approvalSteps?: LeaveApprovalStepCreateNestedManyWithoutLeaveRequestInput
+    days?: LeaveRequestDayCreateNestedManyWithoutLeaveRequestInput
     employee: EmployeeCreateNestedOneWithoutLeaveRequestInput
   }
 
@@ -43859,6 +49497,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     approvalSteps?: LeaveApprovalStepUncheckedCreateNestedManyWithoutLeaveRequestInput
+    days?: LeaveRequestDayUncheckedCreateNestedManyWithoutLeaveRequestInput
   }
 
   export type LeaveRequestCreateOrConnectWithoutHandoverFileInput = {
@@ -44203,6 +49842,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -44241,6 +49883,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -44283,6 +49928,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -44321,6 +49969,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -44398,6 +50049,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     approvalSteps?: LeaveApprovalStepCreateNestedManyWithoutLeaveRequestInput
+    days?: LeaveRequestDayCreateNestedManyWithoutLeaveRequestInput
     handoverFile?: FileCreateNestedOneWithoutLeaveRequestsInput
   }
 
@@ -44415,6 +50067,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     handoverFileId?: number | null
     approvalSteps?: LeaveApprovalStepUncheckedCreateNestedManyWithoutLeaveRequestInput
+    days?: LeaveRequestDayUncheckedCreateNestedManyWithoutLeaveRequestInput
   }
 
   export type LeaveRequestCreateOrConnectWithoutEmployeeInput = {
@@ -44743,6 +50396,84 @@ export namespace Prisma {
   export type CompensatoryLeaveCreateManyEmployeeInputEnvelope = {
     data: CompensatoryLeaveCreateManyEmployeeInput | CompensatoryLeaveCreateManyEmployeeInput[]
     skipDuplicates?: boolean
+  }
+
+  export type LeaveBalanceCreateWithoutEmployeeInput = {
+    year: number
+    annualDays?: number
+    note?: string | null
+    updatedBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveBalanceUncheckedCreateWithoutEmployeeInput = {
+    id?: number
+    year: number
+    annualDays?: number
+    note?: string | null
+    updatedBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveBalanceCreateOrConnectWithoutEmployeeInput = {
+    where: LeaveBalanceWhereUniqueInput
+    create: XOR<LeaveBalanceCreateWithoutEmployeeInput, LeaveBalanceUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type LeaveBalanceCreateManyEmployeeInputEnvelope = {
+    data: LeaveBalanceCreateManyEmployeeInput | LeaveBalanceCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PushSubscriptionCreateWithoutEmployeeInput = {
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent?: string | null
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+    failCount?: number
+  }
+
+  export type PushSubscriptionUncheckedCreateWithoutEmployeeInput = {
+    id?: number
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent?: string | null
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+    failCount?: number
+  }
+
+  export type PushSubscriptionCreateOrConnectWithoutEmployeeInput = {
+    where: PushSubscriptionWhereUniqueInput
+    create: XOR<PushSubscriptionCreateWithoutEmployeeInput, PushSubscriptionUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PushSubscriptionCreateManyEmployeeInputEnvelope = {
+    data: PushSubscriptionCreateManyEmployeeInput | PushSubscriptionCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationPreferenceCreateWithoutEmployeeInput = {
+    emailEnabled?: boolean
+    pushEnabled?: boolean
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceUncheckedCreateWithoutEmployeeInput = {
+    id?: number
+    emailEnabled?: boolean
+    pushEnabled?: boolean
+    updatedAt?: Date | string
+  }
+
+  export type NotificationPreferenceCreateOrConnectWithoutEmployeeInput = {
+    where: NotificationPreferenceWhereUniqueInput
+    create: XOR<NotificationPreferenceCreateWithoutEmployeeInput, NotificationPreferenceUncheckedCreateWithoutEmployeeInput>
   }
 
   export type SalaryCreateWithoutEmployeeInput = {
@@ -45155,6 +50886,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -45193,6 +50927,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -45539,6 +51276,91 @@ export namespace Prisma {
     note?: StringNullableFilter<"CompensatoryLeave"> | string | null
   }
 
+  export type LeaveBalanceUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: LeaveBalanceWhereUniqueInput
+    update: XOR<LeaveBalanceUpdateWithoutEmployeeInput, LeaveBalanceUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<LeaveBalanceCreateWithoutEmployeeInput, LeaveBalanceUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type LeaveBalanceUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: LeaveBalanceWhereUniqueInput
+    data: XOR<LeaveBalanceUpdateWithoutEmployeeInput, LeaveBalanceUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type LeaveBalanceUpdateManyWithWhereWithoutEmployeeInput = {
+    where: LeaveBalanceScalarWhereInput
+    data: XOR<LeaveBalanceUpdateManyMutationInput, LeaveBalanceUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type LeaveBalanceScalarWhereInput = {
+    AND?: LeaveBalanceScalarWhereInput | LeaveBalanceScalarWhereInput[]
+    OR?: LeaveBalanceScalarWhereInput[]
+    NOT?: LeaveBalanceScalarWhereInput | LeaveBalanceScalarWhereInput[]
+    id?: IntFilter<"LeaveBalance"> | number
+    employeeId?: IntFilter<"LeaveBalance"> | number
+    year?: IntFilter<"LeaveBalance"> | number
+    annualDays?: FloatFilter<"LeaveBalance"> | number
+    note?: StringNullableFilter<"LeaveBalance"> | string | null
+    updatedBy?: IntNullableFilter<"LeaveBalance"> | number | null
+    createdAt?: DateTimeFilter<"LeaveBalance"> | Date | string
+    updatedAt?: DateTimeFilter<"LeaveBalance"> | Date | string
+  }
+
+  export type PushSubscriptionUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: PushSubscriptionWhereUniqueInput
+    update: XOR<PushSubscriptionUpdateWithoutEmployeeInput, PushSubscriptionUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<PushSubscriptionCreateWithoutEmployeeInput, PushSubscriptionUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PushSubscriptionUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: PushSubscriptionWhereUniqueInput
+    data: XOR<PushSubscriptionUpdateWithoutEmployeeInput, PushSubscriptionUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type PushSubscriptionUpdateManyWithWhereWithoutEmployeeInput = {
+    where: PushSubscriptionScalarWhereInput
+    data: XOR<PushSubscriptionUpdateManyMutationInput, PushSubscriptionUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type PushSubscriptionScalarWhereInput = {
+    AND?: PushSubscriptionScalarWhereInput | PushSubscriptionScalarWhereInput[]
+    OR?: PushSubscriptionScalarWhereInput[]
+    NOT?: PushSubscriptionScalarWhereInput | PushSubscriptionScalarWhereInput[]
+    id?: IntFilter<"PushSubscription"> | number
+    employeeId?: IntFilter<"PushSubscription"> | number
+    endpoint?: StringFilter<"PushSubscription"> | string
+    p256dh?: StringFilter<"PushSubscription"> | string
+    auth?: StringFilter<"PushSubscription"> | string
+    userAgent?: StringNullableFilter<"PushSubscription"> | string | null
+    createdAt?: DateTimeFilter<"PushSubscription"> | Date | string
+    lastUsedAt?: DateTimeNullableFilter<"PushSubscription"> | Date | string | null
+    failCount?: IntFilter<"PushSubscription"> | number
+  }
+
+  export type NotificationPreferenceUpsertWithoutEmployeeInput = {
+    update: XOR<NotificationPreferenceUpdateWithoutEmployeeInput, NotificationPreferenceUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<NotificationPreferenceCreateWithoutEmployeeInput, NotificationPreferenceUncheckedCreateWithoutEmployeeInput>
+    where?: NotificationPreferenceWhereInput
+  }
+
+  export type NotificationPreferenceUpdateToOneWithWhereWithoutEmployeeInput = {
+    where?: NotificationPreferenceWhereInput
+    data: XOR<NotificationPreferenceUpdateWithoutEmployeeInput, NotificationPreferenceUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type NotificationPreferenceUpdateWithoutEmployeeInput = {
+    emailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    pushEnabled?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationPreferenceUncheckedUpdateWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    emailEnabled?: BoolFieldUpdateOperationsInput | boolean
+    pushEnabled?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SalaryUpsertWithWhereUniqueWithoutEmployeeInput = {
     where: SalaryWhereUniqueInput
     update: XOR<SalaryUpdateWithoutEmployeeInput, SalaryUncheckedUpdateWithoutEmployeeInput>
@@ -45741,6 +51563,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -45779,6 +51604,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -45821,6 +51649,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -45859,6 +51690,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -45980,6 +51814,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -46018,6 +51855,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -46066,6 +51906,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -46104,6 +51947,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -46350,6 +52196,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -46388,6 +52237,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -46499,6 +52351,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -46537,6 +52392,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -46604,6 +52462,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -46642,6 +52503,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -46695,6 +52559,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -46733,6 +52600,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -46762,6 +52632,35 @@ export namespace Prisma {
 
   export type LeaveApprovalStepCreateManyLeaveRequestInputEnvelope = {
     data: LeaveApprovalStepCreateManyLeaveRequestInput | LeaveApprovalStepCreateManyLeaveRequestInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeaveRequestDayCreateWithoutLeaveRequestInput = {
+    date: Date | string
+    session?: $Enums.LeaveSession
+    startTime?: string | null
+    endTime?: string | null
+    leaveType: $Enums.LeaveTypeEnum
+    hours: number
+  }
+
+  export type LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput = {
+    id?: number
+    date: Date | string
+    session?: $Enums.LeaveSession
+    startTime?: string | null
+    endTime?: string | null
+    leaveType: $Enums.LeaveTypeEnum
+    hours: number
+  }
+
+  export type LeaveRequestDayCreateOrConnectWithoutLeaveRequestInput = {
+    where: LeaveRequestDayWhereUniqueInput
+    create: XOR<LeaveRequestDayCreateWithoutLeaveRequestInput, LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput>
+  }
+
+  export type LeaveRequestDayCreateManyLeaveRequestInputEnvelope = {
+    data: LeaveRequestDayCreateManyLeaveRequestInput | LeaveRequestDayCreateManyLeaveRequestInput[]
     skipDuplicates?: boolean
   }
 
@@ -46795,6 +52694,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -46833,6 +52735,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -46898,6 +52803,36 @@ export namespace Prisma {
     approvedAt?: DateTimeNullableFilter<"LeaveApprovalStep"> | Date | string | null
   }
 
+  export type LeaveRequestDayUpsertWithWhereUniqueWithoutLeaveRequestInput = {
+    where: LeaveRequestDayWhereUniqueInput
+    update: XOR<LeaveRequestDayUpdateWithoutLeaveRequestInput, LeaveRequestDayUncheckedUpdateWithoutLeaveRequestInput>
+    create: XOR<LeaveRequestDayCreateWithoutLeaveRequestInput, LeaveRequestDayUncheckedCreateWithoutLeaveRequestInput>
+  }
+
+  export type LeaveRequestDayUpdateWithWhereUniqueWithoutLeaveRequestInput = {
+    where: LeaveRequestDayWhereUniqueInput
+    data: XOR<LeaveRequestDayUpdateWithoutLeaveRequestInput, LeaveRequestDayUncheckedUpdateWithoutLeaveRequestInput>
+  }
+
+  export type LeaveRequestDayUpdateManyWithWhereWithoutLeaveRequestInput = {
+    where: LeaveRequestDayScalarWhereInput
+    data: XOR<LeaveRequestDayUpdateManyMutationInput, LeaveRequestDayUncheckedUpdateManyWithoutLeaveRequestInput>
+  }
+
+  export type LeaveRequestDayScalarWhereInput = {
+    AND?: LeaveRequestDayScalarWhereInput | LeaveRequestDayScalarWhereInput[]
+    OR?: LeaveRequestDayScalarWhereInput[]
+    NOT?: LeaveRequestDayScalarWhereInput | LeaveRequestDayScalarWhereInput[]
+    id?: IntFilter<"LeaveRequestDay"> | number
+    leaveRequestId?: IntFilter<"LeaveRequestDay"> | number
+    date?: DateTimeFilter<"LeaveRequestDay"> | Date | string
+    session?: EnumLeaveSessionFilter<"LeaveRequestDay"> | $Enums.LeaveSession
+    startTime?: StringNullableFilter<"LeaveRequestDay"> | string | null
+    endTime?: StringNullableFilter<"LeaveRequestDay"> | string | null
+    leaveType?: EnumLeaveTypeEnumFilter<"LeaveRequestDay"> | $Enums.LeaveTypeEnum
+    hours?: FloatFilter<"LeaveRequestDay"> | number
+  }
+
   export type EmployeeUpsertWithoutLeaveRequestInput = {
     update: XOR<EmployeeUpdateWithoutLeaveRequestInput, EmployeeUncheckedUpdateWithoutLeaveRequestInput>
     create: XOR<EmployeeCreateWithoutLeaveRequestInput, EmployeeUncheckedCreateWithoutLeaveRequestInput>
@@ -46939,6 +52874,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -46977,6 +52915,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -47016,6 +52957,266 @@ export namespace Prisma {
     proposalId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
+  export type LeaveRequestCreateWithoutDaysInput = {
+    leaveType: $Enums.LeaveTypeEnum
+    startDate: Date | string
+    endDate: Date | string
+    totalHours?: number | null
+    reason?: string | null
+    status?: $Enums.LeaveStatus
+    approvedBy?: string | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    approvalSteps?: LeaveApprovalStepCreateNestedManyWithoutLeaveRequestInput
+    employee: EmployeeCreateNestedOneWithoutLeaveRequestInput
+    handoverFile?: FileCreateNestedOneWithoutLeaveRequestsInput
+  }
+
+  export type LeaveRequestUncheckedCreateWithoutDaysInput = {
+    id?: number
+    employeeId: number
+    leaveType: $Enums.LeaveTypeEnum
+    startDate: Date | string
+    endDate: Date | string
+    totalHours?: number | null
+    reason?: string | null
+    status?: $Enums.LeaveStatus
+    approvedBy?: string | null
+    approvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoverFileId?: number | null
+    approvalSteps?: LeaveApprovalStepUncheckedCreateNestedManyWithoutLeaveRequestInput
+  }
+
+  export type LeaveRequestCreateOrConnectWithoutDaysInput = {
+    where: LeaveRequestWhereUniqueInput
+    create: XOR<LeaveRequestCreateWithoutDaysInput, LeaveRequestUncheckedCreateWithoutDaysInput>
+  }
+
+  export type LeaveRequestUpsertWithoutDaysInput = {
+    update: XOR<LeaveRequestUpdateWithoutDaysInput, LeaveRequestUncheckedUpdateWithoutDaysInput>
+    create: XOR<LeaveRequestCreateWithoutDaysInput, LeaveRequestUncheckedCreateWithoutDaysInput>
+    where?: LeaveRequestWhereInput
+  }
+
+  export type LeaveRequestUpdateToOneWithWhereWithoutDaysInput = {
+    where?: LeaveRequestWhereInput
+    data: XOR<LeaveRequestUpdateWithoutDaysInput, LeaveRequestUncheckedUpdateWithoutDaysInput>
+  }
+
+  export type LeaveRequestUpdateWithoutDaysInput = {
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalHours?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumLeaveStatusFieldUpdateOperationsInput | $Enums.LeaveStatus
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvalSteps?: LeaveApprovalStepUpdateManyWithoutLeaveRequestNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutLeaveRequestNestedInput
+    handoverFile?: FileUpdateOneWithoutLeaveRequestsNestedInput
+  }
+
+  export type LeaveRequestUncheckedUpdateWithoutDaysInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    totalHours?: NullableFloatFieldUpdateOperationsInput | number | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumLeaveStatusFieldUpdateOperationsInput | $Enums.LeaveStatus
+    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoverFileId?: NullableIntFieldUpdateOperationsInput | number | null
+    approvalSteps?: LeaveApprovalStepUncheckedUpdateManyWithoutLeaveRequestNestedInput
+  }
+
+  export type EmployeeCreateWithoutLeaveBalancesInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutLeaveBalancesInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutLeaveBalancesInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutLeaveBalancesInput, EmployeeUncheckedCreateWithoutLeaveBalancesInput>
+  }
+
+  export type EmployeeUpsertWithoutLeaveBalancesInput = {
+    update: XOR<EmployeeUpdateWithoutLeaveBalancesInput, EmployeeUncheckedUpdateWithoutLeaveBalancesInput>
+    create: XOR<EmployeeCreateWithoutLeaveBalancesInput, EmployeeUncheckedCreateWithoutLeaveBalancesInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutLeaveBalancesInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutLeaveBalancesInput, EmployeeUncheckedUpdateWithoutLeaveBalancesInput>
+  }
+
+  export type EmployeeUpdateWithoutLeaveBalancesInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutLeaveBalancesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
   export type LeaveRequestCreateWithoutApprovalStepsInput = {
     leaveType: $Enums.LeaveTypeEnum
     startDate: Date | string
@@ -47027,6 +53228,7 @@ export namespace Prisma {
     approvedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    days?: LeaveRequestDayCreateNestedManyWithoutLeaveRequestInput
     employee: EmployeeCreateNestedOneWithoutLeaveRequestInput
     handoverFile?: FileCreateNestedOneWithoutLeaveRequestsInput
   }
@@ -47045,6 +53247,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     handoverFileId?: number | null
+    days?: LeaveRequestDayUncheckedCreateNestedManyWithoutLeaveRequestInput
   }
 
   export type LeaveRequestCreateOrConnectWithoutApprovalStepsInput = {
@@ -47097,6 +53300,7 @@ export namespace Prisma {
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    days?: LeaveRequestDayUpdateManyWithoutLeaveRequestNestedInput
     employee?: EmployeeUpdateOneRequiredWithoutLeaveRequestNestedInput
     handoverFile?: FileUpdateOneWithoutLeaveRequestsNestedInput
   }
@@ -47115,6 +53319,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     handoverFileId?: NullableIntFieldUpdateOperationsInput | number | null
+    days?: LeaveRequestDayUncheckedUpdateManyWithoutLeaveRequestNestedInput
   }
 
   export type LeaveApprovalStepApproverUpsertWithWhereUniqueWithoutLeaveApprovalStepInput = {
@@ -47163,6 +53368,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -47201,6 +53409,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -47274,6 +53485,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -47312,6 +53526,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -47402,6 +53619,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -47440,6 +53660,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -47509,6 +53732,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -47547,6 +53773,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -47602,6 +53831,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -47640,6 +53872,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -47717,6 +53952,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -47755,6 +53993,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -47833,6 +54074,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -47871,6 +54115,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -47979,6 +54226,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -48017,6 +54267,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -48185,6 +54438,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -48223,6 +54479,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -48265,6 +54524,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -48303,6 +54565,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -48471,6 +54736,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -48509,6 +54777,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -48557,6 +54828,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -48595,6 +54869,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -48750,6 +55027,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -48788,6 +55068,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -48903,6 +55186,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -48941,6 +55227,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -48978,6 +55267,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -49016,6 +55308,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -49125,6 +55420,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -49163,6 +55461,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -49327,6 +55628,9 @@ export namespace Prisma {
     Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -49365,6 +55669,9 @@ export namespace Prisma {
     Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -49407,6 +55714,9 @@ export namespace Prisma {
     Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -49445,6 +55755,9 @@ export namespace Prisma {
     Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -49526,6 +55839,9 @@ export namespace Prisma {
     Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -49564,6 +55880,9 @@ export namespace Prisma {
     Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -49612,6 +55931,9 @@ export namespace Prisma {
     Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -49650,6 +55972,9 @@ export namespace Prisma {
     Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -49687,6 +56012,9 @@ export namespace Prisma {
     Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -49725,6 +56053,9 @@ export namespace Prisma {
     Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -49778,6 +56109,9 @@ export namespace Prisma {
     Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -49816,6 +56150,9 @@ export namespace Prisma {
     Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -49854,6 +56191,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
@@ -49892,6 +56232,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
@@ -49971,6 +56314,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
@@ -50009,6 +56355,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
@@ -50207,6 +56556,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
@@ -50245,6 +56597,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
@@ -50314,6 +56669,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
@@ -50352,6 +56710,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
@@ -50389,6 +56750,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
@@ -50427,6 +56791,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
@@ -50469,6 +56836,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -50507,6 +56877,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -50549,6 +56922,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
@@ -50587,6 +56963,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
     assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
     salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
@@ -50640,6 +57019,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
@@ -50678,6 +57060,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
@@ -50726,6 +57111,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -50764,6 +57152,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -50812,6 +57203,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -50850,10 +57244,369 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+  }
+
+  export type EmployeeCreateWithoutPushSubscriptionsInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutPushSubscriptionsInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutPushSubscriptionsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutPushSubscriptionsInput, EmployeeUncheckedCreateWithoutPushSubscriptionsInput>
+  }
+
+  export type EmployeeUpsertWithoutPushSubscriptionsInput = {
+    update: XOR<EmployeeUpdateWithoutPushSubscriptionsInput, EmployeeUncheckedUpdateWithoutPushSubscriptionsInput>
+    create: XOR<EmployeeCreateWithoutPushSubscriptionsInput, EmployeeUncheckedCreateWithoutPushSubscriptionsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutPushSubscriptionsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutPushSubscriptionsInput, EmployeeUncheckedUpdateWithoutPushSubscriptionsInput>
+  }
+
+  export type EmployeeUpdateWithoutPushSubscriptionsInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutPushSubscriptionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeCreateWithoutNotificationPreferenceInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutNotificationPreferenceInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutNotificationPreferenceInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutNotificationPreferenceInput, EmployeeUncheckedCreateWithoutNotificationPreferenceInput>
+  }
+
+  export type EmployeeUpsertWithoutNotificationPreferenceInput = {
+    update: XOR<EmployeeUpdateWithoutNotificationPreferenceInput, EmployeeUncheckedUpdateWithoutNotificationPreferenceInput>
+    create: XOR<EmployeeCreateWithoutNotificationPreferenceInput, EmployeeUncheckedCreateWithoutNotificationPreferenceInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutNotificationPreferenceInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutNotificationPreferenceInput, EmployeeUncheckedUpdateWithoutNotificationPreferenceInput>
+  }
+
+  export type EmployeeUpdateWithoutNotificationPreferenceInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutNotificationPreferenceInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveRequestCreateManyHandoverFileInput = {
@@ -50883,6 +57636,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalSteps?: LeaveApprovalStepUpdateManyWithoutLeaveRequestNestedInput
+    days?: LeaveRequestDayUpdateManyWithoutLeaveRequestNestedInput
     employee?: EmployeeUpdateOneRequiredWithoutLeaveRequestNestedInput
   }
 
@@ -50900,6 +57654,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalSteps?: LeaveApprovalStepUncheckedUpdateManyWithoutLeaveRequestNestedInput
+    days?: LeaveRequestDayUncheckedUpdateManyWithoutLeaveRequestNestedInput
   }
 
   export type LeaveRequestUncheckedUpdateManyWithoutHandoverFileInput = {
@@ -51165,6 +57920,27 @@ export namespace Prisma {
     note?: string | null
   }
 
+  export type LeaveBalanceCreateManyEmployeeInput = {
+    id?: number
+    year: number
+    annualDays?: number
+    note?: string | null
+    updatedBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PushSubscriptionCreateManyEmployeeInput = {
+    id?: number
+    endpoint: string
+    p256dh: string
+    auth: string
+    userAgent?: string | null
+    createdAt?: Date | string
+    lastUsedAt?: Date | string | null
+    failCount?: number
+  }
+
   export type SalaryCreateManyEmployeeInput = {
     id?: number
     batchId?: number | null
@@ -51314,6 +58090,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
@@ -51352,6 +58131,9 @@ export namespace Prisma {
     assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
     assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
     compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
     salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
@@ -51429,6 +58211,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalSteps?: LeaveApprovalStepUpdateManyWithoutLeaveRequestNestedInput
+    days?: LeaveRequestDayUpdateManyWithoutLeaveRequestNestedInput
     handoverFile?: FileUpdateOneWithoutLeaveRequestsNestedInput
   }
 
@@ -51446,6 +58229,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     handoverFileId?: NullableIntFieldUpdateOperationsInput | number | null
     approvalSteps?: LeaveApprovalStepUncheckedUpdateManyWithoutLeaveRequestNestedInput
+    days?: LeaveRequestDayUncheckedUpdateManyWithoutLeaveRequestNestedInput
   }
 
   export type LeaveRequestUncheckedUpdateManyWithoutEmployeeInput = {
@@ -51765,6 +58549,67 @@ export namespace Prisma {
     used?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type LeaveBalanceUpdateWithoutEmployeeInput = {
+    year?: IntFieldUpdateOperationsInput | number
+    annualDays?: FloatFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveBalanceUncheckedUpdateWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    annualDays?: FloatFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveBalanceUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    annualDays?: FloatFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PushSubscriptionUpdateWithoutEmployeeInput = {
+    endpoint?: StringFieldUpdateOperationsInput | string
+    p256dh?: StringFieldUpdateOperationsInput | string
+    auth?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failCount?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PushSubscriptionUncheckedUpdateWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    endpoint?: StringFieldUpdateOperationsInput | string
+    p256dh?: StringFieldUpdateOperationsInput | string
+    auth?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failCount?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PushSubscriptionUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    endpoint?: StringFieldUpdateOperationsInput | string
+    p256dh?: StringFieldUpdateOperationsInput | string
+    auth?: StringFieldUpdateOperationsInput | string
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failCount?: IntFieldUpdateOperationsInput | number
   }
 
   export type SalaryUpdateWithoutEmployeeInput = {
@@ -52226,6 +59071,16 @@ export namespace Prisma {
     approvedAt?: Date | string | null
   }
 
+  export type LeaveRequestDayCreateManyLeaveRequestInput = {
+    id?: number
+    date: Date | string
+    session?: $Enums.LeaveSession
+    startTime?: string | null
+    endTime?: string | null
+    leaveType: $Enums.LeaveTypeEnum
+    hours: number
+  }
+
   export type LeaveApprovalStepUpdateWithoutLeaveRequestInput = {
     level?: IntFieldUpdateOperationsInput | number
     status?: EnumLeaveStatusFieldUpdateOperationsInput | $Enums.LeaveStatus
@@ -52246,6 +59101,35 @@ export namespace Prisma {
     level?: IntFieldUpdateOperationsInput | number
     status?: EnumLeaveStatusFieldUpdateOperationsInput | $Enums.LeaveStatus
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type LeaveRequestDayUpdateWithoutLeaveRequestInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: EnumLeaveSessionFieldUpdateOperationsInput | $Enums.LeaveSession
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    hours?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type LeaveRequestDayUncheckedUpdateWithoutLeaveRequestInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: EnumLeaveSessionFieldUpdateOperationsInput | $Enums.LeaveSession
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    hours?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type LeaveRequestDayUncheckedUpdateManyWithoutLeaveRequestInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: EnumLeaveSessionFieldUpdateOperationsInput | $Enums.LeaveSession
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    leaveType?: EnumLeaveTypeEnumFieldUpdateOperationsInput | $Enums.LeaveTypeEnum
+    hours?: FloatFieldUpdateOperationsInput | number
   }
 
   export type LeaveApprovalStepApproverCreateManyLeaveApprovalStepInput = {

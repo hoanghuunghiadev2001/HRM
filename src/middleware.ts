@@ -32,7 +32,11 @@ export function middleware(req: NextRequest) {
     pathname.startsWith("/icons") ||
     pathname.startsWith("/storage") ||
     pathname.startsWith("/manifest") ||
-    pathname.startsWith("/robots")
+    pathname.startsWith("/robots") ||
+    // service worker (thông báo nổi / PWA) không được redirect về /login
+    pathname === "/sw.js" ||
+    pathname === "/push-sw.js" ||
+    pathname.startsWith("/workbox-")
   ) {
     return NextResponse.next();
   }
@@ -81,6 +85,6 @@ export function middleware(req: NextRequest) {
 // ✅ Matcher loại trừ tuyệt đối /api ra khỏi tầm quét của middleware
 export const config = {
   matcher: [
-    "/((?!api|_next|login|favicon|icons|storage|manifest|robots|images).*)",
+    "/((?!api|_next|login|favicon|icons|storage|manifest|robots|images|sw\.js|push-sw\.js|workbox-).*)",
   ],
 };

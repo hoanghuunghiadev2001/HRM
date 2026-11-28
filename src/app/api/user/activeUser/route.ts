@@ -82,7 +82,13 @@ export async function PATCH(req: NextRequest) {
         },
       });
 
+      // Mật khẩu: luôn gửi mail (bỏ qua cài đặt tắt mail), thông báo nổi không lộ mật khẩu
       await sendEmail({
+        force: true,
+        push: {
+          title: "Tài khoản đã được kích hoạt",
+          body: "Mật khẩu đăng nhập đã được gửi tới email của bạn.",
+        },
         to: [email],
         subject: "Your account has been activated",
         html: `

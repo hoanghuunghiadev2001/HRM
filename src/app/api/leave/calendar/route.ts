@@ -50,6 +50,7 @@ export async function GET(request: NextRequest) {
       select: {
         startDate: true,
         endDate: true,
+        days: { select: { date: true } },
       },
     });
 
@@ -57,6 +58,14 @@ export async function GET(request: NextRequest) {
     const leaveCounts: Record<string, number> = {};
 
     for (const leave of leaveRequests) {
+      // Đơn theo từng ngày: chỉ đếm đúng các ngày nghỉ (không lấp ngày ở giữa)
+      if (leave.days.length > 0) {
+        const keys = new Set(
+          leave.days.map((d) => d.date.toISOString().slice(0, 10)),
+        );
+        keys.forEach((key) => (leaveCounts[key] = (leaveCounts[key] || 0) + 1));
+        continue;
+      }
       const start = dayjs(leave.startDate);
       const end = dayjs(leave.endDate);
       for (

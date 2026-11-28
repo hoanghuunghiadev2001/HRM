@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import LeaveDaysTable from "./LeaveDaysTable";
+import { LeaveDayRecord } from "@/lib/leave-shared";
 import React, { useEffect, useState } from "react";
 import { Button, Calendar, Drawer, Spin } from "antd";
 import dayjs, { Dayjs } from "dayjs";
@@ -63,6 +65,7 @@ export interface PendingApprovalItem {
   startDate: string; // ISO string
   endDate: string; // ISO string
   totalHours: number;
+  days?: LeaveDayRecord[];
   reason: string | null;
   status: string; // Trạng thái step hiện tại
   department: string | null; // Tên phòng ban
@@ -338,6 +341,7 @@ const ModalApproveRequest = ({
             <InfoTile label="Bắt đầu" value={fmt(requestApprove?.startDate)} />
             <InfoTile label="Kết thúc" value={fmt(requestApprove?.endDate)} />
           </div>
+          <LeaveDaysTable days={requestApprove?.days} />
 
           <div className="mt-3 rounded-xl bg-slate-50 px-3.5 py-3 ring-1 ring-slate-100">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">

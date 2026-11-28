@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 // Giao diện đơn nghỉ kèm thông tin nhân viên
 type LeaveRequestWithEmployee = Prisma.LeaveRequestGetPayload<{
   include: {
+    days: true;
     employee: {
       include: {
         workInfo: {
@@ -20,6 +21,16 @@ type LeaveRequestWithEmployee = Prisma.LeaveRequestGetPayload<{
     };
   };
 }>;
+
+/** Số giờ theo từng loại phép của 1 đơn (đơn theo ngày có thể nhiều loại) */
+function hoursByType(req: LeaveRequestWithEmployee): Record<string, number> {
+  if (req.days && req.days.length > 0) {
+    const r: Record<string, number> = {};
+    req.days.forEach((d) => (r[d.leaveType] = (r[d.leaveType] ?? 0) + d.hours));
+    return r;
+  }
+  return { [req.leaveType]: req.totalHours || 0 };
+}
 
 export async function GET(request: Request) {
   try {
@@ -54,6 +65,7 @@ export async function GET(request: Request) {
         endDate: { gte: start },
       },
       include: {
+        days: true,
         employee: {
           include: {
             workInfo: {
@@ -115,13 +127,16 @@ function groupByType(requests: LeaveRequestWithEmployee[]) {
   }
 
   for (const req of requests) {
-    const item = result[req.leaveType];
-    item.count++;
-    item.hours += req.totalHours || 0;
+    for (const [type, hours] of Object.entries(hoursByType(req))) {
+      const item = result[type];
+      if (!item) continue;
+      item.count++;
+      item.hours += hours;
 
-    if (req.status === "approved") item.approved++;
-    else if (req.status === "rejected") item.rejected++;
-    else item.pending++;
+      if (req.status === "approved") item.approved++;
+      else if (req.status === "rejected") item.rejected++;
+      else item.pending++;
+    }
   }
 
   return Object.values(result);
@@ -176,8 +191,11 @@ function groupByTime(requests: LeaveRequestWithEmployee[], groupBy: string) {
     else if (req.status === "rejected") group.rejected++;
     else group.pending++;
 
-    group.byType[req.leaveType].count++;
-    group.byType[req.leaveType].hours += req.totalHours || 0;
+    for (const [type, hours] of Object.entries(hoursByType(req))) {
+      if (!group.byType[type]) continue;
+      group.byType[type].count++;
+      group.byType[type].hours += hours;
+    }
   }
 
   return Object.values(result).sort((a, b) => a.period.localeCompare(b.period));
@@ -192,9 +210,9 @@ function getSummary(requests: LeaveRequestWithEmployee[]) {
   const pending = requests.filter((r) => r.status === "pending").length;
 
   const byType = Object.values(LeaveTypeEnum).map((type) => {
-    const list = requests.filter((r) => r.leaveType === type);
+    const list = requests.filter((r) => hoursByType(r)[type] !== undefined);
     const count = list.length;
-    const hours = list.reduce((sum, r) => sum + (r.totalHours || 0), 0);
+    const hours = list.reduce((sum, r) => sum + (hoursByType(r)[type] || 0), 0);
     return {
       type,
       count,
@@ -247,8 +265,11 @@ function getEmployeeStats(requests: LeaveRequestWithEmployee[]) {
     stats.hours += req.totalHours || 0;
     if (req.status === "approved") stats.approved++;
 
-    stats.byType[req.leaveType].count++;
-    stats.byType[req.leaveType].hours += req.totalHours || 0;
+    for (const [type, hours] of Object.entries(hoursByType(req))) {
+      if (!stats.byType[type]) continue;
+      stats.byType[type].count++;
+      stats.byType[type].hours += hours;
+    }
   }
 
   return Object.values(result);

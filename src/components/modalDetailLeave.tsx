@@ -8,6 +8,8 @@ import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { useEffect, useState } from "react";
 import { StatusLeave } from "./function";
+import LeaveDaysTable from "./LeaveDaysTable";
+import { leaveTypesOf } from "@/lib/leave-shared";
 import { useAppSelector } from "@/store/hook";
 import { DownloadOutlined } from "@ant-design/icons";
 import {
@@ -312,15 +314,17 @@ const ModalDetailLeave = ({
                 >
                   {loading ? "Đang xóa..." : "Xóa đơn"}
                 </Button>
-                <Button
-                  size="large"
-                  type="primary"
-                  onClick={handleUpdate}
-                  disabled={loading}
-                  className="flex-1 sm:flex-none"
-                >
-                  {loading ? "Đang cập nhật..." : "Cập nhật"}
-                </Button>
+                {!infoRequetLeave?.days?.length && (
+                  <Button
+                    size="large"
+                    type="primary"
+                    onClick={handleUpdate}
+                    disabled={loading}
+                    className="flex-1 sm:flex-none"
+                  >
+                    {loading ? "Đang cập nhật..." : "Cập nhật"}
+                  </Button>
+                )}
               </>
             )}
           </div>
@@ -367,7 +371,7 @@ const ModalDetailLeave = ({
 
       {/* Chi tiết đơn */}
       <Section icon={<FileText size={15} />} title="Chi tiết đơn">
-        {isEditor ? (
+        {isEditor && !infoRequetLeave?.days?.length ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <EditField label="Loại phép">
@@ -413,7 +417,12 @@ const ModalDetailLeave = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <InfoTile label="Loại phép" value={infoRequetLeave?.leaveType} />
+            <InfoTile
+              label="Loại phép"
+              value={
+                infoRequetLeave ? leaveTypesOf(infoRequetLeave).join(", ") : "-"
+              }
+            />
             <InfoTile
               label="Tổng thời gian"
               value={`${infoRequetLeave?.totalHours ?? 0} giờ`}
@@ -428,6 +437,7 @@ const ModalDetailLeave = ({
             />
           </div>
         )}
+        <LeaveDaysTable days={infoRequetLeave?.days} />
 
         <div className="mt-3 rounded-xl bg-slate-50 px-3.5 py-3 ring-1 ring-slate-100">
           <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">

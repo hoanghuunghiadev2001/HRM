@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
       include: {
         workInfo: { include: { department: true, position: true } },
         LeaveRequest: {
+          include: { days: true },
           where: {
             status: "approved",
             OR: [
@@ -115,14 +116,33 @@ export async function POST(req: NextRequest) {
 
           const att = attendanceMap[`${emp.id}-${dateStr}`];
 
-          const leave = emp.LeaveRequest.find((lr) =>
-            date.isBetween(
-              dayjs(lr.startDate).tz(TIME_ZONE, true),
-              dayjs(lr.endDate).tz(TIME_ZONE, true),
-              "day",
-              "[]"
-            )
-          );
+          // Đơn theo từng ngày → lấy đúng loại phép của ngày đó
+          let leave: { leaveType: string } | undefined;
+          for (const lr of emp.LeaveRequest) {
+            if (lr.days.length > 0) {
+              const dayRows = lr.days.filter(
+                (d) => d.date.toISOString().slice(0, 10) === dateStr
+              );
+              if (dayRows.length > 0) {
+                leave = {
+                  leaveType: Array.from(
+                    new Set(dayRows.map((d) => d.leaveType))
+                  ).join("/"),
+                };
+                break;
+              }
+            } else if (
+              date.isBetween(
+                dayjs(lr.startDate).tz(TIME_ZONE, true),
+                dayjs(lr.endDate).tz(TIME_ZONE, true),
+                "day",
+                "[]"
+              )
+            ) {
+              leave = lr;
+              break;
+            }
+          }
 
           if (att?.checkInTime || att?.checkOutTime) {
             // có ít nhất giờ vào hoặc giờ ra
@@ -155,7 +175,8 @@ export async function POST(req: NextRequest) {
           if (cell.value === "Nghỉ không phép") {
             cell.font = { color: { argb: "FFFF0000" } }; // đỏ
           } else if (
-            emp.LeaveRequest.some((lr) => cell.value === lr.leaveType)
+            typeof cell.value === "string" &&
+            /^(PN|NB|PC|PT|Cgt|PB|TS|PR)(\/|$)/.test(cell.value)
           ) {
             cell.font = { color: { argb: "FFFF9900" } }; // cam
           }

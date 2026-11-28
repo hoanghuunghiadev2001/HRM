@@ -29,6 +29,7 @@ export async function GET(req: NextRequest) {
     const leaveRequests = await prisma.leaveRequest.findMany({
       where: { employeeId: decoded.id },
       include: {
+        days: { orderBy: [{ date: "asc" }, { startTime: "asc" }] },
         employee: {
           select: {
             id: true,

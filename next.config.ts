@@ -93,6 +93,8 @@ export default withAnalyzer(
     dest: "public",
     register: true,
     skipWaiting: true,
+    // Xử lý thông báo nổi (Web Push) — xem public/push-sw.js
+    importScripts: ["/push-sw.js"],
     disable: process.env.NODE_ENV === "development",
   })(nextConfig as any),
 );

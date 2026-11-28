@@ -66,7 +66,13 @@ export async function POST(req: Request) {
   });
 
   // Gửi email
+  // Mật khẩu: luôn gửi mail (bỏ qua cài đặt tắt mail), thông báo nổi không lộ mật khẩu
   await sendEmail({
+    force: true,
+    push: {
+      title: "Mật khẩu đã được đặt lại",
+      body: "Mật khẩu mới đã được gửi tới email của bạn. Vui lòng kiểm tra hộp thư.",
+    },
     to: [employee.contactInfo.email],
     subject: "Thay đổi mật khẩu",
     html: `

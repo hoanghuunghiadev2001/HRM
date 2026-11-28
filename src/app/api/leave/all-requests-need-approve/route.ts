@@ -39,6 +39,7 @@ export async function GET(req: NextRequest) {
       include: {
         leaveRequest: {
           include: {
+            days: { orderBy: [{ date: "asc" }, { startTime: "asc" }] },
             employee: {
               select: {
                 id: true,
@@ -133,6 +134,7 @@ export async function GET(req: NextRequest) {
           startDate: leaveReq.startDate,
           endDate: leaveReq.endDate,
           totalHours: leaveReq.totalHours,
+          days: leaveReq.days,
           reason: leaveReq.reason,
           currentStepLevel: step.level,
           status: leaveReq.status,

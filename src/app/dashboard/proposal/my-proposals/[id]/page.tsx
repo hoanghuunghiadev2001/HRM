@@ -263,8 +263,6 @@ export default function ProposalDetailPage() {
       ]);
       const pJson = await pRes.json();
 
-      console.log(pJson);
-
       if (pRes.ok) {
         setProposal(pJson);
         if (pJson.vehicle) setEditVehicleId(pJson.vehicle.id);
@@ -451,6 +449,7 @@ export default function ProposalDetailPage() {
   const canGrabEdit = GRAB_EDITOR_IDS.includes(Number(id)) && isGrab;
   const canAddDirector =
     canGrabEdit && !signers.some((s) => s.signer?.id === DIRECTOR_SIGNER_ID);
+
   const canRemind =
     employeeCode === REMINDER_EMPLOYEE_CODE ||
     ((Number(proposal.proposerId) === Number(id) || isAdmin) &&

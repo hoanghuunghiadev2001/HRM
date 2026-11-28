@@ -3,7 +3,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { differenceInCalendarDays } from "date-fns";
 import { LeaveStatus } from "../../../../../generated/prisma";
 import { sendEmail } from "@/lib/mail";
 import dayjs from "dayjs";
@@ -11,9 +10,54 @@ import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { FileService } from "@/lib/file-service";
 import { getAuthUser } from "@/lib/auth-server";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+import {
+  LEAVE_LABEL,
+  LEAVE_TYPES,
+  LeaveDayInput,
+  LeaveSessionCode,
+  SESSION_TIME,
+  dayTimes,
+  formatPeriod,
+  groupLeavePeriods,
+  hoursToDays,
+  isValidTime,
+  sessionFromTime,
+  toMinutes,
+  workHoursBetween,
+} from "@/lib/leave-shared";
+import { TZ, dbDateKey, toDbDate } from "@/lib/leave-balance";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
+dayjs.extend(customParseFormat);
+
+const fmtDay = (key: string) => dayjs(key, "YYYY-MM-DD").format("DD/MM/YYYY");
+
+/** Các khoảng nghỉ (gộp ngày liên tiếp) cho email */
+function buildDaysDetail(
+  days: {
+    date: string;
+    session: string;
+    startTime?: string | null;
+    endTime?: string | null;
+    leaveType: string;
+    hours?: number;
+  }[],
+) {
+  return groupLeavePeriods(
+    days.map((d) => ({
+      ...d,
+      session: d.session as LeaveSessionCode,
+      hours: d.hours ?? 0,
+    })),
+  )
+    .map(
+      (p) =>
+        `${formatPeriod(p)} · ${p.leaveType} (${LEAVE_LABEL[p.leaveType] ?? ""}) · ${hoursToDays(p.hours)} ngày`,
+    )
+    .join("<br/>");
+}
 
 // async function sendLeaveRequestEmail({
 //   to,
@@ -127,6 +171,7 @@ async function sendLeaveRequestEmail({
   reason,
   action = "new",
   detailUrl = process.env.detailUrlRequest || "#",
+  daysDetail,
 }: {
   to: string[] | string;
   subject: string;
@@ -141,6 +186,7 @@ async function sendLeaveRequestEmail({
   reason: string;
   action?: "new" | "approved" | "rejected";
   detailUrl?: string;
+  daysDetail?: string;
 }) {
   const toArr = Array.isArray(to) ? to : [to];
 
@@ -204,6 +250,15 @@ async function sendLeaveRequestEmail({
             <div style="color: #64748b; width: 120px; font-size: 14px; font-weight: 600;">Thời gian:</div>
             <div style="color: #1e293b; font-size: 14px;">${startDate} → ${endDate} <br/> <strong style="color: ${config.color};">(${totalHours} giờ)</strong></div>
           </div>
+
+          ${
+            daysDetail
+              ? `<div style="display: flex; margin-bottom: 12px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 12px;">
+            <div style="color: #64748b; width: 120px; font-size: 14px; font-weight: 600;">Chi tiết ngày:</div>
+            <div style="color: #1e293b; font-size: 14px;">${daysDetail}</div>
+          </div>`
+              : ""
+          }
 
           <div style="display: flex;">
             <div style="color: #64748b; width: 120px; font-size: 14px; font-weight: 600;">Lý do:</div>
@@ -276,32 +331,187 @@ export async function POST(req: Request) {
     }
 
     const payload = parsed.payload ?? parsed; // support both { payload: {...} } and raw payload
-    const {
-      startDateTime,
-      endDateTime,
-      leaveType,
-      reason,
-      totalHours,
-      approverIds,
-    } = payload;
+    const { reason, approverIds } = payload;
 
-    // validate required fields
-    if (!startDateTime || !endDateTime || !employeeId || !approverIds?.length) {
+    if (!employeeId || !approverIds?.length) {
       return NextResponse.json(
-        { error: "Missing required fields" },
+        { error: "Vui lòng chọn người duyệt." },
         { status: 400 },
       );
     }
 
-    const start = new Date(startDateTime);
-    const end = new Date(endDateTime);
-    const totalDays = differenceInCalendarDays(end, start) + 1;
-    if (totalDays <= 0) {
+    // ===== Chuẩn hoá danh sách ngày nghỉ =====
+    const rawDays: LeaveDayInput[] = Array.isArray(payload.days)
+      ? payload.days
+      : [];
+    if (rawDays.length === 0) {
       return NextResponse.json(
-        { error: "Thời gian nghỉ không hợp lệ." },
+        { error: "Vui lòng chọn ít nhất 1 ngày nghỉ." },
         { status: 400 },
       );
     }
+    if (rawDays.length > 120) {
+      return NextResponse.json(
+        { error: "Một đơn tối đa 120 ngày nghỉ." },
+        { status: 400 },
+      );
+    }
+
+    const days = rawDays
+      .map((d) => {
+        // client cũ chỉ gửi session → quy ra giờ
+        const fallback =
+          SESSION_TIME[(d.session ?? "FULL") as LeaveSessionCode] ??
+          SESSION_TIME.FULL;
+        return {
+          date: String(d.date ?? ""),
+          startTime: d.startTime ?? fallback.start,
+          endTime: d.endTime ?? fallback.end,
+          leaveType: String(d.leaveType ?? ""),
+        };
+      })
+      .sort((a, b) =>
+        a.date === b.date
+          ? a.startTime.localeCompare(b.startTime)
+          : a.date.localeCompare(b.date),
+      );
+
+    for (const d of days) {
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(d.date) ||
+        !dayjs(d.date, "YYYY-MM-DD", true).isValid()
+      ) {
+        return NextResponse.json(
+          { error: `Ngày nghỉ không hợp lệ: ${d.date}` },
+          { status: 400 },
+        );
+      }
+      if (
+        !isValidTime(d.startTime) ||
+        !isValidTime(d.endTime) ||
+        toMinutes(d.startTime) >= toMinutes(d.endTime)
+      ) {
+        return NextResponse.json(
+          { error: `Giờ nghỉ ngày ${fmtDay(d.date)} không hợp lệ.` },
+          { status: 400 },
+        );
+      }
+      if (workHoursBetween(d.startTime, d.endTime) <= 0) {
+        return NextResponse.json(
+          {
+            error: `Khoảng ${d.startTime}–${d.endTime} ngày ${fmtDay(d.date)} không nằm trong giờ làm việc.`,
+          },
+          { status: 400 },
+        );
+      }
+      if (!(LEAVE_TYPES as readonly string[]).includes(d.leaveType)) {
+        return NextResponse.json(
+          { error: `Loại phép không hợp lệ (${fmtDay(d.date)}).` },
+          { status: 400 },
+        );
+      }
+    }
+
+    // Các khoảng giờ trong cùng 1 ngày không được chồng nhau
+    for (let i = 1; i < days.length; i++) {
+      const prev = days[i - 1];
+      const cur = days[i];
+      if (
+        prev.date === cur.date &&
+        toMinutes(cur.startTime) < toMinutes(prev.endTime)
+      ) {
+        return NextResponse.json(
+          { error: `Ngày ${fmtDay(cur.date)} có các khoảng giờ bị chồng nhau.` },
+          { status: 400 },
+        );
+      }
+    }
+
+    const dayRows = days.map((d) => ({
+      ...d,
+      session: sessionFromTime(d.startTime, d.endTime),
+      hours: workHoursBetween(d.startTime, d.endTime),
+    }));
+    const totalHours =
+      Math.round(dayRows.reduce((s, d) => s + d.hours, 0) * 100) / 100;
+
+    const first = dayRows[0];
+    const last = dayRows[dayRows.length - 1];
+    const start = dayjs.tz(`${first.date} ${first.startTime}`, TZ).toDate();
+    const end = dayjs.tz(`${last.date} ${last.endTime}`, TZ).toDate();
+
+    // Loại phép chính của đơn = loại có nhiều giờ nhất (dùng cho báo cáo cũ)
+    const hoursByType: Record<string, number> = {};
+    dayRows.forEach(
+      (d) =>
+        (hoursByType[d.leaveType] = (hoursByType[d.leaveType] ?? 0) + d.hours),
+    );
+    const leaveType = Object.entries(hoursByType).sort(
+      (a, b) => b[1] - a[1],
+    )[0][0];
+
+    // ===== Kiểm tra trùng giờ với đơn đang chờ / đã duyệt =====
+    const existing = await prisma.leaveRequest.findMany({
+      where: {
+        employeeId,
+        status: { in: [LeaveStatus.pending, LeaveStatus.approved] },
+        startDate: { lte: end },
+        endDate: { gte: start },
+      },
+      select: {
+        id: true,
+        startDate: true,
+        endDate: true,
+        days: {
+          select: { date: true, session: true, startTime: true, endTime: true },
+        },
+      },
+    });
+    for (const ex of existing) {
+      // ngày → các khoảng [phút bắt đầu, phút kết thúc)
+      const exIntervals = new Map<string, [number, number][]>();
+      const push = (k: string, iv: [number, number]) =>
+        exIntervals.set(k, [...(exIntervals.get(k) ?? []), iv]);
+      if (ex.days.length > 0) {
+        ex.days.forEach((d) => {
+          const t = dayTimes(d);
+          push(dbDateKey(d.date), [toMinutes(t.start), toMinutes(t.end)]);
+        });
+      } else {
+        // đơn cũ dạng khoảng liên tục
+        const exStart = dayjs(ex.startDate).tz(TZ);
+        const exEnd = dayjs(ex.endDate).tz(TZ);
+        let cur = exStart.startOf("day");
+        while (!cur.isAfter(exEnd, "day")) {
+          const k = cur.format("YYYY-MM-DD");
+          const from = cur.isSame(exStart, "day")
+            ? exStart.hour() * 60 + exStart.minute()
+            : 0;
+          const to = cur.isSame(exEnd, "day")
+            ? exEnd.hour() * 60 + exEnd.minute()
+            : 24 * 60;
+          push(k, [from, to]);
+          cur = cur.add(1, "day");
+        }
+      }
+      for (const d of dayRows) {
+        const a1 = toMinutes(d.startTime);
+        const b1 = toMinutes(d.endTime);
+        const clash = (exIntervals.get(d.date) ?? []).some(
+          ([a2, b2]) => a1 < b2 && a2 < b1,
+        );
+        if (clash) {
+          return NextResponse.json(
+            {
+              error: `Ngày ${fmtDay(d.date)} (${d.startTime}–${d.endTime}) trùng với đơn nghỉ #${ex.id} (đang chờ hoặc đã duyệt).`,
+            },
+            { status: 400 },
+          );
+        }
+      }
+    }
+
+    // Không giới hạn số ngày nghỉ: phép năm chỉ dùng để thống kê / hiển thị còn lại
 
     // Optional file handling
     const fileField = form.get("handoverFile") as File | null;
@@ -362,11 +572,21 @@ export async function POST(req: Request) {
         employeeId,
         startDate: start,
         endDate: end,
-        totalHours: Number(totalHours || 0),
-        leaveType,
+        totalHours,
+        leaveType: leaveType as any,
         reason,
         status: LeaveStatus.pending,
         handoverFileId: handoverFileId,
+        days: {
+          create: dayRows.map((d) => ({
+            date: toDbDate(d.date),
+            session: d.session,
+            startTime: d.startTime,
+            endTime: d.endTime,
+            leaveType: d.leaveType as any,
+            hours: d.hours,
+          })),
+        },
       },
     });
 
@@ -409,9 +629,10 @@ export async function POST(req: Request) {
             .tz("Asia/Ho_Chi_Minh")
             .format("DD/MM/YYYY HH:mm"),
           endDate: dayjs(end).tz("Asia/Ho_Chi_Minh").format("DD/MM/YYYY HH:mm"),
-          totalHours: Number(totalHours || 0),
+          totalHours,
           reason: reason || "",
           action: "new",
+          daysDetail: buildDaysDetail(dayRows),
           detailUrl: (process.env.detailUrlRequest || "") + "/allRequests",
         });
       }
@@ -449,7 +670,10 @@ export async function PUT(req: Request) {
     // 2️⃣ Lấy step hiện tại
     const step = await prisma.leaveApprovalStep.findUnique({
       where: { id: stepId },
-      include: { approvers: true, leaveRequest: true },
+      include: {
+        approvers: true,
+        leaveRequest: { include: { days: { orderBy: { date: "asc" } } } },
+      },
     });
 
     if (!step)
@@ -459,6 +683,18 @@ export async function PUT(req: Request) {
       );
 
     const leaveRequest = step.leaveRequest;
+    const daysDetail = leaveRequest.days.length
+      ? buildDaysDetail(
+          leaveRequest.days.map((d) => ({
+            date: dbDateKey(d.date),
+            session: d.session,
+            startTime: d.startTime,
+            endTime: d.endTime,
+            leaveType: d.leaveType,
+            hours: d.hours,
+          })),
+        )
+      : undefined;
 
     const employee = await prisma.employee.findUnique({
       where: { id: leaveRequest.employeeId },
@@ -514,6 +750,7 @@ export async function PUT(req: Request) {
           totalHours: leaveRequest.totalHours ?? 0,
           reason: newReason,
           action: "rejected",
+          daysDetail,
           detailUrl: process.env.detailUrlRequest + "/request",
         });
       }
@@ -567,6 +804,7 @@ export async function PUT(req: Request) {
           totalHours: leaveRequest.totalHours ?? 0,
           reason: leaveRequest.reason || "",
           action: "new",
+          daysDetail,
           detailUrl: process.env.detailUrlRequest + "/allRequests",
         });
       }
@@ -599,6 +837,7 @@ export async function PUT(req: Request) {
           totalHours: leaveRequest.totalHours ?? 0,
           reason: leaveRequest.reason || "",
           action: "approved",
+          daysDetail,
           detailUrl: process.env.detailUrlRequest + "/request",
         });
       }

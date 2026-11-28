@@ -262,6 +262,7 @@ export async function GET(req: NextRequest) {
         },
 
         include: {
+          days: { orderBy: [{ date: "asc" }, { startTime: "asc" }] },
           employee: {
             include: {
               workInfo: {
@@ -394,7 +395,18 @@ export async function PUT(req: NextRequest) {
 
     const leaveRequest = await prisma.leaveRequest.findUnique({
       where: { id },
+      include: { _count: { select: { days: true } } },
     });
+
+    if (leaveRequest && leaveRequest._count.days > 0) {
+      return NextResponse.json(
+        {
+          message:
+            "Đơn nghỉ theo từng ngày không sửa trực tiếp được. Vui lòng từ chối/xóa và tạo đơn mới.",
+        },
+        { status: 400 },
+      );
+    }
 
     if (!leaveRequest) {
       return NextResponse.json(

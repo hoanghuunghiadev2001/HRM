@@ -222,6 +222,28 @@ exports.Prisma.LeaveRequestScalarFieldEnum = {
   handoverFileId: 'handoverFileId'
 };
 
+exports.Prisma.LeaveRequestDayScalarFieldEnum = {
+  id: 'id',
+  leaveRequestId: 'leaveRequestId',
+  date: 'date',
+  session: 'session',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  leaveType: 'leaveType',
+  hours: 'hours'
+};
+
+exports.Prisma.LeaveBalanceScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  year: 'year',
+  annualDays: 'annualDays',
+  note: 'note',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.LeaveApprovalStepScalarFieldEnum = {
   id: 'id',
   leaveRequestId: 'leaveRequestId',
@@ -487,6 +509,26 @@ exports.Prisma.SalaryViewPermissionScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt',
+  lastUsedAt: 'lastUsedAt',
+  failCount: 'failCount'
+};
+
+exports.Prisma.NotificationPreferenceScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  emailEnabled: 'emailEnabled',
+  pushEnabled: 'pushEnabled',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -544,6 +586,15 @@ exports.Prisma.ContactInfoOrderByRelevanceFieldEnum = {
 exports.Prisma.LeaveRequestOrderByRelevanceFieldEnum = {
   reason: 'reason',
   approvedBy: 'approvedBy'
+};
+
+exports.Prisma.LeaveRequestDayOrderByRelevanceFieldEnum = {
+  startTime: 'startTime',
+  endTime: 'endTime'
+};
+
+exports.Prisma.LeaveBalanceOrderByRelevanceFieldEnum = {
+  note: 'note'
 };
 
 exports.Prisma.AttendanceImportLogOrderByRelevanceFieldEnum = {
@@ -633,6 +684,13 @@ exports.Prisma.SalaryBatchOrderByRelevanceFieldEnum = {
 exports.Prisma.SalaryViewPermissionOrderByRelevanceFieldEnum = {
   note: 'note'
 };
+
+exports.Prisma.PushSubscriptionOrderByRelevanceFieldEnum = {
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  userAgent: 'userAgent'
+};
 exports.Sex = exports.$Enums.Sex = {
   MALE: 'MALE',
   FEMALE: 'FEMALE'
@@ -667,6 +725,12 @@ exports.LeaveStatus = exports.$Enums.LeaveStatus = {
   revoked: 'revoked'
 };
 
+exports.LeaveSession = exports.$Enums.LeaveSession = {
+  FULL: 'FULL',
+  AM: 'AM',
+  PM: 'PM'
+};
+
 exports.ProposalStatus = exports.$Enums.ProposalStatus = {
   pending_signatures: 'pending_signatures',
   waiting_approval: 'waiting_approval',
@@ -698,6 +762,8 @@ exports.Prisma.ModelName = {
   WorkInfo: 'WorkInfo',
   ContactInfo: 'ContactInfo',
   LeaveRequest: 'LeaveRequest',
+  LeaveRequestDay: 'LeaveRequestDay',
+  LeaveBalance: 'LeaveBalance',
   LeaveApprovalStep: 'LeaveApprovalStep',
   LeaveApprovalStepApprover: 'LeaveApprovalStepApprover',
   AttendanceImportLog: 'AttendanceImportLog',
@@ -716,7 +782,9 @@ exports.Prisma.ModelName = {
   LunchMenu: 'LunchMenu',
   Salary: 'Salary',
   SalaryBatch: 'SalaryBatch',
-  SalaryViewPermission: 'SalaryViewPermission'
+  SalaryViewPermission: 'SalaryViewPermission',
+  PushSubscription: 'PushSubscription',
+  NotificationPreference: 'NotificationPreference'
 };
 
 /**

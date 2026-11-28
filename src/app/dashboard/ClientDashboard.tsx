@@ -23,10 +23,12 @@ import {
   PieChart,
   PackagePlus,
   Box,
+  CalendarCheck,
   Wallet,
   Banknote,
 } from "lucide-react";
 import {
+  BellOutlined,
   CloseOutlined,
   DownOutlined,
   LockOutlined,
@@ -252,6 +254,11 @@ export default function ClientDashboard({
             label: "Phòng ban",
           },
           {
+            key: "/dashboard/leave-balance",
+            icon: <CalendarCheck size={17} />,
+            label: "Quản lý phép năm",
+          },
+          {
             key: "/dashboard/maintenance",
             icon: <BellRing size={17} />,
             label: "Thông Báo hệ thống",
@@ -374,6 +381,15 @@ export default function ClientDashboard({
 
   const userMenu: MenuProps["items"] = [
     {
+      key: "settings",
+      label: "Cài đặt thông báo",
+      icon: <BellOutlined />,
+      onClick: () => {
+        setDrawerOpen(false);
+        router.push("/dashboard/settings");
+      },
+    },
+    {
       key: "1",
       label: "Đổi mật khẩu",
       icon: <LockOutlined />,
@@ -493,6 +509,15 @@ export default function ClientDashboard({
               style={{ background: BRAND }}
             >
               <LogoutOutlined /> Đăng xuất
+            </button>
+            <button
+              onClick={() => {
+                setDrawerOpen(false);
+                router.push("/dashboard/settings");
+              }}
+              className="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-white/10 py-2.5 text-xs font-medium text-white transition active:scale-95 hover:bg-white/20"
+            >
+              <BellOutlined /> Cài đặt thông báo
             </button>
           </div>
         </div>
