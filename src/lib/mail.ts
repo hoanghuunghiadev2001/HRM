@@ -104,19 +104,48 @@ export async function sendEmail({
     console.error("[mail] resolve recipients failed:", err);
   }
 
-  // ── Thông báo nổi ──
+  // ── Hộp thông báo trong app + thông báo nổi ──
   const pushTask = (async () => {
     if (push === false) return;
-    const ids = recipients.filter((r) => r.pushEnabled).map((r) => r.employeeId);
+    const ids = [...new Set(recipients.map((r) => r.employeeId))];
     if (!ids.length) return;
-    await sendPushToEmployees(ids, {
-      title:
-        push?.title ?? (subject.replace(/^\s*\[[^\]]*\]\s*/, "") || subject),
-      body: push?.body ?? htmlToSnippet(html),
-      link: push?.link ?? extractInternalLink(html) ?? "/dashboard",
-      tag: `mail-${Date.now()}`,
-    });
-  })().catch((err) => console.error("[mail] push failed:", err));
+
+    const title = (
+      push?.title ?? (subject.replace(/^\s*\[[^\]]*\]\s*/, "") || subject)
+    ).slice(0, 200);
+    const body = (push?.body ?? htmlToSnippet(html)).slice(0, 1000);
+    const link = (push?.link ?? extractInternalLink(html) ?? "/dashboard").slice(
+      0,
+      300,
+    );
+
+    // Lưu vào hộp thông báo (chuông) của từng người nhận
+    const rows = await Promise.all(
+      ids.map((employeeId) =>
+        prisma.userNotification.create({
+          data: { employeeId, type: "EMAIL", title, body, link },
+          select: { id: true, employeeId: true },
+        }),
+      ),
+    );
+
+    const pushIds = new Set(
+      recipients.filter((r) => r.pushEnabled).map((r) => r.employeeId),
+    );
+    await Promise.all(
+      rows
+        .filter((r) => pushIds.has(r.employeeId))
+        .map((r) =>
+          sendPushToEmployees([r.employeeId], {
+            title,
+            body,
+            link,
+            tag: `noti-${r.id}`,
+            notificationId: r.id,
+          }),
+        ),
+    );
+  })().catch((err) => console.error("[mail] notify failed:", err));
 
   // ── Lọc người đã tắt thông báo mail ──
   let finalTo = to;

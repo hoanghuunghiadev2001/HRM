@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { Spin, Switch, message } from "antd";
-import { Bell, BellRing, Mail, ShieldAlert } from "lucide-react";
+import { Bell, BellRing, Mail, ShieldAlert, Volume2 } from "lucide-react";
 import PushDeviceToggle from "@/components/PushDeviceToggle";
+import {
+  isSoundEnabled,
+  playNotificationSound,
+  setSoundEnabled,
+} from "@/lib/notification-sound";
 
 interface Prefs {
   emailEnabled: boolean;
@@ -43,6 +48,11 @@ export default function NotificationSettingsPage() {
   const [prefs, setPrefs] = useState<Prefs | null>(null);
   const [saving, setSaving] = useState<keyof Prefs | null>(null);
   const [messageApi, contextHolder] = message.useMessage();
+  const [sound, setSound] = useState(true);
+
+  useEffect(() => {
+    setSound(isSoundEnabled());
+  }, []);
 
   useEffect(() => {
     fetch("/api/notification-settings", { cache: "no-store" })
@@ -126,6 +136,17 @@ export default function NotificationSettingsPage() {
               checked={prefs.pushEnabled}
               loading={saving === "pushEnabled"}
               onChange={(v) => update("pushEnabled", v)}
+            />
+            <Row
+              icon={<Volume2 size={18} />}
+              title="Âm thanh thông báo"
+              desc="Phát tiếng “ting” khi có thông báo mới lúc đang mở HRM (áp dụng cho thiết bị này)."
+              checked={sound}
+              onChange={(v) => {
+                setSoundEnabled(v);
+                setSound(v);
+                if (v) playNotificationSound(true);
+              }}
             />
             <div className="py-4">
               <PushDeviceToggle disabled={!prefs.pushEnabled} />

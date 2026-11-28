@@ -87,6 +87,7 @@ model Employee {
   leaveBalances                 LeaveBalance[]
   pushSubscriptions             PushSubscription[]
   notificationPreference        NotificationPreference?
+  userNotifications             UserNotification[]
   salaries                      Salary[]
   salaryBatches                 SalaryBatch[]
   salaryViewPermissionsAsViewer SalaryViewPermission[]      @relation("SalaryViewer")
@@ -686,4 +687,20 @@ model NotificationPreference {
   pushEnabled  Boolean  @default(true)
   updatedAt    DateTime @updatedAt
   employee     Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+// Hộp thông báo trong app của từng nhân viên (mỗi email hệ thống gửi đi → 1 dòng)
+model UserNotification {
+  id         Int       @id @default(autoincrement())
+  employeeId Int
+  type       String    @default("EMAIL") @db.VarChar(50)
+  title      String    @db.VarChar(200)
+  body       String?   @db.Text
+  link       String?   @db.VarChar(300)
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+  employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId, readAt])
+  @@index([employeeId, createdAt])
 }

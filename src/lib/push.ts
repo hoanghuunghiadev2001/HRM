@@ -12,6 +12,8 @@ export type PushPayload = {
   link?: string | null;
   /** Thông báo cùng tag sẽ thay thế nhau thay vì chồng lên */
   tag?: string;
+  /** id trong hộp thông báo — bấm vào thông báo sẽ đánh dấu đã đọc */
+  notificationId?: number;
 };
 
 // Thiết bị lỗi liên tiếp quá số lần này thì bỏ đăng ký
@@ -75,6 +77,7 @@ export async function sendPushToEmployees(
       body: payload.body?.slice(0, 300) ?? "",
       link: payload.link ?? "/dashboard",
       tag: payload.tag,
+      notificationId: payload.notificationId,
     });
 
     let ok = 0;
@@ -146,6 +149,12 @@ const APP_ORIGINS = [
 
 /** Link nội bộ đầu tiên trong email (để bấm thông báo mở đúng trang). */
 export function extractInternalLink(html: string): string | null {
+  const link = findInternalLink(html);
+  // detailUrlRequest có "/" cuối + code nối thêm "/request" → "//request"
+  return link ? link.replace(/\/{2,}/g, "/") : null;
+}
+
+function findInternalLink(html: string): string | null {
   const re = /href\s*=\s*["']([^"']+)["']/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {

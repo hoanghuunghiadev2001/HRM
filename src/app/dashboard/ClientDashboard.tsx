@@ -41,6 +41,7 @@ import { ConfigProvider, Dropdown, Form, Menu, Modal, Drawer } from "antd";
 import type { MenuProps } from "antd";
 import { usePathname, useRouter } from "next/navigation";
 import ModalLoading from "@/components/modalLoading";
+import NotificationBell from "@/components/NotificationBell";
 import { useMutation } from "@tanstack/react-query";
 import { logoutApi, postchangePassword } from "@/lib/api";
 import Image from "next/image";
@@ -660,6 +661,7 @@ export default function ClientDashboard({
                   className="h-auto w-9"
                 />
               )}
+              <NotificationBell isMobile={isMobile} />
               {renderUser(isMobile)}
             </div>
           </header>

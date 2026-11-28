@@ -529,6 +529,17 @@ exports.Prisma.NotificationPreferenceScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.UserNotificationScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  link: 'link',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -691,6 +702,13 @@ exports.Prisma.PushSubscriptionOrderByRelevanceFieldEnum = {
   auth: 'auth',
   userAgent: 'userAgent'
 };
+
+exports.Prisma.UserNotificationOrderByRelevanceFieldEnum = {
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  link: 'link'
+};
 exports.Sex = exports.$Enums.Sex = {
   MALE: 'MALE',
   FEMALE: 'FEMALE'
@@ -784,7 +802,8 @@ exports.Prisma.ModelName = {
   SalaryBatch: 'SalaryBatch',
   SalaryViewPermission: 'SalaryViewPermission',
   PushSubscription: 'PushSubscription',
-  NotificationPreference: 'NotificationPreference'
+  NotificationPreference: 'NotificationPreference',
+  UserNotification: 'UserNotification'
 };
 
 /**
