@@ -93,10 +93,16 @@ export default function ClientDashboard({
 
   // Kế toán: được thấy mục "Xác thực đề xuất" (quét QR bản in, đánh dấu đã thanh toán)
   const [isAccountant, setIsAccountant] = useState(false);
+  // Được Admin cho xem Thống kê xe lái thử
+  const [canViewTestDrive, setCanViewTestDrive] = useState(false);
   useEffect(() => {
     fetch("/api/accountants?me=1", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setIsAccountant(!!j?.isAccountant))
+      .catch(() => {});
+    fetch("/api/report/test-drives/viewers?me=1", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setCanViewTestDrive(!!j?.canView))
       .catch(() => {});
   }, []);
 
@@ -163,11 +169,15 @@ export default function ClientDashboard({
             icon: <History size={17} />,
             label: "Lịch xe",
           },
-          {
-            key: "/dashboard/test-drives",
-            icon: <CarFront size={17} />,
-            label: "Thống kê lái thử",
-          },
+          ...(isAdmin === "ADMIN" || canViewTestDrive
+            ? [
+                {
+                  key: "/dashboard/test-drives",
+                  icon: <CarFront size={17} />,
+                  label: "Thống kê lái thử",
+                },
+              ]
+            : []),
           {
             key: "/dashboard/proposal",
             icon: <ClipboardList size={17} />,
@@ -284,6 +294,11 @@ export default function ClientDashboard({
             label: "Kế toán thanh toán",
           },
           {
+            key: "/dashboard/test-drives/viewers",
+            icon: <CarFront size={17} />,
+            label: "Quyền xem lái thử",
+          },
+          {
             key: "/dashboard/allRequests/editors",
             icon: <PencilLine size={17} />,
             label: "Người cập nhật phép",
@@ -323,7 +338,7 @@ export default function ClientDashboard({
     ];
 
     return list.filter(Boolean) as NavItem[];
-  }, [isAdmin, employeeCode, isAccountant]);
+  }, [isAdmin, employeeCode, isAccountant, canViewTestDrive]);
 
   // Chuyển cấu hình -> items của antd Menu
   const Menus: MenuItem[] = useMemo(() => {

@@ -105,6 +105,8 @@ model Employee {
   accountantsGranted            Accountant[]                @relation("AccountantGranter")
   leaveEditor                   LeaveEditor?                @relation("LeaveEditorEmployee")
   leaveEditorsGranted           LeaveEditor[]               @relation("LeaveEditorGranter")
+  testDriveViewer               TestDriveViewer?            @relation("TestDriveViewerEmployee")
+  testDriveViewersGranted       TestDriveViewer[]           @relation("TestDriveViewerGranter")
   leaveEdits                    LeaveEditLog[]
 
   @@index([employeeCode])
@@ -824,4 +826,17 @@ model LeaveEditLog {
 
   @@index([leaveRequestId])
   @@index([editedById])
+}
+
+// Người được Admin cho xem Thống kê xe lái thử (brand null = tất cả chi nhánh)
+model TestDriveViewer {
+  id          Int        @id @default(autoincrement())
+  employeeId  Int        @unique
+  brand       BrandType?
+  grantedById Int
+  createdAt   DateTime   @default(now())
+  employee    Employee   @relation("TestDriveViewerEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee   @relation("TestDriveViewerGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
 }

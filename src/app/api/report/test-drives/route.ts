@@ -1,11 +1,12 @@
 // Thống kê xe lái thử: các lượt xe nội bộ dùng cho khách lái thử
-// ADMIN / MANAGER xem tất cả; nhân viên chỉ xem lượt của mình
+// Chỉ ADMIN và người được Admin cấp quyền (bảng TestDriveViewer: 1 chi nhánh hoặc tất cả)
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
+import { getTestDriveScope } from "@/lib/test-drive-viewer";
 import { Prisma, ProposalStatus } from "../../../../../generated/prisma";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
@@ -25,6 +26,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Vui lòng đăng nhập" }, { status: 401 });
   }
 
+  const scope = await getTestDriveScope(user.id, user.role);
+  if (!scope)
+    return NextResponse.json(
+      { error: "Bạn chưa được cấp quyền xem thống kê xe lái thử" },
+      { status: 403 },
+    );
+
   const sp = req.nextUrl.searchParams;
   const day = (v: string | null, end = false) =>
     v && /^\d{4}-\d{2}-\d{2}$/.test(v)
@@ -35,12 +43,11 @@ export async function GET(req: NextRequest) {
     day(sp.get("from")) ??
     new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1) - 7 * 3600e3);
   const to = day(sp.get("to"), true) ?? now;
-  const brand = sp.get("brand");
+  // Người chỉ được xem 1 chi nhánh: luôn khóa theo chi nhánh đó
+  const brand = scope.brand ?? sp.get("brand");
   const vehicleId = Number(sp.get("vehicleId")) || null;
   const status = sp.get("status");
   const q = sp.get("q")?.trim();
-
-  const seeAll = user.role === "ADMIN" || user.role === "MANAGER";
 
   const proposalWhere: Prisma.ProposalWhereInput = {
     testDrive: true,
@@ -48,7 +55,6 @@ export async function GET(req: NextRequest) {
       status && (Object.values(ProposalStatus) as string[]).includes(status)
         ? (status as ProposalStatus)
         : { in: DEFAULT_STATUSES },
-    ...(seeAll ? {} : { proposerId: user.id }),
     ...(brand === "TBD" || brand === "TMP" ? { proposer: { brand } } : {}),
     ...(q
       ? {
@@ -93,7 +99,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     from,
     to,
-    seeAll,
+    scopeBrand: scope.brand,
     rows: rows.map((b) => ({
       bookingId: b.id,
       proposalId: b.proposal.id,

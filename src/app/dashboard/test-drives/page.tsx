@@ -6,7 +6,6 @@ import Link from "next/link";
 import { App, Button, DatePicker, Input, Select, Spin, Table, Tooltip } from "antd";
 import dayjs, { Dayjs } from "dayjs";
 import { CarFront, Download, Search } from "lucide-react";
-import { useAppSelector } from "@/store/hook";
 
 interface Row {
   bookingId: number;
@@ -68,8 +67,9 @@ const Tile = ({ label, value, sub }: { label: string; value: React.ReactNode; su
 
 export default function TestDrivesPage() {
   const { message } = App.useApp();
-  const { role } = useAppSelector((s) => s.user);
-  const seeAll = role === "ADMIN" || role === "MANAGER";
+  // Chi nhánh bị khóa (người chỉ được xem 1 chi nhánh); undefined = chưa biết
+  const [scopeBrand, setScopeBrand] = useState<string | null | undefined>();
+  const [denied, setDenied] = useState("");
 
   const [range, setRange] = useState<[Dayjs, Dayjs]>([
     dayjs().startOf("month"),
@@ -103,8 +103,13 @@ export default function TestDrivesPage() {
       if (q.trim()) p.set("q", q.trim());
       const r = await fetch(`/api/report/test-drives?${p}`, { cache: "no-store" });
       const j = await r.json();
+      if (r.status === 403) {
+        setDenied(j.error || "Bạn chưa được cấp quyền xem thống kê này");
+        return;
+      }
       if (!r.ok) throw new Error(j.error);
       setRows(j.rows ?? []);
+      setScopeBrand(j.scopeBrand ?? null);
     } catch (e: any) {
       message.error(e.message || "Không tải được thống kê");
     } finally {
@@ -188,6 +193,19 @@ export default function TestDrivesPage() {
     );
   };
 
+  if (denied)
+    return (
+      <div className="mx-auto mt-10 max-w-md rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200/70">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#ff511a]">
+          <CarFront size={22} />
+        </div>
+        <div className="font-bold text-slate-900">Không có quyền xem</div>
+        <p className="m-0 mt-1 text-sm text-slate-500">
+          {denied}. Liên hệ Admin để được cấp quyền.
+        </p>
+      </div>
+    );
+
   const maxV = stats.byVehicle[0]?.count ?? 0;
   const maxS = stats.bySales[0]?.count ?? 0;
 
@@ -202,7 +220,7 @@ export default function TestDrivesPage() {
             <h2 className="m-0 text-xl font-bold text-slate-900">Thống kê xe lái thử</h2>
             <p className="m-0 text-xs text-slate-500">
               Các lượt xe nội bộ dùng cho khách lái thử
-              {seeAll ? "" : " · chỉ hiện lượt của bạn"}
+              {scopeBrand ? ` · chi nhánh ${scopeBrand}` : ""}
             </p>
           </div>
         </div>
@@ -231,7 +249,7 @@ export default function TestDrivesPage() {
             { label: "Năm nay", value: [dayjs().startOf("year"), dayjs().endOf("day")] },
           ]}
         />
-        {seeAll ? (
+        {!scopeBrand ? (
           <Select
             allowClear
             placeholder="Chi nhánh"

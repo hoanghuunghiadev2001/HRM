@@ -600,6 +600,14 @@ exports.Prisma.LeaveEditLogScalarFieldEnum = {
   after: 'after'
 };
 
+exports.Prisma.TestDriveViewerScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  brand: 'brand',
+  grantedById: 'grantedById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -880,7 +888,8 @@ exports.Prisma.ModelName = {
   ProposalPrintLog: 'ProposalPrintLog',
   Accountant: 'Accountant',
   LeaveEditor: 'LeaveEditor',
-  LeaveEditLog: 'LeaveEditLog'
+  LeaveEditLog: 'LeaveEditLog',
+  TestDriveViewer: 'TestDriveViewer'
 };
 
 /**
