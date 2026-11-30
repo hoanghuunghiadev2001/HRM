@@ -8,12 +8,13 @@ import {
 } from "@ant-design/icons";
 import { Button, Checkbox, CheckboxProps, Input, Tooltip } from "antd";
 import ModalLoading from "@/components/modalLoading";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { setUser, setUserRole } from "@/store/slices/userSlice";
 import { useAppDispatch } from "@/store/hook";
 
 export default function LoginClient() {
+  const searchParams = useSearchParams();
   const [employeeCode, setEmployeeCode] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
@@ -56,7 +57,13 @@ export default function LoginClient() {
       );
       console.log("Dữ liệu thực tế từ API Login:", data);
       dispatch(setUserRole(data.role)); // nên là URL
-      router.push("/dashboard"); // thay vì redirect từ server
+      // Quay lại trang đang mở trước khi bị bắt đăng nhập (chỉ đường dẫn nội bộ)
+      const next = searchParams.get("next");
+      router.push(
+        next && next.startsWith("/dashboard") && !next.startsWith("//")
+          ? next
+          : "/dashboard",
+      );
     } else {
       setErr(data.message || "Đăng nhập thất bại");
     }

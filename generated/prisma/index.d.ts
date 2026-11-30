@@ -183,6 +183,16 @@ export type LeaveViewPermission = $Result.DefaultSelection<Prisma.$LeaveViewPerm
  * 
  */
 export type ProposalVehicleBooking = $Result.DefaultSelection<Prisma.$ProposalVehicleBookingPayload>
+/**
+ * Model ProposalPrintLog
+ * 
+ */
+export type ProposalPrintLog = $Result.DefaultSelection<Prisma.$ProposalPrintLogPayload>
+/**
+ * Model Accountant
+ * 
+ */
+export type Accountant = $Result.DefaultSelection<Prisma.$AccountantPayload>
 
 /**
  * Enums
@@ -784,6 +794,26 @@ export class PrismaClient<
     * ```
     */
   get proposalVehicleBooking(): Prisma.ProposalVehicleBookingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.proposalPrintLog`: Exposes CRUD operations for the **ProposalPrintLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProposalPrintLogs
+    * const proposalPrintLogs = await prisma.proposalPrintLog.findMany()
+    * ```
+    */
+  get proposalPrintLog(): Prisma.ProposalPrintLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.accountant`: Exposes CRUD operations for the **Accountant** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Accountants
+    * const accountants = await prisma.accountant.findMany()
+    * ```
+    */
+  get accountant(): Prisma.AccountantDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1258,7 +1288,9 @@ export namespace Prisma {
     NotificationPreference: 'NotificationPreference',
     UserNotification: 'UserNotification',
     LeaveViewPermission: 'LeaveViewPermission',
-    ProposalVehicleBooking: 'ProposalVehicleBooking'
+    ProposalVehicleBooking: 'ProposalVehicleBooking',
+    ProposalPrintLog: 'ProposalPrintLog',
+    Accountant: 'Accountant'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1277,7 +1309,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission" | "proposalVehicleBooking"
+      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission" | "proposalVehicleBooking" | "proposalPrintLog" | "accountant"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3525,6 +3557,138 @@ export namespace Prisma {
           }
         }
       }
+      ProposalPrintLog: {
+        payload: Prisma.$ProposalPrintLogPayload<ExtArgs>
+        fields: Prisma.ProposalPrintLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProposalPrintLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProposalPrintLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload>
+          }
+          findFirst: {
+            args: Prisma.ProposalPrintLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProposalPrintLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload>
+          }
+          findMany: {
+            args: Prisma.ProposalPrintLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload>[]
+          }
+          create: {
+            args: Prisma.ProposalPrintLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload>
+          }
+          createMany: {
+            args: Prisma.ProposalPrintLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ProposalPrintLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload>
+          }
+          update: {
+            args: Prisma.ProposalPrintLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProposalPrintLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProposalPrintLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ProposalPrintLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPrintLogPayload>
+          }
+          aggregate: {
+            args: Prisma.ProposalPrintLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProposalPrintLog>
+          }
+          groupBy: {
+            args: Prisma.ProposalPrintLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProposalPrintLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProposalPrintLogCountArgs<ExtArgs>
+            result: $Utils.Optional<ProposalPrintLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      Accountant: {
+        payload: Prisma.$AccountantPayload<ExtArgs>
+        fields: Prisma.AccountantFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AccountantFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AccountantFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload>
+          }
+          findFirst: {
+            args: Prisma.AccountantFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AccountantFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload>
+          }
+          findMany: {
+            args: Prisma.AccountantFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload>[]
+          }
+          create: {
+            args: Prisma.AccountantCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload>
+          }
+          createMany: {
+            args: Prisma.AccountantCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.AccountantDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload>
+          }
+          update: {
+            args: Prisma.AccountantUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload>
+          }
+          deleteMany: {
+            args: Prisma.AccountantDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AccountantUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AccountantUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountantPayload>
+          }
+          aggregate: {
+            args: Prisma.AccountantAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAccountant>
+          }
+          groupBy: {
+            args: Prisma.AccountantGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AccountantGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AccountantCountArgs<ExtArgs>
+            result: $Utils.Optional<AccountantCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3655,6 +3819,8 @@ export namespace Prisma {
     userNotification?: UserNotificationOmit
     leaveViewPermission?: LeaveViewPermissionOmit
     proposalVehicleBooking?: ProposalVehicleBookingOmit
+    proposalPrintLog?: ProposalPrintLogOmit
+    accountant?: AccountantOmit
   }
 
   /* Types for Logging */
@@ -3830,6 +3996,9 @@ export namespace Prisma {
     leaveViewAsViewer: number
     leaveViewAsTarget: number
     leaveViewGranted: number
+    proposalsPaid: number
+    proposalPrints: number
+    accountantsGranted: number
   }
 
   export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3857,6 +4026,9 @@ export namespace Prisma {
     leaveViewAsViewer?: boolean | EmployeeCountOutputTypeCountLeaveViewAsViewerArgs
     leaveViewAsTarget?: boolean | EmployeeCountOutputTypeCountLeaveViewAsTargetArgs
     leaveViewGranted?: boolean | EmployeeCountOutputTypeCountLeaveViewGrantedArgs
+    proposalsPaid?: boolean | EmployeeCountOutputTypeCountProposalsPaidArgs
+    proposalPrints?: boolean | EmployeeCountOutputTypeCountProposalPrintsArgs
+    accountantsGranted?: boolean | EmployeeCountOutputTypeCountAccountantsGrantedArgs
   }
 
   // Custom InputTypes
@@ -4036,6 +4208,27 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountLeaveViewGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LeaveViewPermissionWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountProposalsPaidArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountProposalPrintsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalPrintLogWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountAccountantsGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountantWhereInput
   }
 
 
@@ -4292,6 +4485,7 @@ export namespace Prisma {
     signers: number
     files: number
     vehicleBookings: number
+    printLogs: number
   }
 
   export type ProposalCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4299,6 +4493,7 @@ export namespace Prisma {
     signers?: boolean | ProposalCountOutputTypeCountSignersArgs
     files?: boolean | ProposalCountOutputTypeCountFilesArgs
     vehicleBookings?: boolean | ProposalCountOutputTypeCountVehicleBookingsArgs
+    printLogs?: boolean | ProposalCountOutputTypeCountPrintLogsArgs
   }
 
   // Custom InputTypes
@@ -4338,6 +4533,13 @@ export namespace Prisma {
    */
   export type ProposalCountOutputTypeCountVehicleBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProposalVehicleBookingWhereInput
+  }
+
+  /**
+   * ProposalCountOutputType without action
+   */
+  export type ProposalCountOutputTypeCountPrintLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalPrintLogWhereInput
   }
 
 
@@ -4437,6 +4639,7 @@ export namespace Prisma {
     mimeType: string | null
     fileSize: number | null
     data: Bytes | null
+    sha256: string | null
     createdAt: Date | null
     updatedAt: Date | null
     proposalId: number | null
@@ -4448,6 +4651,7 @@ export namespace Prisma {
     mimeType: string | null
     fileSize: number | null
     data: Bytes | null
+    sha256: string | null
     createdAt: Date | null
     updatedAt: Date | null
     proposalId: number | null
@@ -4459,6 +4663,7 @@ export namespace Prisma {
     mimeType: number
     fileSize: number
     data: number
+    sha256: number
     createdAt: number
     updatedAt: number
     proposalId: number
@@ -4484,6 +4689,7 @@ export namespace Prisma {
     mimeType?: true
     fileSize?: true
     data?: true
+    sha256?: true
     createdAt?: true
     updatedAt?: true
     proposalId?: true
@@ -4495,6 +4701,7 @@ export namespace Prisma {
     mimeType?: true
     fileSize?: true
     data?: true
+    sha256?: true
     createdAt?: true
     updatedAt?: true
     proposalId?: true
@@ -4506,6 +4713,7 @@ export namespace Prisma {
     mimeType?: true
     fileSize?: true
     data?: true
+    sha256?: true
     createdAt?: true
     updatedAt?: true
     proposalId?: true
@@ -4604,6 +4812,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256: string | null
     createdAt: Date
     updatedAt: Date
     proposalId: number | null
@@ -4634,6 +4843,7 @@ export namespace Prisma {
     mimeType?: boolean
     fileSize?: boolean
     data?: boolean
+    sha256?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     proposalId?: boolean
@@ -4650,12 +4860,13 @@ export namespace Prisma {
     mimeType?: boolean
     fileSize?: boolean
     data?: boolean
+    sha256?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     proposalId?: boolean
   }
 
-  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "filename" | "mimeType" | "fileSize" | "data" | "createdAt" | "updatedAt" | "proposalId", ExtArgs["result"]["file"]>
+  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "filename" | "mimeType" | "fileSize" | "data" | "sha256" | "createdAt" | "updatedAt" | "proposalId", ExtArgs["result"]["file"]>
   export type FileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     proposal?: boolean | File$proposalArgs<ExtArgs>
     leaveRequests?: boolean | File$leaveRequestsArgs<ExtArgs>
@@ -4674,6 +4885,7 @@ export namespace Prisma {
       mimeType: string
       fileSize: number
       data: Prisma.Bytes
+      sha256: string | null
       createdAt: Date
       updatedAt: Date
       proposalId: number | null
@@ -5053,6 +5265,7 @@ export namespace Prisma {
     readonly mimeType: FieldRef<"File", 'String'>
     readonly fileSize: FieldRef<"File", 'Int'>
     readonly data: FieldRef<"File", 'Bytes'>
+    readonly sha256: FieldRef<"File", 'String'>
     readonly createdAt: FieldRef<"File", 'DateTime'>
     readonly updatedAt: FieldRef<"File", 'DateTime'>
     readonly proposalId: FieldRef<"File", 'Int'>
@@ -6803,6 +7016,10 @@ export namespace Prisma {
     leaveViewAsViewer?: boolean | Employee$leaveViewAsViewerArgs<ExtArgs>
     leaveViewAsTarget?: boolean | Employee$leaveViewAsTargetArgs<ExtArgs>
     leaveViewGranted?: boolean | Employee$leaveViewGrantedArgs<ExtArgs>
+    proposalsPaid?: boolean | Employee$proposalsPaidArgs<ExtArgs>
+    proposalPrints?: boolean | Employee$proposalPrintsArgs<ExtArgs>
+    accountant?: boolean | Employee$accountantArgs<ExtArgs>
+    accountantsGranted?: boolean | Employee$accountantsGrantedArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
 
@@ -6857,6 +7074,10 @@ export namespace Prisma {
     leaveViewAsViewer?: boolean | Employee$leaveViewAsViewerArgs<ExtArgs>
     leaveViewAsTarget?: boolean | Employee$leaveViewAsTargetArgs<ExtArgs>
     leaveViewGranted?: boolean | Employee$leaveViewGrantedArgs<ExtArgs>
+    proposalsPaid?: boolean | Employee$proposalsPaidArgs<ExtArgs>
+    proposalPrints?: boolean | Employee$proposalPrintsArgs<ExtArgs>
+    accountant?: boolean | Employee$accountantArgs<ExtArgs>
+    accountantsGranted?: boolean | Employee$accountantsGrantedArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -6893,6 +7114,10 @@ export namespace Prisma {
       leaveViewAsViewer: Prisma.$LeaveViewPermissionPayload<ExtArgs>[]
       leaveViewAsTarget: Prisma.$LeaveViewPermissionPayload<ExtArgs>[]
       leaveViewGranted: Prisma.$LeaveViewPermissionPayload<ExtArgs>[]
+      proposalsPaid: Prisma.$ProposalPayload<ExtArgs>[]
+      proposalPrints: Prisma.$ProposalPrintLogPayload<ExtArgs>[]
+      accountant: Prisma.$AccountantPayload<ExtArgs> | null
+      accountantsGranted: Prisma.$AccountantPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -7279,6 +7504,10 @@ export namespace Prisma {
     leaveViewAsViewer<T extends Employee$leaveViewAsViewerArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveViewAsViewerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveViewAsTarget<T extends Employee$leaveViewAsTargetArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveViewAsTargetArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveViewGranted<T extends Employee$leaveViewGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveViewGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    proposalsPaid<T extends Employee$proposalsPaidArgs<ExtArgs> = {}>(args?: Subset<T, Employee$proposalsPaidArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    proposalPrints<T extends Employee$proposalPrintsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$proposalPrintsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountant<T extends Employee$accountantArgs<ExtArgs> = {}>(args?: Subset<T, Employee$accountantArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    accountantsGranted<T extends Employee$accountantsGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$accountantsGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8352,6 +8581,97 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.proposalsPaid
+   */
+  export type Employee$proposalsPaidArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    where?: ProposalWhereInput
+    orderBy?: ProposalOrderByWithRelationInput | ProposalOrderByWithRelationInput[]
+    cursor?: ProposalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProposalScalarFieldEnum | ProposalScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.proposalPrints
+   */
+  export type Employee$proposalPrintsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    where?: ProposalPrintLogWhereInput
+    orderBy?: ProposalPrintLogOrderByWithRelationInput | ProposalPrintLogOrderByWithRelationInput[]
+    cursor?: ProposalPrintLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProposalPrintLogScalarFieldEnum | ProposalPrintLogScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.accountant
+   */
+  export type Employee$accountantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    where?: AccountantWhereInput
+  }
+
+  /**
+   * Employee.accountantsGranted
+   */
+  export type Employee$accountantsGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    where?: AccountantWhereInput
+    orderBy?: AccountantOrderByWithRelationInput | AccountantOrderByWithRelationInput[]
+    cursor?: AccountantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountantScalarFieldEnum | AccountantScalarFieldEnum[]
   }
 
   /**
@@ -22847,6 +23167,8 @@ export namespace Prisma {
     vehicleAmount: number | null
     roAmount: number | null
     vehicleId: number | null
+    printCount: number | null
+    paidById: number | null
   }
 
   export type ProposalSumAggregateOutputType = {
@@ -22858,6 +23180,8 @@ export namespace Prisma {
     vehicleAmount: number | null
     roAmount: number | null
     vehicleId: number | null
+    printCount: number | null
+    paidById: number | null
   }
 
   export type ProposalMinAggregateOutputType = {
@@ -22882,6 +23206,12 @@ export namespace Prisma {
     endAt: Date | null
     pickupPlace: string | null
     dropoffPlace: string | null
+    verifyCode: string | null
+    printCount: number | null
+    lastPrintedAt: Date | null
+    paidAt: Date | null
+    paidById: number | null
+    paidNote: string | null
   }
 
   export type ProposalMaxAggregateOutputType = {
@@ -22906,6 +23236,12 @@ export namespace Prisma {
     endAt: Date | null
     pickupPlace: string | null
     dropoffPlace: string | null
+    verifyCode: string | null
+    printCount: number | null
+    lastPrintedAt: Date | null
+    paidAt: Date | null
+    paidById: number | null
+    paidNote: string | null
   }
 
   export type ProposalCountAggregateOutputType = {
@@ -22930,6 +23266,12 @@ export namespace Prisma {
     endAt: number
     pickupPlace: number
     dropoffPlace: number
+    verifyCode: number
+    printCount: number
+    lastPrintedAt: number
+    paidAt: number
+    paidById: number
+    paidNote: number
     _all: number
   }
 
@@ -22943,6 +23285,8 @@ export namespace Prisma {
     vehicleAmount?: true
     roAmount?: true
     vehicleId?: true
+    printCount?: true
+    paidById?: true
   }
 
   export type ProposalSumAggregateInputType = {
@@ -22954,6 +23298,8 @@ export namespace Prisma {
     vehicleAmount?: true
     roAmount?: true
     vehicleId?: true
+    printCount?: true
+    paidById?: true
   }
 
   export type ProposalMinAggregateInputType = {
@@ -22978,6 +23324,12 @@ export namespace Prisma {
     endAt?: true
     pickupPlace?: true
     dropoffPlace?: true
+    verifyCode?: true
+    printCount?: true
+    lastPrintedAt?: true
+    paidAt?: true
+    paidById?: true
+    paidNote?: true
   }
 
   export type ProposalMaxAggregateInputType = {
@@ -23002,6 +23354,12 @@ export namespace Prisma {
     endAt?: true
     pickupPlace?: true
     dropoffPlace?: true
+    verifyCode?: true
+    printCount?: true
+    lastPrintedAt?: true
+    paidAt?: true
+    paidById?: true
+    paidNote?: true
   }
 
   export type ProposalCountAggregateInputType = {
@@ -23026,6 +23384,12 @@ export namespace Prisma {
     endAt?: true
     pickupPlace?: true
     dropoffPlace?: true
+    verifyCode?: true
+    printCount?: true
+    lastPrintedAt?: true
+    paidAt?: true
+    paidById?: true
+    paidNote?: true
     _all?: true
   }
 
@@ -23137,6 +23501,12 @@ export namespace Prisma {
     endAt: Date | null
     pickupPlace: string | null
     dropoffPlace: string | null
+    verifyCode: string | null
+    printCount: number
+    lastPrintedAt: Date | null
+    paidAt: Date | null
+    paidById: number | null
+    paidNote: string | null
     _count: ProposalCountAggregateOutputType | null
     _avg: ProposalAvgAggregateOutputType | null
     _sum: ProposalSumAggregateOutputType | null
@@ -23180,6 +23550,12 @@ export namespace Prisma {
     endAt?: boolean
     pickupPlace?: boolean
     dropoffPlace?: boolean
+    verifyCode?: boolean
+    printCount?: boolean
+    lastPrintedAt?: boolean
+    paidAt?: boolean
+    paidById?: boolean
+    paidNote?: boolean
     vehicle?: boolean | Proposal$vehicleArgs<ExtArgs>
     createdBy?: boolean | EmployeeDefaultArgs<ExtArgs>
     proposer?: boolean | EmployeeDefaultArgs<ExtArgs>
@@ -23187,6 +23563,8 @@ export namespace Prisma {
     signers?: boolean | Proposal$signersArgs<ExtArgs>
     files?: boolean | Proposal$filesArgs<ExtArgs>
     vehicleBookings?: boolean | Proposal$vehicleBookingsArgs<ExtArgs>
+    paidBy?: boolean | Proposal$paidByArgs<ExtArgs>
+    printLogs?: boolean | Proposal$printLogsArgs<ExtArgs>
     _count?: boolean | ProposalCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["proposal"]>
 
@@ -23214,9 +23592,15 @@ export namespace Prisma {
     endAt?: boolean
     pickupPlace?: boolean
     dropoffPlace?: boolean
+    verifyCode?: boolean
+    printCount?: boolean
+    lastPrintedAt?: boolean
+    paidAt?: boolean
+    paidById?: boolean
+    paidNote?: boolean
   }
 
-  export type ProposalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "title" | "description" | "fileId" | "status" | "proposerId" | "createdById" | "createdAt" | "updatedAt" | "proposalType" | "vehicleKm" | "vehicleAmount" | "roAmount" | "roNumber" | "customerName" | "vehicleId" | "startAt" | "endAt" | "pickupPlace" | "dropoffPlace", ExtArgs["result"]["proposal"]>
+  export type ProposalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "title" | "description" | "fileId" | "status" | "proposerId" | "createdById" | "createdAt" | "updatedAt" | "proposalType" | "vehicleKm" | "vehicleAmount" | "roAmount" | "roNumber" | "customerName" | "vehicleId" | "startAt" | "endAt" | "pickupPlace" | "dropoffPlace" | "verifyCode" | "printCount" | "lastPrintedAt" | "paidAt" | "paidById" | "paidNote", ExtArgs["result"]["proposal"]>
   export type ProposalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     vehicle?: boolean | Proposal$vehicleArgs<ExtArgs>
     createdBy?: boolean | EmployeeDefaultArgs<ExtArgs>
@@ -23225,6 +23609,8 @@ export namespace Prisma {
     signers?: boolean | Proposal$signersArgs<ExtArgs>
     files?: boolean | Proposal$filesArgs<ExtArgs>
     vehicleBookings?: boolean | Proposal$vehicleBookingsArgs<ExtArgs>
+    paidBy?: boolean | Proposal$paidByArgs<ExtArgs>
+    printLogs?: boolean | Proposal$printLogsArgs<ExtArgs>
     _count?: boolean | ProposalCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -23238,6 +23624,8 @@ export namespace Prisma {
       signers: Prisma.$ProposalSignerPayload<ExtArgs>[]
       files: Prisma.$FilePayload<ExtArgs>[]
       vehicleBookings: Prisma.$ProposalVehicleBookingPayload<ExtArgs>[]
+      paidBy: Prisma.$EmployeePayload<ExtArgs> | null
+      printLogs: Prisma.$ProposalPrintLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -23261,6 +23649,12 @@ export namespace Prisma {
       endAt: Date | null
       pickupPlace: string | null
       dropoffPlace: string | null
+      verifyCode: string | null
+      printCount: number
+      lastPrintedAt: Date | null
+      paidAt: Date | null
+      paidById: number | null
+      paidNote: string | null
     }, ExtArgs["result"]["proposal"]>
     composites: {}
   }
@@ -23608,6 +24002,8 @@ export namespace Prisma {
     signers<T extends Proposal$signersArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$signersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalSignerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     files<T extends Proposal$filesArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     vehicleBookings<T extends Proposal$vehicleBookingsArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$vehicleBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    paidBy<T extends Proposal$paidByArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$paidByArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    printLogs<T extends Proposal$printLogsArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$printLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -23658,6 +24054,12 @@ export namespace Prisma {
     readonly endAt: FieldRef<"Proposal", 'DateTime'>
     readonly pickupPlace: FieldRef<"Proposal", 'String'>
     readonly dropoffPlace: FieldRef<"Proposal", 'String'>
+    readonly verifyCode: FieldRef<"Proposal", 'String'>
+    readonly printCount: FieldRef<"Proposal", 'Int'>
+    readonly lastPrintedAt: FieldRef<"Proposal", 'DateTime'>
+    readonly paidAt: FieldRef<"Proposal", 'DateTime'>
+    readonly paidById: FieldRef<"Proposal", 'Int'>
+    readonly paidNote: FieldRef<"Proposal", 'String'>
   }
     
 
@@ -24113,6 +24515,49 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProposalVehicleBookingScalarFieldEnum | ProposalVehicleBookingScalarFieldEnum[]
+  }
+
+  /**
+   * Proposal.paidBy
+   */
+  export type Proposal$paidByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    where?: EmployeeWhereInput
+  }
+
+  /**
+   * Proposal.printLogs
+   */
+  export type Proposal$printLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    where?: ProposalPrintLogWhereInput
+    orderBy?: ProposalPrintLogOrderByWithRelationInput | ProposalPrintLogOrderByWithRelationInput[]
+    cursor?: ProposalPrintLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProposalPrintLogScalarFieldEnum | ProposalPrintLogScalarFieldEnum[]
   }
 
   /**
@@ -40972,6 +41417,1934 @@ export namespace Prisma {
 
 
   /**
+   * Model ProposalPrintLog
+   */
+
+  export type AggregateProposalPrintLog = {
+    _count: ProposalPrintLogCountAggregateOutputType | null
+    _avg: ProposalPrintLogAvgAggregateOutputType | null
+    _sum: ProposalPrintLogSumAggregateOutputType | null
+    _min: ProposalPrintLogMinAggregateOutputType | null
+    _max: ProposalPrintLogMaxAggregateOutputType | null
+  }
+
+  export type ProposalPrintLogAvgAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    printedById: number | null
+  }
+
+  export type ProposalPrintLogSumAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    printedById: number | null
+  }
+
+  export type ProposalPrintLogMinAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    printedById: number | null
+    printedAt: Date | null
+  }
+
+  export type ProposalPrintLogMaxAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    printedById: number | null
+    printedAt: Date | null
+  }
+
+  export type ProposalPrintLogCountAggregateOutputType = {
+    id: number
+    proposalId: number
+    printedById: number
+    printedAt: number
+    _all: number
+  }
+
+
+  export type ProposalPrintLogAvgAggregateInputType = {
+    id?: true
+    proposalId?: true
+    printedById?: true
+  }
+
+  export type ProposalPrintLogSumAggregateInputType = {
+    id?: true
+    proposalId?: true
+    printedById?: true
+  }
+
+  export type ProposalPrintLogMinAggregateInputType = {
+    id?: true
+    proposalId?: true
+    printedById?: true
+    printedAt?: true
+  }
+
+  export type ProposalPrintLogMaxAggregateInputType = {
+    id?: true
+    proposalId?: true
+    printedById?: true
+    printedAt?: true
+  }
+
+  export type ProposalPrintLogCountAggregateInputType = {
+    id?: true
+    proposalId?: true
+    printedById?: true
+    printedAt?: true
+    _all?: true
+  }
+
+  export type ProposalPrintLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProposalPrintLog to aggregate.
+     */
+    where?: ProposalPrintLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalPrintLogs to fetch.
+     */
+    orderBy?: ProposalPrintLogOrderByWithRelationInput | ProposalPrintLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProposalPrintLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalPrintLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalPrintLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProposalPrintLogs
+    **/
+    _count?: true | ProposalPrintLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProposalPrintLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProposalPrintLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProposalPrintLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProposalPrintLogMaxAggregateInputType
+  }
+
+  export type GetProposalPrintLogAggregateType<T extends ProposalPrintLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateProposalPrintLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProposalPrintLog[P]>
+      : GetScalarType<T[P], AggregateProposalPrintLog[P]>
+  }
+
+
+
+
+  export type ProposalPrintLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalPrintLogWhereInput
+    orderBy?: ProposalPrintLogOrderByWithAggregationInput | ProposalPrintLogOrderByWithAggregationInput[]
+    by: ProposalPrintLogScalarFieldEnum[] | ProposalPrintLogScalarFieldEnum
+    having?: ProposalPrintLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProposalPrintLogCountAggregateInputType | true
+    _avg?: ProposalPrintLogAvgAggregateInputType
+    _sum?: ProposalPrintLogSumAggregateInputType
+    _min?: ProposalPrintLogMinAggregateInputType
+    _max?: ProposalPrintLogMaxAggregateInputType
+  }
+
+  export type ProposalPrintLogGroupByOutputType = {
+    id: number
+    proposalId: number
+    printedById: number
+    printedAt: Date
+    _count: ProposalPrintLogCountAggregateOutputType | null
+    _avg: ProposalPrintLogAvgAggregateOutputType | null
+    _sum: ProposalPrintLogSumAggregateOutputType | null
+    _min: ProposalPrintLogMinAggregateOutputType | null
+    _max: ProposalPrintLogMaxAggregateOutputType | null
+  }
+
+  type GetProposalPrintLogGroupByPayload<T extends ProposalPrintLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProposalPrintLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProposalPrintLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProposalPrintLogGroupByOutputType[P]>
+            : GetScalarType<T[P], ProposalPrintLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProposalPrintLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    proposalId?: boolean
+    printedById?: boolean
+    printedAt?: boolean
+    proposal?: boolean | ProposalDefaultArgs<ExtArgs>
+    printedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["proposalPrintLog"]>
+
+
+
+  export type ProposalPrintLogSelectScalar = {
+    id?: boolean
+    proposalId?: boolean
+    printedById?: boolean
+    printedAt?: boolean
+  }
+
+  export type ProposalPrintLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "proposalId" | "printedById" | "printedAt", ExtArgs["result"]["proposalPrintLog"]>
+  export type ProposalPrintLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    proposal?: boolean | ProposalDefaultArgs<ExtArgs>
+    printedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $ProposalPrintLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProposalPrintLog"
+    objects: {
+      proposal: Prisma.$ProposalPayload<ExtArgs>
+      printedBy: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      proposalId: number
+      printedById: number
+      printedAt: Date
+    }, ExtArgs["result"]["proposalPrintLog"]>
+    composites: {}
+  }
+
+  type ProposalPrintLogGetPayload<S extends boolean | null | undefined | ProposalPrintLogDefaultArgs> = $Result.GetResult<Prisma.$ProposalPrintLogPayload, S>
+
+  type ProposalPrintLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProposalPrintLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProposalPrintLogCountAggregateInputType | true
+    }
+
+  export interface ProposalPrintLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProposalPrintLog'], meta: { name: 'ProposalPrintLog' } }
+    /**
+     * Find zero or one ProposalPrintLog that matches the filter.
+     * @param {ProposalPrintLogFindUniqueArgs} args - Arguments to find a ProposalPrintLog
+     * @example
+     * // Get one ProposalPrintLog
+     * const proposalPrintLog = await prisma.proposalPrintLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProposalPrintLogFindUniqueArgs>(args: SelectSubset<T, ProposalPrintLogFindUniqueArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProposalPrintLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProposalPrintLogFindUniqueOrThrowArgs} args - Arguments to find a ProposalPrintLog
+     * @example
+     * // Get one ProposalPrintLog
+     * const proposalPrintLog = await prisma.proposalPrintLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProposalPrintLogFindUniqueOrThrowArgs>(args: SelectSubset<T, ProposalPrintLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProposalPrintLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalPrintLogFindFirstArgs} args - Arguments to find a ProposalPrintLog
+     * @example
+     * // Get one ProposalPrintLog
+     * const proposalPrintLog = await prisma.proposalPrintLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProposalPrintLogFindFirstArgs>(args?: SelectSubset<T, ProposalPrintLogFindFirstArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProposalPrintLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalPrintLogFindFirstOrThrowArgs} args - Arguments to find a ProposalPrintLog
+     * @example
+     * // Get one ProposalPrintLog
+     * const proposalPrintLog = await prisma.proposalPrintLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProposalPrintLogFindFirstOrThrowArgs>(args?: SelectSubset<T, ProposalPrintLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProposalPrintLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalPrintLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProposalPrintLogs
+     * const proposalPrintLogs = await prisma.proposalPrintLog.findMany()
+     * 
+     * // Get first 10 ProposalPrintLogs
+     * const proposalPrintLogs = await prisma.proposalPrintLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const proposalPrintLogWithIdOnly = await prisma.proposalPrintLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProposalPrintLogFindManyArgs>(args?: SelectSubset<T, ProposalPrintLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProposalPrintLog.
+     * @param {ProposalPrintLogCreateArgs} args - Arguments to create a ProposalPrintLog.
+     * @example
+     * // Create one ProposalPrintLog
+     * const ProposalPrintLog = await prisma.proposalPrintLog.create({
+     *   data: {
+     *     // ... data to create a ProposalPrintLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProposalPrintLogCreateArgs>(args: SelectSubset<T, ProposalPrintLogCreateArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProposalPrintLogs.
+     * @param {ProposalPrintLogCreateManyArgs} args - Arguments to create many ProposalPrintLogs.
+     * @example
+     * // Create many ProposalPrintLogs
+     * const proposalPrintLog = await prisma.proposalPrintLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProposalPrintLogCreateManyArgs>(args?: SelectSubset<T, ProposalPrintLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ProposalPrintLog.
+     * @param {ProposalPrintLogDeleteArgs} args - Arguments to delete one ProposalPrintLog.
+     * @example
+     * // Delete one ProposalPrintLog
+     * const ProposalPrintLog = await prisma.proposalPrintLog.delete({
+     *   where: {
+     *     // ... filter to delete one ProposalPrintLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProposalPrintLogDeleteArgs>(args: SelectSubset<T, ProposalPrintLogDeleteArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProposalPrintLog.
+     * @param {ProposalPrintLogUpdateArgs} args - Arguments to update one ProposalPrintLog.
+     * @example
+     * // Update one ProposalPrintLog
+     * const proposalPrintLog = await prisma.proposalPrintLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProposalPrintLogUpdateArgs>(args: SelectSubset<T, ProposalPrintLogUpdateArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProposalPrintLogs.
+     * @param {ProposalPrintLogDeleteManyArgs} args - Arguments to filter ProposalPrintLogs to delete.
+     * @example
+     * // Delete a few ProposalPrintLogs
+     * const { count } = await prisma.proposalPrintLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProposalPrintLogDeleteManyArgs>(args?: SelectSubset<T, ProposalPrintLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProposalPrintLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalPrintLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProposalPrintLogs
+     * const proposalPrintLog = await prisma.proposalPrintLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProposalPrintLogUpdateManyArgs>(args: SelectSubset<T, ProposalPrintLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ProposalPrintLog.
+     * @param {ProposalPrintLogUpsertArgs} args - Arguments to update or create a ProposalPrintLog.
+     * @example
+     * // Update or create a ProposalPrintLog
+     * const proposalPrintLog = await prisma.proposalPrintLog.upsert({
+     *   create: {
+     *     // ... data to create a ProposalPrintLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProposalPrintLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProposalPrintLogUpsertArgs>(args: SelectSubset<T, ProposalPrintLogUpsertArgs<ExtArgs>>): Prisma__ProposalPrintLogClient<$Result.GetResult<Prisma.$ProposalPrintLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProposalPrintLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalPrintLogCountArgs} args - Arguments to filter ProposalPrintLogs to count.
+     * @example
+     * // Count the number of ProposalPrintLogs
+     * const count = await prisma.proposalPrintLog.count({
+     *   where: {
+     *     // ... the filter for the ProposalPrintLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProposalPrintLogCountArgs>(
+      args?: Subset<T, ProposalPrintLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProposalPrintLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProposalPrintLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalPrintLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProposalPrintLogAggregateArgs>(args: Subset<T, ProposalPrintLogAggregateArgs>): Prisma.PrismaPromise<GetProposalPrintLogAggregateType<T>>
+
+    /**
+     * Group by ProposalPrintLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalPrintLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProposalPrintLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProposalPrintLogGroupByArgs['orderBy'] }
+        : { orderBy?: ProposalPrintLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProposalPrintLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProposalPrintLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProposalPrintLog model
+   */
+  readonly fields: ProposalPrintLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProposalPrintLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProposalPrintLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    proposal<T extends ProposalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProposalDefaultArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    printedBy<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProposalPrintLog model
+   */
+  interface ProposalPrintLogFieldRefs {
+    readonly id: FieldRef<"ProposalPrintLog", 'Int'>
+    readonly proposalId: FieldRef<"ProposalPrintLog", 'Int'>
+    readonly printedById: FieldRef<"ProposalPrintLog", 'Int'>
+    readonly printedAt: FieldRef<"ProposalPrintLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProposalPrintLog findUnique
+   */
+  export type ProposalPrintLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalPrintLog to fetch.
+     */
+    where: ProposalPrintLogWhereUniqueInput
+  }
+
+  /**
+   * ProposalPrintLog findUniqueOrThrow
+   */
+  export type ProposalPrintLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalPrintLog to fetch.
+     */
+    where: ProposalPrintLogWhereUniqueInput
+  }
+
+  /**
+   * ProposalPrintLog findFirst
+   */
+  export type ProposalPrintLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalPrintLog to fetch.
+     */
+    where?: ProposalPrintLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalPrintLogs to fetch.
+     */
+    orderBy?: ProposalPrintLogOrderByWithRelationInput | ProposalPrintLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProposalPrintLogs.
+     */
+    cursor?: ProposalPrintLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalPrintLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalPrintLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProposalPrintLogs.
+     */
+    distinct?: ProposalPrintLogScalarFieldEnum | ProposalPrintLogScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalPrintLog findFirstOrThrow
+   */
+  export type ProposalPrintLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalPrintLog to fetch.
+     */
+    where?: ProposalPrintLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalPrintLogs to fetch.
+     */
+    orderBy?: ProposalPrintLogOrderByWithRelationInput | ProposalPrintLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProposalPrintLogs.
+     */
+    cursor?: ProposalPrintLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalPrintLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalPrintLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProposalPrintLogs.
+     */
+    distinct?: ProposalPrintLogScalarFieldEnum | ProposalPrintLogScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalPrintLog findMany
+   */
+  export type ProposalPrintLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalPrintLogs to fetch.
+     */
+    where?: ProposalPrintLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalPrintLogs to fetch.
+     */
+    orderBy?: ProposalPrintLogOrderByWithRelationInput | ProposalPrintLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProposalPrintLogs.
+     */
+    cursor?: ProposalPrintLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalPrintLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalPrintLogs.
+     */
+    skip?: number
+    distinct?: ProposalPrintLogScalarFieldEnum | ProposalPrintLogScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalPrintLog create
+   */
+  export type ProposalPrintLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProposalPrintLog.
+     */
+    data: XOR<ProposalPrintLogCreateInput, ProposalPrintLogUncheckedCreateInput>
+  }
+
+  /**
+   * ProposalPrintLog createMany
+   */
+  export type ProposalPrintLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProposalPrintLogs.
+     */
+    data: ProposalPrintLogCreateManyInput | ProposalPrintLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProposalPrintLog update
+   */
+  export type ProposalPrintLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProposalPrintLog.
+     */
+    data: XOR<ProposalPrintLogUpdateInput, ProposalPrintLogUncheckedUpdateInput>
+    /**
+     * Choose, which ProposalPrintLog to update.
+     */
+    where: ProposalPrintLogWhereUniqueInput
+  }
+
+  /**
+   * ProposalPrintLog updateMany
+   */
+  export type ProposalPrintLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProposalPrintLogs.
+     */
+    data: XOR<ProposalPrintLogUpdateManyMutationInput, ProposalPrintLogUncheckedUpdateManyInput>
+    /**
+     * Filter which ProposalPrintLogs to update
+     */
+    where?: ProposalPrintLogWhereInput
+    /**
+     * Limit how many ProposalPrintLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProposalPrintLog upsert
+   */
+  export type ProposalPrintLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProposalPrintLog to update in case it exists.
+     */
+    where: ProposalPrintLogWhereUniqueInput
+    /**
+     * In case the ProposalPrintLog found by the `where` argument doesn't exist, create a new ProposalPrintLog with this data.
+     */
+    create: XOR<ProposalPrintLogCreateInput, ProposalPrintLogUncheckedCreateInput>
+    /**
+     * In case the ProposalPrintLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProposalPrintLogUpdateInput, ProposalPrintLogUncheckedUpdateInput>
+  }
+
+  /**
+   * ProposalPrintLog delete
+   */
+  export type ProposalPrintLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+    /**
+     * Filter which ProposalPrintLog to delete.
+     */
+    where: ProposalPrintLogWhereUniqueInput
+  }
+
+  /**
+   * ProposalPrintLog deleteMany
+   */
+  export type ProposalPrintLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProposalPrintLogs to delete
+     */
+    where?: ProposalPrintLogWhereInput
+    /**
+     * Limit how many ProposalPrintLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProposalPrintLog without action
+   */
+  export type ProposalPrintLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalPrintLog
+     */
+    select?: ProposalPrintLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalPrintLog
+     */
+    omit?: ProposalPrintLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalPrintLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Accountant
+   */
+
+  export type AggregateAccountant = {
+    _count: AccountantCountAggregateOutputType | null
+    _avg: AccountantAvgAggregateOutputType | null
+    _sum: AccountantSumAggregateOutputType | null
+    _min: AccountantMinAggregateOutputType | null
+    _max: AccountantMaxAggregateOutputType | null
+  }
+
+  export type AccountantAvgAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+  }
+
+  export type AccountantSumAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+  }
+
+  export type AccountantMinAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type AccountantMaxAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type AccountantCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    grantedById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AccountantAvgAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+  }
+
+  export type AccountantSumAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+  }
+
+  export type AccountantMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type AccountantMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type AccountantCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AccountantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Accountant to aggregate.
+     */
+    where?: AccountantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accountants to fetch.
+     */
+    orderBy?: AccountantOrderByWithRelationInput | AccountantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AccountantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accountants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Accountants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Accountants
+    **/
+    _count?: true | AccountantCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AccountantAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AccountantSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AccountantMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AccountantMaxAggregateInputType
+  }
+
+  export type GetAccountantAggregateType<T extends AccountantAggregateArgs> = {
+        [P in keyof T & keyof AggregateAccountant]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAccountant[P]>
+      : GetScalarType<T[P], AggregateAccountant[P]>
+  }
+
+
+
+
+  export type AccountantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountantWhereInput
+    orderBy?: AccountantOrderByWithAggregationInput | AccountantOrderByWithAggregationInput[]
+    by: AccountantScalarFieldEnum[] | AccountantScalarFieldEnum
+    having?: AccountantScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AccountantCountAggregateInputType | true
+    _avg?: AccountantAvgAggregateInputType
+    _sum?: AccountantSumAggregateInputType
+    _min?: AccountantMinAggregateInputType
+    _max?: AccountantMaxAggregateInputType
+  }
+
+  export type AccountantGroupByOutputType = {
+    id: number
+    employeeId: number
+    grantedById: number
+    createdAt: Date
+    _count: AccountantCountAggregateOutputType | null
+    _avg: AccountantAvgAggregateOutputType | null
+    _sum: AccountantSumAggregateOutputType | null
+    _min: AccountantMinAggregateOutputType | null
+    _max: AccountantMaxAggregateOutputType | null
+  }
+
+  type GetAccountantGroupByPayload<T extends AccountantGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AccountantGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AccountantGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AccountantGroupByOutputType[P]>
+            : GetScalarType<T[P], AccountantGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AccountantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["accountant"]>
+
+
+
+  export type AccountantSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+  }
+
+  export type AccountantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "grantedById" | "createdAt", ExtArgs["result"]["accountant"]>
+  export type AccountantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $AccountantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Accountant"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+      grantedBy: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      employeeId: number
+      grantedById: number
+      createdAt: Date
+    }, ExtArgs["result"]["accountant"]>
+    composites: {}
+  }
+
+  type AccountantGetPayload<S extends boolean | null | undefined | AccountantDefaultArgs> = $Result.GetResult<Prisma.$AccountantPayload, S>
+
+  type AccountantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AccountantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AccountantCountAggregateInputType | true
+    }
+
+  export interface AccountantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Accountant'], meta: { name: 'Accountant' } }
+    /**
+     * Find zero or one Accountant that matches the filter.
+     * @param {AccountantFindUniqueArgs} args - Arguments to find a Accountant
+     * @example
+     * // Get one Accountant
+     * const accountant = await prisma.accountant.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AccountantFindUniqueArgs>(args: SelectSubset<T, AccountantFindUniqueArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Accountant that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AccountantFindUniqueOrThrowArgs} args - Arguments to find a Accountant
+     * @example
+     * // Get one Accountant
+     * const accountant = await prisma.accountant.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AccountantFindUniqueOrThrowArgs>(args: SelectSubset<T, AccountantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Accountant that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountantFindFirstArgs} args - Arguments to find a Accountant
+     * @example
+     * // Get one Accountant
+     * const accountant = await prisma.accountant.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AccountantFindFirstArgs>(args?: SelectSubset<T, AccountantFindFirstArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Accountant that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountantFindFirstOrThrowArgs} args - Arguments to find a Accountant
+     * @example
+     * // Get one Accountant
+     * const accountant = await prisma.accountant.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AccountantFindFirstOrThrowArgs>(args?: SelectSubset<T, AccountantFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Accountants that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountantFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Accountants
+     * const accountants = await prisma.accountant.findMany()
+     * 
+     * // Get first 10 Accountants
+     * const accountants = await prisma.accountant.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const accountantWithIdOnly = await prisma.accountant.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AccountantFindManyArgs>(args?: SelectSubset<T, AccountantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Accountant.
+     * @param {AccountantCreateArgs} args - Arguments to create a Accountant.
+     * @example
+     * // Create one Accountant
+     * const Accountant = await prisma.accountant.create({
+     *   data: {
+     *     // ... data to create a Accountant
+     *   }
+     * })
+     * 
+     */
+    create<T extends AccountantCreateArgs>(args: SelectSubset<T, AccountantCreateArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Accountants.
+     * @param {AccountantCreateManyArgs} args - Arguments to create many Accountants.
+     * @example
+     * // Create many Accountants
+     * const accountant = await prisma.accountant.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AccountantCreateManyArgs>(args?: SelectSubset<T, AccountantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Accountant.
+     * @param {AccountantDeleteArgs} args - Arguments to delete one Accountant.
+     * @example
+     * // Delete one Accountant
+     * const Accountant = await prisma.accountant.delete({
+     *   where: {
+     *     // ... filter to delete one Accountant
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AccountantDeleteArgs>(args: SelectSubset<T, AccountantDeleteArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Accountant.
+     * @param {AccountantUpdateArgs} args - Arguments to update one Accountant.
+     * @example
+     * // Update one Accountant
+     * const accountant = await prisma.accountant.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AccountantUpdateArgs>(args: SelectSubset<T, AccountantUpdateArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Accountants.
+     * @param {AccountantDeleteManyArgs} args - Arguments to filter Accountants to delete.
+     * @example
+     * // Delete a few Accountants
+     * const { count } = await prisma.accountant.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AccountantDeleteManyArgs>(args?: SelectSubset<T, AccountantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Accountants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountantUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Accountants
+     * const accountant = await prisma.accountant.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AccountantUpdateManyArgs>(args: SelectSubset<T, AccountantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Accountant.
+     * @param {AccountantUpsertArgs} args - Arguments to update or create a Accountant.
+     * @example
+     * // Update or create a Accountant
+     * const accountant = await prisma.accountant.upsert({
+     *   create: {
+     *     // ... data to create a Accountant
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Accountant we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AccountantUpsertArgs>(args: SelectSubset<T, AccountantUpsertArgs<ExtArgs>>): Prisma__AccountantClient<$Result.GetResult<Prisma.$AccountantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Accountants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountantCountArgs} args - Arguments to filter Accountants to count.
+     * @example
+     * // Count the number of Accountants
+     * const count = await prisma.accountant.count({
+     *   where: {
+     *     // ... the filter for the Accountants we want to count
+     *   }
+     * })
+    **/
+    count<T extends AccountantCountArgs>(
+      args?: Subset<T, AccountantCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AccountantCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Accountant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AccountantAggregateArgs>(args: Subset<T, AccountantAggregateArgs>): Prisma.PrismaPromise<GetAccountantAggregateType<T>>
+
+    /**
+     * Group by Accountant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountantGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AccountantGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AccountantGroupByArgs['orderBy'] }
+        : { orderBy?: AccountantGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AccountantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAccountantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Accountant model
+   */
+  readonly fields: AccountantFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Accountant.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AccountantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    grantedBy<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Accountant model
+   */
+  interface AccountantFieldRefs {
+    readonly id: FieldRef<"Accountant", 'Int'>
+    readonly employeeId: FieldRef<"Accountant", 'Int'>
+    readonly grantedById: FieldRef<"Accountant", 'Int'>
+    readonly createdAt: FieldRef<"Accountant", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Accountant findUnique
+   */
+  export type AccountantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * Filter, which Accountant to fetch.
+     */
+    where: AccountantWhereUniqueInput
+  }
+
+  /**
+   * Accountant findUniqueOrThrow
+   */
+  export type AccountantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * Filter, which Accountant to fetch.
+     */
+    where: AccountantWhereUniqueInput
+  }
+
+  /**
+   * Accountant findFirst
+   */
+  export type AccountantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * Filter, which Accountant to fetch.
+     */
+    where?: AccountantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accountants to fetch.
+     */
+    orderBy?: AccountantOrderByWithRelationInput | AccountantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Accountants.
+     */
+    cursor?: AccountantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accountants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Accountants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Accountants.
+     */
+    distinct?: AccountantScalarFieldEnum | AccountantScalarFieldEnum[]
+  }
+
+  /**
+   * Accountant findFirstOrThrow
+   */
+  export type AccountantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * Filter, which Accountant to fetch.
+     */
+    where?: AccountantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accountants to fetch.
+     */
+    orderBy?: AccountantOrderByWithRelationInput | AccountantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Accountants.
+     */
+    cursor?: AccountantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accountants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Accountants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Accountants.
+     */
+    distinct?: AccountantScalarFieldEnum | AccountantScalarFieldEnum[]
+  }
+
+  /**
+   * Accountant findMany
+   */
+  export type AccountantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * Filter, which Accountants to fetch.
+     */
+    where?: AccountantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Accountants to fetch.
+     */
+    orderBy?: AccountantOrderByWithRelationInput | AccountantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Accountants.
+     */
+    cursor?: AccountantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Accountants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Accountants.
+     */
+    skip?: number
+    distinct?: AccountantScalarFieldEnum | AccountantScalarFieldEnum[]
+  }
+
+  /**
+   * Accountant create
+   */
+  export type AccountantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Accountant.
+     */
+    data: XOR<AccountantCreateInput, AccountantUncheckedCreateInput>
+  }
+
+  /**
+   * Accountant createMany
+   */
+  export type AccountantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Accountants.
+     */
+    data: AccountantCreateManyInput | AccountantCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Accountant update
+   */
+  export type AccountantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Accountant.
+     */
+    data: XOR<AccountantUpdateInput, AccountantUncheckedUpdateInput>
+    /**
+     * Choose, which Accountant to update.
+     */
+    where: AccountantWhereUniqueInput
+  }
+
+  /**
+   * Accountant updateMany
+   */
+  export type AccountantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Accountants.
+     */
+    data: XOR<AccountantUpdateManyMutationInput, AccountantUncheckedUpdateManyInput>
+    /**
+     * Filter which Accountants to update
+     */
+    where?: AccountantWhereInput
+    /**
+     * Limit how many Accountants to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Accountant upsert
+   */
+  export type AccountantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Accountant to update in case it exists.
+     */
+    where: AccountantWhereUniqueInput
+    /**
+     * In case the Accountant found by the `where` argument doesn't exist, create a new Accountant with this data.
+     */
+    create: XOR<AccountantCreateInput, AccountantUncheckedCreateInput>
+    /**
+     * In case the Accountant was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AccountantUpdateInput, AccountantUncheckedUpdateInput>
+  }
+
+  /**
+   * Accountant delete
+   */
+  export type AccountantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+    /**
+     * Filter which Accountant to delete.
+     */
+    where: AccountantWhereUniqueInput
+  }
+
+  /**
+   * Accountant deleteMany
+   */
+  export type AccountantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Accountants to delete
+     */
+    where?: AccountantWhereInput
+    /**
+     * Limit how many Accountants to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Accountant without action
+   */
+  export type AccountantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Accountant
+     */
+    select?: AccountantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Accountant
+     */
+    omit?: AccountantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountantInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -40991,6 +43364,7 @@ export namespace Prisma {
     mimeType: 'mimeType',
     fileSize: 'fileSize',
     data: 'data',
+    sha256: 'sha256',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     proposalId: 'proposalId'
@@ -41243,7 +43617,13 @@ export namespace Prisma {
     startAt: 'startAt',
     endAt: 'endAt',
     pickupPlace: 'pickupPlace',
-    dropoffPlace: 'dropoffPlace'
+    dropoffPlace: 'dropoffPlace',
+    verifyCode: 'verifyCode',
+    printCount: 'printCount',
+    lastPrintedAt: 'lastPrintedAt',
+    paidAt: 'paidAt',
+    paidById: 'paidById',
+    paidNote: 'paidNote'
   };
 
   export type ProposalScalarFieldEnum = (typeof ProposalScalarFieldEnum)[keyof typeof ProposalScalarFieldEnum]
@@ -41523,6 +43903,26 @@ export namespace Prisma {
   export type ProposalVehicleBookingScalarFieldEnum = (typeof ProposalVehicleBookingScalarFieldEnum)[keyof typeof ProposalVehicleBookingScalarFieldEnum]
 
 
+  export const ProposalPrintLogScalarFieldEnum: {
+    id: 'id',
+    proposalId: 'proposalId',
+    printedById: 'printedById',
+    printedAt: 'printedAt'
+  };
+
+  export type ProposalPrintLogScalarFieldEnum = (typeof ProposalPrintLogScalarFieldEnum)[keyof typeof ProposalPrintLogScalarFieldEnum]
+
+
+  export const AccountantScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    grantedById: 'grantedById',
+    createdAt: 'createdAt'
+  };
+
+  export type AccountantScalarFieldEnum = (typeof AccountantScalarFieldEnum)[keyof typeof AccountantScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -41541,7 +43941,8 @@ export namespace Prisma {
 
   export const FileOrderByRelevanceFieldEnum: {
     filename: 'filename',
-    mimeType: 'mimeType'
+    mimeType: 'mimeType',
+    sha256: 'sha256'
   };
 
   export type FileOrderByRelevanceFieldEnum = (typeof FileOrderByRelevanceFieldEnum)[keyof typeof FileOrderByRelevanceFieldEnum]
@@ -41656,7 +44057,9 @@ export namespace Prisma {
     roNumber: 'roNumber',
     customerName: 'customerName',
     pickupPlace: 'pickupPlace',
-    dropoffPlace: 'dropoffPlace'
+    dropoffPlace: 'dropoffPlace',
+    verifyCode: 'verifyCode',
+    paidNote: 'paidNote'
   };
 
   export type ProposalOrderByRelevanceFieldEnum = (typeof ProposalOrderByRelevanceFieldEnum)[keyof typeof ProposalOrderByRelevanceFieldEnum]
@@ -41902,6 +44305,7 @@ export namespace Prisma {
     mimeType?: StringFilter<"File"> | string
     fileSize?: IntFilter<"File"> | number
     data?: BytesFilter<"File"> | Bytes
+    sha256?: StringNullableFilter<"File"> | string | null
     createdAt?: DateTimeFilter<"File"> | Date | string
     updatedAt?: DateTimeFilter<"File"> | Date | string
     proposalId?: IntNullableFilter<"File"> | number | null
@@ -41915,6 +44319,7 @@ export namespace Prisma {
     mimeType?: SortOrder
     fileSize?: SortOrder
     data?: SortOrder
+    sha256?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     proposalId?: SortOrderInput | SortOrder
@@ -41932,6 +44337,7 @@ export namespace Prisma {
     mimeType?: StringFilter<"File"> | string
     fileSize?: IntFilter<"File"> | number
     data?: BytesFilter<"File"> | Bytes
+    sha256?: StringNullableFilter<"File"> | string | null
     createdAt?: DateTimeFilter<"File"> | Date | string
     updatedAt?: DateTimeFilter<"File"> | Date | string
     proposalId?: IntNullableFilter<"File"> | number | null
@@ -41945,6 +44351,7 @@ export namespace Prisma {
     mimeType?: SortOrder
     fileSize?: SortOrder
     data?: SortOrder
+    sha256?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     proposalId?: SortOrderInput | SortOrder
@@ -41964,6 +44371,7 @@ export namespace Prisma {
     mimeType?: StringWithAggregatesFilter<"File"> | string
     fileSize?: IntWithAggregatesFilter<"File"> | number
     data?: BytesWithAggregatesFilter<"File"> | Bytes
+    sha256?: StringNullableWithAggregatesFilter<"File"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"File"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"File"> | Date | string
     proposalId?: IntNullableWithAggregatesFilter<"File"> | number | null
@@ -42088,6 +44496,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionListRelationFilter
     leaveViewAsTarget?: LeaveViewPermissionListRelationFilter
     leaveViewGranted?: LeaveViewPermissionListRelationFilter
+    proposalsPaid?: ProposalListRelationFilter
+    proposalPrints?: ProposalPrintLogListRelationFilter
+    accountant?: XOR<AccountantNullableScalarRelationFilter, AccountantWhereInput> | null
+    accountantsGranted?: AccountantListRelationFilter
   }
 
   export type EmployeeOrderByWithRelationInput = {
@@ -42135,6 +44547,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionOrderByRelationAggregateInput
     leaveViewAsTarget?: LeaveViewPermissionOrderByRelationAggregateInput
     leaveViewGranted?: LeaveViewPermissionOrderByRelationAggregateInput
+    proposalsPaid?: ProposalOrderByRelationAggregateInput
+    proposalPrints?: ProposalPrintLogOrderByRelationAggregateInput
+    accountant?: AccountantOrderByWithRelationInput
+    accountantsGranted?: AccountantOrderByRelationAggregateInput
     _relevance?: EmployeeOrderByRelevanceInput
   }
 
@@ -42186,6 +44602,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionListRelationFilter
     leaveViewAsTarget?: LeaveViewPermissionListRelationFilter
     leaveViewGranted?: LeaveViewPermissionListRelationFilter
+    proposalsPaid?: ProposalListRelationFilter
+    proposalPrints?: ProposalPrintLogListRelationFilter
+    accountant?: XOR<AccountantNullableScalarRelationFilter, AccountantWhereInput> | null
+    accountantsGranted?: AccountantListRelationFilter
   }, "id" | "employeeCode">
 
   export type EmployeeOrderByWithAggregationInput = {
@@ -43297,6 +45717,12 @@ export namespace Prisma {
     endAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
     pickupPlace?: StringNullableFilter<"Proposal"> | string | null
     dropoffPlace?: StringNullableFilter<"Proposal"> | string | null
+    verifyCode?: StringNullableFilter<"Proposal"> | string | null
+    printCount?: IntFilter<"Proposal"> | number
+    lastPrintedAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
+    paidAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
+    paidById?: IntNullableFilter<"Proposal"> | number | null
+    paidNote?: StringNullableFilter<"Proposal"> | string | null
     vehicle?: XOR<VehicleNullableScalarRelationFilter, VehicleWhereInput> | null
     createdBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
     proposer?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
@@ -43304,6 +45730,8 @@ export namespace Prisma {
     signers?: ProposalSignerListRelationFilter
     files?: FileListRelationFilter
     vehicleBookings?: ProposalVehicleBookingListRelationFilter
+    paidBy?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
+    printLogs?: ProposalPrintLogListRelationFilter
   }
 
   export type ProposalOrderByWithRelationInput = {
@@ -43328,6 +45756,12 @@ export namespace Prisma {
     endAt?: SortOrderInput | SortOrder
     pickupPlace?: SortOrderInput | SortOrder
     dropoffPlace?: SortOrderInput | SortOrder
+    verifyCode?: SortOrderInput | SortOrder
+    printCount?: SortOrder
+    lastPrintedAt?: SortOrderInput | SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    paidById?: SortOrderInput | SortOrder
+    paidNote?: SortOrderInput | SortOrder
     vehicle?: VehicleOrderByWithRelationInput
     createdBy?: EmployeeOrderByWithRelationInput
     proposer?: EmployeeOrderByWithRelationInput
@@ -43335,11 +45769,14 @@ export namespace Prisma {
     signers?: ProposalSignerOrderByRelationAggregateInput
     files?: FileOrderByRelationAggregateInput
     vehicleBookings?: ProposalVehicleBookingOrderByRelationAggregateInput
+    paidBy?: EmployeeOrderByWithRelationInput
+    printLogs?: ProposalPrintLogOrderByRelationAggregateInput
     _relevance?: ProposalOrderByRelevanceInput
   }
 
   export type ProposalWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    verifyCode?: string
     AND?: ProposalWhereInput | ProposalWhereInput[]
     OR?: ProposalWhereInput[]
     NOT?: ProposalWhereInput | ProposalWhereInput[]
@@ -43363,6 +45800,11 @@ export namespace Prisma {
     endAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
     pickupPlace?: StringNullableFilter<"Proposal"> | string | null
     dropoffPlace?: StringNullableFilter<"Proposal"> | string | null
+    printCount?: IntFilter<"Proposal"> | number
+    lastPrintedAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
+    paidAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
+    paidById?: IntNullableFilter<"Proposal"> | number | null
+    paidNote?: StringNullableFilter<"Proposal"> | string | null
     vehicle?: XOR<VehicleNullableScalarRelationFilter, VehicleWhereInput> | null
     createdBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
     proposer?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
@@ -43370,7 +45812,9 @@ export namespace Prisma {
     signers?: ProposalSignerListRelationFilter
     files?: FileListRelationFilter
     vehicleBookings?: ProposalVehicleBookingListRelationFilter
-  }, "id">
+    paidBy?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
+    printLogs?: ProposalPrintLogListRelationFilter
+  }, "id" | "verifyCode">
 
   export type ProposalOrderByWithAggregationInput = {
     id?: SortOrder
@@ -43394,6 +45838,12 @@ export namespace Prisma {
     endAt?: SortOrderInput | SortOrder
     pickupPlace?: SortOrderInput | SortOrder
     dropoffPlace?: SortOrderInput | SortOrder
+    verifyCode?: SortOrderInput | SortOrder
+    printCount?: SortOrder
+    lastPrintedAt?: SortOrderInput | SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    paidById?: SortOrderInput | SortOrder
+    paidNote?: SortOrderInput | SortOrder
     _count?: ProposalCountOrderByAggregateInput
     _avg?: ProposalAvgOrderByAggregateInput
     _max?: ProposalMaxOrderByAggregateInput
@@ -43426,6 +45876,12 @@ export namespace Prisma {
     endAt?: DateTimeNullableWithAggregatesFilter<"Proposal"> | Date | string | null
     pickupPlace?: StringNullableWithAggregatesFilter<"Proposal"> | string | null
     dropoffPlace?: StringNullableWithAggregatesFilter<"Proposal"> | string | null
+    verifyCode?: StringNullableWithAggregatesFilter<"Proposal"> | string | null
+    printCount?: IntWithAggregatesFilter<"Proposal"> | number
+    lastPrintedAt?: DateTimeNullableWithAggregatesFilter<"Proposal"> | Date | string | null
+    paidAt?: DateTimeNullableWithAggregatesFilter<"Proposal"> | Date | string | null
+    paidById?: IntNullableWithAggregatesFilter<"Proposal"> | number | null
+    paidNote?: StringNullableWithAggregatesFilter<"Proposal"> | string | null
   }
 
   export type ProposalSignerWhereInput = {
@@ -44875,11 +47331,122 @@ export namespace Prisma {
     endAt?: DateTimeWithAggregatesFilter<"ProposalVehicleBooking"> | Date | string
   }
 
+  export type ProposalPrintLogWhereInput = {
+    AND?: ProposalPrintLogWhereInput | ProposalPrintLogWhereInput[]
+    OR?: ProposalPrintLogWhereInput[]
+    NOT?: ProposalPrintLogWhereInput | ProposalPrintLogWhereInput[]
+    id?: IntFilter<"ProposalPrintLog"> | number
+    proposalId?: IntFilter<"ProposalPrintLog"> | number
+    printedById?: IntFilter<"ProposalPrintLog"> | number
+    printedAt?: DateTimeFilter<"ProposalPrintLog"> | Date | string
+    proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
+    printedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type ProposalPrintLogOrderByWithRelationInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    printedById?: SortOrder
+    printedAt?: SortOrder
+    proposal?: ProposalOrderByWithRelationInput
+    printedBy?: EmployeeOrderByWithRelationInput
+  }
+
+  export type ProposalPrintLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: ProposalPrintLogWhereInput | ProposalPrintLogWhereInput[]
+    OR?: ProposalPrintLogWhereInput[]
+    NOT?: ProposalPrintLogWhereInput | ProposalPrintLogWhereInput[]
+    proposalId?: IntFilter<"ProposalPrintLog"> | number
+    printedById?: IntFilter<"ProposalPrintLog"> | number
+    printedAt?: DateTimeFilter<"ProposalPrintLog"> | Date | string
+    proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
+    printedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id">
+
+  export type ProposalPrintLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    printedById?: SortOrder
+    printedAt?: SortOrder
+    _count?: ProposalPrintLogCountOrderByAggregateInput
+    _avg?: ProposalPrintLogAvgOrderByAggregateInput
+    _max?: ProposalPrintLogMaxOrderByAggregateInput
+    _min?: ProposalPrintLogMinOrderByAggregateInput
+    _sum?: ProposalPrintLogSumOrderByAggregateInput
+  }
+
+  export type ProposalPrintLogScalarWhereWithAggregatesInput = {
+    AND?: ProposalPrintLogScalarWhereWithAggregatesInput | ProposalPrintLogScalarWhereWithAggregatesInput[]
+    OR?: ProposalPrintLogScalarWhereWithAggregatesInput[]
+    NOT?: ProposalPrintLogScalarWhereWithAggregatesInput | ProposalPrintLogScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ProposalPrintLog"> | number
+    proposalId?: IntWithAggregatesFilter<"ProposalPrintLog"> | number
+    printedById?: IntWithAggregatesFilter<"ProposalPrintLog"> | number
+    printedAt?: DateTimeWithAggregatesFilter<"ProposalPrintLog"> | Date | string
+  }
+
+  export type AccountantWhereInput = {
+    AND?: AccountantWhereInput | AccountantWhereInput[]
+    OR?: AccountantWhereInput[]
+    NOT?: AccountantWhereInput | AccountantWhereInput[]
+    id?: IntFilter<"Accountant"> | number
+    employeeId?: IntFilter<"Accountant"> | number
+    grantedById?: IntFilter<"Accountant"> | number
+    createdAt?: DateTimeFilter<"Accountant"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type AccountantOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    grantedBy?: EmployeeOrderByWithRelationInput
+  }
+
+  export type AccountantWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    employeeId?: number
+    AND?: AccountantWhereInput | AccountantWhereInput[]
+    OR?: AccountantWhereInput[]
+    NOT?: AccountantWhereInput | AccountantWhereInput[]
+    grantedById?: IntFilter<"Accountant"> | number
+    createdAt?: DateTimeFilter<"Accountant"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "employeeId">
+
+  export type AccountantOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    _count?: AccountantCountOrderByAggregateInput
+    _avg?: AccountantAvgOrderByAggregateInput
+    _max?: AccountantMaxOrderByAggregateInput
+    _min?: AccountantMinOrderByAggregateInput
+    _sum?: AccountantSumOrderByAggregateInput
+  }
+
+  export type AccountantScalarWhereWithAggregatesInput = {
+    AND?: AccountantScalarWhereWithAggregatesInput | AccountantScalarWhereWithAggregatesInput[]
+    OR?: AccountantScalarWhereWithAggregatesInput[]
+    NOT?: AccountantScalarWhereWithAggregatesInput | AccountantScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Accountant"> | number
+    employeeId?: IntWithAggregatesFilter<"Accountant"> | number
+    grantedById?: IntWithAggregatesFilter<"Accountant"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Accountant"> | Date | string
+  }
+
   export type FileCreateInput = {
     filename: string
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     proposal?: ProposalCreateNestedOneWithoutFilesInput
@@ -44892,6 +47459,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     proposalId?: number | null
@@ -44903,6 +47471,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     proposal?: ProposalUpdateOneWithoutFilesNestedInput
@@ -44915,6 +47484,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     proposalId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -44927,6 +47497,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     proposalId?: number | null
@@ -44937,6 +47508,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -44947,6 +47519,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     proposalId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -45070,6 +47643,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateInput = {
@@ -45116,6 +47693,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUpdateInput = {
@@ -45161,6 +47742,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateInput = {
@@ -45207,6 +47792,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateManyInput = {
@@ -46290,6 +48879,11 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     vehicle?: VehicleCreateNestedOneWithoutProposalsInput
     createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
@@ -46297,6 +48891,8 @@ export namespace Prisma {
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateInput = {
@@ -46321,10 +48917,17 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUpdateInput = {
@@ -46345,6 +48948,11 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
     createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
@@ -46352,6 +48960,8 @@ export namespace Prisma {
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateInput = {
@@ -46376,10 +48986,17 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalCreateManyInput = {
@@ -46404,6 +49021,12 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
   }
 
   export type ProposalUpdateManyMutationInput = {
@@ -46424,6 +49047,11 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProposalUncheckedUpdateManyInput = {
@@ -46448,6 +49076,12 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProposalSignerCreateInput = {
@@ -47969,6 +50603,94 @@ export namespace Prisma {
     endAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProposalPrintLogCreateInput = {
+    printedAt?: Date | string
+    proposal: ProposalCreateNestedOneWithoutPrintLogsInput
+    printedBy: EmployeeCreateNestedOneWithoutProposalPrintsInput
+  }
+
+  export type ProposalPrintLogUncheckedCreateInput = {
+    id?: number
+    proposalId: number
+    printedById: number
+    printedAt?: Date | string
+  }
+
+  export type ProposalPrintLogUpdateInput = {
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUpdateOneRequiredWithoutPrintLogsNestedInput
+    printedBy?: EmployeeUpdateOneRequiredWithoutProposalPrintsNestedInput
+  }
+
+  export type ProposalPrintLogUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    printedById?: IntFieldUpdateOperationsInput | number
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalPrintLogCreateManyInput = {
+    id?: number
+    proposalId: number
+    printedById: number
+    printedAt?: Date | string
+  }
+
+  export type ProposalPrintLogUpdateManyMutationInput = {
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalPrintLogUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    printedById?: IntFieldUpdateOperationsInput | number
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountantCreateInput = {
+    createdAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutAccountantInput
+    grantedBy: EmployeeCreateNestedOneWithoutAccountantsGrantedInput
+  }
+
+  export type AccountantUncheckedCreateInput = {
+    id?: number
+    employeeId: number
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type AccountantUpdateInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutAccountantNestedInput
+    grantedBy?: EmployeeUpdateOneRequiredWithoutAccountantsGrantedNestedInput
+  }
+
+  export type AccountantUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountantCreateManyInput = {
+    id?: number
+    employeeId: number
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type AccountantUpdateManyMutationInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountantUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -48000,6 +50722,21 @@ export namespace Prisma {
     in?: Bytes[]
     notIn?: Bytes[]
     not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -48056,6 +50793,7 @@ export namespace Prisma {
     mimeType?: SortOrder
     fileSize?: SortOrder
     data?: SortOrder
+    sha256?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     proposalId?: SortOrder
@@ -48073,6 +50811,7 @@ export namespace Prisma {
     mimeType?: SortOrder
     fileSize?: SortOrder
     data?: SortOrder
+    sha256?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     proposalId?: SortOrder
@@ -48084,6 +50823,7 @@ export namespace Prisma {
     mimeType?: SortOrder
     fileSize?: SortOrder
     data?: SortOrder
+    sha256?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     proposalId?: SortOrder
@@ -48139,6 +50879,24 @@ export namespace Prisma {
     _max?: NestedBytesFilter<$PrismaModel>
   }
 
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -48167,21 +50925,6 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type BoolFilter<$PrismaModel = never> = {
@@ -48251,24 +50994,6 @@ export namespace Prisma {
 
   export type VehicleSumOrderByAggregateInput = {
     id?: SortOrder
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type BoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -48432,6 +51157,23 @@ export namespace Prisma {
     none?: LeaveViewPermissionWhereInput
   }
 
+  export type ProposalPrintLogListRelationFilter = {
+    every?: ProposalPrintLogWhereInput
+    some?: ProposalPrintLogWhereInput
+    none?: ProposalPrintLogWhereInput
+  }
+
+  export type AccountantNullableScalarRelationFilter = {
+    is?: AccountantWhereInput | null
+    isNot?: AccountantWhereInput | null
+  }
+
+  export type AccountantListRelationFilter = {
+    every?: AccountantWhereInput
+    some?: AccountantWhereInput
+    none?: AccountantWhereInput
+  }
+
   export type AttendanceImportLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -48493,6 +51235,14 @@ export namespace Prisma {
   }
 
   export type LeaveViewPermissionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProposalPrintLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AccountantOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -49572,6 +52322,12 @@ export namespace Prisma {
     endAt?: SortOrder
     pickupPlace?: SortOrder
     dropoffPlace?: SortOrder
+    verifyCode?: SortOrder
+    printCount?: SortOrder
+    lastPrintedAt?: SortOrder
+    paidAt?: SortOrder
+    paidById?: SortOrder
+    paidNote?: SortOrder
   }
 
   export type ProposalAvgOrderByAggregateInput = {
@@ -49583,6 +52339,8 @@ export namespace Prisma {
     vehicleAmount?: SortOrder
     roAmount?: SortOrder
     vehicleId?: SortOrder
+    printCount?: SortOrder
+    paidById?: SortOrder
   }
 
   export type ProposalMaxOrderByAggregateInput = {
@@ -49607,6 +52365,12 @@ export namespace Prisma {
     endAt?: SortOrder
     pickupPlace?: SortOrder
     dropoffPlace?: SortOrder
+    verifyCode?: SortOrder
+    printCount?: SortOrder
+    lastPrintedAt?: SortOrder
+    paidAt?: SortOrder
+    paidById?: SortOrder
+    paidNote?: SortOrder
   }
 
   export type ProposalMinOrderByAggregateInput = {
@@ -49631,6 +52395,12 @@ export namespace Prisma {
     endAt?: SortOrder
     pickupPlace?: SortOrder
     dropoffPlace?: SortOrder
+    verifyCode?: SortOrder
+    printCount?: SortOrder
+    lastPrintedAt?: SortOrder
+    paidAt?: SortOrder
+    paidById?: SortOrder
+    paidNote?: SortOrder
   }
 
   export type ProposalSumOrderByAggregateInput = {
@@ -49642,6 +52412,8 @@ export namespace Prisma {
     vehicleAmount?: SortOrder
     roAmount?: SortOrder
     vehicleId?: SortOrder
+    printCount?: SortOrder
+    paidById?: SortOrder
   }
 
   export type EnumProposalStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -50787,6 +53559,72 @@ export namespace Prisma {
     vehicleId?: SortOrder
   }
 
+  export type ProposalPrintLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    printedById?: SortOrder
+    printedAt?: SortOrder
+  }
+
+  export type ProposalPrintLogAvgOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    printedById?: SortOrder
+  }
+
+  export type ProposalPrintLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    printedById?: SortOrder
+    printedAt?: SortOrder
+  }
+
+  export type ProposalPrintLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    printedById?: SortOrder
+    printedAt?: SortOrder
+  }
+
+  export type ProposalPrintLogSumOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    printedById?: SortOrder
+  }
+
+  export type AccountantCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AccountantAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+  }
+
+  export type AccountantMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AccountantMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AccountantSumOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+  }
+
   export type ProposalCreateNestedOneWithoutFilesInput = {
     create?: XOR<ProposalCreateWithoutFilesInput, ProposalUncheckedCreateWithoutFilesInput>
     connectOrCreate?: ProposalCreateOrConnectWithoutFilesInput
@@ -50821,6 +53659,10 @@ export namespace Prisma {
 
   export type BytesFieldUpdateOperationsInput = {
     set?: Bytes
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -50899,10 +53741,6 @@ export namespace Prisma {
     connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutVehicleInput | ProposalVehicleBookingCreateOrConnectWithoutVehicleInput[]
     createMany?: ProposalVehicleBookingCreateManyVehicleInputEnvelope
     connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
-  }
-
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -51169,6 +54007,33 @@ export namespace Prisma {
     connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
   }
 
+  export type ProposalCreateNestedManyWithoutPaidByInput = {
+    create?: XOR<ProposalCreateWithoutPaidByInput, ProposalUncheckedCreateWithoutPaidByInput> | ProposalCreateWithoutPaidByInput[] | ProposalUncheckedCreateWithoutPaidByInput[]
+    connectOrCreate?: ProposalCreateOrConnectWithoutPaidByInput | ProposalCreateOrConnectWithoutPaidByInput[]
+    createMany?: ProposalCreateManyPaidByInputEnvelope
+    connect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+  }
+
+  export type ProposalPrintLogCreateNestedManyWithoutPrintedByInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutPrintedByInput, ProposalPrintLogUncheckedCreateWithoutPrintedByInput> | ProposalPrintLogCreateWithoutPrintedByInput[] | ProposalPrintLogUncheckedCreateWithoutPrintedByInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutPrintedByInput | ProposalPrintLogCreateOrConnectWithoutPrintedByInput[]
+    createMany?: ProposalPrintLogCreateManyPrintedByInputEnvelope
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+  }
+
+  export type AccountantCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<AccountantCreateWithoutEmployeeInput, AccountantUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AccountantCreateOrConnectWithoutEmployeeInput
+    connect?: AccountantWhereUniqueInput
+  }
+
+  export type AccountantCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<AccountantCreateWithoutGrantedByInput, AccountantUncheckedCreateWithoutGrantedByInput> | AccountantCreateWithoutGrantedByInput[] | AccountantUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AccountantCreateOrConnectWithoutGrantedByInput | AccountantCreateOrConnectWithoutGrantedByInput[]
+    createMany?: AccountantCreateManyGrantedByInputEnvelope
+    connect?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+  }
+
   export type AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput = {
     create?: XOR<AttendanceImportLogCreateWithoutImportedByInput, AttendanceImportLogUncheckedCreateWithoutImportedByInput> | AttendanceImportLogCreateWithoutImportedByInput[] | AttendanceImportLogUncheckedCreateWithoutImportedByInput[]
     connectOrCreate?: AttendanceImportLogCreateOrConnectWithoutImportedByInput | AttendanceImportLogCreateOrConnectWithoutImportedByInput[]
@@ -51365,6 +54230,33 @@ export namespace Prisma {
     connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutGrantedByInput | LeaveViewPermissionCreateOrConnectWithoutGrantedByInput[]
     createMany?: LeaveViewPermissionCreateManyGrantedByInputEnvelope
     connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+  }
+
+  export type ProposalUncheckedCreateNestedManyWithoutPaidByInput = {
+    create?: XOR<ProposalCreateWithoutPaidByInput, ProposalUncheckedCreateWithoutPaidByInput> | ProposalCreateWithoutPaidByInput[] | ProposalUncheckedCreateWithoutPaidByInput[]
+    connectOrCreate?: ProposalCreateOrConnectWithoutPaidByInput | ProposalCreateOrConnectWithoutPaidByInput[]
+    createMany?: ProposalCreateManyPaidByInputEnvelope
+    connect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+  }
+
+  export type ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutPrintedByInput, ProposalPrintLogUncheckedCreateWithoutPrintedByInput> | ProposalPrintLogCreateWithoutPrintedByInput[] | ProposalPrintLogUncheckedCreateWithoutPrintedByInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutPrintedByInput | ProposalPrintLogCreateOrConnectWithoutPrintedByInput[]
+    createMany?: ProposalPrintLogCreateManyPrintedByInputEnvelope
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+  }
+
+  export type AccountantUncheckedCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<AccountantCreateWithoutEmployeeInput, AccountantUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AccountantCreateOrConnectWithoutEmployeeInput
+    connect?: AccountantWhereUniqueInput
+  }
+
+  export type AccountantUncheckedCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<AccountantCreateWithoutGrantedByInput, AccountantUncheckedCreateWithoutGrantedByInput> | AccountantCreateWithoutGrantedByInput[] | AccountantUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AccountantCreateOrConnectWithoutGrantedByInput | AccountantCreateOrConnectWithoutGrantedByInput[]
+    createMany?: AccountantCreateManyGrantedByInputEnvelope
+    connect?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
   }
 
   export type EnumSexFieldUpdateOperationsInput = {
@@ -51779,6 +54671,58 @@ export namespace Prisma {
     deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
   }
 
+  export type ProposalUpdateManyWithoutPaidByNestedInput = {
+    create?: XOR<ProposalCreateWithoutPaidByInput, ProposalUncheckedCreateWithoutPaidByInput> | ProposalCreateWithoutPaidByInput[] | ProposalUncheckedCreateWithoutPaidByInput[]
+    connectOrCreate?: ProposalCreateOrConnectWithoutPaidByInput | ProposalCreateOrConnectWithoutPaidByInput[]
+    upsert?: ProposalUpsertWithWhereUniqueWithoutPaidByInput | ProposalUpsertWithWhereUniqueWithoutPaidByInput[]
+    createMany?: ProposalCreateManyPaidByInputEnvelope
+    set?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    disconnect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    delete?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    connect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    update?: ProposalUpdateWithWhereUniqueWithoutPaidByInput | ProposalUpdateWithWhereUniqueWithoutPaidByInput[]
+    updateMany?: ProposalUpdateManyWithWhereWithoutPaidByInput | ProposalUpdateManyWithWhereWithoutPaidByInput[]
+    deleteMany?: ProposalScalarWhereInput | ProposalScalarWhereInput[]
+  }
+
+  export type ProposalPrintLogUpdateManyWithoutPrintedByNestedInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutPrintedByInput, ProposalPrintLogUncheckedCreateWithoutPrintedByInput> | ProposalPrintLogCreateWithoutPrintedByInput[] | ProposalPrintLogUncheckedCreateWithoutPrintedByInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutPrintedByInput | ProposalPrintLogCreateOrConnectWithoutPrintedByInput[]
+    upsert?: ProposalPrintLogUpsertWithWhereUniqueWithoutPrintedByInput | ProposalPrintLogUpsertWithWhereUniqueWithoutPrintedByInput[]
+    createMany?: ProposalPrintLogCreateManyPrintedByInputEnvelope
+    set?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    disconnect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    delete?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    update?: ProposalPrintLogUpdateWithWhereUniqueWithoutPrintedByInput | ProposalPrintLogUpdateWithWhereUniqueWithoutPrintedByInput[]
+    updateMany?: ProposalPrintLogUpdateManyWithWhereWithoutPrintedByInput | ProposalPrintLogUpdateManyWithWhereWithoutPrintedByInput[]
+    deleteMany?: ProposalPrintLogScalarWhereInput | ProposalPrintLogScalarWhereInput[]
+  }
+
+  export type AccountantUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<AccountantCreateWithoutEmployeeInput, AccountantUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AccountantCreateOrConnectWithoutEmployeeInput
+    upsert?: AccountantUpsertWithoutEmployeeInput
+    disconnect?: AccountantWhereInput | boolean
+    delete?: AccountantWhereInput | boolean
+    connect?: AccountantWhereUniqueInput
+    update?: XOR<XOR<AccountantUpdateToOneWithWhereWithoutEmployeeInput, AccountantUpdateWithoutEmployeeInput>, AccountantUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AccountantUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<AccountantCreateWithoutGrantedByInput, AccountantUncheckedCreateWithoutGrantedByInput> | AccountantCreateWithoutGrantedByInput[] | AccountantUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AccountantCreateOrConnectWithoutGrantedByInput | AccountantCreateOrConnectWithoutGrantedByInput[]
+    upsert?: AccountantUpsertWithWhereUniqueWithoutGrantedByInput | AccountantUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: AccountantCreateManyGrantedByInputEnvelope
+    set?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    disconnect?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    delete?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    connect?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    update?: AccountantUpdateWithWhereUniqueWithoutGrantedByInput | AccountantUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: AccountantUpdateManyWithWhereWithoutGrantedByInput | AccountantUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: AccountantScalarWhereInput | AccountantScalarWhereInput[]
+  }
+
   export type AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput = {
     create?: XOR<AttendanceImportLogCreateWithoutImportedByInput, AttendanceImportLogUncheckedCreateWithoutImportedByInput> | AttendanceImportLogCreateWithoutImportedByInput[] | AttendanceImportLogUncheckedCreateWithoutImportedByInput[]
     connectOrCreate?: AttendanceImportLogCreateOrConnectWithoutImportedByInput | AttendanceImportLogCreateOrConnectWithoutImportedByInput[]
@@ -52163,6 +55107,58 @@ export namespace Prisma {
     update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutGrantedByInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutGrantedByInput[]
     updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutGrantedByInput | LeaveViewPermissionUpdateManyWithWhereWithoutGrantedByInput[]
     deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
+  export type ProposalUncheckedUpdateManyWithoutPaidByNestedInput = {
+    create?: XOR<ProposalCreateWithoutPaidByInput, ProposalUncheckedCreateWithoutPaidByInput> | ProposalCreateWithoutPaidByInput[] | ProposalUncheckedCreateWithoutPaidByInput[]
+    connectOrCreate?: ProposalCreateOrConnectWithoutPaidByInput | ProposalCreateOrConnectWithoutPaidByInput[]
+    upsert?: ProposalUpsertWithWhereUniqueWithoutPaidByInput | ProposalUpsertWithWhereUniqueWithoutPaidByInput[]
+    createMany?: ProposalCreateManyPaidByInputEnvelope
+    set?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    disconnect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    delete?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    connect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+    update?: ProposalUpdateWithWhereUniqueWithoutPaidByInput | ProposalUpdateWithWhereUniqueWithoutPaidByInput[]
+    updateMany?: ProposalUpdateManyWithWhereWithoutPaidByInput | ProposalUpdateManyWithWhereWithoutPaidByInput[]
+    deleteMany?: ProposalScalarWhereInput | ProposalScalarWhereInput[]
+  }
+
+  export type ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutPrintedByInput, ProposalPrintLogUncheckedCreateWithoutPrintedByInput> | ProposalPrintLogCreateWithoutPrintedByInput[] | ProposalPrintLogUncheckedCreateWithoutPrintedByInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutPrintedByInput | ProposalPrintLogCreateOrConnectWithoutPrintedByInput[]
+    upsert?: ProposalPrintLogUpsertWithWhereUniqueWithoutPrintedByInput | ProposalPrintLogUpsertWithWhereUniqueWithoutPrintedByInput[]
+    createMany?: ProposalPrintLogCreateManyPrintedByInputEnvelope
+    set?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    disconnect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    delete?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    update?: ProposalPrintLogUpdateWithWhereUniqueWithoutPrintedByInput | ProposalPrintLogUpdateWithWhereUniqueWithoutPrintedByInput[]
+    updateMany?: ProposalPrintLogUpdateManyWithWhereWithoutPrintedByInput | ProposalPrintLogUpdateManyWithWhereWithoutPrintedByInput[]
+    deleteMany?: ProposalPrintLogScalarWhereInput | ProposalPrintLogScalarWhereInput[]
+  }
+
+  export type AccountantUncheckedUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<AccountantCreateWithoutEmployeeInput, AccountantUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AccountantCreateOrConnectWithoutEmployeeInput
+    upsert?: AccountantUpsertWithoutEmployeeInput
+    disconnect?: AccountantWhereInput | boolean
+    delete?: AccountantWhereInput | boolean
+    connect?: AccountantWhereUniqueInput
+    update?: XOR<XOR<AccountantUpdateToOneWithWhereWithoutEmployeeInput, AccountantUpdateWithoutEmployeeInput>, AccountantUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AccountantUncheckedUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<AccountantCreateWithoutGrantedByInput, AccountantUncheckedCreateWithoutGrantedByInput> | AccountantCreateWithoutGrantedByInput[] | AccountantUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AccountantCreateOrConnectWithoutGrantedByInput | AccountantCreateOrConnectWithoutGrantedByInput[]
+    upsert?: AccountantUpsertWithWhereUniqueWithoutGrantedByInput | AccountantUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: AccountantCreateManyGrantedByInputEnvelope
+    set?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    disconnect?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    delete?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    connect?: AccountantWhereUniqueInput | AccountantWhereUniqueInput[]
+    update?: AccountantUpdateWithWhereUniqueWithoutGrantedByInput | AccountantUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: AccountantUpdateManyWithWhereWithoutGrantedByInput | AccountantUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: AccountantScalarWhereInput | AccountantScalarWhereInput[]
   }
 
   export type EmployeeCreateNestedOneWithoutDepartmentDirectorOfInput = {
@@ -52953,6 +55949,19 @@ export namespace Prisma {
     connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
   }
 
+  export type EmployeeCreateNestedOneWithoutProposalsPaidInput = {
+    create?: XOR<EmployeeCreateWithoutProposalsPaidInput, EmployeeUncheckedCreateWithoutProposalsPaidInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalsPaidInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type ProposalPrintLogCreateNestedManyWithoutProposalInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutProposalInput, ProposalPrintLogUncheckedCreateWithoutProposalInput> | ProposalPrintLogCreateWithoutProposalInput[] | ProposalPrintLogUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutProposalInput | ProposalPrintLogCreateOrConnectWithoutProposalInput[]
+    createMany?: ProposalPrintLogCreateManyProposalInputEnvelope
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+  }
+
   export type ProposalApproverUncheckedCreateNestedManyWithoutProposalInput = {
     create?: XOR<ProposalApproverCreateWithoutProposalInput, ProposalApproverUncheckedCreateWithoutProposalInput> | ProposalApproverCreateWithoutProposalInput[] | ProposalApproverUncheckedCreateWithoutProposalInput[]
     connectOrCreate?: ProposalApproverCreateOrConnectWithoutProposalInput | ProposalApproverCreateOrConnectWithoutProposalInput[]
@@ -52979,6 +55988,13 @@ export namespace Prisma {
     connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutProposalInput | ProposalVehicleBookingCreateOrConnectWithoutProposalInput[]
     createMany?: ProposalVehicleBookingCreateManyProposalInputEnvelope
     connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+  }
+
+  export type ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutProposalInput, ProposalPrintLogUncheckedCreateWithoutProposalInput> | ProposalPrintLogCreateWithoutProposalInput[] | ProposalPrintLogUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutProposalInput | ProposalPrintLogCreateOrConnectWithoutProposalInput[]
+    createMany?: ProposalPrintLogCreateManyProposalInputEnvelope
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
   }
 
   export type EnumProposalStatusFieldUpdateOperationsInput = {
@@ -53071,6 +56087,30 @@ export namespace Prisma {
     deleteMany?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
   }
 
+  export type EmployeeUpdateOneWithoutProposalsPaidNestedInput = {
+    create?: XOR<EmployeeCreateWithoutProposalsPaidInput, EmployeeUncheckedCreateWithoutProposalsPaidInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalsPaidInput
+    upsert?: EmployeeUpsertWithoutProposalsPaidInput
+    disconnect?: EmployeeWhereInput | boolean
+    delete?: EmployeeWhereInput | boolean
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutProposalsPaidInput, EmployeeUpdateWithoutProposalsPaidInput>, EmployeeUncheckedUpdateWithoutProposalsPaidInput>
+  }
+
+  export type ProposalPrintLogUpdateManyWithoutProposalNestedInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutProposalInput, ProposalPrintLogUncheckedCreateWithoutProposalInput> | ProposalPrintLogCreateWithoutProposalInput[] | ProposalPrintLogUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutProposalInput | ProposalPrintLogCreateOrConnectWithoutProposalInput[]
+    upsert?: ProposalPrintLogUpsertWithWhereUniqueWithoutProposalInput | ProposalPrintLogUpsertWithWhereUniqueWithoutProposalInput[]
+    createMany?: ProposalPrintLogCreateManyProposalInputEnvelope
+    set?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    disconnect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    delete?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    update?: ProposalPrintLogUpdateWithWhereUniqueWithoutProposalInput | ProposalPrintLogUpdateWithWhereUniqueWithoutProposalInput[]
+    updateMany?: ProposalPrintLogUpdateManyWithWhereWithoutProposalInput | ProposalPrintLogUpdateManyWithWhereWithoutProposalInput[]
+    deleteMany?: ProposalPrintLogScalarWhereInput | ProposalPrintLogScalarWhereInput[]
+  }
+
   export type ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput = {
     create?: XOR<ProposalApproverCreateWithoutProposalInput, ProposalApproverUncheckedCreateWithoutProposalInput> | ProposalApproverCreateWithoutProposalInput[] | ProposalApproverUncheckedCreateWithoutProposalInput[]
     connectOrCreate?: ProposalApproverCreateOrConnectWithoutProposalInput | ProposalApproverCreateOrConnectWithoutProposalInput[]
@@ -53125,6 +56165,20 @@ export namespace Prisma {
     update?: ProposalVehicleBookingUpdateWithWhereUniqueWithoutProposalInput | ProposalVehicleBookingUpdateWithWhereUniqueWithoutProposalInput[]
     updateMany?: ProposalVehicleBookingUpdateManyWithWhereWithoutProposalInput | ProposalVehicleBookingUpdateManyWithWhereWithoutProposalInput[]
     deleteMany?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
+  }
+
+  export type ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput = {
+    create?: XOR<ProposalPrintLogCreateWithoutProposalInput, ProposalPrintLogUncheckedCreateWithoutProposalInput> | ProposalPrintLogCreateWithoutProposalInput[] | ProposalPrintLogUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalPrintLogCreateOrConnectWithoutProposalInput | ProposalPrintLogCreateOrConnectWithoutProposalInput[]
+    upsert?: ProposalPrintLogUpsertWithWhereUniqueWithoutProposalInput | ProposalPrintLogUpsertWithWhereUniqueWithoutProposalInput[]
+    createMany?: ProposalPrintLogCreateManyProposalInputEnvelope
+    set?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    disconnect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    delete?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    connect?: ProposalPrintLogWhereUniqueInput | ProposalPrintLogWhereUniqueInput[]
+    update?: ProposalPrintLogUpdateWithWhereUniqueWithoutProposalInput | ProposalPrintLogUpdateWithWhereUniqueWithoutProposalInput[]
+    updateMany?: ProposalPrintLogUpdateManyWithWhereWithoutProposalInput | ProposalPrintLogUpdateManyWithWhereWithoutProposalInput[]
+    deleteMany?: ProposalPrintLogScalarWhereInput | ProposalPrintLogScalarWhereInput[]
   }
 
   export type ProposalCreateNestedOneWithoutSignersInput = {
@@ -53549,6 +56603,62 @@ export namespace Prisma {
     update?: XOR<XOR<VehicleUpdateToOneWithWhereWithoutBookingsInput, VehicleUpdateWithoutBookingsInput>, VehicleUncheckedUpdateWithoutBookingsInput>
   }
 
+  export type ProposalCreateNestedOneWithoutPrintLogsInput = {
+    create?: XOR<ProposalCreateWithoutPrintLogsInput, ProposalUncheckedCreateWithoutPrintLogsInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutPrintLogsInput
+    connect?: ProposalWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutProposalPrintsInput = {
+    create?: XOR<EmployeeCreateWithoutProposalPrintsInput, EmployeeUncheckedCreateWithoutProposalPrintsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalPrintsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type ProposalUpdateOneRequiredWithoutPrintLogsNestedInput = {
+    create?: XOR<ProposalCreateWithoutPrintLogsInput, ProposalUncheckedCreateWithoutPrintLogsInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutPrintLogsInput
+    upsert?: ProposalUpsertWithoutPrintLogsInput
+    connect?: ProposalWhereUniqueInput
+    update?: XOR<XOR<ProposalUpdateToOneWithWhereWithoutPrintLogsInput, ProposalUpdateWithoutPrintLogsInput>, ProposalUncheckedUpdateWithoutPrintLogsInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutProposalPrintsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutProposalPrintsInput, EmployeeUncheckedCreateWithoutProposalPrintsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalPrintsInput
+    upsert?: EmployeeUpsertWithoutProposalPrintsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutProposalPrintsInput, EmployeeUpdateWithoutProposalPrintsInput>, EmployeeUncheckedUpdateWithoutProposalPrintsInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutAccountantInput = {
+    create?: XOR<EmployeeCreateWithoutAccountantInput, EmployeeUncheckedCreateWithoutAccountantInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAccountantInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutAccountantsGrantedInput = {
+    create?: XOR<EmployeeCreateWithoutAccountantsGrantedInput, EmployeeUncheckedCreateWithoutAccountantsGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAccountantsGrantedInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutAccountantNestedInput = {
+    create?: XOR<EmployeeCreateWithoutAccountantInput, EmployeeUncheckedCreateWithoutAccountantInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAccountantInput
+    upsert?: EmployeeUpsertWithoutAccountantInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutAccountantInput, EmployeeUpdateWithoutAccountantInput>, EmployeeUncheckedUpdateWithoutAccountantInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutAccountantsGrantedNestedInput = {
+    create?: XOR<EmployeeCreateWithoutAccountantsGrantedInput, EmployeeUncheckedCreateWithoutAccountantsGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAccountantsGrantedInput
+    upsert?: EmployeeUpsertWithoutAccountantsGrantedInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutAccountantsGrantedInput, EmployeeUpdateWithoutAccountantsGrantedInput>, EmployeeUncheckedUpdateWithoutAccountantsGrantedInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -53580,6 +56690,21 @@ export namespace Prisma {
     in?: Bytes[]
     notIn?: Bytes[]
     not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -53659,6 +56784,24 @@ export namespace Prisma {
     _max?: NestedBytesFilter<$PrismaModel>
   }
 
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -53700,42 +56843,9 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
   export type NestedBoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    search?: string
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -53991,12 +57101,19 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     vehicle?: VehicleCreateNestedOneWithoutProposalsInput
     createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutFilesInput = {
@@ -54021,9 +57138,16 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutFilesInput = {
@@ -54103,12 +57227,19 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
     createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutFilesInput = {
@@ -54133,9 +57264,16 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type LeaveRequestUpsertWithWhereUniqueWithoutHandoverFileInput = {
@@ -54191,12 +57329,19 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutVehicleInput = {
@@ -54220,10 +57365,17 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutVehicleInput = {
@@ -54300,6 +57452,12 @@ export namespace Prisma {
     endAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
     pickupPlace?: StringNullableFilter<"Proposal"> | string | null
     dropoffPlace?: StringNullableFilter<"Proposal"> | string | null
+    verifyCode?: StringNullableFilter<"Proposal"> | string | null
+    printCount?: IntFilter<"Proposal"> | number
+    lastPrintedAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
+    paidAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
+    paidById?: IntNullableFilter<"Proposal"> | number | null
+    paidNote?: StringNullableFilter<"Proposal"> | string | null
   }
 
   export type ProposalVehicleBookingUpsertWithWhereUniqueWithoutVehicleInput = {
@@ -54476,6 +57634,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSubordinatesInput = {
@@ -54521,6 +57683,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSubordinatesInput = {
@@ -54570,6 +57736,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutManagerInput = {
@@ -54615,6 +57785,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutManagerInput = {
@@ -54736,12 +57910,19 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     vehicle?: VehicleCreateNestedOneWithoutProposalsInput
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutCreatedByInput = {
@@ -54765,10 +57946,17 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutCreatedByInput = {
@@ -54799,12 +57987,19 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     vehicle?: VehicleCreateNestedOneWithoutProposalsInput
     createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutProposerInput = {
@@ -54828,10 +58023,17 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutProposerInput = {
@@ -55469,6 +58671,141 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProposalCreateWithoutPaidByInput = {
+    name: string
+    title: string
+    description?: string | null
+    fileId?: number | null
+    status?: $Enums.ProposalStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposalType?: $Enums.ProposalType
+    vehicleKm?: number | null
+    vehicleAmount?: number | null
+    roAmount?: number | null
+    roNumber?: string | null
+    customerName?: string | null
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    pickupPlace?: string | null
+    dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
+    vehicle?: VehicleCreateNestedOneWithoutProposalsInput
+    createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
+    proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
+    approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
+    signers?: ProposalSignerCreateNestedManyWithoutProposalInput
+    files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
+  }
+
+  export type ProposalUncheckedCreateWithoutPaidByInput = {
+    id?: number
+    name: string
+    title: string
+    description?: string | null
+    fileId?: number | null
+    status?: $Enums.ProposalStatus
+    proposerId: number
+    createdById: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposalType?: $Enums.ProposalType
+    vehicleKm?: number | null
+    vehicleAmount?: number | null
+    roAmount?: number | null
+    roNumber?: string | null
+    customerName?: string | null
+    vehicleId?: number | null
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    pickupPlace?: string | null
+    dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
+    approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
+    signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
+    files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
+  }
+
+  export type ProposalCreateOrConnectWithoutPaidByInput = {
+    where: ProposalWhereUniqueInput
+    create: XOR<ProposalCreateWithoutPaidByInput, ProposalUncheckedCreateWithoutPaidByInput>
+  }
+
+  export type ProposalCreateManyPaidByInputEnvelope = {
+    data: ProposalCreateManyPaidByInput | ProposalCreateManyPaidByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProposalPrintLogCreateWithoutPrintedByInput = {
+    printedAt?: Date | string
+    proposal: ProposalCreateNestedOneWithoutPrintLogsInput
+  }
+
+  export type ProposalPrintLogUncheckedCreateWithoutPrintedByInput = {
+    id?: number
+    proposalId: number
+    printedAt?: Date | string
+  }
+
+  export type ProposalPrintLogCreateOrConnectWithoutPrintedByInput = {
+    where: ProposalPrintLogWhereUniqueInput
+    create: XOR<ProposalPrintLogCreateWithoutPrintedByInput, ProposalPrintLogUncheckedCreateWithoutPrintedByInput>
+  }
+
+  export type ProposalPrintLogCreateManyPrintedByInputEnvelope = {
+    data: ProposalPrintLogCreateManyPrintedByInput | ProposalPrintLogCreateManyPrintedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AccountantCreateWithoutEmployeeInput = {
+    createdAt?: Date | string
+    grantedBy: EmployeeCreateNestedOneWithoutAccountantsGrantedInput
+  }
+
+  export type AccountantUncheckedCreateWithoutEmployeeInput = {
+    id?: number
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type AccountantCreateOrConnectWithoutEmployeeInput = {
+    where: AccountantWhereUniqueInput
+    create: XOR<AccountantCreateWithoutEmployeeInput, AccountantUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AccountantCreateWithoutGrantedByInput = {
+    createdAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutAccountantInput
+  }
+
+  export type AccountantUncheckedCreateWithoutGrantedByInput = {
+    id?: number
+    employeeId: number
+    createdAt?: Date | string
+  }
+
+  export type AccountantCreateOrConnectWithoutGrantedByInput = {
+    where: AccountantWhereUniqueInput
+    create: XOR<AccountantCreateWithoutGrantedByInput, AccountantUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type AccountantCreateManyGrantedByInputEnvelope = {
+    data: AccountantCreateManyGrantedByInput | AccountantCreateManyGrantedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AttendanceImportLogUpsertWithWhereUniqueWithoutImportedByInput = {
     where: AttendanceImportLogWhereUniqueInput
     update: XOR<AttendanceImportLogUpdateWithoutImportedByInput, AttendanceImportLogUncheckedUpdateWithoutImportedByInput>
@@ -55648,6 +58985,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSubordinatesInput = {
@@ -55693,6 +59034,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithWhereUniqueWithoutManagerInput = {
@@ -56381,6 +59726,96 @@ export namespace Prisma {
     data: XOR<LeaveViewPermissionUpdateManyMutationInput, LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByInput>
   }
 
+  export type ProposalUpsertWithWhereUniqueWithoutPaidByInput = {
+    where: ProposalWhereUniqueInput
+    update: XOR<ProposalUpdateWithoutPaidByInput, ProposalUncheckedUpdateWithoutPaidByInput>
+    create: XOR<ProposalCreateWithoutPaidByInput, ProposalUncheckedCreateWithoutPaidByInput>
+  }
+
+  export type ProposalUpdateWithWhereUniqueWithoutPaidByInput = {
+    where: ProposalWhereUniqueInput
+    data: XOR<ProposalUpdateWithoutPaidByInput, ProposalUncheckedUpdateWithoutPaidByInput>
+  }
+
+  export type ProposalUpdateManyWithWhereWithoutPaidByInput = {
+    where: ProposalScalarWhereInput
+    data: XOR<ProposalUpdateManyMutationInput, ProposalUncheckedUpdateManyWithoutPaidByInput>
+  }
+
+  export type ProposalPrintLogUpsertWithWhereUniqueWithoutPrintedByInput = {
+    where: ProposalPrintLogWhereUniqueInput
+    update: XOR<ProposalPrintLogUpdateWithoutPrintedByInput, ProposalPrintLogUncheckedUpdateWithoutPrintedByInput>
+    create: XOR<ProposalPrintLogCreateWithoutPrintedByInput, ProposalPrintLogUncheckedCreateWithoutPrintedByInput>
+  }
+
+  export type ProposalPrintLogUpdateWithWhereUniqueWithoutPrintedByInput = {
+    where: ProposalPrintLogWhereUniqueInput
+    data: XOR<ProposalPrintLogUpdateWithoutPrintedByInput, ProposalPrintLogUncheckedUpdateWithoutPrintedByInput>
+  }
+
+  export type ProposalPrintLogUpdateManyWithWhereWithoutPrintedByInput = {
+    where: ProposalPrintLogScalarWhereInput
+    data: XOR<ProposalPrintLogUpdateManyMutationInput, ProposalPrintLogUncheckedUpdateManyWithoutPrintedByInput>
+  }
+
+  export type ProposalPrintLogScalarWhereInput = {
+    AND?: ProposalPrintLogScalarWhereInput | ProposalPrintLogScalarWhereInput[]
+    OR?: ProposalPrintLogScalarWhereInput[]
+    NOT?: ProposalPrintLogScalarWhereInput | ProposalPrintLogScalarWhereInput[]
+    id?: IntFilter<"ProposalPrintLog"> | number
+    proposalId?: IntFilter<"ProposalPrintLog"> | number
+    printedById?: IntFilter<"ProposalPrintLog"> | number
+    printedAt?: DateTimeFilter<"ProposalPrintLog"> | Date | string
+  }
+
+  export type AccountantUpsertWithoutEmployeeInput = {
+    update: XOR<AccountantUpdateWithoutEmployeeInput, AccountantUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<AccountantCreateWithoutEmployeeInput, AccountantUncheckedCreateWithoutEmployeeInput>
+    where?: AccountantWhereInput
+  }
+
+  export type AccountantUpdateToOneWithWhereWithoutEmployeeInput = {
+    where?: AccountantWhereInput
+    data: XOR<AccountantUpdateWithoutEmployeeInput, AccountantUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AccountantUpdateWithoutEmployeeInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    grantedBy?: EmployeeUpdateOneRequiredWithoutAccountantsGrantedNestedInput
+  }
+
+  export type AccountantUncheckedUpdateWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountantUpsertWithWhereUniqueWithoutGrantedByInput = {
+    where: AccountantWhereUniqueInput
+    update: XOR<AccountantUpdateWithoutGrantedByInput, AccountantUncheckedUpdateWithoutGrantedByInput>
+    create: XOR<AccountantCreateWithoutGrantedByInput, AccountantUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type AccountantUpdateWithWhereUniqueWithoutGrantedByInput = {
+    where: AccountantWhereUniqueInput
+    data: XOR<AccountantUpdateWithoutGrantedByInput, AccountantUncheckedUpdateWithoutGrantedByInput>
+  }
+
+  export type AccountantUpdateManyWithWhereWithoutGrantedByInput = {
+    where: AccountantScalarWhereInput
+    data: XOR<AccountantUpdateManyMutationInput, AccountantUncheckedUpdateManyWithoutGrantedByInput>
+  }
+
+  export type AccountantScalarWhereInput = {
+    AND?: AccountantScalarWhereInput | AccountantScalarWhereInput[]
+    OR?: AccountantScalarWhereInput[]
+    NOT?: AccountantScalarWhereInput | AccountantScalarWhereInput[]
+    id?: IntFilter<"Accountant"> | number
+    employeeId?: IntFilter<"Accountant"> | number
+    grantedById?: IntFilter<"Accountant"> | number
+    createdAt?: DateTimeFilter<"Accountant"> | Date | string
+  }
+
   export type EmployeeCreateWithoutDepartmentDirectorOfInput = {
     employeeCode: string
     name: string
@@ -56423,6 +59858,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentDirectorOfInput = {
@@ -56468,6 +59907,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentDirectorOfInput = {
@@ -56517,6 +59960,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentHeadOfInput = {
@@ -56562,6 +60009,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentHeadOfInput = {
@@ -56715,6 +60166,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentDirectorOfInput = {
@@ -56760,6 +60215,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutDepartmentHeadOfInput = {
@@ -56815,6 +60274,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentHeadOfInput = {
@@ -56860,6 +60323,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type PositionUpsertWithWhereUniqueWithoutDepartmentInput = {
@@ -57135,6 +60602,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutWorkInfoInput = {
@@ -57180,6 +60651,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutWorkInfoInput = {
@@ -57300,6 +60775,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutWorkInfoInput = {
@@ -57345,6 +60824,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type PositionUpsertWithoutEmployeesInput = {
@@ -57419,6 +60902,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutContactInfoInput = {
@@ -57464,6 +60951,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutContactInfoInput = {
@@ -57524,6 +61015,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutContactInfoInput = {
@@ -57569,6 +61064,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveApprovalStepCreateWithoutLeaveRequestInput = {
@@ -57667,6 +61166,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveRequestInput = {
@@ -57712,6 +61215,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveRequestInput = {
@@ -57724,6 +61231,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     proposal?: ProposalCreateNestedOneWithoutFilesInput
@@ -57735,6 +61243,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     proposalId?: number | null
@@ -57855,6 +61364,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveRequestInput = {
@@ -57900,6 +61413,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type FileUpsertWithoutLeaveRequestsInput = {
@@ -57918,6 +61435,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     proposal?: ProposalUpdateOneWithoutFilesNestedInput
@@ -57929,6 +61447,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     proposalId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -58058,6 +61577,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveBalancesInput = {
@@ -58103,6 +61626,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveBalancesInput = {
@@ -58163,6 +61690,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveBalancesInput = {
@@ -58208,6 +61739,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveRequestCreateWithoutApprovalStepsInput = {
@@ -58373,6 +61908,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveApprovalStepsInput = {
@@ -58418,6 +61957,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveApprovalStepsInput = {
@@ -58498,6 +62041,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveApprovalStepsInput = {
@@ -58543,6 +62090,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveApprovalStepUpsertWithoutApproversInput = {
@@ -58640,6 +62191,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAttendanceImportLogInput = {
@@ -58685,6 +62240,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAttendanceImportLogInput = {
@@ -58761,6 +62320,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAttendanceImportLogInput = {
@@ -58806,6 +62369,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type AttendanceImportLogCreateWithoutAttendancesInput = {
@@ -58868,6 +62435,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAttendanceInput = {
@@ -58913,6 +62484,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAttendanceInput = {
@@ -58997,6 +62572,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAttendanceInput = {
@@ -59042,6 +62621,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type KPIEmployeeCreateWithoutKpiInput = {
@@ -59127,6 +62710,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutKPIEmployeeInput = {
@@ -59172,6 +62759,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutKPIEmployeeInput = {
@@ -59287,6 +62878,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutKPIEmployeeInput = {
@@ -59332,6 +62927,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type KPIUpsertWithoutKpiEmployeesInput = {
@@ -59509,6 +63108,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsCreatedInput = {
@@ -59554,6 +63157,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsCreatedInput = {
@@ -59603,6 +63210,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsProposedInput = {
@@ -59648,6 +63259,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsProposedInput = {
@@ -59714,6 +63329,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     leaveRequests?: LeaveRequestCreateNestedManyWithoutHandoverFileInput
@@ -59725,6 +63341,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutHandoverFileInput
@@ -59760,6 +63377,129 @@ export namespace Prisma {
 
   export type ProposalVehicleBookingCreateManyProposalInputEnvelope = {
     data: ProposalVehicleBookingCreateManyProposalInput | ProposalVehicleBookingCreateManyProposalInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmployeeCreateWithoutProposalsPaidInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutProposalsPaidInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutProposalsPaidInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutProposalsPaidInput, EmployeeUncheckedCreateWithoutProposalsPaidInput>
+  }
+
+  export type ProposalPrintLogCreateWithoutProposalInput = {
+    printedAt?: Date | string
+    printedBy: EmployeeCreateNestedOneWithoutProposalPrintsInput
+  }
+
+  export type ProposalPrintLogUncheckedCreateWithoutProposalInput = {
+    id?: number
+    printedById: number
+    printedAt?: Date | string
+  }
+
+  export type ProposalPrintLogCreateOrConnectWithoutProposalInput = {
+    where: ProposalPrintLogWhereUniqueInput
+    create: XOR<ProposalPrintLogCreateWithoutProposalInput, ProposalPrintLogUncheckedCreateWithoutProposalInput>
+  }
+
+  export type ProposalPrintLogCreateManyProposalInputEnvelope = {
+    data: ProposalPrintLogCreateManyProposalInput | ProposalPrintLogCreateManyProposalInput[]
     skipDuplicates?: boolean
   }
 
@@ -59848,6 +63588,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsCreatedInput = {
@@ -59893,6 +63637,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalsProposedInput = {
@@ -59948,6 +63696,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsProposedInput = {
@@ -59993,6 +63745,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type ProposalApproverUpsertWithWhereUniqueWithoutProposalInput = {
@@ -60052,6 +63808,7 @@ export namespace Prisma {
     mimeType?: StringFilter<"File"> | string
     fileSize?: IntFilter<"File"> | number
     data?: BytesFilter<"File"> | Bytes
+    sha256?: StringNullableFilter<"File"> | string | null
     createdAt?: DateTimeFilter<"File"> | Date | string
     updatedAt?: DateTimeFilter<"File"> | Date | string
     proposalId?: IntNullableFilter<"File"> | number | null
@@ -60073,6 +63830,130 @@ export namespace Prisma {
     data: XOR<ProposalVehicleBookingUpdateManyMutationInput, ProposalVehicleBookingUncheckedUpdateManyWithoutProposalInput>
   }
 
+  export type EmployeeUpsertWithoutProposalsPaidInput = {
+    update: XOR<EmployeeUpdateWithoutProposalsPaidInput, EmployeeUncheckedUpdateWithoutProposalsPaidInput>
+    create: XOR<EmployeeCreateWithoutProposalsPaidInput, EmployeeUncheckedCreateWithoutProposalsPaidInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutProposalsPaidInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutProposalsPaidInput, EmployeeUncheckedUpdateWithoutProposalsPaidInput>
+  }
+
+  export type EmployeeUpdateWithoutProposalsPaidInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutProposalsPaidInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type ProposalPrintLogUpsertWithWhereUniqueWithoutProposalInput = {
+    where: ProposalPrintLogWhereUniqueInput
+    update: XOR<ProposalPrintLogUpdateWithoutProposalInput, ProposalPrintLogUncheckedUpdateWithoutProposalInput>
+    create: XOR<ProposalPrintLogCreateWithoutProposalInput, ProposalPrintLogUncheckedCreateWithoutProposalInput>
+  }
+
+  export type ProposalPrintLogUpdateWithWhereUniqueWithoutProposalInput = {
+    where: ProposalPrintLogWhereUniqueInput
+    data: XOR<ProposalPrintLogUpdateWithoutProposalInput, ProposalPrintLogUncheckedUpdateWithoutProposalInput>
+  }
+
+  export type ProposalPrintLogUpdateManyWithWhereWithoutProposalInput = {
+    where: ProposalPrintLogScalarWhereInput
+    data: XOR<ProposalPrintLogUpdateManyMutationInput, ProposalPrintLogUncheckedUpdateManyWithoutProposalInput>
+  }
+
   export type ProposalCreateWithoutSignersInput = {
     name: string
     title: string
@@ -60091,12 +63972,19 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     vehicle?: VehicleCreateNestedOneWithoutProposalsInput
     createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutSignersInput = {
@@ -60121,9 +64009,16 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutSignersInput = {
@@ -60173,6 +64068,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalSignaturesInput = {
@@ -60218,6 +64117,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalSignaturesInput = {
@@ -60254,12 +64157,19 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
     createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutSignersInput = {
@@ -60284,9 +64194,16 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalSignaturesInput = {
@@ -60342,6 +64259,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalSignaturesInput = {
@@ -60387,6 +64308,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutProposalApprovalsInput = {
@@ -60431,6 +64356,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalApprovalsInput = {
@@ -60476,6 +64405,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalApprovalsInput = {
@@ -60501,12 +64434,19 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     vehicle?: VehicleCreateNestedOneWithoutProposalsInput
     createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutApproversInput = {
@@ -60531,9 +64471,16 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
     vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutApproversInput = {
@@ -60594,6 +64541,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalApprovalsInput = {
@@ -60639,6 +64590,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type ProposalUpsertWithoutApproversInput = {
@@ -60670,12 +64625,19 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
     createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutApproversInput = {
@@ -60700,9 +64662,16 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type AssetAssignmentCreateWithoutAssetInput = {
@@ -60812,6 +64781,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssetsReceivedInput = {
@@ -60857,6 +64830,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssetsReceivedInput = {
@@ -60906,6 +64883,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssetsIssuedInput = {
@@ -60951,6 +64932,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssetsIssuedInput = {
@@ -61039,6 +65024,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssetsReceivedInput = {
@@ -61084,6 +65073,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutAssetsIssuedInput = {
@@ -61139,6 +65132,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssetsIssuedInput = {
@@ -61184,6 +65181,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutCompensatoryLeavesInput = {
@@ -61228,6 +65229,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutCompensatoryLeavesInput = {
@@ -61273,6 +65278,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutCompensatoryLeavesInput = {
@@ -61333,6 +65342,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutCompensatoryLeavesInput = {
@@ -61378,6 +65391,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutSalariesInput = {
@@ -61422,6 +65439,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalariesInput = {
@@ -61467,6 +65488,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalariesInput = {
@@ -61553,6 +65578,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalariesInput = {
@@ -61598,6 +65627,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type SalaryBatchUpsertWithoutSalariesInput = {
@@ -61803,6 +65836,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryBatchesInput = {
@@ -61848,6 +65885,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryBatchesInput = {
@@ -61924,6 +65965,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryBatchesInput = {
@@ -61969,6 +66014,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -62013,6 +66062,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -62058,6 +66111,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsAsViewerInput = {
@@ -62107,6 +66164,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsAsTargetInput = {
@@ -62152,6 +66213,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsAsTargetInput = {
@@ -62201,6 +66266,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsInput = {
@@ -62246,6 +66315,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsInput = {
@@ -62306,6 +66379,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -62351,6 +66428,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutSalaryViewPermissionsAsTargetInput = {
@@ -62406,6 +66487,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsAsTargetInput = {
@@ -62451,6 +66536,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutSalaryViewPermissionsInput = {
@@ -62506,6 +66595,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsInput = {
@@ -62551,6 +66644,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutPushSubscriptionsInput = {
@@ -62595,6 +66692,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -62640,6 +66741,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -62700,6 +66805,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -62745,6 +66854,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutNotificationPreferenceInput = {
@@ -62789,6 +66902,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutNotificationPreferenceInput = {
@@ -62834,6 +66951,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutNotificationPreferenceInput = {
@@ -62894,6 +67015,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutNotificationPreferenceInput = {
@@ -62939,6 +67064,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutUserNotificationsInput = {
@@ -62983,6 +67112,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutUserNotificationsInput = {
@@ -63028,6 +67161,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutUserNotificationsInput = {
@@ -63088,6 +67225,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutUserNotificationsInput = {
@@ -63133,6 +67274,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutLeaveViewAsViewerInput = {
@@ -63177,6 +67322,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveViewAsViewerInput = {
@@ -63222,6 +67371,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveViewAsViewerInput = {
@@ -63301,6 +67454,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveViewAsTargetInput = {
@@ -63346,6 +67503,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveViewAsTargetInput = {
@@ -63395,6 +67556,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
     leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveViewGrantedInput = {
@@ -63440,6 +67605,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
     leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveViewGrantedInput = {
@@ -63500,6 +67669,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveViewAsViewerInput = {
@@ -63545,6 +67718,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type DepartmentUpsertWithoutLeaveViewPermissionsInput = {
@@ -63636,6 +67813,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveViewAsTargetInput = {
@@ -63681,6 +67862,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutLeaveViewGrantedInput = {
@@ -63736,6 +67921,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveViewGrantedInput = {
@@ -63781,6 +67970,10 @@ export namespace Prisma {
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type ProposalCreateWithoutVehicleBookingsInput = {
@@ -63801,12 +67994,19 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
     vehicle?: VehicleCreateNestedOneWithoutProposalsInput
     createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+    printLogs?: ProposalPrintLogCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutVehicleBookingsInput = {
@@ -63831,9 +68031,16 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    printLogs?: ProposalPrintLogUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutVehicleBookingsInput = {
@@ -63896,12 +68103,19 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
     createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutVehicleBookingsInput = {
@@ -63926,9 +68140,16 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type VehicleUpsertWithoutBookingsInput = {
@@ -63961,6 +68182,786 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isBusy?: BoolFieldUpdateOperationsInput | boolean
     proposals?: ProposalUncheckedUpdateManyWithoutVehicleNestedInput
+  }
+
+  export type ProposalCreateWithoutPrintLogsInput = {
+    name: string
+    title: string
+    description?: string | null
+    fileId?: number | null
+    status?: $Enums.ProposalStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposalType?: $Enums.ProposalType
+    vehicleKm?: number | null
+    vehicleAmount?: number | null
+    roAmount?: number | null
+    roNumber?: string | null
+    customerName?: string | null
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    pickupPlace?: string | null
+    dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
+    vehicle?: VehicleCreateNestedOneWithoutProposalsInput
+    createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
+    proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
+    approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
+    signers?: ProposalSignerCreateNestedManyWithoutProposalInput
+    files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
+    paidBy?: EmployeeCreateNestedOneWithoutProposalsPaidInput
+  }
+
+  export type ProposalUncheckedCreateWithoutPrintLogsInput = {
+    id?: number
+    name: string
+    title: string
+    description?: string | null
+    fileId?: number | null
+    status?: $Enums.ProposalStatus
+    proposerId: number
+    createdById: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposalType?: $Enums.ProposalType
+    vehicleKm?: number | null
+    vehicleAmount?: number | null
+    roAmount?: number | null
+    roNumber?: string | null
+    customerName?: string | null
+    vehicleId?: number | null
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    pickupPlace?: string | null
+    dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
+    approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
+    signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
+    files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
+  }
+
+  export type ProposalCreateOrConnectWithoutPrintLogsInput = {
+    where: ProposalWhereUniqueInput
+    create: XOR<ProposalCreateWithoutPrintLogsInput, ProposalUncheckedCreateWithoutPrintLogsInput>
+  }
+
+  export type EmployeeCreateWithoutProposalPrintsInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutProposalPrintsInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutProposalPrintsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutProposalPrintsInput, EmployeeUncheckedCreateWithoutProposalPrintsInput>
+  }
+
+  export type ProposalUpsertWithoutPrintLogsInput = {
+    update: XOR<ProposalUpdateWithoutPrintLogsInput, ProposalUncheckedUpdateWithoutPrintLogsInput>
+    create: XOR<ProposalCreateWithoutPrintLogsInput, ProposalUncheckedCreateWithoutPrintLogsInput>
+    where?: ProposalWhereInput
+  }
+
+  export type ProposalUpdateToOneWithWhereWithoutPrintLogsInput = {
+    where?: ProposalWhereInput
+    data: XOR<ProposalUpdateWithoutPrintLogsInput, ProposalUncheckedUpdateWithoutPrintLogsInput>
+  }
+
+  export type ProposalUpdateWithoutPrintLogsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fileId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumProposalStatusFieldUpdateOperationsInput | $Enums.ProposalStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposalType?: EnumProposalTypeFieldUpdateOperationsInput | $Enums.ProposalType
+    vehicleKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    vehicleAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
+    createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
+    proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
+    approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
+    signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
+    files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+  }
+
+  export type ProposalUncheckedUpdateWithoutPrintLogsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fileId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumProposalStatusFieldUpdateOperationsInput | $Enums.ProposalStatus
+    proposerId?: IntFieldUpdateOperationsInput | number
+    createdById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposalType?: EnumProposalTypeFieldUpdateOperationsInput | $Enums.ProposalType
+    vehicleKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    vehicleAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
+    approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
+    signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
+    files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+  }
+
+  export type EmployeeUpsertWithoutProposalPrintsInput = {
+    update: XOR<EmployeeUpdateWithoutProposalPrintsInput, EmployeeUncheckedUpdateWithoutProposalPrintsInput>
+    create: XOR<EmployeeCreateWithoutProposalPrintsInput, EmployeeUncheckedCreateWithoutProposalPrintsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutProposalPrintsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutProposalPrintsInput, EmployeeUncheckedUpdateWithoutProposalPrintsInput>
+  }
+
+  export type EmployeeUpdateWithoutProposalPrintsInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutProposalPrintsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeCreateWithoutAccountantInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutAccountantInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutAccountantInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutAccountantInput, EmployeeUncheckedCreateWithoutAccountantInput>
+  }
+
+  export type EmployeeCreateWithoutAccountantsGrantedInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutAccountantsGrantedInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutAccountantsGrantedInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutAccountantsGrantedInput, EmployeeUncheckedCreateWithoutAccountantsGrantedInput>
+  }
+
+  export type EmployeeUpsertWithoutAccountantInput = {
+    update: XOR<EmployeeUpdateWithoutAccountantInput, EmployeeUncheckedUpdateWithoutAccountantInput>
+    create: XOR<EmployeeCreateWithoutAccountantInput, EmployeeUncheckedCreateWithoutAccountantInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutAccountantInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutAccountantInput, EmployeeUncheckedUpdateWithoutAccountantInput>
+  }
+
+  export type EmployeeUpdateWithoutAccountantInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutAccountantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUpsertWithoutAccountantsGrantedInput = {
+    update: XOR<EmployeeUpdateWithoutAccountantsGrantedInput, EmployeeUncheckedUpdateWithoutAccountantsGrantedInput>
+    create: XOR<EmployeeCreateWithoutAccountantsGrantedInput, EmployeeUncheckedCreateWithoutAccountantsGrantedInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutAccountantsGrantedInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutAccountantsGrantedInput, EmployeeUncheckedUpdateWithoutAccountantsGrantedInput>
+  }
+
+  export type EmployeeUpdateWithoutAccountantsGrantedInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutAccountantsGrantedInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
   }
 
   export type LeaveRequestCreateManyHandoverFileInput = {
@@ -64047,6 +69048,12 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
   }
 
   export type ProposalVehicleBookingCreateManyVehicleInput = {
@@ -64074,12 +69081,19 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutVehicleInput = {
@@ -64103,10 +69117,17 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateManyWithoutVehicleInput = {
@@ -64130,6 +69151,12 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProposalVehicleBookingUpdateWithoutVehicleInput = {
@@ -64224,6 +69251,12 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
   }
 
   export type ProposalCreateManyProposerInput = {
@@ -64247,6 +69280,12 @@ export namespace Prisma {
     endAt?: Date | string | null
     pickupPlace?: string | null
     dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidById?: number | null
+    paidNote?: string | null
   }
 
   export type ProposalApproverCreateManyApproverInput = {
@@ -64458,6 +69497,47 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type ProposalCreateManyPaidByInput = {
+    id?: number
+    name: string
+    title: string
+    description?: string | null
+    fileId?: number | null
+    status?: $Enums.ProposalStatus
+    proposerId: number
+    createdById: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposalType?: $Enums.ProposalType
+    vehicleKm?: number | null
+    vehicleAmount?: number | null
+    roAmount?: number | null
+    roNumber?: string | null
+    customerName?: string | null
+    vehicleId?: number | null
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    pickupPlace?: string | null
+    dropoffPlace?: string | null
+    verifyCode?: string | null
+    printCount?: number
+    lastPrintedAt?: Date | string | null
+    paidAt?: Date | string | null
+    paidNote?: string | null
+  }
+
+  export type ProposalPrintLogCreateManyPrintedByInput = {
+    id?: number
+    proposalId: number
+    printedAt?: Date | string
+  }
+
+  export type AccountantCreateManyGrantedByInput = {
+    id?: number
+    employeeId: number
+    createdAt?: Date | string
+  }
+
   export type AttendanceImportLogUpdateWithoutImportedByInput = {
     filename?: StringFieldUpdateOperationsInput | string
     importedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -64519,6 +69599,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutManagerInput = {
@@ -64564,6 +69648,10 @@ export namespace Prisma {
     leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutManagerInput = {
@@ -64690,12 +69778,19 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutCreatedByInput = {
@@ -64719,10 +69814,17 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateManyWithoutCreatedByInput = {
@@ -64746,6 +69848,12 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProposalUpdateWithoutProposerInput = {
@@ -64766,12 +69874,19 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
     createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    paidBy?: EmployeeUpdateOneWithoutProposalsPaidNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutProposerInput = {
@@ -64795,10 +69910,17 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
     vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateManyWithoutProposerInput = {
@@ -64822,6 +69944,12 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidById?: NullableIntFieldUpdateOperationsInput | number | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProposalApproverUpdateWithoutApproverInput = {
@@ -65436,6 +70564,136 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProposalUpdateWithoutPaidByInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fileId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumProposalStatusFieldUpdateOperationsInput | $Enums.ProposalStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposalType?: EnumProposalTypeFieldUpdateOperationsInput | $Enums.ProposalType
+    vehicleKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    vehicleAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
+    createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
+    proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
+    approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
+    signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
+    files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUpdateManyWithoutProposalNestedInput
+  }
+
+  export type ProposalUncheckedUpdateWithoutPaidByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fileId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumProposalStatusFieldUpdateOperationsInput | $Enums.ProposalStatus
+    proposerId?: IntFieldUpdateOperationsInput | number
+    createdById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposalType?: EnumProposalTypeFieldUpdateOperationsInput | $Enums.ProposalType
+    vehicleKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    vehicleAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
+    approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
+    signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
+    files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
+    printLogs?: ProposalPrintLogUncheckedUpdateManyWithoutProposalNestedInput
+  }
+
+  export type ProposalUncheckedUpdateManyWithoutPaidByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fileId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumProposalStatusFieldUpdateOperationsInput | $Enums.ProposalStatus
+    proposerId?: IntFieldUpdateOperationsInput | number
+    createdById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposalType?: EnumProposalTypeFieldUpdateOperationsInput | $Enums.ProposalType
+    vehicleKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    vehicleAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    verifyCode?: NullableStringFieldUpdateOperationsInput | string | null
+    printCount?: IntFieldUpdateOperationsInput | number
+    lastPrintedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paidNote?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ProposalPrintLogUpdateWithoutPrintedByInput = {
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUpdateOneRequiredWithoutPrintLogsNestedInput
+  }
+
+  export type ProposalPrintLogUncheckedUpdateWithoutPrintedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalPrintLogUncheckedUpdateManyWithoutPrintedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountantUpdateWithoutGrantedByInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutAccountantNestedInput
+  }
+
+  export type AccountantUncheckedUpdateWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountantUncheckedUpdateManyWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PositionCreateManyDepartmentInput = {
     id?: number
     name: string
@@ -65848,6 +71106,7 @@ export namespace Prisma {
     mimeType: string
     fileSize: number
     data: Bytes
+    sha256?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -65857,6 +71116,12 @@ export namespace Prisma {
     vehicleId: number
     startAt: Date | string
     endAt: Date | string
+  }
+
+  export type ProposalPrintLogCreateManyProposalInput = {
+    id?: number
+    printedById: number
+    printedAt?: Date | string
   }
 
   export type ProposalApproverUpdateWithoutProposalInput = {
@@ -65916,6 +71181,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leaveRequests?: LeaveRequestUpdateManyWithoutHandoverFileNestedInput
@@ -65927,6 +71193,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutHandoverFileNestedInput
@@ -65938,6 +71205,7 @@ export namespace Prisma {
     mimeType?: StringFieldUpdateOperationsInput | string
     fileSize?: IntFieldUpdateOperationsInput | number
     data?: BytesFieldUpdateOperationsInput | Bytes
+    sha256?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -65960,6 +71228,23 @@ export namespace Prisma {
     vehicleId?: IntFieldUpdateOperationsInput | number
     startAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalPrintLogUpdateWithoutProposalInput = {
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    printedBy?: EmployeeUpdateOneRequiredWithoutProposalPrintsNestedInput
+  }
+
+  export type ProposalPrintLogUncheckedUpdateWithoutProposalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    printedById?: IntFieldUpdateOperationsInput | number
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalPrintLogUncheckedUpdateManyWithoutProposalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    printedById?: IntFieldUpdateOperationsInput | number
+    printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssetAssignmentCreateManyAssetInput = {

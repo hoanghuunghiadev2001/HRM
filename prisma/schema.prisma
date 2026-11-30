@@ -26,6 +26,7 @@ model File {
   mimeType  String
   fileSize  Int
   data      Bytes
+  sha256    String?  @db.Char(64) // dấu vân tay nội dung lúc tải lên — phát hiện file bị sửa
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -97,6 +98,10 @@ model Employee {
   leaveViewAsViewer             LeaveViewPermission[]       @relation("LeaveViewer")
   leaveViewAsTarget             LeaveViewPermission[]       @relation("LeaveViewTarget")
   leaveViewGranted              LeaveViewPermission[]       @relation("LeaveViewGranter")
+  proposalsPaid                 Proposal[]                  @relation("ProposalPaidBy")
+  proposalPrints                ProposalPrintLog[]
+  accountant                    Accountant?                 @relation("AccountantEmployee")
+  accountantsGranted            Accountant[]                @relation("AccountantGranter")
 
   @@index([employeeCode])
   @@index([managerId])
@@ -341,6 +346,14 @@ model Proposal {
   pickupPlace  String? // Thêm mới: Điểm đón
   dropoffPlace String?
 
+  // Chống gian lận bản in: mã xác thực in kèm QR, kế toán quét để đối chiếu
+  verifyCode    String?   @unique @db.VarChar(16)
+  printCount    Int       @default(0)
+  lastPrintedAt DateTime?
+  paidAt        DateTime? // kế toán đã thanh toán
+  paidById      Int?
+  paidNote      String?   @db.VarChar(255)
+
   vehicle   Vehicle?           @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
   createdBy Employee           @relation("ProposalCreatedBy", fields: [createdById], references: [id])
   proposer  Employee           @relation("ProposalProposer", fields: [proposerId], references: [id])
@@ -348,6 +361,8 @@ model Proposal {
   signers   ProposalSigner[]
   files     File[]
   vehicleBookings ProposalVehicleBooking[]
+  paidBy          Employee?                @relation("ProposalPaidBy", fields: [paidById], references: [id])
+  printLogs       ProposalPrintLog[]
 
   @@index([status])
   @@index([proposerId])
@@ -743,4 +758,29 @@ model ProposalVehicleBooking {
 
   @@index([proposalId])
   @@index([vehicleId, startAt, endAt])
+}
+
+// Nhật ký mỗi lần xuất bản in đề xuất (để biết ai in, in mấy bản)
+model ProposalPrintLog {
+  id          Int      @id @default(autoincrement())
+  proposalId  Int
+  printedById Int
+  printedAt   DateTime @default(now())
+  proposal    Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  printedBy   Employee @relation(fields: [printedById], references: [id], onDelete: Cascade)
+
+  @@index([proposalId])
+  @@index([printedById])
+}
+
+// Người làm kế toán: được bấm "Đã thanh toán" trên trang xác thực đề xuất
+model Accountant {
+  id          Int      @id @default(autoincrement())
+  employeeId  Int      @unique
+  grantedById Int
+  createdAt   DateTime @default(now())
+  employee    Employee @relation("AccountantEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee @relation("AccountantGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
 }

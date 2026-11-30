@@ -127,6 +127,7 @@ exports.Prisma.FileScalarFieldEnum = {
   mimeType: 'mimeType',
   fileSize: 'fileSize',
   data: 'data',
+  sha256: 'sha256',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   proposalId: 'proposalId'
@@ -328,7 +329,13 @@ exports.Prisma.ProposalScalarFieldEnum = {
   startAt: 'startAt',
   endAt: 'endAt',
   pickupPlace: 'pickupPlace',
-  dropoffPlace: 'dropoffPlace'
+  dropoffPlace: 'dropoffPlace',
+  verifyCode: 'verifyCode',
+  printCount: 'printCount',
+  lastPrintedAt: 'lastPrintedAt',
+  paidAt: 'paidAt',
+  paidById: 'paidById',
+  paidNote: 'paidNote'
 };
 
 exports.Prisma.ProposalSignerScalarFieldEnum = {
@@ -557,6 +564,20 @@ exports.Prisma.ProposalVehicleBookingScalarFieldEnum = {
   endAt: 'endAt'
 };
 
+exports.Prisma.ProposalPrintLogScalarFieldEnum = {
+  id: 'id',
+  proposalId: 'proposalId',
+  printedById: 'printedById',
+  printedAt: 'printedAt'
+};
+
+exports.Prisma.AccountantScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  grantedById: 'grantedById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -569,7 +590,8 @@ exports.Prisma.NullsOrder = {
 
 exports.Prisma.FileOrderByRelevanceFieldEnum = {
   filename: 'filename',
-  mimeType: 'mimeType'
+  mimeType: 'mimeType',
+  sha256: 'sha256'
 };
 
 exports.Prisma.VehicleOrderByRelevanceFieldEnum = {
@@ -645,7 +667,9 @@ exports.Prisma.ProposalOrderByRelevanceFieldEnum = {
   roNumber: 'roNumber',
   customerName: 'customerName',
   pickupPlace: 'pickupPlace',
-  dropoffPlace: 'dropoffPlace'
+  dropoffPlace: 'dropoffPlace',
+  verifyCode: 'verifyCode',
+  paidNote: 'paidNote'
 };
 
 exports.Prisma.ProposalSignerOrderByRelevanceFieldEnum = {
@@ -822,7 +846,9 @@ exports.Prisma.ModelName = {
   NotificationPreference: 'NotificationPreference',
   UserNotification: 'UserNotification',
   LeaveViewPermission: 'LeaveViewPermission',
-  ProposalVehicleBooking: 'ProposalVehicleBooking'
+  ProposalVehicleBooking: 'ProposalVehicleBooking',
+  ProposalPrintLog: 'ProposalPrintLog',
+  Accountant: 'Accountant'
 };
 
 /**

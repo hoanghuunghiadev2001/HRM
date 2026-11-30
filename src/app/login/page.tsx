@@ -7,7 +7,16 @@ import LoginClient from "@/components/loginClient";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
-export default async function LoginPage() {
+/** Chỉ cho quay về đường dẫn nội bộ (chặn chuyển hướng sang site lạ) */
+const safeNext = (n?: string) =>
+  n && n.startsWith("/dashboard") && !n.startsWith("//") ? n : "/dashboard";
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const next = safeNext((await searchParams)?.next);
   const cookieStore = cookies();
   const token = (await cookieStore).get("token-hrm")?.value;
 
@@ -20,7 +29,7 @@ export default async function LoginPage() {
     }
 
     // Nếu jwt.verify() thành công, gọi redirect() bên ngoài
-    redirect("/dashboard");
+    redirect(next);
   }
 
   return <LoginClient />;

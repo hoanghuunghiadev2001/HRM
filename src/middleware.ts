@@ -59,6 +59,10 @@ export function middleware(req: NextRequest) {
   const clearTokenAndLogin = () => {
     // Ép redirect về đúng URL Domain HTTPS thực tế thay vì req.url (localhost)
     const loginUrl = new URL("/login", baseUrl);
+    // Đăng nhập xong quay lại đúng trang đang mở (vd quét QR xác thực đề xuất)
+    if (pathname.startsWith("/dashboard/")) {
+      loginUrl.searchParams.set("next", pathname + req.nextUrl.search);
+    }
     const response = NextResponse.redirect(loginUrl);
     response.cookies.set("token-hrm", "", { maxAge: 0, path: "/" });
     return response;

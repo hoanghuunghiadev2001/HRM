@@ -2,6 +2,11 @@
 import { Buffer } from "buffer";
 import { prisma } from "./prisma";
 import { PDFDocument } from "pdf-lib";
+import { createHash } from "crypto";
+
+/** Dấu vân tay SHA-256 của nội dung file (hex 64 ký tự) */
+export const sha256Of = (data: Uint8Array | Buffer) =>
+  createHash("sha256").update(data).digest("hex");
 
 export class FileService {
   /**
@@ -50,6 +55,7 @@ export class FileService {
           mimeType,
           fileSize: buffer.length,
           data: new Uint8Array(buffer), // 👈 sửa dòng này
+          sha256: sha256Of(buffer), // vân tay lúc tải lên → phát hiện file bị sửa về sau
         },
       });
 
@@ -115,6 +121,7 @@ export class FileService {
           data: new Uint8Array(newData), // 👈 sửa dòng này
           mimeType: newMimeType || "application/pdf",
           fileSize: newFileSize || newData.length,
+          sha256: sha256Of(newData),
           updatedAt: new Date(),
         },
       });

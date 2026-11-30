@@ -90,6 +90,15 @@ export default function ClientDashboard({
     setAvt(avatar ? avatar : "/storage/avt-default.webp");
   }, [avatar]);
 
+  // Kế toán: được thấy mục "Xác thực đề xuất" (quét QR bản in, đánh dấu đã thanh toán)
+  const [isAccountant, setIsAccountant] = useState(false);
+  useEffect(() => {
+    fetch("/api/accountants?me=1", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setIsAccountant(!!j?.isAccountant))
+      .catch(() => {});
+  }, []);
+
   const handleChangPass = async (change: interfaceChangePassword) => {
     setLoading(true);
     const res = await postchangePassword(change);
@@ -163,6 +172,15 @@ export default function ClientDashboard({
             icon: <FileBadge size={17} />,
             label: "Quản lý đề xuất",
           },
+          ...(isAdmin === "ADMIN" || isAccountant
+            ? [
+                {
+                  key: "/dashboard/xac-thuc",
+                  icon: <ShieldCheck size={17} />,
+                  label: "Xác thực đề xuất",
+                },
+              ]
+            : []),
         ],
       },
       {
@@ -255,6 +273,11 @@ export default function ClientDashboard({
             label: "Phòng ban",
           },
           {
+            key: "/dashboard/ke-toan",
+            icon: <Banknote size={17} />,
+            label: "Kế toán thanh toán",
+          },
+          {
             key: "/dashboard/allRequests/permissions",
             icon: <ShieldCheck size={17} />,
             label: "Quyền xem phép & chấm công",
@@ -289,7 +312,7 @@ export default function ClientDashboard({
     ];
 
     return list.filter(Boolean) as NavItem[];
-  }, [isAdmin, employeeCode]);
+  }, [isAdmin, employeeCode, isAccountant]);
 
   // Chuyển cấu hình -> items của antd Menu
   const Menus: MenuItem[] = useMemo(() => {

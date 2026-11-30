@@ -10,6 +10,13 @@ import fs from "fs";
 import path from "path";
 import fontkit from "@pdf-lib/fontkit";
 import dayjs from "dayjs";
+import QRCode from "qrcode";
+import {
+  appBaseUrl,
+  ensureVerifyCode,
+  formatCode,
+  verifyPageUrl,
+} from "@/lib/proposal-verify";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 
@@ -83,7 +90,7 @@ export async function GET(
     );
 
   try {
-    jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, JWT_SECRET) as { id: number };
 
     const proposal = await prisma.proposal.findUnique({
       where: { id },
@@ -93,6 +100,7 @@ export async function GET(
         approvers: { include: { approver: true }, orderBy: { level: "asc" } },
         files: true,
         vehicle: true,
+        paidBy: { select: { name: true } },
       },
     });
 
@@ -101,6 +109,29 @@ export async function GET(
         { error: "Đề xuất không tồn tại" },
         { status: 404 },
       );
+
+    // --- CHỐNG GIAN LẬN BẢN IN: mã xác thực + ghi nhận lần in ---
+    const verifyCode = await ensureVerifyCode(proposal.id);
+    const [printed, printer] = await prisma.$transaction([
+      prisma.proposal.update({
+        where: { id: proposal.id },
+        data: { printCount: { increment: 1 }, lastPrintedAt: new Date() },
+        select: { printCount: true },
+      }),
+      prisma.employee.findUnique({
+        where: { id: decoded.id },
+        select: { name: true },
+      }),
+      prisma.proposalPrintLog.create({
+        data: { proposalId: proposal.id, printedById: decoded.id },
+      }),
+    ]);
+    const isApproved = proposal.status === "approved";
+    const verifyUrl = verifyPageUrl(appBaseUrl(req), verifyCode);
+    const codeLabel = formatCode(verifyCode);
+    const printedLine = `In lần ${printed.printCount} lúc ${dayjs()
+      .tz("Asia/Ho_Chi_Minh")
+      .format("HH:mm DD/MM/YYYY")} bởi ${printer?.name ?? "N/A"}`;
 
     let filesToProcess = proposal.files || [];
 
@@ -282,6 +313,75 @@ export async function GET(
       currentY -= 18;
     });
 
+    // 5. Khối xác thực bản in (QR lớn + hướng dẫn cho kế toán)
+    const qrPng = await QRCode.toBuffer(verifyUrl, {
+      errorCorrectionLevel: "M",
+      margin: 1,
+      width: 360,
+    });
+    const qrImage = await mergedPdf.embedPng(qrPng);
+    {
+      const boxH = 118;
+      const boxY = Math.max(currentY - 30 - boxH, 60);
+      currentPage.drawRectangle({
+        x: margin,
+        y: boxY,
+        width: pageWidth - margin * 2,
+        height: boxH,
+        borderColor: isApproved ? rgb(0.13, 0.55, 0.13) : rgb(0.8, 0.1, 0.1),
+        borderWidth: 1.5,
+        color: isApproved ? rgb(0.95, 0.99, 0.95) : rgb(1, 0.95, 0.95),
+      });
+      const qrSize = 98;
+      currentPage.drawImage(qrImage, {
+        x: pageWidth - margin - qrSize - 10,
+        y: boxY + 10,
+        width: qrSize,
+        height: qrSize,
+      });
+      let ty = boxY + boxH - 22;
+      const tx = margin + 12;
+      currentPage.drawText("XÁC THỰC BẢN IN", {
+        x: tx,
+        y: ty,
+        size: 11,
+        font: fontBold,
+        color: mainBlue,
+      });
+      ty -= 20;
+      currentPage.drawText(
+        isApproved
+          ? "Trạng thái lúc in: ĐÃ DUYỆT"
+          : "Trạng thái lúc in: CHƯA DUYỆT - KHÔNG DÙNG ĐỂ THANH TOÁN",
+        {
+          x: tx,
+          y: ty,
+          size: 10,
+          font: fontBold,
+          color: isApproved ? rgb(0.1, 0.45, 0.1) : rgb(0.8, 0.1, 0.1),
+        },
+      );
+      ty -= 18;
+      currentPage.drawText(`Mã xác thực: ${codeLabel}`, {
+        x: tx,
+        y: ty,
+        size: 12,
+        font: fontBold,
+      });
+      ty -= 16;
+      drawWrappedText({
+        page: currentPage,
+        text: "Kế toán: quét mã QR (hoặc vào HRM > Xác thực đề xuất và gõ mã) để đối chiếu trạng thái, số tiền, file gốc và đánh dấu đã thanh toán. Chỉ thanh toán khi trên HRM hiện ĐÃ DUYỆT và CHƯA THANH TOÁN.",
+        x: tx,
+        y: ty,
+        maxWidth: pageWidth - margin * 2 - qrSize - 40,
+        font: fontRegular,
+        size: 8.5,
+        lineHeight: 11,
+        color: rgb(0.25, 0.25, 0.25),
+      });
+    }
+
     // --- BƯỚC 2: GỘP CÁC FILE ĐÍNH KÈM ---
     if (filesToProcess.length > 0) {
       for (const fileRecord of filesToProcess) {
@@ -317,41 +417,108 @@ export async function GET(
       }
     }
 
-    // --- BƯỚC 3: FOOTER & MÃ XÁC THỰC ---
+    // --- BƯỚC 3: FOOTER, QR & DẤU CHỐNG GIAN LẬN TRÊN MỌI TRANG ---
     const totalPages = mergedPdf.getPageCount();
-    const shaCode = `TBD${dayjs(proposal.createdAt).format("YYYYMM")}${proposal.id}`;
+    const red = rgb(0.8, 0.1, 0.1);
 
     mergedPdf.getPages().forEach((page, index) => {
-      // Watermark chìm (Tùy chọn)
-      page.drawText("HỆ THỐNG QUẢN TRỊ TOYOTA", {
-        x: pageWidth / 2 - 100,
-        y: pageHeight / 2,
-        size: 30,
-        rotate: degrees(45), // Sử dụng hàm chuẩn của thư viện
-        opacity: 0.3,
-        font: fontBold,
-        color: rgb(0.95, 0.95, 0.95),
+      const { width: w, height: h } = page.getSize();
+
+      // Chưa duyệt xong -> chữ chéo to "BẢN NHÁP" trên mọi trang
+      if (!isApproved) {
+        const t1 = "BẢN NHÁP - CHƯA DUYỆT";
+        const t2 = "KHÔNG DÙNG ĐỂ THANH TOÁN";
+        const s1 = Math.min(w, h) / 11;
+        const s2 = s1 * 0.55;
+        const diag = Math.atan2(h, w);
+        const cx = w / 2;
+        const cy = h / 2;
+        const at = (txt: string, size: number, dy: number) => {
+          const tw = fontBold.widthOfTextAtSize(txt, size);
+          return {
+            x: cx - (tw / 2) * Math.cos(diag) + dy * Math.sin(diag),
+            y: cy - (tw / 2) * Math.sin(diag) - dy * Math.cos(diag),
+          };
+        };
+        const rot = degrees((diag * 180) / Math.PI);
+        page.drawText(t1, {
+          ...at(t1, s1, 0),
+          size: s1,
+          font: fontBold,
+          color: red,
+          opacity: 0.16,
+          rotate: rot,
+        });
+        page.drawText(t2, {
+          ...at(t2, s2, s1 * 1.1),
+          size: s2,
+          font: fontBold,
+          color: red,
+          opacity: 0.16,
+          rotate: rot,
+        });
+      }
+
+      // Đã thanh toán mà in lại -> dấu đỏ góc trên
+      if (proposal.paidAt) {
+        const paid = `ĐÃ THANH TOÁN ${dayjs(proposal.paidAt)
+          .tz("Asia/Ho_Chi_Minh")
+          .format("DD/MM/YYYY")}${proposal.paidBy ? ` - ${proposal.paidBy.name}` : ""}`;
+        const pw = fontBold.widthOfTextAtSize(paid, 10);
+        page.drawRectangle({
+          x: w - pw - 40,
+          y: h - 42,
+          width: pw + 16,
+          height: 20,
+          borderColor: red,
+          borderWidth: 1.5,
+          color: rgb(1, 1, 1),
+          opacity: 0.9,
+        });
+        page.drawText(paid, {
+          x: w - pw - 32,
+          y: h - 36,
+          size: 10,
+          font: fontBold,
+          color: red,
+        });
+      }
+
+      // QR nhỏ góc dưới phải mỗi trang (nền trắng để quét được)
+      const q = 46;
+      page.drawRectangle({
+        x: w - q - 22,
+        y: 10,
+        width: q + 4,
+        height: q + 4,
+        color: rgb(1, 1, 1),
       });
+      page.drawImage(qrImage, { x: w - q - 20, y: 12, width: q, height: q });
 
-      page.drawText(
-        `Mã xác thực: ${shaCode} | Hệ thống HRM Toyota Binh Duong`,
-        {
-          x: margin,
-          y: 20,
-          size: 7,
-          font: fontRegular,
-          color: rgb(0, 0, 0),
-        },
-      );
-
-      const pageText = `Trang ${index + 1} / ${totalPages}`;
-      const textWidth = fontRegular.widthOfTextAtSize(pageText, 7);
-      page.drawText(pageText, {
-        x: pageWidth - margin - textWidth,
-        y: 20,
-        size: 7,
+      const left = `Mã xác thực: ${codeLabel}  |  Quét QR để kiểm tra trên HRM  |  ${printedLine}`;
+      const right = `Trang ${index + 1} / ${totalPages}`;
+      const fs7 = 6.5;
+      page.drawRectangle({
+        x: 20,
+        y: 14,
+        width: Math.min(fontRegular.widthOfTextAtSize(left, fs7) + 8, w - q - 50),
+        height: 18,
+        color: rgb(1, 1, 1),
+        opacity: 0.85,
+      });
+      page.drawText(left, {
+        x: 24,
+        y: 24,
+        size: fs7,
         font: fontRegular,
         color: rgb(0, 0, 0),
+      });
+      page.drawText(right, {
+        x: 24,
+        y: 16,
+        size: fs7,
+        font: fontRegular,
+        color: rgb(0.3, 0.3, 0.3),
       });
     });
 
