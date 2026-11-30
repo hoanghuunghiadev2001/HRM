@@ -540,6 +540,15 @@ exports.Prisma.UserNotificationScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.LeaveViewPermissionScalarFieldEnum = {
+  id: 'id',
+  viewerId: 'viewerId',
+  departmentId: 'departmentId',
+  targetId: 'targetId',
+  grantedById: 'grantedById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -803,7 +812,8 @@ exports.Prisma.ModelName = {
   SalaryViewPermission: 'SalaryViewPermission',
   PushSubscription: 'PushSubscription',
   NotificationPreference: 'NotificationPreference',
-  UserNotification: 'UserNotification'
+  UserNotification: 'UserNotification',
+  LeaveViewPermission: 'LeaveViewPermission'
 };
 
 /**

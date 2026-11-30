@@ -216,35 +216,78 @@ export async function GET(req: NextRequest) {
     // ============================================================
 
     // ------------------------------------------------------------
-    // ADMIN + MANAGER
+    // ADMIN: xem tất cả (theo bộ lọc)
     // ------------------------------------------------------------
-    if (decoded.role === "ADMIN" || decoded.role === "MANAGER") {
+    if (decoded.role === "ADMIN") {
       leaveFilter.employee = employeeFilter;
-    }
+    } else {
+      // Bộ lọc tìm kiếm (tên / MSNV / chi nhánh) áp cho các nhánh mở rộng
+      const searchFilter: Prisma.EmployeeWhereInput = {};
+      if (name) searchFilter.name = { contains: name };
+      if (employeeCode) searchFilter.employeeCode = { contains: employeeCode };
+      if (brandParam === "TBD" || brandParam === "TMP")
+        searchFilter.brand = brandParam;
 
-    // ------------------------------------------------------------
-    // USER
-    // ------------------------------------------------------------
-    else if (decoded.role === "USER") {
-      leaveFilter.OR = [
-        // Đơn của chính mình
-        {
-          employeeId: decoded.id,
-        },
+      const branches: Prisma.LeaveRequestWhereInput[] = [];
 
-        // Hoặc mình là người phê duyệt
-        {
+      if (decoded.role === "MANAGER") {
+        // Đơn trong phòng ban mình
+        branches.push({ employee: employeeFilter });
+        // Đơn mình đã duyệt/từ chối (kể cả phòng ban khác gửi tới)
+        branches.push({
+          employee: searchFilter,
           approvalSteps: {
             some: {
               approvers: {
                 some: {
                   approverId: decoded.id,
+                  status: { in: [LeaveStatus.approved, LeaveStatus.rejected] },
                 },
               },
             },
           },
-        },
-      ];
+        });
+      } else {
+        // USER: đơn của chính mình + đơn mình là người phê duyệt
+        branches.push({ employeeId: decoded.id, employee: searchFilter });
+        branches.push({
+          employee: searchFilter,
+          approvalSteps: {
+            some: { approvers: { some: { approverId: decoded.id } } },
+          },
+        });
+      }
+
+      // Quyền xem do Admin set: theo phòng ban / theo từng nhân viên
+      // (lỗi — vd chưa chạy leave_view_permission.sql — thì bỏ qua, không làm hỏng danh sách)
+      const grants = await prisma.leaveViewPermission
+        .findMany({
+          where: { viewerId: decoded.id },
+          select: { departmentId: true, targetId: true },
+        })
+        .catch((e) => {
+          console.error("⚠️ Không đọc được LeaveViewPermission:", e);
+          return [];
+        });
+      const grantDeptIds = grants
+        .map((g) => g.departmentId)
+        .filter((v): v is number => v !== null);
+      const grantTargetIds = grants
+        .map((g) => g.targetId)
+        .filter((v): v is number => v !== null);
+      if (grantDeptIds.length)
+        branches.push({
+          employee: {
+            ...searchFilter,
+            workInfo: { is: { departmentId: { in: grantDeptIds } } },
+          },
+        });
+      if (grantTargetIds.length)
+        branches.push({
+          employee: { ...searchFilter, id: { in: grantTargetIds } },
+        });
+
+      leaveFilter.OR = branches;
     }
 
     // ============================================================

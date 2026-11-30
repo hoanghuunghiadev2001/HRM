@@ -173,6 +173,11 @@ export type NotificationPreference = $Result.DefaultSelection<Prisma.$Notificati
  * 
  */
 export type UserNotification = $Result.DefaultSelection<Prisma.$UserNotificationPayload>
+/**
+ * Model LeaveViewPermission
+ * 
+ */
+export type LeaveViewPermission = $Result.DefaultSelection<Prisma.$LeaveViewPermissionPayload>
 
 /**
  * Enums
@@ -754,6 +759,16 @@ export class PrismaClient<
     * ```
     */
   get userNotification(): Prisma.UserNotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leaveViewPermission`: Exposes CRUD operations for the **LeaveViewPermission** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeaveViewPermissions
+    * const leaveViewPermissions = await prisma.leaveViewPermission.findMany()
+    * ```
+    */
+  get leaveViewPermission(): Prisma.LeaveViewPermissionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1226,7 +1241,8 @@ export namespace Prisma {
     SalaryViewPermission: 'SalaryViewPermission',
     PushSubscription: 'PushSubscription',
     NotificationPreference: 'NotificationPreference',
-    UserNotification: 'UserNotification'
+    UserNotification: 'UserNotification',
+    LeaveViewPermission: 'LeaveViewPermission'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1245,7 +1261,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification"
+      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3361,6 +3377,72 @@ export namespace Prisma {
           }
         }
       }
+      LeaveViewPermission: {
+        payload: Prisma.$LeaveViewPermissionPayload<ExtArgs>
+        fields: Prisma.LeaveViewPermissionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeaveViewPermissionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeaveViewPermissionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload>
+          }
+          findFirst: {
+            args: Prisma.LeaveViewPermissionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeaveViewPermissionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload>
+          }
+          findMany: {
+            args: Prisma.LeaveViewPermissionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload>[]
+          }
+          create: {
+            args: Prisma.LeaveViewPermissionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload>
+          }
+          createMany: {
+            args: Prisma.LeaveViewPermissionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.LeaveViewPermissionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload>
+          }
+          update: {
+            args: Prisma.LeaveViewPermissionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeaveViewPermissionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeaveViewPermissionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LeaveViewPermissionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveViewPermissionPayload>
+          }
+          aggregate: {
+            args: Prisma.LeaveViewPermissionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeaveViewPermission>
+          }
+          groupBy: {
+            args: Prisma.LeaveViewPermissionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeaveViewPermissionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeaveViewPermissionCountArgs<ExtArgs>
+            result: $Utils.Optional<LeaveViewPermissionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3489,6 +3571,7 @@ export namespace Prisma {
     pushSubscription?: PushSubscriptionOmit
     notificationPreference?: NotificationPreferenceOmit
     userNotification?: UserNotificationOmit
+    leaveViewPermission?: LeaveViewPermissionOmit
   }
 
   /* Types for Logging */
@@ -3652,6 +3735,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer: number
     salaryViewPermissionsAsTarget: number
     salaryViewPermissions: number
+    leaveViewAsViewer: number
+    leaveViewAsTarget: number
+    leaveViewGranted: number
   }
 
   export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3676,6 +3762,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: boolean | EmployeeCountOutputTypeCountSalaryViewPermissionsAsViewerArgs
     salaryViewPermissionsAsTarget?: boolean | EmployeeCountOutputTypeCountSalaryViewPermissionsAsTargetArgs
     salaryViewPermissions?: boolean | EmployeeCountOutputTypeCountSalaryViewPermissionsArgs
+    leaveViewAsViewer?: boolean | EmployeeCountOutputTypeCountLeaveViewAsViewerArgs
+    leaveViewAsTarget?: boolean | EmployeeCountOutputTypeCountLeaveViewAsTargetArgs
+    leaveViewGranted?: boolean | EmployeeCountOutputTypeCountLeaveViewGrantedArgs
   }
 
   // Custom InputTypes
@@ -3836,6 +3925,27 @@ export namespace Prisma {
     where?: SalaryViewPermissionWhereInput
   }
 
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountLeaveViewAsViewerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveViewPermissionWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountLeaveViewAsTargetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveViewPermissionWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountLeaveViewGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveViewPermissionWhereInput
+  }
+
 
   /**
    * Count Type DepartmentCountOutputType
@@ -3844,11 +3954,13 @@ export namespace Prisma {
   export type DepartmentCountOutputType = {
     positions: number
     workInfos: number
+    leaveViewPermissions: number
   }
 
   export type DepartmentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     positions?: boolean | DepartmentCountOutputTypeCountPositionsArgs
     workInfos?: boolean | DepartmentCountOutputTypeCountWorkInfosArgs
+    leaveViewPermissions?: boolean | DepartmentCountOutputTypeCountLeaveViewPermissionsArgs
   }
 
   // Custom InputTypes
@@ -3874,6 +3986,13 @@ export namespace Prisma {
    */
   export type DepartmentCountOutputTypeCountWorkInfosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: WorkInfoWhereInput
+  }
+
+  /**
+   * DepartmentCountOutputType without action
+   */
+  export type DepartmentCountOutputTypeCountLeaveViewPermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveViewPermissionWhereInput
   }
 
 
@@ -6552,6 +6671,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: boolean | Employee$salaryViewPermissionsAsViewerArgs<ExtArgs>
     salaryViewPermissionsAsTarget?: boolean | Employee$salaryViewPermissionsAsTargetArgs<ExtArgs>
     salaryViewPermissions?: boolean | Employee$salaryViewPermissionsArgs<ExtArgs>
+    leaveViewAsViewer?: boolean | Employee$leaveViewAsViewerArgs<ExtArgs>
+    leaveViewAsTarget?: boolean | Employee$leaveViewAsTargetArgs<ExtArgs>
+    leaveViewGranted?: boolean | Employee$leaveViewGrantedArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
 
@@ -6603,6 +6725,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: boolean | Employee$salaryViewPermissionsAsViewerArgs<ExtArgs>
     salaryViewPermissionsAsTarget?: boolean | Employee$salaryViewPermissionsAsTargetArgs<ExtArgs>
     salaryViewPermissions?: boolean | Employee$salaryViewPermissionsArgs<ExtArgs>
+    leaveViewAsViewer?: boolean | Employee$leaveViewAsViewerArgs<ExtArgs>
+    leaveViewAsTarget?: boolean | Employee$leaveViewAsTargetArgs<ExtArgs>
+    leaveViewGranted?: boolean | Employee$leaveViewGrantedArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -6636,6 +6761,9 @@ export namespace Prisma {
       salaryViewPermissionsAsViewer: Prisma.$SalaryViewPermissionPayload<ExtArgs>[]
       salaryViewPermissionsAsTarget: Prisma.$SalaryViewPermissionPayload<ExtArgs>[]
       salaryViewPermissions: Prisma.$SalaryViewPermissionPayload<ExtArgs>[]
+      leaveViewAsViewer: Prisma.$LeaveViewPermissionPayload<ExtArgs>[]
+      leaveViewAsTarget: Prisma.$LeaveViewPermissionPayload<ExtArgs>[]
+      leaveViewGranted: Prisma.$LeaveViewPermissionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -7019,6 +7147,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer<T extends Employee$salaryViewPermissionsAsViewerArgs<ExtArgs> = {}>(args?: Subset<T, Employee$salaryViewPermissionsAsViewerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     salaryViewPermissionsAsTarget<T extends Employee$salaryViewPermissionsAsTargetArgs<ExtArgs> = {}>(args?: Subset<T, Employee$salaryViewPermissionsAsTargetArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     salaryViewPermissions<T extends Employee$salaryViewPermissionsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$salaryViewPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leaveViewAsViewer<T extends Employee$leaveViewAsViewerArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveViewAsViewerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leaveViewAsTarget<T extends Employee$leaveViewAsTargetArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveViewAsTargetArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leaveViewGranted<T extends Employee$leaveViewGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveViewGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8023,6 +8154,78 @@ export namespace Prisma {
   }
 
   /**
+   * Employee.leaveViewAsViewer
+   */
+  export type Employee$leaveViewAsViewerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    where?: LeaveViewPermissionWhereInput
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.leaveViewAsTarget
+   */
+  export type Employee$leaveViewAsTargetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    where?: LeaveViewPermissionWhereInput
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.leaveViewGranted
+   */
+  export type Employee$leaveViewGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    where?: LeaveViewPermissionWhereInput
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
+  }
+
+  /**
    * Employee without action
    */
   export type EmployeeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8275,6 +8478,7 @@ export namespace Prisma {
     head?: boolean | Department$headArgs<ExtArgs>
     positions?: boolean | Department$positionsArgs<ExtArgs>
     workInfos?: boolean | Department$workInfosArgs<ExtArgs>
+    leaveViewPermissions?: boolean | Department$leaveViewPermissionsArgs<ExtArgs>
     _count?: boolean | DepartmentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["department"]>
 
@@ -8297,6 +8501,7 @@ export namespace Prisma {
     head?: boolean | Department$headArgs<ExtArgs>
     positions?: boolean | Department$positionsArgs<ExtArgs>
     workInfos?: boolean | Department$workInfosArgs<ExtArgs>
+    leaveViewPermissions?: boolean | Department$leaveViewPermissionsArgs<ExtArgs>
     _count?: boolean | DepartmentCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -8307,6 +8512,7 @@ export namespace Prisma {
       head: Prisma.$EmployeePayload<ExtArgs> | null
       positions: Prisma.$PositionPayload<ExtArgs>[]
       workInfos: Prisma.$WorkInfoPayload<ExtArgs>[]
+      leaveViewPermissions: Prisma.$LeaveViewPermissionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -8661,6 +8867,7 @@ export namespace Prisma {
     head<T extends Department$headArgs<ExtArgs> = {}>(args?: Subset<T, Department$headArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     positions<T extends Department$positionsArgs<ExtArgs> = {}>(args?: Subset<T, Department$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     workInfos<T extends Department$workInfosArgs<ExtArgs> = {}>(args?: Subset<T, Department$workInfosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkInfoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leaveViewPermissions<T extends Department$leaveViewPermissionsArgs<ExtArgs> = {}>(args?: Subset<T, Department$leaveViewPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9124,6 +9331,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: WorkInfoScalarFieldEnum | WorkInfoScalarFieldEnum[]
+  }
+
+  /**
+   * Department.leaveViewPermissions
+   */
+  export type Department$leaveViewPermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    where?: LeaveViewPermissionWhereInput
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
   }
 
   /**
@@ -38569,6 +38800,1046 @@ export namespace Prisma {
 
 
   /**
+   * Model LeaveViewPermission
+   */
+
+  export type AggregateLeaveViewPermission = {
+    _count: LeaveViewPermissionCountAggregateOutputType | null
+    _avg: LeaveViewPermissionAvgAggregateOutputType | null
+    _sum: LeaveViewPermissionSumAggregateOutputType | null
+    _min: LeaveViewPermissionMinAggregateOutputType | null
+    _max: LeaveViewPermissionMaxAggregateOutputType | null
+  }
+
+  export type LeaveViewPermissionAvgAggregateOutputType = {
+    id: number | null
+    viewerId: number | null
+    departmentId: number | null
+    targetId: number | null
+    grantedById: number | null
+  }
+
+  export type LeaveViewPermissionSumAggregateOutputType = {
+    id: number | null
+    viewerId: number | null
+    departmentId: number | null
+    targetId: number | null
+    grantedById: number | null
+  }
+
+  export type LeaveViewPermissionMinAggregateOutputType = {
+    id: number | null
+    viewerId: number | null
+    departmentId: number | null
+    targetId: number | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type LeaveViewPermissionMaxAggregateOutputType = {
+    id: number | null
+    viewerId: number | null
+    departmentId: number | null
+    targetId: number | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type LeaveViewPermissionCountAggregateOutputType = {
+    id: number
+    viewerId: number
+    departmentId: number
+    targetId: number
+    grantedById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LeaveViewPermissionAvgAggregateInputType = {
+    id?: true
+    viewerId?: true
+    departmentId?: true
+    targetId?: true
+    grantedById?: true
+  }
+
+  export type LeaveViewPermissionSumAggregateInputType = {
+    id?: true
+    viewerId?: true
+    departmentId?: true
+    targetId?: true
+    grantedById?: true
+  }
+
+  export type LeaveViewPermissionMinAggregateInputType = {
+    id?: true
+    viewerId?: true
+    departmentId?: true
+    targetId?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type LeaveViewPermissionMaxAggregateInputType = {
+    id?: true
+    viewerId?: true
+    departmentId?: true
+    targetId?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type LeaveViewPermissionCountAggregateInputType = {
+    id?: true
+    viewerId?: true
+    departmentId?: true
+    targetId?: true
+    grantedById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LeaveViewPermissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveViewPermission to aggregate.
+     */
+    where?: LeaveViewPermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveViewPermissions to fetch.
+     */
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveViewPermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveViewPermissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeaveViewPermissions
+    **/
+    _count?: true | LeaveViewPermissionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeaveViewPermissionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeaveViewPermissionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeaveViewPermissionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeaveViewPermissionMaxAggregateInputType
+  }
+
+  export type GetLeaveViewPermissionAggregateType<T extends LeaveViewPermissionAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeaveViewPermission]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeaveViewPermission[P]>
+      : GetScalarType<T[P], AggregateLeaveViewPermission[P]>
+  }
+
+
+
+
+  export type LeaveViewPermissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveViewPermissionWhereInput
+    orderBy?: LeaveViewPermissionOrderByWithAggregationInput | LeaveViewPermissionOrderByWithAggregationInput[]
+    by: LeaveViewPermissionScalarFieldEnum[] | LeaveViewPermissionScalarFieldEnum
+    having?: LeaveViewPermissionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeaveViewPermissionCountAggregateInputType | true
+    _avg?: LeaveViewPermissionAvgAggregateInputType
+    _sum?: LeaveViewPermissionSumAggregateInputType
+    _min?: LeaveViewPermissionMinAggregateInputType
+    _max?: LeaveViewPermissionMaxAggregateInputType
+  }
+
+  export type LeaveViewPermissionGroupByOutputType = {
+    id: number
+    viewerId: number
+    departmentId: number | null
+    targetId: number | null
+    grantedById: number
+    createdAt: Date
+    _count: LeaveViewPermissionCountAggregateOutputType | null
+    _avg: LeaveViewPermissionAvgAggregateOutputType | null
+    _sum: LeaveViewPermissionSumAggregateOutputType | null
+    _min: LeaveViewPermissionMinAggregateOutputType | null
+    _max: LeaveViewPermissionMaxAggregateOutputType | null
+  }
+
+  type GetLeaveViewPermissionGroupByPayload<T extends LeaveViewPermissionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeaveViewPermissionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeaveViewPermissionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeaveViewPermissionGroupByOutputType[P]>
+            : GetScalarType<T[P], LeaveViewPermissionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeaveViewPermissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    viewerId?: boolean
+    departmentId?: boolean
+    targetId?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+    viewer?: boolean | EmployeeDefaultArgs<ExtArgs>
+    department?: boolean | LeaveViewPermission$departmentArgs<ExtArgs>
+    target?: boolean | LeaveViewPermission$targetArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leaveViewPermission"]>
+
+
+
+  export type LeaveViewPermissionSelectScalar = {
+    id?: boolean
+    viewerId?: boolean
+    departmentId?: boolean
+    targetId?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+  }
+
+  export type LeaveViewPermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "viewerId" | "departmentId" | "targetId" | "grantedById" | "createdAt", ExtArgs["result"]["leaveViewPermission"]>
+  export type LeaveViewPermissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    viewer?: boolean | EmployeeDefaultArgs<ExtArgs>
+    department?: boolean | LeaveViewPermission$departmentArgs<ExtArgs>
+    target?: boolean | LeaveViewPermission$targetArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $LeaveViewPermissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeaveViewPermission"
+    objects: {
+      viewer: Prisma.$EmployeePayload<ExtArgs>
+      department: Prisma.$DepartmentPayload<ExtArgs> | null
+      target: Prisma.$EmployeePayload<ExtArgs> | null
+      grantedBy: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      viewerId: number
+      departmentId: number | null
+      targetId: number | null
+      grantedById: number
+      createdAt: Date
+    }, ExtArgs["result"]["leaveViewPermission"]>
+    composites: {}
+  }
+
+  type LeaveViewPermissionGetPayload<S extends boolean | null | undefined | LeaveViewPermissionDefaultArgs> = $Result.GetResult<Prisma.$LeaveViewPermissionPayload, S>
+
+  type LeaveViewPermissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeaveViewPermissionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeaveViewPermissionCountAggregateInputType | true
+    }
+
+  export interface LeaveViewPermissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeaveViewPermission'], meta: { name: 'LeaveViewPermission' } }
+    /**
+     * Find zero or one LeaveViewPermission that matches the filter.
+     * @param {LeaveViewPermissionFindUniqueArgs} args - Arguments to find a LeaveViewPermission
+     * @example
+     * // Get one LeaveViewPermission
+     * const leaveViewPermission = await prisma.leaveViewPermission.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeaveViewPermissionFindUniqueArgs>(args: SelectSubset<T, LeaveViewPermissionFindUniqueArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeaveViewPermission that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeaveViewPermissionFindUniqueOrThrowArgs} args - Arguments to find a LeaveViewPermission
+     * @example
+     * // Get one LeaveViewPermission
+     * const leaveViewPermission = await prisma.leaveViewPermission.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeaveViewPermissionFindUniqueOrThrowArgs>(args: SelectSubset<T, LeaveViewPermissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveViewPermission that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveViewPermissionFindFirstArgs} args - Arguments to find a LeaveViewPermission
+     * @example
+     * // Get one LeaveViewPermission
+     * const leaveViewPermission = await prisma.leaveViewPermission.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeaveViewPermissionFindFirstArgs>(args?: SelectSubset<T, LeaveViewPermissionFindFirstArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveViewPermission that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveViewPermissionFindFirstOrThrowArgs} args - Arguments to find a LeaveViewPermission
+     * @example
+     * // Get one LeaveViewPermission
+     * const leaveViewPermission = await prisma.leaveViewPermission.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeaveViewPermissionFindFirstOrThrowArgs>(args?: SelectSubset<T, LeaveViewPermissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeaveViewPermissions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveViewPermissionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeaveViewPermissions
+     * const leaveViewPermissions = await prisma.leaveViewPermission.findMany()
+     * 
+     * // Get first 10 LeaveViewPermissions
+     * const leaveViewPermissions = await prisma.leaveViewPermission.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leaveViewPermissionWithIdOnly = await prisma.leaveViewPermission.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeaveViewPermissionFindManyArgs>(args?: SelectSubset<T, LeaveViewPermissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeaveViewPermission.
+     * @param {LeaveViewPermissionCreateArgs} args - Arguments to create a LeaveViewPermission.
+     * @example
+     * // Create one LeaveViewPermission
+     * const LeaveViewPermission = await prisma.leaveViewPermission.create({
+     *   data: {
+     *     // ... data to create a LeaveViewPermission
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeaveViewPermissionCreateArgs>(args: SelectSubset<T, LeaveViewPermissionCreateArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeaveViewPermissions.
+     * @param {LeaveViewPermissionCreateManyArgs} args - Arguments to create many LeaveViewPermissions.
+     * @example
+     * // Create many LeaveViewPermissions
+     * const leaveViewPermission = await prisma.leaveViewPermission.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeaveViewPermissionCreateManyArgs>(args?: SelectSubset<T, LeaveViewPermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a LeaveViewPermission.
+     * @param {LeaveViewPermissionDeleteArgs} args - Arguments to delete one LeaveViewPermission.
+     * @example
+     * // Delete one LeaveViewPermission
+     * const LeaveViewPermission = await prisma.leaveViewPermission.delete({
+     *   where: {
+     *     // ... filter to delete one LeaveViewPermission
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeaveViewPermissionDeleteArgs>(args: SelectSubset<T, LeaveViewPermissionDeleteArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeaveViewPermission.
+     * @param {LeaveViewPermissionUpdateArgs} args - Arguments to update one LeaveViewPermission.
+     * @example
+     * // Update one LeaveViewPermission
+     * const leaveViewPermission = await prisma.leaveViewPermission.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeaveViewPermissionUpdateArgs>(args: SelectSubset<T, LeaveViewPermissionUpdateArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeaveViewPermissions.
+     * @param {LeaveViewPermissionDeleteManyArgs} args - Arguments to filter LeaveViewPermissions to delete.
+     * @example
+     * // Delete a few LeaveViewPermissions
+     * const { count } = await prisma.leaveViewPermission.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeaveViewPermissionDeleteManyArgs>(args?: SelectSubset<T, LeaveViewPermissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeaveViewPermissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveViewPermissionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeaveViewPermissions
+     * const leaveViewPermission = await prisma.leaveViewPermission.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeaveViewPermissionUpdateManyArgs>(args: SelectSubset<T, LeaveViewPermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LeaveViewPermission.
+     * @param {LeaveViewPermissionUpsertArgs} args - Arguments to update or create a LeaveViewPermission.
+     * @example
+     * // Update or create a LeaveViewPermission
+     * const leaveViewPermission = await prisma.leaveViewPermission.upsert({
+     *   create: {
+     *     // ... data to create a LeaveViewPermission
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeaveViewPermission we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeaveViewPermissionUpsertArgs>(args: SelectSubset<T, LeaveViewPermissionUpsertArgs<ExtArgs>>): Prisma__LeaveViewPermissionClient<$Result.GetResult<Prisma.$LeaveViewPermissionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeaveViewPermissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveViewPermissionCountArgs} args - Arguments to filter LeaveViewPermissions to count.
+     * @example
+     * // Count the number of LeaveViewPermissions
+     * const count = await prisma.leaveViewPermission.count({
+     *   where: {
+     *     // ... the filter for the LeaveViewPermissions we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeaveViewPermissionCountArgs>(
+      args?: Subset<T, LeaveViewPermissionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeaveViewPermissionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeaveViewPermission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveViewPermissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeaveViewPermissionAggregateArgs>(args: Subset<T, LeaveViewPermissionAggregateArgs>): Prisma.PrismaPromise<GetLeaveViewPermissionAggregateType<T>>
+
+    /**
+     * Group by LeaveViewPermission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveViewPermissionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeaveViewPermissionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeaveViewPermissionGroupByArgs['orderBy'] }
+        : { orderBy?: LeaveViewPermissionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeaveViewPermissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeaveViewPermissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeaveViewPermission model
+   */
+  readonly fields: LeaveViewPermissionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeaveViewPermission.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeaveViewPermissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    viewer<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    department<T extends LeaveViewPermission$departmentArgs<ExtArgs> = {}>(args?: Subset<T, LeaveViewPermission$departmentArgs<ExtArgs>>): Prisma__DepartmentClient<$Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    target<T extends LeaveViewPermission$targetArgs<ExtArgs> = {}>(args?: Subset<T, LeaveViewPermission$targetArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    grantedBy<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeaveViewPermission model
+   */
+  interface LeaveViewPermissionFieldRefs {
+    readonly id: FieldRef<"LeaveViewPermission", 'Int'>
+    readonly viewerId: FieldRef<"LeaveViewPermission", 'Int'>
+    readonly departmentId: FieldRef<"LeaveViewPermission", 'Int'>
+    readonly targetId: FieldRef<"LeaveViewPermission", 'Int'>
+    readonly grantedById: FieldRef<"LeaveViewPermission", 'Int'>
+    readonly createdAt: FieldRef<"LeaveViewPermission", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeaveViewPermission findUnique
+   */
+  export type LeaveViewPermissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveViewPermission to fetch.
+     */
+    where: LeaveViewPermissionWhereUniqueInput
+  }
+
+  /**
+   * LeaveViewPermission findUniqueOrThrow
+   */
+  export type LeaveViewPermissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveViewPermission to fetch.
+     */
+    where: LeaveViewPermissionWhereUniqueInput
+  }
+
+  /**
+   * LeaveViewPermission findFirst
+   */
+  export type LeaveViewPermissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveViewPermission to fetch.
+     */
+    where?: LeaveViewPermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveViewPermissions to fetch.
+     */
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveViewPermissions.
+     */
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveViewPermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveViewPermissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveViewPermissions.
+     */
+    distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveViewPermission findFirstOrThrow
+   */
+  export type LeaveViewPermissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveViewPermission to fetch.
+     */
+    where?: LeaveViewPermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveViewPermissions to fetch.
+     */
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveViewPermissions.
+     */
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveViewPermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveViewPermissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveViewPermissions.
+     */
+    distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveViewPermission findMany
+   */
+  export type LeaveViewPermissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveViewPermissions to fetch.
+     */
+    where?: LeaveViewPermissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveViewPermissions to fetch.
+     */
+    orderBy?: LeaveViewPermissionOrderByWithRelationInput | LeaveViewPermissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeaveViewPermissions.
+     */
+    cursor?: LeaveViewPermissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveViewPermissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveViewPermissions.
+     */
+    skip?: number
+    distinct?: LeaveViewPermissionScalarFieldEnum | LeaveViewPermissionScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveViewPermission create
+   */
+  export type LeaveViewPermissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeaveViewPermission.
+     */
+    data: XOR<LeaveViewPermissionCreateInput, LeaveViewPermissionUncheckedCreateInput>
+  }
+
+  /**
+   * LeaveViewPermission createMany
+   */
+  export type LeaveViewPermissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeaveViewPermissions.
+     */
+    data: LeaveViewPermissionCreateManyInput | LeaveViewPermissionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeaveViewPermission update
+   */
+  export type LeaveViewPermissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeaveViewPermission.
+     */
+    data: XOR<LeaveViewPermissionUpdateInput, LeaveViewPermissionUncheckedUpdateInput>
+    /**
+     * Choose, which LeaveViewPermission to update.
+     */
+    where: LeaveViewPermissionWhereUniqueInput
+  }
+
+  /**
+   * LeaveViewPermission updateMany
+   */
+  export type LeaveViewPermissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeaveViewPermissions.
+     */
+    data: XOR<LeaveViewPermissionUpdateManyMutationInput, LeaveViewPermissionUncheckedUpdateManyInput>
+    /**
+     * Filter which LeaveViewPermissions to update
+     */
+    where?: LeaveViewPermissionWhereInput
+    /**
+     * Limit how many LeaveViewPermissions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveViewPermission upsert
+   */
+  export type LeaveViewPermissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeaveViewPermission to update in case it exists.
+     */
+    where: LeaveViewPermissionWhereUniqueInput
+    /**
+     * In case the LeaveViewPermission found by the `where` argument doesn't exist, create a new LeaveViewPermission with this data.
+     */
+    create: XOR<LeaveViewPermissionCreateInput, LeaveViewPermissionUncheckedCreateInput>
+    /**
+     * In case the LeaveViewPermission was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeaveViewPermissionUpdateInput, LeaveViewPermissionUncheckedUpdateInput>
+  }
+
+  /**
+   * LeaveViewPermission delete
+   */
+  export type LeaveViewPermissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+    /**
+     * Filter which LeaveViewPermission to delete.
+     */
+    where: LeaveViewPermissionWhereUniqueInput
+  }
+
+  /**
+   * LeaveViewPermission deleteMany
+   */
+  export type LeaveViewPermissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveViewPermissions to delete
+     */
+    where?: LeaveViewPermissionWhereInput
+    /**
+     * Limit how many LeaveViewPermissions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveViewPermission.department
+   */
+  export type LeaveViewPermission$departmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Department
+     */
+    select?: DepartmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Department
+     */
+    omit?: DepartmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DepartmentInclude<ExtArgs> | null
+    where?: DepartmentWhereInput
+  }
+
+  /**
+   * LeaveViewPermission.target
+   */
+  export type LeaveViewPermission$targetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    where?: EmployeeWhereInput
+  }
+
+  /**
+   * LeaveViewPermission without action
+   */
+  export type LeaveViewPermissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveViewPermission
+     */
+    select?: LeaveViewPermissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveViewPermission
+     */
+    omit?: LeaveViewPermissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveViewPermissionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -39095,6 +40366,18 @@ export namespace Prisma {
   };
 
   export type UserNotificationScalarFieldEnum = (typeof UserNotificationScalarFieldEnum)[keyof typeof UserNotificationScalarFieldEnum]
+
+
+  export const LeaveViewPermissionScalarFieldEnum: {
+    id: 'id',
+    viewerId: 'viewerId',
+    departmentId: 'departmentId',
+    targetId: 'targetId',
+    grantedById: 'grantedById',
+    createdAt: 'createdAt'
+  };
+
+  export type LeaveViewPermissionScalarFieldEnum = (typeof LeaveViewPermissionScalarFieldEnum)[keyof typeof LeaveViewPermissionScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -39656,6 +40939,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionListRelationFilter
     salaryViewPermissionsAsTarget?: SalaryViewPermissionListRelationFilter
     salaryViewPermissions?: SalaryViewPermissionListRelationFilter
+    leaveViewAsViewer?: LeaveViewPermissionListRelationFilter
+    leaveViewAsTarget?: LeaveViewPermissionListRelationFilter
+    leaveViewGranted?: LeaveViewPermissionListRelationFilter
   }
 
   export type EmployeeOrderByWithRelationInput = {
@@ -39700,6 +40986,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionOrderByRelationAggregateInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionOrderByRelationAggregateInput
     salaryViewPermissions?: SalaryViewPermissionOrderByRelationAggregateInput
+    leaveViewAsViewer?: LeaveViewPermissionOrderByRelationAggregateInput
+    leaveViewAsTarget?: LeaveViewPermissionOrderByRelationAggregateInput
+    leaveViewGranted?: LeaveViewPermissionOrderByRelationAggregateInput
     _relevance?: EmployeeOrderByRelevanceInput
   }
 
@@ -39748,6 +41037,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionListRelationFilter
     salaryViewPermissionsAsTarget?: SalaryViewPermissionListRelationFilter
     salaryViewPermissions?: SalaryViewPermissionListRelationFilter
+    leaveViewAsViewer?: LeaveViewPermissionListRelationFilter
+    leaveViewAsTarget?: LeaveViewPermissionListRelationFilter
+    leaveViewGranted?: LeaveViewPermissionListRelationFilter
   }, "id" | "employeeCode">
 
   export type EmployeeOrderByWithAggregationInput = {
@@ -39808,6 +41100,7 @@ export namespace Prisma {
     head?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
     positions?: PositionListRelationFilter
     workInfos?: WorkInfoListRelationFilter
+    leaveViewPermissions?: LeaveViewPermissionListRelationFilter
   }
 
   export type DepartmentOrderByWithRelationInput = {
@@ -39823,6 +41116,7 @@ export namespace Prisma {
     head?: EmployeeOrderByWithRelationInput
     positions?: PositionOrderByRelationAggregateInput
     workInfos?: WorkInfoOrderByRelationAggregateInput
+    leaveViewPermissions?: LeaveViewPermissionOrderByRelationAggregateInput
     _relevance?: DepartmentOrderByRelevanceInput
   }
 
@@ -39842,6 +41136,7 @@ export namespace Prisma {
     head?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
     positions?: PositionListRelationFilter
     workInfos?: WorkInfoListRelationFilter
+    leaveViewPermissions?: LeaveViewPermissionListRelationFilter
   }, "id" | "name" | "abbreviation" | "headId" | "directorId">
 
   export type DepartmentOrderByWithAggregationInput = {
@@ -42300,6 +43595,77 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"UserNotification"> | Date | string
   }
 
+  export type LeaveViewPermissionWhereInput = {
+    AND?: LeaveViewPermissionWhereInput | LeaveViewPermissionWhereInput[]
+    OR?: LeaveViewPermissionWhereInput[]
+    NOT?: LeaveViewPermissionWhereInput | LeaveViewPermissionWhereInput[]
+    id?: IntFilter<"LeaveViewPermission"> | number
+    viewerId?: IntFilter<"LeaveViewPermission"> | number
+    departmentId?: IntNullableFilter<"LeaveViewPermission"> | number | null
+    targetId?: IntNullableFilter<"LeaveViewPermission"> | number | null
+    grantedById?: IntFilter<"LeaveViewPermission"> | number
+    createdAt?: DateTimeFilter<"LeaveViewPermission"> | Date | string
+    viewer?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    department?: XOR<DepartmentNullableScalarRelationFilter, DepartmentWhereInput> | null
+    target?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type LeaveViewPermissionOrderByWithRelationInput = {
+    id?: SortOrder
+    viewerId?: SortOrder
+    departmentId?: SortOrderInput | SortOrder
+    targetId?: SortOrderInput | SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    viewer?: EmployeeOrderByWithRelationInput
+    department?: DepartmentOrderByWithRelationInput
+    target?: EmployeeOrderByWithRelationInput
+    grantedBy?: EmployeeOrderByWithRelationInput
+  }
+
+  export type LeaveViewPermissionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: LeaveViewPermissionWhereInput | LeaveViewPermissionWhereInput[]
+    OR?: LeaveViewPermissionWhereInput[]
+    NOT?: LeaveViewPermissionWhereInput | LeaveViewPermissionWhereInput[]
+    viewerId?: IntFilter<"LeaveViewPermission"> | number
+    departmentId?: IntNullableFilter<"LeaveViewPermission"> | number | null
+    targetId?: IntNullableFilter<"LeaveViewPermission"> | number | null
+    grantedById?: IntFilter<"LeaveViewPermission"> | number
+    createdAt?: DateTimeFilter<"LeaveViewPermission"> | Date | string
+    viewer?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    department?: XOR<DepartmentNullableScalarRelationFilter, DepartmentWhereInput> | null
+    target?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id">
+
+  export type LeaveViewPermissionOrderByWithAggregationInput = {
+    id?: SortOrder
+    viewerId?: SortOrder
+    departmentId?: SortOrderInput | SortOrder
+    targetId?: SortOrderInput | SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    _count?: LeaveViewPermissionCountOrderByAggregateInput
+    _avg?: LeaveViewPermissionAvgOrderByAggregateInput
+    _max?: LeaveViewPermissionMaxOrderByAggregateInput
+    _min?: LeaveViewPermissionMinOrderByAggregateInput
+    _sum?: LeaveViewPermissionSumOrderByAggregateInput
+  }
+
+  export type LeaveViewPermissionScalarWhereWithAggregatesInput = {
+    AND?: LeaveViewPermissionScalarWhereWithAggregatesInput | LeaveViewPermissionScalarWhereWithAggregatesInput[]
+    OR?: LeaveViewPermissionScalarWhereWithAggregatesInput[]
+    NOT?: LeaveViewPermissionScalarWhereWithAggregatesInput | LeaveViewPermissionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"LeaveViewPermission"> | number
+    viewerId?: IntWithAggregatesFilter<"LeaveViewPermission"> | number
+    departmentId?: IntNullableWithAggregatesFilter<"LeaveViewPermission"> | number | null
+    targetId?: IntNullableWithAggregatesFilter<"LeaveViewPermission"> | number | null
+    grantedById?: IntWithAggregatesFilter<"LeaveViewPermission"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"LeaveViewPermission"> | Date | string
+  }
+
   export type FileCreateInput = {
     filename: string
     mimeType: string
@@ -42488,6 +43854,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateInput = {
@@ -42531,6 +43900,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUpdateInput = {
@@ -42573,6 +43945,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateInput = {
@@ -42616,6 +43991,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateManyInput = {
@@ -42677,6 +44055,7 @@ export namespace Prisma {
     head?: EmployeeCreateNestedOneWithoutDepartmentHeadOfInput
     positions?: PositionCreateNestedManyWithoutDepartmentInput
     workInfos?: WorkInfoCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentUncheckedCreateInput = {
@@ -42690,6 +44069,7 @@ export namespace Prisma {
     directorId?: number | null
     positions?: PositionUncheckedCreateNestedManyWithoutDepartmentInput
     workInfos?: WorkInfoUncheckedCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentUpdateInput = {
@@ -42702,6 +44082,7 @@ export namespace Prisma {
     head?: EmployeeUpdateOneWithoutDepartmentHeadOfNestedInput
     positions?: PositionUpdateManyWithoutDepartmentNestedInput
     workInfos?: WorkInfoUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUpdateManyWithoutDepartmentNestedInput
   }
 
   export type DepartmentUncheckedUpdateInput = {
@@ -42715,6 +44096,7 @@ export namespace Prisma {
     directorId?: NullableIntFieldUpdateOperationsInput | number | null
     positions?: PositionUncheckedUpdateManyWithoutDepartmentNestedInput
     workInfos?: WorkInfoUncheckedUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
   export type DepartmentCreateManyInput = {
@@ -45263,6 +46645,62 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeaveViewPermissionCreateInput = {
+    createdAt?: Date | string
+    viewer: EmployeeCreateNestedOneWithoutLeaveViewAsViewerInput
+    department?: DepartmentCreateNestedOneWithoutLeaveViewPermissionsInput
+    target?: EmployeeCreateNestedOneWithoutLeaveViewAsTargetInput
+    grantedBy: EmployeeCreateNestedOneWithoutLeaveViewGrantedInput
+  }
+
+  export type LeaveViewPermissionUncheckedCreateInput = {
+    id?: number
+    viewerId: number
+    departmentId?: number | null
+    targetId?: number | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionUpdateInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    viewer?: EmployeeUpdateOneRequiredWithoutLeaveViewAsViewerNestedInput
+    department?: DepartmentUpdateOneWithoutLeaveViewPermissionsNestedInput
+    target?: EmployeeUpdateOneWithoutLeaveViewAsTargetNestedInput
+    grantedBy?: EmployeeUpdateOneRequiredWithoutLeaveViewGrantedNestedInput
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionCreateManyInput = {
+    id?: number
+    viewerId: number
+    departmentId?: number | null
+    targetId?: number | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionUpdateManyMutationInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -45710,6 +47148,12 @@ export namespace Prisma {
     none?: SalaryViewPermissionWhereInput
   }
 
+  export type LeaveViewPermissionListRelationFilter = {
+    every?: LeaveViewPermissionWhereInput
+    some?: LeaveViewPermissionWhereInput
+    none?: LeaveViewPermissionWhereInput
+  }
+
   export type AttendanceImportLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -45767,6 +47211,10 @@ export namespace Prisma {
   }
 
   export type SalaryViewPermissionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeaveViewPermissionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -47977,6 +49425,49 @@ export namespace Prisma {
     employeeId?: SortOrder
   }
 
+  export type LeaveViewPermissionCountOrderByAggregateInput = {
+    id?: SortOrder
+    viewerId?: SortOrder
+    departmentId?: SortOrder
+    targetId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeaveViewPermissionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    viewerId?: SortOrder
+    departmentId?: SortOrder
+    targetId?: SortOrder
+    grantedById?: SortOrder
+  }
+
+  export type LeaveViewPermissionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    viewerId?: SortOrder
+    departmentId?: SortOrder
+    targetId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeaveViewPermissionMinOrderByAggregateInput = {
+    id?: SortOrder
+    viewerId?: SortOrder
+    departmentId?: SortOrder
+    targetId?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeaveViewPermissionSumOrderByAggregateInput = {
+    id?: SortOrder
+    viewerId?: SortOrder
+    departmentId?: SortOrder
+    targetId?: SortOrder
+    grantedById?: SortOrder
+  }
+
   export type ProposalCreateNestedOneWithoutFilesInput = {
     create?: XOR<ProposalCreateWithoutFilesInput, ProposalUncheckedCreateWithoutFilesInput>
     connectOrCreate?: ProposalCreateOrConnectWithoutFilesInput
@@ -48296,6 +49787,27 @@ export namespace Prisma {
     connect?: SalaryViewPermissionWhereUniqueInput | SalaryViewPermissionWhereUniqueInput[]
   }
 
+  export type LeaveViewPermissionCreateNestedManyWithoutViewerInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutViewerInput, LeaveViewPermissionUncheckedCreateWithoutViewerInput> | LeaveViewPermissionCreateWithoutViewerInput[] | LeaveViewPermissionUncheckedCreateWithoutViewerInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutViewerInput | LeaveViewPermissionCreateOrConnectWithoutViewerInput[]
+    createMany?: LeaveViewPermissionCreateManyViewerInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+  }
+
+  export type LeaveViewPermissionCreateNestedManyWithoutTargetInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutTargetInput, LeaveViewPermissionUncheckedCreateWithoutTargetInput> | LeaveViewPermissionCreateWithoutTargetInput[] | LeaveViewPermissionUncheckedCreateWithoutTargetInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutTargetInput | LeaveViewPermissionCreateOrConnectWithoutTargetInput[]
+    createMany?: LeaveViewPermissionCreateManyTargetInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+  }
+
+  export type LeaveViewPermissionCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutGrantedByInput, LeaveViewPermissionUncheckedCreateWithoutGrantedByInput> | LeaveViewPermissionCreateWithoutGrantedByInput[] | LeaveViewPermissionUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutGrantedByInput | LeaveViewPermissionCreateOrConnectWithoutGrantedByInput[]
+    createMany?: LeaveViewPermissionCreateManyGrantedByInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+  }
+
   export type AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput = {
     create?: XOR<AttendanceImportLogCreateWithoutImportedByInput, AttendanceImportLogUncheckedCreateWithoutImportedByInput> | AttendanceImportLogCreateWithoutImportedByInput[] | AttendanceImportLogUncheckedCreateWithoutImportedByInput[]
     connectOrCreate?: AttendanceImportLogCreateOrConnectWithoutImportedByInput | AttendanceImportLogCreateOrConnectWithoutImportedByInput[]
@@ -48471,6 +49983,27 @@ export namespace Prisma {
     connectOrCreate?: SalaryViewPermissionCreateOrConnectWithoutGrantedByInput | SalaryViewPermissionCreateOrConnectWithoutGrantedByInput[]
     createMany?: SalaryViewPermissionCreateManyGrantedByInputEnvelope
     connect?: SalaryViewPermissionWhereUniqueInput | SalaryViewPermissionWhereUniqueInput[]
+  }
+
+  export type LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutViewerInput, LeaveViewPermissionUncheckedCreateWithoutViewerInput> | LeaveViewPermissionCreateWithoutViewerInput[] | LeaveViewPermissionUncheckedCreateWithoutViewerInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutViewerInput | LeaveViewPermissionCreateOrConnectWithoutViewerInput[]
+    createMany?: LeaveViewPermissionCreateManyViewerInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+  }
+
+  export type LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutTargetInput, LeaveViewPermissionUncheckedCreateWithoutTargetInput> | LeaveViewPermissionCreateWithoutTargetInput[] | LeaveViewPermissionUncheckedCreateWithoutTargetInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutTargetInput | LeaveViewPermissionCreateOrConnectWithoutTargetInput[]
+    createMany?: LeaveViewPermissionCreateManyTargetInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+  }
+
+  export type LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutGrantedByInput, LeaveViewPermissionUncheckedCreateWithoutGrantedByInput> | LeaveViewPermissionCreateWithoutGrantedByInput[] | LeaveViewPermissionUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutGrantedByInput | LeaveViewPermissionCreateOrConnectWithoutGrantedByInput[]
+    createMany?: LeaveViewPermissionCreateManyGrantedByInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
   }
 
   export type EnumSexFieldUpdateOperationsInput = {
@@ -48843,6 +50376,48 @@ export namespace Prisma {
     deleteMany?: SalaryViewPermissionScalarWhereInput | SalaryViewPermissionScalarWhereInput[]
   }
 
+  export type LeaveViewPermissionUpdateManyWithoutViewerNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutViewerInput, LeaveViewPermissionUncheckedCreateWithoutViewerInput> | LeaveViewPermissionCreateWithoutViewerInput[] | LeaveViewPermissionUncheckedCreateWithoutViewerInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutViewerInput | LeaveViewPermissionCreateOrConnectWithoutViewerInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutViewerInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutViewerInput[]
+    createMany?: LeaveViewPermissionCreateManyViewerInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutViewerInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutViewerInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutViewerInput | LeaveViewPermissionUpdateManyWithWhereWithoutViewerInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
+  export type LeaveViewPermissionUpdateManyWithoutTargetNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutTargetInput, LeaveViewPermissionUncheckedCreateWithoutTargetInput> | LeaveViewPermissionCreateWithoutTargetInput[] | LeaveViewPermissionUncheckedCreateWithoutTargetInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutTargetInput | LeaveViewPermissionCreateOrConnectWithoutTargetInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutTargetInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutTargetInput[]
+    createMany?: LeaveViewPermissionCreateManyTargetInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutTargetInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutTargetInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutTargetInput | LeaveViewPermissionUpdateManyWithWhereWithoutTargetInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
+  export type LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutGrantedByInput, LeaveViewPermissionUncheckedCreateWithoutGrantedByInput> | LeaveViewPermissionCreateWithoutGrantedByInput[] | LeaveViewPermissionUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutGrantedByInput | LeaveViewPermissionCreateOrConnectWithoutGrantedByInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutGrantedByInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: LeaveViewPermissionCreateManyGrantedByInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutGrantedByInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutGrantedByInput | LeaveViewPermissionUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
   export type AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput = {
     create?: XOR<AttendanceImportLogCreateWithoutImportedByInput, AttendanceImportLogUncheckedCreateWithoutImportedByInput> | AttendanceImportLogCreateWithoutImportedByInput[] | AttendanceImportLogUncheckedCreateWithoutImportedByInput[]
     connectOrCreate?: AttendanceImportLogCreateOrConnectWithoutImportedByInput | AttendanceImportLogCreateOrConnectWithoutImportedByInput[]
@@ -49187,6 +50762,48 @@ export namespace Prisma {
     deleteMany?: SalaryViewPermissionScalarWhereInput | SalaryViewPermissionScalarWhereInput[]
   }
 
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutViewerInput, LeaveViewPermissionUncheckedCreateWithoutViewerInput> | LeaveViewPermissionCreateWithoutViewerInput[] | LeaveViewPermissionUncheckedCreateWithoutViewerInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutViewerInput | LeaveViewPermissionCreateOrConnectWithoutViewerInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutViewerInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutViewerInput[]
+    createMany?: LeaveViewPermissionCreateManyViewerInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutViewerInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutViewerInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutViewerInput | LeaveViewPermissionUpdateManyWithWhereWithoutViewerInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutTargetInput, LeaveViewPermissionUncheckedCreateWithoutTargetInput> | LeaveViewPermissionCreateWithoutTargetInput[] | LeaveViewPermissionUncheckedCreateWithoutTargetInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutTargetInput | LeaveViewPermissionCreateOrConnectWithoutTargetInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutTargetInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutTargetInput[]
+    createMany?: LeaveViewPermissionCreateManyTargetInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutTargetInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutTargetInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutTargetInput | LeaveViewPermissionUpdateManyWithWhereWithoutTargetInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutGrantedByInput, LeaveViewPermissionUncheckedCreateWithoutGrantedByInput> | LeaveViewPermissionCreateWithoutGrantedByInput[] | LeaveViewPermissionUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutGrantedByInput | LeaveViewPermissionCreateOrConnectWithoutGrantedByInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutGrantedByInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: LeaveViewPermissionCreateManyGrantedByInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutGrantedByInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutGrantedByInput | LeaveViewPermissionUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
   export type EmployeeCreateNestedOneWithoutDepartmentDirectorOfInput = {
     create?: XOR<EmployeeCreateWithoutDepartmentDirectorOfInput, EmployeeUncheckedCreateWithoutDepartmentDirectorOfInput>
     connectOrCreate?: EmployeeCreateOrConnectWithoutDepartmentDirectorOfInput
@@ -49213,6 +50830,13 @@ export namespace Prisma {
     connect?: WorkInfoWhereUniqueInput | WorkInfoWhereUniqueInput[]
   }
 
+  export type LeaveViewPermissionCreateNestedManyWithoutDepartmentInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutDepartmentInput, LeaveViewPermissionUncheckedCreateWithoutDepartmentInput> | LeaveViewPermissionCreateWithoutDepartmentInput[] | LeaveViewPermissionUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutDepartmentInput | LeaveViewPermissionCreateOrConnectWithoutDepartmentInput[]
+    createMany?: LeaveViewPermissionCreateManyDepartmentInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+  }
+
   export type PositionUncheckedCreateNestedManyWithoutDepartmentInput = {
     create?: XOR<PositionCreateWithoutDepartmentInput, PositionUncheckedCreateWithoutDepartmentInput> | PositionCreateWithoutDepartmentInput[] | PositionUncheckedCreateWithoutDepartmentInput[]
     connectOrCreate?: PositionCreateOrConnectWithoutDepartmentInput | PositionCreateOrConnectWithoutDepartmentInput[]
@@ -49225,6 +50849,13 @@ export namespace Prisma {
     connectOrCreate?: WorkInfoCreateOrConnectWithoutDepartmentInput | WorkInfoCreateOrConnectWithoutDepartmentInput[]
     createMany?: WorkInfoCreateManyDepartmentInputEnvelope
     connect?: WorkInfoWhereUniqueInput | WorkInfoWhereUniqueInput[]
+  }
+
+  export type LeaveViewPermissionUncheckedCreateNestedManyWithoutDepartmentInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutDepartmentInput, LeaveViewPermissionUncheckedCreateWithoutDepartmentInput> | LeaveViewPermissionCreateWithoutDepartmentInput[] | LeaveViewPermissionUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutDepartmentInput | LeaveViewPermissionCreateOrConnectWithoutDepartmentInput[]
+    createMany?: LeaveViewPermissionCreateManyDepartmentInputEnvelope
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
   }
 
   export type EmployeeUpdateOneWithoutDepartmentDirectorOfNestedInput = {
@@ -49275,6 +50906,20 @@ export namespace Prisma {
     deleteMany?: WorkInfoScalarWhereInput | WorkInfoScalarWhereInput[]
   }
 
+  export type LeaveViewPermissionUpdateManyWithoutDepartmentNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutDepartmentInput, LeaveViewPermissionUncheckedCreateWithoutDepartmentInput> | LeaveViewPermissionCreateWithoutDepartmentInput[] | LeaveViewPermissionUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutDepartmentInput | LeaveViewPermissionCreateOrConnectWithoutDepartmentInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutDepartmentInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutDepartmentInput[]
+    createMany?: LeaveViewPermissionCreateManyDepartmentInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutDepartmentInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutDepartmentInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutDepartmentInput | LeaveViewPermissionUpdateManyWithWhereWithoutDepartmentInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+  }
+
   export type PositionUncheckedUpdateManyWithoutDepartmentNestedInput = {
     create?: XOR<PositionCreateWithoutDepartmentInput, PositionUncheckedCreateWithoutDepartmentInput> | PositionCreateWithoutDepartmentInput[] | PositionUncheckedCreateWithoutDepartmentInput[]
     connectOrCreate?: PositionCreateOrConnectWithoutDepartmentInput | PositionCreateOrConnectWithoutDepartmentInput[]
@@ -49301,6 +50946,20 @@ export namespace Prisma {
     update?: WorkInfoUpdateWithWhereUniqueWithoutDepartmentInput | WorkInfoUpdateWithWhereUniqueWithoutDepartmentInput[]
     updateMany?: WorkInfoUpdateManyWithWhereWithoutDepartmentInput | WorkInfoUpdateManyWithWhereWithoutDepartmentInput[]
     deleteMany?: WorkInfoScalarWhereInput | WorkInfoScalarWhereInput[]
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentNestedInput = {
+    create?: XOR<LeaveViewPermissionCreateWithoutDepartmentInput, LeaveViewPermissionUncheckedCreateWithoutDepartmentInput> | LeaveViewPermissionCreateWithoutDepartmentInput[] | LeaveViewPermissionUncheckedCreateWithoutDepartmentInput[]
+    connectOrCreate?: LeaveViewPermissionCreateOrConnectWithoutDepartmentInput | LeaveViewPermissionCreateOrConnectWithoutDepartmentInput[]
+    upsert?: LeaveViewPermissionUpsertWithWhereUniqueWithoutDepartmentInput | LeaveViewPermissionUpsertWithWhereUniqueWithoutDepartmentInput[]
+    createMany?: LeaveViewPermissionCreateManyDepartmentInputEnvelope
+    set?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    disconnect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    delete?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    connect?: LeaveViewPermissionWhereUniqueInput | LeaveViewPermissionWhereUniqueInput[]
+    update?: LeaveViewPermissionUpdateWithWhereUniqueWithoutDepartmentInput | LeaveViewPermissionUpdateWithWhereUniqueWithoutDepartmentInput[]
+    updateMany?: LeaveViewPermissionUpdateManyWithWhereWithoutDepartmentInput | LeaveViewPermissionUpdateManyWithWhereWithoutDepartmentInput[]
+    deleteMany?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
   }
 
   export type DepartmentCreateNestedOneWithoutPositionsInput = {
@@ -50399,6 +52058,66 @@ export namespace Prisma {
     update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutUserNotificationsInput, EmployeeUpdateWithoutUserNotificationsInput>, EmployeeUncheckedUpdateWithoutUserNotificationsInput>
   }
 
+  export type EmployeeCreateNestedOneWithoutLeaveViewAsViewerInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveViewAsViewerInput, EmployeeUncheckedCreateWithoutLeaveViewAsViewerInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveViewAsViewerInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type DepartmentCreateNestedOneWithoutLeaveViewPermissionsInput = {
+    create?: XOR<DepartmentCreateWithoutLeaveViewPermissionsInput, DepartmentUncheckedCreateWithoutLeaveViewPermissionsInput>
+    connectOrCreate?: DepartmentCreateOrConnectWithoutLeaveViewPermissionsInput
+    connect?: DepartmentWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutLeaveViewAsTargetInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveViewAsTargetInput, EmployeeUncheckedCreateWithoutLeaveViewAsTargetInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveViewAsTargetInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutLeaveViewGrantedInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveViewGrantedInput, EmployeeUncheckedCreateWithoutLeaveViewGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveViewGrantedInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutLeaveViewAsViewerNestedInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveViewAsViewerInput, EmployeeUncheckedCreateWithoutLeaveViewAsViewerInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveViewAsViewerInput
+    upsert?: EmployeeUpsertWithoutLeaveViewAsViewerInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutLeaveViewAsViewerInput, EmployeeUpdateWithoutLeaveViewAsViewerInput>, EmployeeUncheckedUpdateWithoutLeaveViewAsViewerInput>
+  }
+
+  export type DepartmentUpdateOneWithoutLeaveViewPermissionsNestedInput = {
+    create?: XOR<DepartmentCreateWithoutLeaveViewPermissionsInput, DepartmentUncheckedCreateWithoutLeaveViewPermissionsInput>
+    connectOrCreate?: DepartmentCreateOrConnectWithoutLeaveViewPermissionsInput
+    upsert?: DepartmentUpsertWithoutLeaveViewPermissionsInput
+    disconnect?: DepartmentWhereInput | boolean
+    delete?: DepartmentWhereInput | boolean
+    connect?: DepartmentWhereUniqueInput
+    update?: XOR<XOR<DepartmentUpdateToOneWithWhereWithoutLeaveViewPermissionsInput, DepartmentUpdateWithoutLeaveViewPermissionsInput>, DepartmentUncheckedUpdateWithoutLeaveViewPermissionsInput>
+  }
+
+  export type EmployeeUpdateOneWithoutLeaveViewAsTargetNestedInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveViewAsTargetInput, EmployeeUncheckedCreateWithoutLeaveViewAsTargetInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveViewAsTargetInput
+    upsert?: EmployeeUpsertWithoutLeaveViewAsTargetInput
+    disconnect?: EmployeeWhereInput | boolean
+    delete?: EmployeeWhereInput | boolean
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutLeaveViewAsTargetInput, EmployeeUpdateWithoutLeaveViewAsTargetInput>, EmployeeUncheckedUpdateWithoutLeaveViewAsTargetInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutLeaveViewGrantedNestedInput = {
+    create?: XOR<EmployeeCreateWithoutLeaveViewGrantedInput, EmployeeUncheckedCreateWithoutLeaveViewGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutLeaveViewGrantedInput
+    upsert?: EmployeeUpsertWithoutLeaveViewGrantedInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutLeaveViewGrantedInput, EmployeeUpdateWithoutLeaveViewGrantedInput>, EmployeeUncheckedUpdateWithoutLeaveViewGrantedInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -51177,6 +52896,7 @@ export namespace Prisma {
     head?: EmployeeCreateNestedOneWithoutDepartmentHeadOfInput
     positions?: PositionCreateNestedManyWithoutDepartmentInput
     workInfos?: WorkInfoCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentUncheckedCreateWithoutDirectorInput = {
@@ -51189,6 +52909,7 @@ export namespace Prisma {
     headId?: number | null
     positions?: PositionUncheckedCreateNestedManyWithoutDepartmentInput
     workInfos?: WorkInfoUncheckedCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentCreateOrConnectWithoutDirectorInput = {
@@ -51205,6 +52926,7 @@ export namespace Prisma {
     director?: EmployeeCreateNestedOneWithoutDepartmentDirectorOfInput
     positions?: PositionCreateNestedManyWithoutDepartmentInput
     workInfos?: WorkInfoCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentUncheckedCreateWithoutHeadInput = {
@@ -51217,6 +52939,7 @@ export namespace Prisma {
     directorId?: number | null
     positions?: PositionUncheckedCreateNestedManyWithoutDepartmentInput
     workInfos?: WorkInfoUncheckedCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentCreateOrConnectWithoutHeadInput = {
@@ -51263,6 +52986,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSubordinatesInput = {
@@ -51305,6 +53031,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSubordinatesInput = {
@@ -51351,6 +53080,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutManagerInput = {
@@ -51393,6 +53125,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutManagerInput = {
@@ -52168,6 +53903,81 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LeaveViewPermissionCreateWithoutViewerInput = {
+    createdAt?: Date | string
+    department?: DepartmentCreateNestedOneWithoutLeaveViewPermissionsInput
+    target?: EmployeeCreateNestedOneWithoutLeaveViewAsTargetInput
+    grantedBy: EmployeeCreateNestedOneWithoutLeaveViewGrantedInput
+  }
+
+  export type LeaveViewPermissionUncheckedCreateWithoutViewerInput = {
+    id?: number
+    departmentId?: number | null
+    targetId?: number | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionCreateOrConnectWithoutViewerInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    create: XOR<LeaveViewPermissionCreateWithoutViewerInput, LeaveViewPermissionUncheckedCreateWithoutViewerInput>
+  }
+
+  export type LeaveViewPermissionCreateManyViewerInputEnvelope = {
+    data: LeaveViewPermissionCreateManyViewerInput | LeaveViewPermissionCreateManyViewerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeaveViewPermissionCreateWithoutTargetInput = {
+    createdAt?: Date | string
+    viewer: EmployeeCreateNestedOneWithoutLeaveViewAsViewerInput
+    department?: DepartmentCreateNestedOneWithoutLeaveViewPermissionsInput
+    grantedBy: EmployeeCreateNestedOneWithoutLeaveViewGrantedInput
+  }
+
+  export type LeaveViewPermissionUncheckedCreateWithoutTargetInput = {
+    id?: number
+    viewerId: number
+    departmentId?: number | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionCreateOrConnectWithoutTargetInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    create: XOR<LeaveViewPermissionCreateWithoutTargetInput, LeaveViewPermissionUncheckedCreateWithoutTargetInput>
+  }
+
+  export type LeaveViewPermissionCreateManyTargetInputEnvelope = {
+    data: LeaveViewPermissionCreateManyTargetInput | LeaveViewPermissionCreateManyTargetInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeaveViewPermissionCreateWithoutGrantedByInput = {
+    createdAt?: Date | string
+    viewer: EmployeeCreateNestedOneWithoutLeaveViewAsViewerInput
+    department?: DepartmentCreateNestedOneWithoutLeaveViewPermissionsInput
+    target?: EmployeeCreateNestedOneWithoutLeaveViewAsTargetInput
+  }
+
+  export type LeaveViewPermissionUncheckedCreateWithoutGrantedByInput = {
+    id?: number
+    viewerId: number
+    departmentId?: number | null
+    targetId?: number | null
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionCreateOrConnectWithoutGrantedByInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    create: XOR<LeaveViewPermissionCreateWithoutGrantedByInput, LeaveViewPermissionUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type LeaveViewPermissionCreateManyGrantedByInputEnvelope = {
+    data: LeaveViewPermissionCreateManyGrantedByInput | LeaveViewPermissionCreateManyGrantedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AttendanceImportLogUpsertWithWhereUniqueWithoutImportedByInput = {
     where: AttendanceImportLogWhereUniqueInput
     update: XOR<AttendanceImportLogUpdateWithoutImportedByInput, AttendanceImportLogUncheckedUpdateWithoutImportedByInput>
@@ -52242,6 +54052,7 @@ export namespace Prisma {
     head?: EmployeeUpdateOneWithoutDepartmentHeadOfNestedInput
     positions?: PositionUpdateManyWithoutDepartmentNestedInput
     workInfos?: WorkInfoUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUpdateManyWithoutDepartmentNestedInput
   }
 
   export type DepartmentUncheckedUpdateWithoutDirectorInput = {
@@ -52254,6 +54065,7 @@ export namespace Prisma {
     headId?: NullableIntFieldUpdateOperationsInput | number | null
     positions?: PositionUncheckedUpdateManyWithoutDepartmentNestedInput
     workInfos?: WorkInfoUncheckedUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
   export type DepartmentUpsertWithoutHeadInput = {
@@ -52276,6 +54088,7 @@ export namespace Prisma {
     director?: EmployeeUpdateOneWithoutDepartmentDirectorOfNestedInput
     positions?: PositionUpdateManyWithoutDepartmentNestedInput
     workInfos?: WorkInfoUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUpdateManyWithoutDepartmentNestedInput
   }
 
   export type DepartmentUncheckedUpdateWithoutHeadInput = {
@@ -52288,6 +54101,7 @@ export namespace Prisma {
     directorId?: NullableIntFieldUpdateOperationsInput | number | null
     positions?: PositionUncheckedUpdateManyWithoutDepartmentNestedInput
     workInfos?: WorkInfoUncheckedUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
   export type EmployeeUpsertWithoutSubordinatesInput = {
@@ -52340,6 +54154,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSubordinatesInput = {
@@ -52382,6 +54199,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithWhereUniqueWithoutManagerInput = {
@@ -53010,6 +54830,66 @@ export namespace Prisma {
     data: XOR<SalaryViewPermissionUpdateManyMutationInput, SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByInput>
   }
 
+  export type LeaveViewPermissionUpsertWithWhereUniqueWithoutViewerInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    update: XOR<LeaveViewPermissionUpdateWithoutViewerInput, LeaveViewPermissionUncheckedUpdateWithoutViewerInput>
+    create: XOR<LeaveViewPermissionCreateWithoutViewerInput, LeaveViewPermissionUncheckedCreateWithoutViewerInput>
+  }
+
+  export type LeaveViewPermissionUpdateWithWhereUniqueWithoutViewerInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    data: XOR<LeaveViewPermissionUpdateWithoutViewerInput, LeaveViewPermissionUncheckedUpdateWithoutViewerInput>
+  }
+
+  export type LeaveViewPermissionUpdateManyWithWhereWithoutViewerInput = {
+    where: LeaveViewPermissionScalarWhereInput
+    data: XOR<LeaveViewPermissionUpdateManyMutationInput, LeaveViewPermissionUncheckedUpdateManyWithoutViewerInput>
+  }
+
+  export type LeaveViewPermissionScalarWhereInput = {
+    AND?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+    OR?: LeaveViewPermissionScalarWhereInput[]
+    NOT?: LeaveViewPermissionScalarWhereInput | LeaveViewPermissionScalarWhereInput[]
+    id?: IntFilter<"LeaveViewPermission"> | number
+    viewerId?: IntFilter<"LeaveViewPermission"> | number
+    departmentId?: IntNullableFilter<"LeaveViewPermission"> | number | null
+    targetId?: IntNullableFilter<"LeaveViewPermission"> | number | null
+    grantedById?: IntFilter<"LeaveViewPermission"> | number
+    createdAt?: DateTimeFilter<"LeaveViewPermission"> | Date | string
+  }
+
+  export type LeaveViewPermissionUpsertWithWhereUniqueWithoutTargetInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    update: XOR<LeaveViewPermissionUpdateWithoutTargetInput, LeaveViewPermissionUncheckedUpdateWithoutTargetInput>
+    create: XOR<LeaveViewPermissionCreateWithoutTargetInput, LeaveViewPermissionUncheckedCreateWithoutTargetInput>
+  }
+
+  export type LeaveViewPermissionUpdateWithWhereUniqueWithoutTargetInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    data: XOR<LeaveViewPermissionUpdateWithoutTargetInput, LeaveViewPermissionUncheckedUpdateWithoutTargetInput>
+  }
+
+  export type LeaveViewPermissionUpdateManyWithWhereWithoutTargetInput = {
+    where: LeaveViewPermissionScalarWhereInput
+    data: XOR<LeaveViewPermissionUpdateManyMutationInput, LeaveViewPermissionUncheckedUpdateManyWithoutTargetInput>
+  }
+
+  export type LeaveViewPermissionUpsertWithWhereUniqueWithoutGrantedByInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    update: XOR<LeaveViewPermissionUpdateWithoutGrantedByInput, LeaveViewPermissionUncheckedUpdateWithoutGrantedByInput>
+    create: XOR<LeaveViewPermissionCreateWithoutGrantedByInput, LeaveViewPermissionUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type LeaveViewPermissionUpdateWithWhereUniqueWithoutGrantedByInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    data: XOR<LeaveViewPermissionUpdateWithoutGrantedByInput, LeaveViewPermissionUncheckedUpdateWithoutGrantedByInput>
+  }
+
+  export type LeaveViewPermissionUpdateManyWithWhereWithoutGrantedByInput = {
+    where: LeaveViewPermissionScalarWhereInput
+    data: XOR<LeaveViewPermissionUpdateManyMutationInput, LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByInput>
+  }
+
   export type EmployeeCreateWithoutDepartmentDirectorOfInput = {
     employeeCode: string
     name: string
@@ -53049,6 +54929,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentDirectorOfInput = {
@@ -53091,6 +54974,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentDirectorOfInput = {
@@ -53137,6 +55023,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentHeadOfInput = {
@@ -53179,6 +55068,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentHeadOfInput = {
@@ -53254,6 +55146,31 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LeaveViewPermissionCreateWithoutDepartmentInput = {
+    createdAt?: Date | string
+    viewer: EmployeeCreateNestedOneWithoutLeaveViewAsViewerInput
+    target?: EmployeeCreateNestedOneWithoutLeaveViewAsTargetInput
+    grantedBy: EmployeeCreateNestedOneWithoutLeaveViewGrantedInput
+  }
+
+  export type LeaveViewPermissionUncheckedCreateWithoutDepartmentInput = {
+    id?: number
+    viewerId: number
+    targetId?: number | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionCreateOrConnectWithoutDepartmentInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    create: XOR<LeaveViewPermissionCreateWithoutDepartmentInput, LeaveViewPermissionUncheckedCreateWithoutDepartmentInput>
+  }
+
+  export type LeaveViewPermissionCreateManyDepartmentInputEnvelope = {
+    data: LeaveViewPermissionCreateManyDepartmentInput | LeaveViewPermissionCreateManyDepartmentInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EmployeeUpsertWithoutDepartmentDirectorOfInput = {
     update: XOR<EmployeeUpdateWithoutDepartmentDirectorOfInput, EmployeeUncheckedUpdateWithoutDepartmentDirectorOfInput>
     create: XOR<EmployeeCreateWithoutDepartmentDirectorOfInput, EmployeeUncheckedCreateWithoutDepartmentDirectorOfInput>
@@ -53304,6 +55221,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentDirectorOfInput = {
@@ -53346,6 +55266,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutDepartmentHeadOfInput = {
@@ -53398,6 +55321,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentHeadOfInput = {
@@ -53440,6 +55366,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type PositionUpsertWithWhereUniqueWithoutDepartmentInput = {
@@ -53506,6 +55435,22 @@ export namespace Prisma {
     employeeId?: IntFilter<"WorkInfo"> | number
   }
 
+  export type LeaveViewPermissionUpsertWithWhereUniqueWithoutDepartmentInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    update: XOR<LeaveViewPermissionUpdateWithoutDepartmentInput, LeaveViewPermissionUncheckedUpdateWithoutDepartmentInput>
+    create: XOR<LeaveViewPermissionCreateWithoutDepartmentInput, LeaveViewPermissionUncheckedCreateWithoutDepartmentInput>
+  }
+
+  export type LeaveViewPermissionUpdateWithWhereUniqueWithoutDepartmentInput = {
+    where: LeaveViewPermissionWhereUniqueInput
+    data: XOR<LeaveViewPermissionUpdateWithoutDepartmentInput, LeaveViewPermissionUncheckedUpdateWithoutDepartmentInput>
+  }
+
+  export type LeaveViewPermissionUpdateManyWithWhereWithoutDepartmentInput = {
+    where: LeaveViewPermissionScalarWhereInput
+    data: XOR<LeaveViewPermissionUpdateManyMutationInput, LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentInput>
+  }
+
   export type DepartmentCreateWithoutPositionsInput = {
     name: string
     abbreviation: string
@@ -53515,6 +55460,7 @@ export namespace Prisma {
     director?: EmployeeCreateNestedOneWithoutDepartmentDirectorOfInput
     head?: EmployeeCreateNestedOneWithoutDepartmentHeadOfInput
     workInfos?: WorkInfoCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentUncheckedCreateWithoutPositionsInput = {
@@ -53527,6 +55473,7 @@ export namespace Prisma {
     headId?: number | null
     directorId?: number | null
     workInfos?: WorkInfoUncheckedCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentCreateOrConnectWithoutPositionsInput = {
@@ -53593,6 +55540,7 @@ export namespace Prisma {
     director?: EmployeeUpdateOneWithoutDepartmentDirectorOfNestedInput
     head?: EmployeeUpdateOneWithoutDepartmentHeadOfNestedInput
     workInfos?: WorkInfoUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUpdateManyWithoutDepartmentNestedInput
   }
 
   export type DepartmentUncheckedUpdateWithoutPositionsInput = {
@@ -53605,6 +55553,7 @@ export namespace Prisma {
     headId?: NullableIntFieldUpdateOperationsInput | number | null
     directorId?: NullableIntFieldUpdateOperationsInput | number | null
     workInfos?: WorkInfoUncheckedUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
   export type WorkInfoUpsertWithWhereUniqueWithoutPositionInput = {
@@ -53632,6 +55581,7 @@ export namespace Prisma {
     director?: EmployeeCreateNestedOneWithoutDepartmentDirectorOfInput
     head?: EmployeeCreateNestedOneWithoutDepartmentHeadOfInput
     positions?: PositionCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentUncheckedCreateWithoutWorkInfosInput = {
@@ -53644,6 +55594,7 @@ export namespace Prisma {
     headId?: number | null
     directorId?: number | null
     positions?: PositionUncheckedCreateNestedManyWithoutDepartmentInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedCreateNestedManyWithoutDepartmentInput
   }
 
   export type DepartmentCreateOrConnectWithoutWorkInfosInput = {
@@ -53690,6 +55641,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutWorkInfoInput = {
@@ -53732,6 +55686,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutWorkInfoInput = {
@@ -53783,6 +55740,7 @@ export namespace Prisma {
     director?: EmployeeUpdateOneWithoutDepartmentDirectorOfNestedInput
     head?: EmployeeUpdateOneWithoutDepartmentHeadOfNestedInput
     positions?: PositionUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUpdateManyWithoutDepartmentNestedInput
   }
 
   export type DepartmentUncheckedUpdateWithoutWorkInfosInput = {
@@ -53795,6 +55753,7 @@ export namespace Prisma {
     headId?: NullableIntFieldUpdateOperationsInput | number | null
     directorId?: NullableIntFieldUpdateOperationsInput | number | null
     positions?: PositionUncheckedUpdateManyWithoutDepartmentNestedInput
+    leaveViewPermissions?: LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentNestedInput
   }
 
   export type EmployeeUpsertWithoutWorkInfoInput = {
@@ -53847,6 +55806,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutWorkInfoInput = {
@@ -53889,6 +55851,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type PositionUpsertWithoutEmployeesInput = {
@@ -53960,6 +55925,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutContactInfoInput = {
@@ -54002,6 +55970,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutContactInfoInput = {
@@ -54059,6 +56030,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutContactInfoInput = {
@@ -54101,6 +56075,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveApprovalStepCreateWithoutLeaveRequestInput = {
@@ -54196,6 +56173,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveRequestInput = {
@@ -54238,6 +56218,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveRequestInput = {
@@ -54378,6 +56361,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveRequestInput = {
@@ -54420,6 +56406,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type FileUpsertWithoutLeaveRequestsInput = {
@@ -54575,6 +56564,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveBalancesInput = {
@@ -54617,6 +56609,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveBalancesInput = {
@@ -54674,6 +56669,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveBalancesInput = {
@@ -54716,6 +56714,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveRequestCreateWithoutApprovalStepsInput = {
@@ -54878,6 +56879,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveApprovalStepsInput = {
@@ -54920,6 +56924,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveApprovalStepsInput = {
@@ -54997,6 +57004,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveApprovalStepsInput = {
@@ -55039,6 +57049,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveApprovalStepUpsertWithoutApproversInput = {
@@ -55133,6 +57146,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAttendanceImportLogInput = {
@@ -55175,6 +57191,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAttendanceImportLogInput = {
@@ -55248,6 +57267,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAttendanceImportLogInput = {
@@ -55290,6 +57312,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type AttendanceImportLogCreateWithoutAttendancesInput = {
@@ -55349,6 +57374,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAttendanceInput = {
@@ -55391,6 +57419,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAttendanceInput = {
@@ -55472,6 +57503,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAttendanceInput = {
@@ -55514,6 +57548,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type KPIEmployeeCreateWithoutKpiInput = {
@@ -55596,6 +57633,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutKPIEmployeeInput = {
@@ -55638,6 +57678,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutKPIEmployeeInput = {
@@ -55750,6 +57793,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutKPIEmployeeInput = {
@@ -55792,6 +57838,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type KPIUpsertWithoutKpiEmployeesInput = {
@@ -55964,6 +58013,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsCreatedInput = {
@@ -56006,6 +58058,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsCreatedInput = {
@@ -56052,6 +58107,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsProposedInput = {
@@ -56094,6 +58152,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsProposedInput = {
@@ -56266,6 +58327,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsCreatedInput = {
@@ -56308,6 +58372,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalsProposedInput = {
@@ -56360,6 +58427,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsProposedInput = {
@@ -56402,6 +58472,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type ProposalApproverUpsertWithWhereUniqueWithoutProposalInput = {
@@ -56561,6 +58634,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalSignaturesInput = {
@@ -56603,6 +58679,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalSignaturesInput = {
@@ -56722,6 +58801,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalSignaturesInput = {
@@ -56764,6 +58846,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutProposalApprovalsInput = {
@@ -56805,6 +58890,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalApprovalsInput = {
@@ -56847,6 +58935,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalApprovalsInput = {
@@ -56960,6 +59051,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalApprovalsInput = {
@@ -57002,6 +59096,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type ProposalUpsertWithoutApproversInput = {
@@ -57170,6 +59267,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssetsReceivedInput = {
@@ -57212,6 +59312,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssetsReceivedInput = {
@@ -57258,6 +59361,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssetsIssuedInput = {
@@ -57300,6 +59406,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssetsIssuedInput = {
@@ -57385,6 +59494,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssetsReceivedInput = {
@@ -57427,6 +59539,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutAssetsIssuedInput = {
@@ -57479,6 +59594,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssetsIssuedInput = {
@@ -57521,6 +59639,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutCompensatoryLeavesInput = {
@@ -57562,6 +59683,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutCompensatoryLeavesInput = {
@@ -57604,6 +59728,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutCompensatoryLeavesInput = {
@@ -57661,6 +59788,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutCompensatoryLeavesInput = {
@@ -57703,6 +59833,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutSalariesInput = {
@@ -57744,6 +59877,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalariesInput = {
@@ -57786,6 +59922,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalariesInput = {
@@ -57869,6 +60008,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalariesInput = {
@@ -57911,6 +60053,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type SalaryBatchUpsertWithoutSalariesInput = {
@@ -58113,6 +60258,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryBatchesInput = {
@@ -58155,6 +60303,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryBatchesInput = {
@@ -58228,6 +60379,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryBatchesInput = {
@@ -58270,6 +60424,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -58311,6 +60468,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -58353,6 +60513,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsAsViewerInput = {
@@ -58399,6 +60562,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsAsTargetInput = {
@@ -58441,6 +60607,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsAsTargetInput = {
@@ -58487,6 +60656,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsInput = {
@@ -58529,6 +60701,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsInput = {
@@ -58586,6 +60761,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -58628,6 +60806,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutSalaryViewPermissionsAsTargetInput = {
@@ -58680,6 +60861,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsAsTargetInput = {
@@ -58722,6 +60906,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUpsertWithoutSalaryViewPermissionsInput = {
@@ -58774,6 +60961,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsInput = {
@@ -58816,6 +61006,9 @@ export namespace Prisma {
     salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutPushSubscriptionsInput = {
@@ -58857,6 +61050,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -58899,6 +61095,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -58956,6 +61155,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -58998,6 +61200,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutNotificationPreferenceInput = {
@@ -59039,6 +61244,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutNotificationPreferenceInput = {
@@ -59081,6 +61289,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutNotificationPreferenceInput = {
@@ -59138,6 +61349,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutNotificationPreferenceInput = {
@@ -59180,6 +61394,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutUserNotificationsInput = {
@@ -59221,6 +61438,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutUserNotificationsInput = {
@@ -59263,6 +61483,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutUserNotificationsInput = {
@@ -59320,6 +61543,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutUserNotificationsInput = {
@@ -59362,6 +61588,657 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeCreateWithoutLeaveViewAsViewerInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutLeaveViewAsViewerInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutLeaveViewAsViewerInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutLeaveViewAsViewerInput, EmployeeUncheckedCreateWithoutLeaveViewAsViewerInput>
+  }
+
+  export type DepartmentCreateWithoutLeaveViewPermissionsInput = {
+    name: string
+    abbreviation: string
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    director?: EmployeeCreateNestedOneWithoutDepartmentDirectorOfInput
+    head?: EmployeeCreateNestedOneWithoutDepartmentHeadOfInput
+    positions?: PositionCreateNestedManyWithoutDepartmentInput
+    workInfos?: WorkInfoCreateNestedManyWithoutDepartmentInput
+  }
+
+  export type DepartmentUncheckedCreateWithoutLeaveViewPermissionsInput = {
+    id?: number
+    name: string
+    abbreviation: string
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    headId?: number | null
+    directorId?: number | null
+    positions?: PositionUncheckedCreateNestedManyWithoutDepartmentInput
+    workInfos?: WorkInfoUncheckedCreateNestedManyWithoutDepartmentInput
+  }
+
+  export type DepartmentCreateOrConnectWithoutLeaveViewPermissionsInput = {
+    where: DepartmentWhereUniqueInput
+    create: XOR<DepartmentCreateWithoutLeaveViewPermissionsInput, DepartmentUncheckedCreateWithoutLeaveViewPermissionsInput>
+  }
+
+  export type EmployeeCreateWithoutLeaveViewAsTargetInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutLeaveViewAsTargetInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutLeaveViewAsTargetInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutLeaveViewAsTargetInput, EmployeeUncheckedCreateWithoutLeaveViewAsTargetInput>
+  }
+
+  export type EmployeeCreateWithoutLeaveViewGrantedInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutLeaveViewGrantedInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutLeaveViewGrantedInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutLeaveViewGrantedInput, EmployeeUncheckedCreateWithoutLeaveViewGrantedInput>
+  }
+
+  export type EmployeeUpsertWithoutLeaveViewAsViewerInput = {
+    update: XOR<EmployeeUpdateWithoutLeaveViewAsViewerInput, EmployeeUncheckedUpdateWithoutLeaveViewAsViewerInput>
+    create: XOR<EmployeeCreateWithoutLeaveViewAsViewerInput, EmployeeUncheckedCreateWithoutLeaveViewAsViewerInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutLeaveViewAsViewerInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutLeaveViewAsViewerInput, EmployeeUncheckedUpdateWithoutLeaveViewAsViewerInput>
+  }
+
+  export type EmployeeUpdateWithoutLeaveViewAsViewerInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutLeaveViewAsViewerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type DepartmentUpsertWithoutLeaveViewPermissionsInput = {
+    update: XOR<DepartmentUpdateWithoutLeaveViewPermissionsInput, DepartmentUncheckedUpdateWithoutLeaveViewPermissionsInput>
+    create: XOR<DepartmentCreateWithoutLeaveViewPermissionsInput, DepartmentUncheckedCreateWithoutLeaveViewPermissionsInput>
+    where?: DepartmentWhereInput
+  }
+
+  export type DepartmentUpdateToOneWithWhereWithoutLeaveViewPermissionsInput = {
+    where?: DepartmentWhereInput
+    data: XOR<DepartmentUpdateWithoutLeaveViewPermissionsInput, DepartmentUncheckedUpdateWithoutLeaveViewPermissionsInput>
+  }
+
+  export type DepartmentUpdateWithoutLeaveViewPermissionsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    abbreviation?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    director?: EmployeeUpdateOneWithoutDepartmentDirectorOfNestedInput
+    head?: EmployeeUpdateOneWithoutDepartmentHeadOfNestedInput
+    positions?: PositionUpdateManyWithoutDepartmentNestedInput
+    workInfos?: WorkInfoUpdateManyWithoutDepartmentNestedInput
+  }
+
+  export type DepartmentUncheckedUpdateWithoutLeaveViewPermissionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    abbreviation?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    headId?: NullableIntFieldUpdateOperationsInput | number | null
+    directorId?: NullableIntFieldUpdateOperationsInput | number | null
+    positions?: PositionUncheckedUpdateManyWithoutDepartmentNestedInput
+    workInfos?: WorkInfoUncheckedUpdateManyWithoutDepartmentNestedInput
+  }
+
+  export type EmployeeUpsertWithoutLeaveViewAsTargetInput = {
+    update: XOR<EmployeeUpdateWithoutLeaveViewAsTargetInput, EmployeeUncheckedUpdateWithoutLeaveViewAsTargetInput>
+    create: XOR<EmployeeCreateWithoutLeaveViewAsTargetInput, EmployeeUncheckedCreateWithoutLeaveViewAsTargetInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutLeaveViewAsTargetInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutLeaveViewAsTargetInput, EmployeeUncheckedUpdateWithoutLeaveViewAsTargetInput>
+  }
+
+  export type EmployeeUpdateWithoutLeaveViewAsTargetInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutLeaveViewAsTargetInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUpsertWithoutLeaveViewGrantedInput = {
+    update: XOR<EmployeeUpdateWithoutLeaveViewGrantedInput, EmployeeUncheckedUpdateWithoutLeaveViewGrantedInput>
+    create: XOR<EmployeeCreateWithoutLeaveViewGrantedInput, EmployeeUncheckedCreateWithoutLeaveViewGrantedInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutLeaveViewGrantedInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutLeaveViewGrantedInput, EmployeeUncheckedUpdateWithoutLeaveViewGrantedInput>
+  }
+
+  export type EmployeeUpdateWithoutLeaveViewGrantedInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutLeaveViewGrantedInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
   }
 
   export type LeaveRequestCreateManyHandoverFileInput = {
@@ -59806,6 +62683,30 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type LeaveViewPermissionCreateManyViewerInput = {
+    id?: number
+    departmentId?: number | null
+    targetId?: number | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionCreateManyTargetInput = {
+    id?: number
+    viewerId: number
+    departmentId?: number | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type LeaveViewPermissionCreateManyGrantedByInput = {
+    id?: number
+    viewerId: number
+    departmentId?: number | null
+    targetId?: number | null
+    createdAt?: Date | string
+  }
+
   export type AttendanceImportLogUpdateWithoutImportedByInput = {
     filename?: StringFieldUpdateOperationsInput | string
     importedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59864,6 +62765,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutManagerInput = {
@@ -59906,6 +62810,9 @@ export namespace Prisma {
     salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
     salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
     salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutManagerInput = {
@@ -60705,6 +63612,75 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeaveViewPermissionUpdateWithoutViewerInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    department?: DepartmentUpdateOneWithoutLeaveViewPermissionsNestedInput
+    target?: EmployeeUpdateOneWithoutLeaveViewAsTargetNestedInput
+    grantedBy?: EmployeeUpdateOneRequiredWithoutLeaveViewGrantedNestedInput
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateWithoutViewerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutViewerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionUpdateWithoutTargetInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    viewer?: EmployeeUpdateOneRequiredWithoutLeaveViewAsViewerNestedInput
+    department?: DepartmentUpdateOneWithoutLeaveViewPermissionsNestedInput
+    grantedBy?: EmployeeUpdateOneRequiredWithoutLeaveViewGrantedNestedInput
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateWithoutTargetInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutTargetInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionUpdateWithoutGrantedByInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    viewer?: EmployeeUpdateOneRequiredWithoutLeaveViewAsViewerNestedInput
+    department?: DepartmentUpdateOneWithoutLeaveViewPermissionsNestedInput
+    target?: EmployeeUpdateOneWithoutLeaveViewAsTargetNestedInput
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    departmentId?: NullableIntFieldUpdateOperationsInput | number | null
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PositionCreateManyDepartmentInput = {
     id?: number
     name: string
@@ -60727,6 +63703,14 @@ export namespace Prisma {
     contractType?: string | null
     contractEndDate?: Date | string | null
     employeeId: number
+  }
+
+  export type LeaveViewPermissionCreateManyDepartmentInput = {
+    id?: number
+    viewerId: number
+    targetId?: number | null
+    grantedById: number
+    createdAt?: Date | string
   }
 
   export type PositionUpdateWithoutDepartmentInput = {
@@ -60799,6 +63783,29 @@ export namespace Prisma {
     contractType?: NullableStringFieldUpdateOperationsInput | string | null
     contractEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employeeId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeaveViewPermissionUpdateWithoutDepartmentInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    viewer?: EmployeeUpdateOneRequiredWithoutLeaveViewAsViewerNestedInput
+    target?: EmployeeUpdateOneWithoutLeaveViewAsTargetNestedInput
+    grantedBy?: EmployeeUpdateOneRequiredWithoutLeaveViewGrantedNestedInput
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateWithoutDepartmentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveViewPermissionUncheckedUpdateManyWithoutDepartmentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    viewerId?: IntFieldUpdateOperationsInput | number
+    targetId?: NullableIntFieldUpdateOperationsInput | number | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WorkInfoCreateManyPositionInput = {

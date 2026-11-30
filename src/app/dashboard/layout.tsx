@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { App as AntdApp, ConfigProvider } from "antd";
 import viVN from "antd/locale/vi_VN";
 import MaintenanceBanner from "./MaintenanceBanner";
+import PushAutoPrompt from "@/components/PushAutoPrompt";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 export const experimental_ppr = true;
@@ -38,6 +39,7 @@ export default async function DashboardLayout({
         <ClientDashboard isAdmin={isAdmin}>
           {" "}
           <MaintenanceBanner />
+          <PushAutoPrompt />
           {children}
         </ClientDashboard>
       </AntdApp>

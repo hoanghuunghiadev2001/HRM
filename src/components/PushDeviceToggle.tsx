@@ -3,6 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Switch, message } from "antd";
 import { Monitor, Smartphone } from "lucide-react";
+import {
+  getActiveRegistration,
+  inAppBrowserName,
+  iosVersion,
+  isIos,
+  isMobile,
+  isStandalone,
+  subscribePush,
+} from "@/lib/push-client";
 
 type State =
   | "loading"
@@ -16,90 +25,6 @@ type State =
   | "denied" // người dùng đã chặn thông báo
   | "off"
   | "on";
-
-// Production: next-pwa sinh /sw.js (đã nạp push-sw.js). Dev: PWA tắt → dùng thẳng push-sw.js
-const SW_URL =
-  process.env.NODE_ENV === "production" ? "/sw.js" : "/push-sw.js";
-
-const SW_TIMEOUT = 20000;
-
-function withTimeout<T>(p: Promise<T>, ms: number, msg: string): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error(msg)), ms);
-    p.then(
-      (v) => {
-        clearTimeout(t);
-        resolve(v);
-      },
-      (e) => {
-        clearTimeout(t);
-        reject(e);
-      },
-    );
-  });
-}
-
-/** Đăng ký service worker và chờ nó chạy (active). Lỗi cài đặt → reject rõ ràng. */
-async function getActiveRegistration(): Promise<ServiceWorkerRegistration> {
-  const reg = await navigator.serviceWorker.register(SW_URL);
-  if (reg.active) return reg;
-  const worker = reg.installing || reg.waiting;
-  if (!worker) return navigator.serviceWorker.ready;
-  return withTimeout(
-    new Promise<ServiceWorkerRegistration>((resolve, reject) => {
-      const check = () => {
-        if (worker.state === "activated") resolve(reg);
-        else if (worker.state === "redundant")
-          reject(
-            new Error(
-              "Service worker cài thất bại (có file không tải được). Báo IT kiểm tra /sw.js.",
-            ),
-          );
-      };
-      worker.addEventListener("statechange", check);
-      check();
-    }),
-    SW_TIMEOUT,
-    "Service worker khởi động quá lâu. Tải lại trang rồi thử lại.",
-  );
-}
-
-function urlBase64ToUint8Array(base64: string) {
-  const padding = "=".repeat((4 - (base64.length % 4)) % 4);
-  const raw = atob((base64 + padding).replace(/-/g, "+").replace(/_/g, "/"));
-  return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
-}
-
-const isIos = () =>
-  typeof navigator !== "undefined" &&
-  (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
-
-const isStandalone = () =>
-  typeof window !== "undefined" &&
-  (window.matchMedia?.("(display-mode: standalone)").matches ||
-    (navigator as unknown as { standalone?: boolean }).standalone === true);
-
-const inAppBrowserName = (): string | null => {
-  if (typeof navigator === "undefined") return null;
-  const ua = navigator.userAgent;
-  if (/Zalo/i.test(ua)) return "Zalo";
-  if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return "Facebook / Messenger";
-  if (/Instagram/i.test(ua)) return "Instagram";
-  if (/musical_ly|TikTok|BytedanceWebview/i.test(ua)) return "TikTok";
-  if (/\bLine\//i.test(ua)) return "Line";
-  if (/Android/i.test(ua) && /; wv\)/.test(ua)) return "ứng dụng";
-  return null;
-};
-
-const iosVersion = (): number | null => {
-  const m = navigator.userAgent.match(/OS (\d+)[_.](\d+)/);
-  return m ? Number(m[1]) + Number(m[2]) / 100 : null;
-};
-
-const isMobile = () =>
-  typeof navigator !== "undefined" &&
-  /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
 const HINT: Partial<Record<State, string>> = {
   unsupported:
@@ -197,23 +122,7 @@ export default function PushDeviceToggle({
         setState(permission === "denied" ? "denied" : "off");
         return;
       }
-      const reg = await getActiveRegistration();
-      const sub =
-        (await reg.pushManager.getSubscription()) ??
-        (await withTimeout(
-          reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(publicKey),
-          }),
-          SW_TIMEOUT,
-          "Trình duyệt không phản hồi khi đăng ký thông báo. Thử lại sau.",
-        ));
-      const res = await fetch("/api/push/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscription: sub.toJSON() }),
-      });
-      if (!res.ok) throw new Error("Không lưu được đăng ký");
+      await subscribePush(publicKey);
       setState("on");
       message.success("Đã bật thông báo trên thiết bị này");
     } catch (e) {

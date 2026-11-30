@@ -30,6 +30,14 @@ const nextConfig = {
           },
         ],
       },
+      // Service worker phải luôn lấy bản mới (Cloudflare/trình duyệt không được cache lâu)
+      ...["/sw.js", "/push-sw.js"].map((source) => ({
+        source,
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Service-Worker-Allowed", value: "/" },
+        ],
+      })),
     ];
   },
   // --------------------------------
@@ -97,7 +105,12 @@ export default withAnalyzer(
     importScripts: ["/push-sw.js"],
     // Không precache file lỗi: 1 file 404/redirect làm service worker cài thất bại
     // → thông báo nổi không bật được (nút xoay mãi).
-    buildExcludes: [/app-build-manifest\.json$/],
+    // _buildManifest.js / _ssgManifest.js trả 404 trên server (app router) → bỏ khỏi precache
+    buildExcludes: [
+      /app-build-manifest\.json$/,
+      /_buildManifest\.js$/,
+      /_ssgManifest\.js$/,
+    ],
     publicExcludes: [
       "!noprecache/**/*",
       "!fonts/**/*",

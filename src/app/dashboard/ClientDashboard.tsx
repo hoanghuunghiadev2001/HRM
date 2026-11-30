@@ -255,6 +255,11 @@ export default function ClientDashboard({
             label: "Phòng ban",
           },
           {
+            key: "/dashboard/allRequests/permissions",
+            icon: <ShieldCheck size={17} />,
+            label: "Quyền xem DS yêu cầu",
+          },
+          {
             key: "/dashboard/leave-balance",
             icon: <CalendarCheck size={17} />,
             label: "Quản lý phép năm",

@@ -93,24 +93,28 @@ model Employee {
   salaryViewPermissionsAsViewer SalaryViewPermission[]      @relation("SalaryViewer")
   salaryViewPermissionsAsTarget SalaryViewPermission[]      @relation("SalaryTarget")
   salaryViewPermissions         SalaryViewPermission[]      @relation("SalaryGranter")
+  leaveViewAsViewer             LeaveViewPermission[]       @relation("LeaveViewer")
+  leaveViewAsTarget             LeaveViewPermission[]       @relation("LeaveViewTarget")
+  leaveViewGranted              LeaveViewPermission[]       @relation("LeaveViewGranter")
 
   @@index([employeeCode])
   @@index([managerId])
 }
 
 model Department {
-  id           Int        @id @default(autoincrement())
-  name         String     @unique
-  abbreviation String     @unique
-  description  String?
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  headId       Int?       @unique
-  directorId   Int?       @unique
-  director     Employee?  @relation("DepartmentDirector", fields: [directorId], references: [id])
-  head         Employee?  @relation("DepartmentHead", fields: [headId], references: [id])
-  positions    Position[]
-  workInfos    WorkInfo[]
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  abbreviation         String                @unique
+  description          String?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  headId               Int?                  @unique
+  directorId           Int?                  @unique
+  director             Employee?             @relation("DepartmentDirector", fields: [directorId], references: [id])
+  head                 Employee?             @relation("DepartmentHead", fields: [headId], references: [id])
+  positions            Position[]
+  workInfos            WorkInfo[]
+  leaveViewPermissions LeaveViewPermission[]
 }
 
 model Position {
@@ -703,4 +707,24 @@ model UserNotification {
 
   @@index([employeeId, readAt])
   @@index([employeeId, createdAt])
+}
+
+// Quyền xem "DS yêu cầu": người xem (viewer) được xem đơn của cả 1 phòng ban
+// (departmentId) HOẶC của 1 nhân viên cụ thể (targetId) — mỗi dòng 1 trong 2
+model LeaveViewPermission {
+  id           Int         @id @default(autoincrement())
+  viewerId     Int
+  departmentId Int?
+  targetId     Int?
+  grantedById  Int
+  createdAt    DateTime    @default(now())
+  viewer       Employee    @relation("LeaveViewer", fields: [viewerId], references: [id], onDelete: Cascade)
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  target       Employee?   @relation("LeaveViewTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  grantedBy    Employee    @relation("LeaveViewGranter", fields: [grantedById], references: [id])
+
+  @@index([viewerId])
+  @@index([departmentId])
+  @@index([targetId])
+  @@index([grantedById])
 }
