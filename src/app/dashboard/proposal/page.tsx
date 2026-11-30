@@ -20,6 +20,7 @@ import {
   Switch,
   Alert,
   InputNumber,
+  Segmented,
 } from "antd";
 import {
   FileTextOutlined,
@@ -166,6 +167,8 @@ export default function ProposalCreatorProfessional() {
   // ── State: VEHICLE ────────────────────────────────────────────────────────────
   // Nhiều khung giờ, mỗi khung chọn được nhiều xe
   const [slots, setSlots] = useState<VehicleSlot[]>(() => [newSlot()]);
+  // Mục đích dùng xe: công việc / cho khách lái thử
+  const [testDrive, setTestDrive] = useState(false);
   const selectedVehicleIds = useMemo(
     () => [...new Set(slots.flatMap((s) => s.vehicleIds))],
     [slots],
@@ -389,6 +392,7 @@ export default function ProposalCreatorProfessional() {
           JSON.stringify(slotsToBookings(slots)),
         );
         formData.append("dropoffPlace", values.dropoffPlace || "");
+        formData.append("testDrive", String(testDrive));
       }
 
       if (proposalType === "REGULAR") {
@@ -424,6 +428,7 @@ export default function ProposalCreatorProfessional() {
     setFileList([]);
     setPreviewFiles([]);
     setSlots([newSlot()]);
+    setTestDrive(false);
     setProposalType("REGULAR");
     setGrabSubType("PERSONAL");
     setIsException(false);
@@ -655,6 +660,20 @@ export default function ProposalCreatorProfessional() {
             {/* VEHICLE: Xe nội bộ */}
             {proposalType === "VEHICLE" && (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="md:col-span-2">
+                  <Form.Item label={<L>Mục đích sử dụng xe</L>} required>
+                    <Segmented
+                      block
+                      size="large"
+                      value={testDrive ? "TEST" : "WORK"}
+                      onChange={(v) => setTestDrive(v === "TEST")}
+                      options={[
+                        { value: "WORK", label: "Công việc" },
+                        { value: "TEST", label: "Xe lái thử" },
+                      ]}
+                    />
+                  </Form.Item>
+                </div>
                 <div className="md:col-span-2">
                   <Form.Item
                     label={<L>Xe và khung giờ</L>}

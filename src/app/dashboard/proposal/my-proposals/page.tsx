@@ -42,6 +42,7 @@ interface Proposal {
   description?: string;
   status: string;
   proposalType?: string;
+  testDrive?: boolean;
   createdAt: string;
   proposer: { id: number; name: string; employeeCode: string };
   file?: { id: number; filename: string };
@@ -442,11 +443,16 @@ export default function MyProposalsPolished() {
       dataIndex: "proposalType",
       key: "proposalType",
       width: 130,
-      render: (t) => (
-        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
-          {TYPE_LABEL[t] ?? "Đề xuất xe"}
-        </span>
-      ),
+      render: (t, r) =>
+        r.testDrive ? (
+          <span className="rounded-md bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-700">
+            Xe lái thử
+          </span>
+        ) : (
+          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+            {TYPE_LABEL[t] ?? "Đề xuất xe"}
+          </span>
+        ),
     },
     {
       title: "Ngày tạo",
@@ -696,7 +702,9 @@ export default function MyProposalsPolished() {
                   </span>
                   <span>
                     <span className="text-slate-400">Loại: </span>
-                    {TYPE_LABEL[r.proposalType ?? ""] ?? "Đề xuất xe"}
+                    {r.testDrive
+                      ? "Xe lái thử"
+                      : (TYPE_LABEL[r.proposalType ?? ""] ?? "Đề xuất xe")}
                   </span>
                   <span className="w-full text-slate-400">
                     {dayjs(r.createdAt).format("HH:mm DD/MM/YYYY")}

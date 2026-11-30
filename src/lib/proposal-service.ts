@@ -239,6 +239,7 @@ export class ProposalService {
           dropoffPlace: proposalData.dropoffPlace || null,
           pickupPlace: proposalData.pickupPlace || null,
           customerName: proposalData.customerName || null,
+          testDrive: !!proposalData.testDrive,
           roNumber: proposalData.roNumber || null,
           vehicleKm: proposalData.vehicleKm || null,
           vehicleAmount: proposalData.vehicleAmount || null,

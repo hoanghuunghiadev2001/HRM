@@ -23544,6 +23544,7 @@ export namespace Prisma {
     roAmount: number | null
     roNumber: string | null
     customerName: string | null
+    testDrive: boolean | null
     vehicleId: number | null
     startAt: Date | null
     endAt: Date | null
@@ -23577,6 +23578,7 @@ export namespace Prisma {
     roAmount: number | null
     roNumber: string | null
     customerName: string | null
+    testDrive: boolean | null
     vehicleId: number | null
     startAt: Date | null
     endAt: Date | null
@@ -23610,6 +23612,7 @@ export namespace Prisma {
     roAmount: number
     roNumber: number
     customerName: number
+    testDrive: number
     vehicleId: number
     startAt: number
     endAt: number
@@ -23673,6 +23676,7 @@ export namespace Prisma {
     roAmount?: true
     roNumber?: true
     customerName?: true
+    testDrive?: true
     vehicleId?: true
     startAt?: true
     endAt?: true
@@ -23706,6 +23710,7 @@ export namespace Prisma {
     roAmount?: true
     roNumber?: true
     customerName?: true
+    testDrive?: true
     vehicleId?: true
     startAt?: true
     endAt?: true
@@ -23739,6 +23744,7 @@ export namespace Prisma {
     roAmount?: true
     roNumber?: true
     customerName?: true
+    testDrive?: true
     vehicleId?: true
     startAt?: true
     endAt?: true
@@ -23859,6 +23865,7 @@ export namespace Prisma {
     roAmount: number | null
     roNumber: string | null
     customerName: string | null
+    testDrive: boolean
     vehicleId: number | null
     startAt: Date | null
     endAt: Date | null
@@ -23911,6 +23918,7 @@ export namespace Prisma {
     roAmount?: boolean
     roNumber?: boolean
     customerName?: boolean
+    testDrive?: boolean
     vehicleId?: boolean
     startAt?: boolean
     endAt?: boolean
@@ -23957,6 +23965,7 @@ export namespace Prisma {
     roAmount?: boolean
     roNumber?: boolean
     customerName?: boolean
+    testDrive?: boolean
     vehicleId?: boolean
     startAt?: boolean
     endAt?: boolean
@@ -23970,7 +23979,7 @@ export namespace Prisma {
     paidNote?: boolean
   }
 
-  export type ProposalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "title" | "description" | "fileId" | "status" | "cancelledAt" | "cancelledById" | "cancelReason" | "proposerId" | "createdById" | "createdAt" | "updatedAt" | "proposalType" | "vehicleKm" | "vehicleAmount" | "roAmount" | "roNumber" | "customerName" | "vehicleId" | "startAt" | "endAt" | "pickupPlace" | "dropoffPlace" | "verifyCode" | "printCount" | "lastPrintedAt" | "paidAt" | "paidById" | "paidNote", ExtArgs["result"]["proposal"]>
+  export type ProposalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "title" | "description" | "fileId" | "status" | "cancelledAt" | "cancelledById" | "cancelReason" | "proposerId" | "createdById" | "createdAt" | "updatedAt" | "proposalType" | "vehicleKm" | "vehicleAmount" | "roAmount" | "roNumber" | "customerName" | "testDrive" | "vehicleId" | "startAt" | "endAt" | "pickupPlace" | "dropoffPlace" | "verifyCode" | "printCount" | "lastPrintedAt" | "paidAt" | "paidById" | "paidNote", ExtArgs["result"]["proposal"]>
   export type ProposalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cancelledBy?: boolean | Proposal$cancelledByArgs<ExtArgs>
     vehicle?: boolean | Proposal$vehicleArgs<ExtArgs>
@@ -24019,6 +24028,7 @@ export namespace Prisma {
       roAmount: number | null
       roNumber: string | null
       customerName: string | null
+      testDrive: boolean
       vehicleId: number | null
       startAt: Date | null
       endAt: Date | null
@@ -24428,6 +24438,7 @@ export namespace Prisma {
     readonly roAmount: FieldRef<"Proposal", 'Float'>
     readonly roNumber: FieldRef<"Proposal", 'String'>
     readonly customerName: FieldRef<"Proposal", 'String'>
+    readonly testDrive: FieldRef<"Proposal", 'Boolean'>
     readonly vehicleId: FieldRef<"Proposal", 'Int'>
     readonly startAt: FieldRef<"Proposal", 'DateTime'>
     readonly endAt: FieldRef<"Proposal", 'DateTime'>
@@ -45986,6 +45997,7 @@ export namespace Prisma {
     roAmount: 'roAmount',
     roNumber: 'roNumber',
     customerName: 'customerName',
+    testDrive: 'testDrive',
     vehicleId: 'vehicleId',
     startAt: 'startAt',
     endAt: 'endAt',
@@ -48137,6 +48149,7 @@ export namespace Prisma {
     roAmount?: FloatNullableFilter<"Proposal"> | number | null
     roNumber?: StringNullableFilter<"Proposal"> | string | null
     customerName?: StringNullableFilter<"Proposal"> | string | null
+    testDrive?: BoolFilter<"Proposal"> | boolean
     vehicleId?: IntNullableFilter<"Proposal"> | number | null
     startAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
     endAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
@@ -48180,6 +48193,7 @@ export namespace Prisma {
     roAmount?: SortOrderInput | SortOrder
     roNumber?: SortOrderInput | SortOrder
     customerName?: SortOrderInput | SortOrder
+    testDrive?: SortOrder
     vehicleId?: SortOrderInput | SortOrder
     startAt?: SortOrderInput | SortOrder
     endAt?: SortOrderInput | SortOrder
@@ -48228,6 +48242,7 @@ export namespace Prisma {
     roAmount?: FloatNullableFilter<"Proposal"> | number | null
     roNumber?: StringNullableFilter<"Proposal"> | string | null
     customerName?: StringNullableFilter<"Proposal"> | string | null
+    testDrive?: BoolFilter<"Proposal"> | boolean
     vehicleId?: IntNullableFilter<"Proposal"> | number | null
     startAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
     endAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
@@ -48270,6 +48285,7 @@ export namespace Prisma {
     roAmount?: SortOrderInput | SortOrder
     roNumber?: SortOrderInput | SortOrder
     customerName?: SortOrderInput | SortOrder
+    testDrive?: SortOrder
     vehicleId?: SortOrderInput | SortOrder
     startAt?: SortOrderInput | SortOrder
     endAt?: SortOrderInput | SortOrder
@@ -48311,6 +48327,7 @@ export namespace Prisma {
     roAmount?: FloatNullableWithAggregatesFilter<"Proposal"> | number | null
     roNumber?: StringNullableWithAggregatesFilter<"Proposal"> | string | null
     customerName?: StringNullableWithAggregatesFilter<"Proposal"> | string | null
+    testDrive?: BoolWithAggregatesFilter<"Proposal"> | boolean
     vehicleId?: IntNullableWithAggregatesFilter<"Proposal"> | number | null
     startAt?: DateTimeNullableWithAggregatesFilter<"Proposal"> | Date | string | null
     endAt?: DateTimeNullableWithAggregatesFilter<"Proposal"> | Date | string | null
@@ -51468,6 +51485,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -51509,6 +51527,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -51543,6 +51562,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -51584,6 +51604,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -51622,6 +51643,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -51651,6 +51673,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -51682,6 +51705,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55072,6 +55096,7 @@ export namespace Prisma {
     roAmount?: SortOrder
     roNumber?: SortOrder
     customerName?: SortOrder
+    testDrive?: SortOrder
     vehicleId?: SortOrder
     startAt?: SortOrder
     endAt?: SortOrder
@@ -55119,6 +55144,7 @@ export namespace Prisma {
     roAmount?: SortOrder
     roNumber?: SortOrder
     customerName?: SortOrder
+    testDrive?: SortOrder
     vehicleId?: SortOrder
     startAt?: SortOrder
     endAt?: SortOrder
@@ -55152,6 +55178,7 @@ export namespace Prisma {
     roAmount?: SortOrder
     roNumber?: SortOrder
     customerName?: SortOrder
+    testDrive?: SortOrder
     vehicleId?: SortOrder
     startAt?: SortOrder
     endAt?: SortOrder
@@ -60218,6 +60245,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -60258,6 +60286,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -60352,6 +60381,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60392,6 +60422,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -60460,6 +60491,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -60500,6 +60532,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -60589,6 +60622,7 @@ export namespace Prisma {
     roAmount?: FloatNullableFilter<"Proposal"> | number | null
     roNumber?: StringNullableFilter<"Proposal"> | string | null
     customerName?: StringNullableFilter<"Proposal"> | string | null
+    testDrive?: BoolFilter<"Proposal"> | boolean
     vehicleId?: IntNullableFilter<"Proposal"> | number | null
     startAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
     endAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
@@ -61068,6 +61102,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -61107,6 +61142,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -61151,6 +61187,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -61190,6 +61227,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -61859,6 +61897,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -61899,6 +61938,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -61963,6 +62003,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -62002,6 +62043,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -67888,6 +67930,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -67928,6 +67971,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -68087,6 +68131,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68127,6 +68172,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -68386,6 +68432,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -68426,6 +68473,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -68591,6 +68639,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68631,6 +68680,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -72190,6 +72240,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -72230,6 +72281,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -72305,6 +72357,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72345,6 +72398,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -72410,6 +72464,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -72450,6 +72505,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -72609,6 +72665,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72649,6 +72706,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -74083,6 +74141,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     startAt?: Date | string | null
     endAt?: Date | string | null
     pickupPlace?: string | null
@@ -74118,6 +74177,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -74158,6 +74218,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -74195,6 +74256,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -74297,6 +74359,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -74329,6 +74392,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -74571,6 +74635,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -74608,6 +74673,7 @@ export namespace Prisma {
     roAmount?: number | null
     roNumber?: string | null
     customerName?: string | null
+    testDrive?: boolean
     vehicleId?: number | null
     startAt?: Date | string | null
     endAt?: Date | string | null
@@ -74891,6 +74957,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -74930,6 +74997,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -74967,6 +75035,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -74996,6 +75065,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -75035,6 +75105,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -75072,6 +75143,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -75713,6 +75785,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -75753,6 +75826,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -75790,6 +75864,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -75835,6 +75910,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
@@ -75874,6 +75950,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -75911,6 +75988,7 @@ export namespace Prisma {
     roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     roNumber?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    testDrive?: BoolFieldUpdateOperationsInput | boolean
     vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
     startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

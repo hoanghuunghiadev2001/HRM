@@ -328,6 +328,7 @@ exports.Prisma.ProposalScalarFieldEnum = {
   roAmount: 'roAmount',
   roNumber: 'roNumber',
   customerName: 'customerName',
+  testDrive: 'testDrive',
   vehicleId: 'vehicleId',
   startAt: 'startAt',
   endAt: 'endAt',

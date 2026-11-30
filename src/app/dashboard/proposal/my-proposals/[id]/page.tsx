@@ -591,6 +591,11 @@ export default function ProposalDetailPage() {
                   <Info size={13} className="text-slate-400" />
                   {typeText}
                 </span>
+                {proposal.testDrive && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+                    Xe lái thử
+                  </span>
+                )}
               </div>
               {proposal.status === "cancelled" && (
                 <div className="mt-3 rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 ring-1 ring-slate-200">
@@ -766,6 +771,10 @@ export default function ProposalDetailPage() {
                     </>
                   ) : (
                     <>
+                      <InfoRow
+                        label="Mục đích"
+                        value={proposal.testDrive ? "Xe lái thử" : "Công việc"}
+                      />
                       <div className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
                         <div className="mb-1.5 text-xs font-medium text-slate-500">
                           Xe và khung giờ

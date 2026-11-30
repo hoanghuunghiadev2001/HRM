@@ -164,6 +164,11 @@ export default function ClientDashboard({
             label: "Lịch xe",
           },
           {
+            key: "/dashboard/test-drives",
+            icon: <CarFront size={17} />,
+            label: "Thống kê lái thử",
+          },
+          {
             key: "/dashboard/proposal",
             icon: <ClipboardList size={17} />,
             label: "Tạo đề xuất",

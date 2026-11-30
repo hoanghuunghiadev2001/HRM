@@ -126,6 +126,10 @@ export async function POST(request: NextRequest) {
         );
     }
 
+    // Xe nội bộ dùng cho khách lái thử (chỉ đánh dấu)
+    const testDrive =
+      proposalType === "VEHICLE" && formData.get("testDrive") === "true";
+
     if (
       proposalType === "VEHICLE_GRAB" &&
       grabSubType === "CUSTOMER" &&
@@ -153,6 +157,7 @@ export async function POST(request: NextRequest) {
         : { vehicleId, startAt, endAt }),
       dropoffPlace,
       customerName: customerName ?? undefined,
+      testDrive,
       roNumber: roNumber ?? undefined,
       vehicleKm: vehicleKm ?? undefined,
       vehicleAmount: vehicleAmount ?? undefined,

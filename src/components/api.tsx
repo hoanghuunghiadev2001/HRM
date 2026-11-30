@@ -210,6 +210,7 @@ export interface CreateProposalFormData {
 
   // Các field mới cho loại xe đưa đón khách
   customerName?: string; // Tên khách hàng (nếu là xe đưa đón)
+  testDrive?: boolean; // Xe nội bộ dùng cho khách lái thử
   roNumber?: string; // Số RO hoặc mã yêu cầu dịch vụ
   vehicleKm?: number; // Số km dự kiến hoặc thực tế
   vehicleAmount?: number; // Số tiền (cước phí)

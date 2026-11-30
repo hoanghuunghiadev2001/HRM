@@ -348,6 +348,7 @@ model Proposal {
   roAmount      Float? // Số tiền (cước phí) thực tế
   roNumber      String? // Số RO (Repair Order) hoặc mã yêu cầu dịch vụ
   customerName  String? // Tên khách hàng (nếu là xe đưa đón khách)
+  testDrive     Boolean @default(false) // Xe nội bộ dùng cho khách lái thử
 
   vehicleId    Int?
   startAt      DateTime?
@@ -374,6 +375,7 @@ model Proposal {
   printLogs       ProposalPrintLog[]
 
   @@index([status])
+  @@index([testDrive])
   @@index([proposerId])
   @@index([createdById])
   @@index([fileId])

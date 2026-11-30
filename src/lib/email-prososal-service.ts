@@ -644,6 +644,9 @@ export class EmailService {
       ? card(
           "Thông tin chuyến xe",
           row("Người đề xuất", proposal.proposer?.name || "---") +
+            (proposal.testDrive
+              ? row("Mục đích", `<b style="color:#7c3aed">Xe lái thử</b>`)
+              : "") +
             row("Lộ trình", route) +
             (proposal.vehicleBookings?.length
               ? row(
