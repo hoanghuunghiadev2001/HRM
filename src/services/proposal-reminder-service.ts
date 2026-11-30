@@ -188,6 +188,13 @@ export class ProposalReminderService {
     }
 
     // 3. Đề xuất đã xong rồi thì không nhắc
+    if (proposal.status === "cancelled") {
+      return {
+        success: false,
+        error: "Đề xuất đã được rút, không cần nhắc.",
+        statusCode: 400,
+      };
+    }
     if (proposal.status === "approved" || proposal.status === "rejected") {
       return {
         success: false,

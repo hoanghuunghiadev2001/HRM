@@ -26,6 +26,7 @@ const STATUS: Record<string, { label: string; color: string }> = {
   waiting_approval: { label: "Đang chờ phê duyệt", color: "orange" },
   approved: { label: "Đã duyệt", color: "green" },
   rejected: { label: "Từ chối", color: "red" },
+  cancelled: { label: "Đã rút — không còn hiệu lực", color: "default" },
 };
 const PERSON: Record<string, { label: string; color: string }> = {
   approved: { label: "Đã đồng ý", color: "green" },
@@ -172,6 +173,13 @@ export default function VerifyProposal({ code }: { code: string }) {
         title: "FILE ĐÃ BỊ THAY ĐỔI",
         sub: "Nội dung file trên hệ thống khác lúc tải lên. Không thanh toán, báo ngay cho quản lý / IT.",
       }
+    : p.status === "cancelled"
+      ? {
+          tone: "red",
+          icon: <Ban size={44} />,
+          title: "ĐỀ XUẤT ĐÃ BỊ RÚT",
+          sub: "Người đề xuất đã rút đề xuất này, bản in không còn hiệu lực. Không thanh toán.",
+        }
     : !approved
       ? {
           tone: "red",

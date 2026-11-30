@@ -100,6 +100,7 @@ model Employee {
   leaveViewGranted              LeaveViewPermission[]       @relation("LeaveViewGranter")
   proposalsPaid                 Proposal[]                  @relation("ProposalPaidBy")
   proposalPrints                ProposalPrintLog[]
+  proposalsCancelled            Proposal[]                  @relation("ProposalCancelledBy")
   accountant                    Accountant?                 @relation("AccountantEmployee")
   accountantsGranted            Accountant[]                @relation("AccountantGranter")
   leaveEditor                   LeaveEditor?                @relation("LeaveEditorEmployee")
@@ -325,16 +326,20 @@ model KPIEntry {
 }
 
 model Proposal {
-  id          Int            @id @default(autoincrement())
-  name        String
-  title       String
-  description String?        @db.Text
-  fileId      Int?
-  status      ProposalStatus @default(pending_signatures)
-  proposerId  Int
-  createdById Int
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  id            Int            @id @default(autoincrement())
+  name          String
+  title         String
+  description   String?        @db.Text
+  fileId        Int?
+  status        ProposalStatus @default(pending_signatures)
+  cancelledAt   DateTime?
+  cancelledById Int?
+  cancelReason  String?        @db.VarChar(500)
+  cancelledBy   Employee?      @relation("ProposalCancelledBy", fields: [cancelledById], references: [id], onDelete: SetNull)
+  proposerId    Int
+  createdById   Int
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
   proposalType ProposalType @default(REGULAR)
 
@@ -497,6 +502,7 @@ enum ProposalStatus {
   waiting_approval
   approved
   rejected
+  cancelled // người đề xuất / Admin rút khi chưa duyệt xong
 }
 
 enum NotificationType {

@@ -65,7 +65,7 @@ export async function POST(
     } else {
       return NextResponse.json(
         { error: result.error || "Phê duyệt thất bại" },
-        { status: 500 }
+        { status: 400 }
       );
     }
   } catch (error) {

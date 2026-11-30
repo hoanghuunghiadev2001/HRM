@@ -168,6 +168,7 @@ export class ProposalService {
     },
     proposer: { select: ProposalService.FULL_EMPLOYEE_SELECT },
     createdBy: { select: ProposalService.FULL_EMPLOYEE_SELECT },
+    cancelledBy: { select: { id: true, name: true, employeeCode: true } },
     signers: {
       select: {
         id: true,
@@ -382,6 +383,7 @@ export class ProposalService {
       );
 
       const isRejected =
+        proposal.status === "cancelled" ||
         sortedSigners.some((s) => s.status === "rejected") ||
         sortedApprovers.some((a) => a.status === "rejected");
 
@@ -421,7 +423,9 @@ export class ProposalService {
         step: "done",
         userId: null,
       };
-      if (isRejected) currentStep = { step: "rejected", userId: null };
+      if (proposal.status === "cancelled")
+        currentStep = { step: "cancelled", userId: null };
+      else if (isRejected) currentStep = { step: "rejected", userId: null };
       else if (nextSignerIndex >= 0)
         currentStep = {
           step: "sign",
@@ -460,6 +464,20 @@ export class ProposalService {
 
   // ── Sign ──────────────────────────────────────────────────────────────────
 
+  /** Đề xuất đã rút / đã xong thì không ký, duyệt nữa — trả về câu báo, null nếu còn xử lý được */
+  static async stoppedReason(proposalId: number): Promise<string | null> {
+    const p = await prisma.proposal.findUnique({
+      where: { id: proposalId },
+      select: { status: true },
+    });
+    if (!p) return "Không tìm thấy đề xuất.";
+    if (p.status === "cancelled")
+      return "Đề xuất này đã được người đề xuất rút, không cần ký / duyệt nữa.";
+    if (p.status === "rejected") return "Đề xuất này đã bị từ chối.";
+    if (p.status === "approved") return "Đề xuất này đã được duyệt xong.";
+    return null;
+  }
+
   static async signProposal(
     proposalId: number,
     employeeId: number,
@@ -478,6 +496,8 @@ export class ProposalService {
           error: "Bạn không có quyền ký hoặc đề xuất đã được xử lý.",
         };
       }
+      const stopped = await ProposalService.stoppedReason(proposalId);
+      if (stopped) return { success: false, error: stopped };
 
       // 2. Cập nhật DB trong Transaction
       const updatedProposal = await prisma.$transaction(
@@ -579,10 +599,12 @@ export class ProposalService {
       }
     } else {
       // TH3: Hết signer → chuyển sang approver đầu tiên
-      await prisma.proposal.update({
-        where: { id: proposal.id },
+      // Chỉ chuyển khi vẫn đang chờ ký (đề xuất có thể vừa bị rút)
+      const moved = await prisma.proposal.updateMany({
+        where: { id: proposal.id, status: "pending_signatures" },
         data: { status: "waiting_approval" },
       });
+      if (moved.count === 0) return;
 
       const firstApprover = proposal.approvers.find(
         (a: any) => a.status === "pending",
@@ -632,6 +654,8 @@ export class ProposalService {
           error: "Bạn không có quyền duyệt hoặc đề xuất đã được xử lý.",
         };
       }
+      const stopped = await ProposalService.stoppedReason(proposalId);
+      if (stopped) return { success: false, error: stopped };
 
       // 2. Đảm bảo đúng thứ tự level
       const minPending = await prisma.proposalApprover.aggregate({
@@ -743,10 +767,11 @@ export class ProposalService {
       }
     } else {
       // TH3: Tất cả đã duyệt → hoàn tất
-      await prisma.proposal.update({
-        where: { id: proposal.id },
+      const done = await prisma.proposal.updateMany({
+        where: { id: proposal.id, status: "waiting_approval" },
         data: { status: "approved" },
       });
+      if (done.count === 0) return;
 
       await sendWithRetry(
         `proposal-approved-final proposer[${proposal.proposer?.id}] proposal[${proposal.id}]`,

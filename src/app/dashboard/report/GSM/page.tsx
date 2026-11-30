@@ -44,6 +44,7 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
   rejected: { label: "Từ chối", color: "error" },
   pending_signatures: { label: "Chờ ký", color: "warning" },
   waiting_approval: { label: "Chờ duyệt", color: "processing" },
+  cancelled: { label: "Đã rút", color: "default" },
 };
 
 function fmtMoney(val: number | null | undefined): string {

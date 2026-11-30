@@ -77,6 +77,7 @@ const STATUS_LABEL: Record<string, string> = {
   rejected: "Từ chối",
   pending_signatures: "Chờ ký",
   waiting_approval: "Chờ duyệt",
+  cancelled: "Đã rút",
 };
 
 function fmtMoney(val: number | null | undefined): string {

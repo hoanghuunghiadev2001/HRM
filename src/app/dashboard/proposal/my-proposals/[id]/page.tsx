@@ -32,6 +32,7 @@ import {
   UserPlus,
   XCircle,
   Info,
+  Undo2,
 } from "lucide-react";
 import axios from "axios";
 import dayjs from "dayjs";
@@ -151,6 +152,11 @@ const StatusChip = ({ status }: { status: string }) => {
       cls: "bg-red-50 text-red-600",
       text: "Đã từ chối",
       icon: <XCircle size={13} />,
+    },
+    cancelled: {
+      cls: "bg-slate-100 text-slate-600",
+      text: "Đã rút",
+      icon: <Undo2 size={13} />,
     },
   };
   const c = map[status] ?? {
@@ -273,6 +279,9 @@ export default function ProposalDetailPage() {
   const [editGrabAmount, setEditGrabAmount] = useState<number | null>(null);
   const [editGrabKm, setEditGrabKm] = useState<number | null>(null);
   const [addSignerLoading, setAddSignerLoading] = useState(false);
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const [cancelReason, setCancelReason] = useState("");
+  const [cancelLoading, setCancelLoading] = useState(false);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -316,6 +325,27 @@ export default function ProposalDetailPage() {
       message.error(e.response?.data?.error || "Không thể thêm người ký");
     } finally {
       setAddSignerLoading(false);
+    }
+  };
+
+  const handleCancel = async () => {
+    setCancelLoading(true);
+    try {
+      const res = await axios.post(`/api/proposals/${proposalId}/cancel`, {
+        reason: cancelReason.trim(),
+      });
+      message.success(
+        res.data.notified
+          ? `Đã rút đề xuất, đã báo ${res.data.notified} người liên quan`
+          : "Đã rút đề xuất",
+      );
+      setCancelOpen(false);
+      setCancelReason("");
+      await fetchData();
+    } catch (e: any) {
+      message.error(e.response?.data?.error || "Không rút được đề xuất");
+    } finally {
+      setCancelLoading(false);
     }
   };
 
@@ -462,7 +492,7 @@ export default function ProposalDetailPage() {
     signers.filter((s) => s.status === "approved").length +
     approvers.filter((a) => a.status === "approved").length;
   const progress =
-    proposal.status === "rejected"
+    proposal.status === "rejected" || proposal.status === "cancelled"
       ? { percent: 100, status: "exception" as const }
       : proposal.status === "approved"
         ? { percent: 100, status: "success" as const }
@@ -479,9 +509,17 @@ export default function ProposalDetailPage() {
     canGrabEdit && !signers.some((s) => s.signer?.id === DIRECTOR_SIGNER_ID);
 
   const canRemind =
-    employeeCode === REMINDER_EMPLOYEE_CODE ||
+    (employeeCode === REMINDER_EMPLOYEE_CODE &&
+      !["approved", "rejected", "cancelled"].includes(proposal.status)) ||
     ((Number(proposal.proposerId) === Number(id) || isAdmin) &&
       ["pending_signatures", "waiting_approval"].includes(proposal.status));
+
+  // Người đề xuất / người tạo / Admin rút khi chưa duyệt xong
+  const canCancel =
+    (Number(proposal.proposerId) === Number(id) ||
+      Number(proposal.createdById) === Number(id) ||
+      isAdmin) &&
+    ["pending_signatures", "waiting_approval"].includes(proposal.status);
 
   const openAction = (kind: "approve" | "reject") => {
     setCurrentAction(proposal.statusSign ? "sign" : "approve");
@@ -554,6 +592,22 @@ export default function ProposalDetailPage() {
                   {typeText}
                 </span>
               </div>
+              {proposal.status === "cancelled" && (
+                <div className="mt-3 rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 ring-1 ring-slate-200">
+                  <b>Đã rút</b>
+                  {proposal.cancelledBy?.name
+                    ? ` bởi ${proposal.cancelledBy.name}`
+                    : ""}
+                  {proposal.cancelledAt
+                    ? ` lúc ${toVietnamTime(proposal.cancelledAt)}`
+                    : ""}
+                  {proposal.cancelReason && (
+                    <div className="mt-0.5 text-slate-500">
+                      Lý do: {proposal.cancelReason}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Tiến độ */}
@@ -613,6 +667,16 @@ export default function ProposalDetailPage() {
                 className="!rounded-xl !border-violet-300 !text-violet-600 hover:!border-violet-500"
               >
                 Thêm GĐ DV ký
+              </Button>
+            )}
+            {canCancel && (
+              <Button
+                danger
+                icon={<Undo2 size={15} />}
+                onClick={() => setCancelOpen(true)}
+                className="!rounded-xl"
+              >
+                Rút đề xuất
               </Button>
             )}
             {canRemind && (
@@ -907,6 +971,33 @@ export default function ProposalDetailPage() {
       )}
 
       {/* ===== Modals ===== */}
+      <Modal
+        open={cancelOpen}
+        title="Rút đề xuất?"
+        okText="Rút đề xuất"
+        cancelText="Không"
+        okButtonProps={{ danger: true, loading: cancelLoading }}
+        onOk={handleCancel}
+        onCancel={() => setCancelOpen(false)}
+        centered
+      >
+        <p className="text-sm text-slate-600">
+          Đề xuất sẽ chuyển sang <b>Đã rút</b>, không ai ký / duyệt tiếp được.
+          Người đã ký / duyệt và người đang tới lượt sẽ nhận thông báo.
+          {proposal.proposalType === "VEHICLE" &&
+            " Lịch xe đã giữ sẽ được giải phóng."}
+        </p>
+        <Input.TextArea
+          rows={3}
+          maxLength={500}
+          showCount
+          value={cancelReason}
+          onChange={(e) => setCancelReason(e.target.value)}
+          placeholder="Lý do rút (không bắt buộc), VD: Đổi lịch, tạo đề xuất mới"
+          className="!mb-5"
+        />
+      </Modal>
+
       <Modal
         title={previewFile?.filename || "Xem trước tài liệu"}
         open={previewModalVisible}

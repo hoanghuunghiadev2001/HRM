@@ -80,6 +80,11 @@ const STATUS_META: Record<
     pill: "bg-red-50 text-red-600",
     dot: "bg-red-500",
   },
+  cancelled: {
+    label: "Đã rút",
+    pill: "bg-slate-100 text-slate-600",
+    dot: "bg-slate-400",
+  },
 };
 
 const TYPE_LABEL: Record<string, string> = {
@@ -569,6 +574,7 @@ export default function MyProposalsPolished() {
               { value: "waiting_approval", label: "Đang chờ duyệt" },
               { value: "approved", label: "Đã duyệt" },
               { value: "rejected", label: "Đã từ chối" },
+              { value: "cancelled", label: "Đã rút" },
             ]}
           />
           <Select

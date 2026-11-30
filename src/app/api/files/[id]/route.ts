@@ -352,7 +352,9 @@ export async function GET(
       currentPage.drawText(
         isApproved
           ? "Trạng thái lúc in: ĐÃ DUYỆT"
-          : "Trạng thái lúc in: CHƯA DUYỆT - KHÔNG DÙNG ĐỂ THANH TOÁN",
+          : proposal.status === "cancelled"
+            ? "Trạng thái lúc in: ĐÃ RÚT - KHÔNG CÒN HIỆU LỰC"
+            : "Trạng thái lúc in: CHƯA DUYỆT - KHÔNG DÙNG ĐỂ THANH TOÁN",
         {
           x: tx,
           y: ty,
@@ -426,7 +428,10 @@ export async function GET(
 
       // Chưa duyệt xong -> chữ chéo to "BẢN NHÁP" trên mọi trang
       if (!isApproved) {
-        const t1 = "BẢN NHÁP - CHƯA DUYỆT";
+        const t1 =
+          proposal.status === "cancelled"
+            ? "ĐÃ RÚT - KHÔNG CÒN HIỆU LỰC"
+            : "BẢN NHÁP - CHƯA DUYỆT";
         const t2 = "KHÔNG DÙNG ĐỂ THANH TOÁN";
         const s1 = Math.min(w, h) / 11;
         const s2 = s1 * 0.55;

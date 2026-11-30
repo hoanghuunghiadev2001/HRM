@@ -315,6 +315,9 @@ exports.Prisma.ProposalScalarFieldEnum = {
   description: 'description',
   fileId: 'fileId',
   status: 'status',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  cancelReason: 'cancelReason',
   proposerId: 'proposerId',
   createdById: 'createdById',
   createdAt: 'createdAt',
@@ -682,6 +685,7 @@ exports.Prisma.ProposalOrderByRelevanceFieldEnum = {
   name: 'name',
   title: 'title',
   description: 'description',
+  cancelReason: 'cancelReason',
   roNumber: 'roNumber',
   customerName: 'customerName',
   pickupPlace: 'pickupPlace',
@@ -818,7 +822,8 @@ exports.ProposalStatus = exports.$Enums.ProposalStatus = {
   pending_signatures: 'pending_signatures',
   waiting_approval: 'waiting_approval',
   approved: 'approved',
-  rejected: 'rejected'
+  rejected: 'rejected',
+  cancelled: 'cancelled'
 };
 
 exports.ProposalType = exports.$Enums.ProposalType = {

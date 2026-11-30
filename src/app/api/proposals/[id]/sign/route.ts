@@ -57,7 +57,7 @@ export async function POST(
     if (result.success) {
       return NextResponse.json({ message: result.message });
     } else {
-      return NextResponse.json({ error: result.error }, { status: 500 });
+      return NextResponse.json({ error: result.error }, { status: 400 });
     }
   } catch (error) {
     console.error("API Error:", error);
