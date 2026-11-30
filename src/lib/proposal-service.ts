@@ -162,6 +162,10 @@ export class ProposalService {
     // ⭐ Trước đây là `files: true` => kéo cả cột `data` của mọi file
     files: { select: ProposalService.FILE_META_SELECT },
     vehicle: true,
+    vehicleBookings: {
+      include: { vehicle: true },
+      orderBy: [{ startAt: "asc" }, { vehicleId: "asc" }],
+    },
     proposer: { select: ProposalService.FULL_EMPLOYEE_SELECT },
     createdBy: { select: ProposalService.FULL_EMPLOYEE_SELECT },
     signers: {
@@ -238,6 +242,17 @@ export class ProposalService {
           vehicleKm: proposalData.vehicleKm || null,
           vehicleAmount: proposalData.vehicleAmount || null,
           roAmount: proposalData.roAmount || null,
+          ...(proposalData.vehicleBookings?.length
+            ? {
+                vehicleBookings: {
+                  create: proposalData.vehicleBookings.map((b) => ({
+                    vehicleId: b.vehicleId,
+                    startAt: b.startAt,
+                    endAt: b.endAt,
+                  })),
+                },
+              }
+            : {}),
           files: { connect: uploadedFileIds.map((id) => ({ id })) },
           signers: {
             create: proposalData.signerIds.map((id, idx) => ({

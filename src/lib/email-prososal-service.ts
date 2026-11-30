@@ -645,23 +645,33 @@ export class EmailService {
           "Thông tin chuyến xe",
           row("Người đề xuất", proposal.proposer?.name || "---") +
             row("Lộ trình", route) +
-            row(
-              "Phương tiện",
-              proposal.vehicle?.name ||
-                "<em style='color:#aaa'>Đang chờ điều phối</em>",
-            ) +
-            row(
-              "Thời gian đi",
-              proposal.startAt
-                ? new Date(proposal.startAt).toLocaleString("vi-VN")
-                : "---",
-            ) +
-            row(
-              "Thời gian về",
-              proposal.endAt
-                ? new Date(proposal.endAt).toLocaleString("vi-VN")
-                : "---",
-            ),
+            (proposal.vehicleBookings?.length
+              ? row(
+                  "Xe và khung giờ",
+                  proposal.vehicleBookings
+                    .map(
+                      (b: any) =>
+                        `${b.vehicle?.name || "Xe"}${b.vehicle?.plateNumber ? ` (${b.vehicle.plateNumber})` : ""}: ${new Date(b.startAt).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })} → ${new Date(b.endAt).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}`,
+                    )
+                    .join("<br/>"),
+                )
+              : row(
+                  "Phương tiện",
+                  proposal.vehicle?.name ||
+                    "<em style='color:#aaa'>Đang chờ điều phối</em>",
+                ) +
+                row(
+                  "Thời gian đi",
+                  proposal.startAt
+                    ? new Date(proposal.startAt).toLocaleString("vi-VN")
+                    : "---",
+                ) +
+                row(
+                  "Thời gian về",
+                  proposal.endAt
+                    ? new Date(proposal.endAt).toLocaleString("vi-VN")
+                    : "---",
+                )),
         )
       : isGrabCustomer
         ? card(

@@ -178,6 +178,11 @@ export type UserNotification = $Result.DefaultSelection<Prisma.$UserNotification
  * 
  */
 export type LeaveViewPermission = $Result.DefaultSelection<Prisma.$LeaveViewPermissionPayload>
+/**
+ * Model ProposalVehicleBooking
+ * 
+ */
+export type ProposalVehicleBooking = $Result.DefaultSelection<Prisma.$ProposalVehicleBookingPayload>
 
 /**
  * Enums
@@ -769,6 +774,16 @@ export class PrismaClient<
     * ```
     */
   get leaveViewPermission(): Prisma.LeaveViewPermissionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.proposalVehicleBooking`: Exposes CRUD operations for the **ProposalVehicleBooking** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProposalVehicleBookings
+    * const proposalVehicleBookings = await prisma.proposalVehicleBooking.findMany()
+    * ```
+    */
+  get proposalVehicleBooking(): Prisma.ProposalVehicleBookingDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1242,7 +1257,8 @@ export namespace Prisma {
     PushSubscription: 'PushSubscription',
     NotificationPreference: 'NotificationPreference',
     UserNotification: 'UserNotification',
-    LeaveViewPermission: 'LeaveViewPermission'
+    LeaveViewPermission: 'LeaveViewPermission',
+    ProposalVehicleBooking: 'ProposalVehicleBooking'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1261,7 +1277,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission"
+      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission" | "proposalVehicleBooking"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3443,6 +3459,72 @@ export namespace Prisma {
           }
         }
       }
+      ProposalVehicleBooking: {
+        payload: Prisma.$ProposalVehicleBookingPayload<ExtArgs>
+        fields: Prisma.ProposalVehicleBookingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProposalVehicleBookingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProposalVehicleBookingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload>
+          }
+          findFirst: {
+            args: Prisma.ProposalVehicleBookingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProposalVehicleBookingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload>
+          }
+          findMany: {
+            args: Prisma.ProposalVehicleBookingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload>[]
+          }
+          create: {
+            args: Prisma.ProposalVehicleBookingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload>
+          }
+          createMany: {
+            args: Prisma.ProposalVehicleBookingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ProposalVehicleBookingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload>
+          }
+          update: {
+            args: Prisma.ProposalVehicleBookingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProposalVehicleBookingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProposalVehicleBookingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ProposalVehicleBookingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalVehicleBookingPayload>
+          }
+          aggregate: {
+            args: Prisma.ProposalVehicleBookingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProposalVehicleBooking>
+          }
+          groupBy: {
+            args: Prisma.ProposalVehicleBookingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProposalVehicleBookingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProposalVehicleBookingCountArgs<ExtArgs>
+            result: $Utils.Optional<ProposalVehicleBookingCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3572,6 +3654,7 @@ export namespace Prisma {
     notificationPreference?: NotificationPreferenceOmit
     userNotification?: UserNotificationOmit
     leaveViewPermission?: LeaveViewPermissionOmit
+    proposalVehicleBooking?: ProposalVehicleBookingOmit
   }
 
   /* Types for Logging */
@@ -3684,10 +3767,12 @@ export namespace Prisma {
 
   export type VehicleCountOutputType = {
     proposals: number
+    bookings: number
   }
 
   export type VehicleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     proposals?: boolean | VehicleCountOutputTypeCountProposalsArgs
+    bookings?: boolean | VehicleCountOutputTypeCountBookingsArgs
   }
 
   // Custom InputTypes
@@ -3706,6 +3791,13 @@ export namespace Prisma {
    */
   export type VehicleCountOutputTypeCountProposalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProposalWhereInput
+  }
+
+  /**
+   * VehicleCountOutputType without action
+   */
+  export type VehicleCountOutputTypeCountBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalVehicleBookingWhereInput
   }
 
 
@@ -4199,12 +4291,14 @@ export namespace Prisma {
     approvers: number
     signers: number
     files: number
+    vehicleBookings: number
   }
 
   export type ProposalCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     approvers?: boolean | ProposalCountOutputTypeCountApproversArgs
     signers?: boolean | ProposalCountOutputTypeCountSignersArgs
     files?: boolean | ProposalCountOutputTypeCountFilesArgs
+    vehicleBookings?: boolean | ProposalCountOutputTypeCountVehicleBookingsArgs
   }
 
   // Custom InputTypes
@@ -4237,6 +4331,13 @@ export namespace Prisma {
    */
   export type ProposalCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FileWhereInput
+  }
+
+  /**
+   * ProposalCountOutputType without action
+   */
+  export type ProposalCountOutputTypeCountVehicleBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalVehicleBookingWhereInput
   }
 
 
@@ -5574,6 +5675,7 @@ export namespace Prisma {
     updatedAt?: boolean
     isBusy?: boolean
     proposals?: boolean | Vehicle$proposalsArgs<ExtArgs>
+    bookings?: boolean | Vehicle$bookingsArgs<ExtArgs>
     _count?: boolean | VehicleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vehicle"]>
 
@@ -5592,6 +5694,7 @@ export namespace Prisma {
   export type VehicleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "plateNumber" | "createdAt" | "updatedAt" | "isBusy", ExtArgs["result"]["vehicle"]>
   export type VehicleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     proposals?: boolean | Vehicle$proposalsArgs<ExtArgs>
+    bookings?: boolean | Vehicle$bookingsArgs<ExtArgs>
     _count?: boolean | VehicleCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -5599,6 +5702,7 @@ export namespace Prisma {
     name: "Vehicle"
     objects: {
       proposals: Prisma.$ProposalPayload<ExtArgs>[]
+      bookings: Prisma.$ProposalVehicleBookingPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -5949,6 +6053,7 @@ export namespace Prisma {
   export interface Prisma__VehicleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     proposals<T extends Vehicle$proposalsArgs<ExtArgs> = {}>(args?: Subset<T, Vehicle$proposalsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bookings<T extends Vehicle$bookingsArgs<ExtArgs> = {}>(args?: Subset<T, Vehicle$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6349,6 +6454,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProposalScalarFieldEnum | ProposalScalarFieldEnum[]
+  }
+
+  /**
+   * Vehicle.bookings
+   */
+  export type Vehicle$bookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    where?: ProposalVehicleBookingWhereInput
+    orderBy?: ProposalVehicleBookingOrderByWithRelationInput | ProposalVehicleBookingOrderByWithRelationInput[]
+    cursor?: ProposalVehicleBookingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProposalVehicleBookingScalarFieldEnum | ProposalVehicleBookingScalarFieldEnum[]
   }
 
   /**
@@ -23057,6 +23186,7 @@ export namespace Prisma {
     approvers?: boolean | Proposal$approversArgs<ExtArgs>
     signers?: boolean | Proposal$signersArgs<ExtArgs>
     files?: boolean | Proposal$filesArgs<ExtArgs>
+    vehicleBookings?: boolean | Proposal$vehicleBookingsArgs<ExtArgs>
     _count?: boolean | ProposalCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["proposal"]>
 
@@ -23094,6 +23224,7 @@ export namespace Prisma {
     approvers?: boolean | Proposal$approversArgs<ExtArgs>
     signers?: boolean | Proposal$signersArgs<ExtArgs>
     files?: boolean | Proposal$filesArgs<ExtArgs>
+    vehicleBookings?: boolean | Proposal$vehicleBookingsArgs<ExtArgs>
     _count?: boolean | ProposalCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -23106,6 +23237,7 @@ export namespace Prisma {
       approvers: Prisma.$ProposalApproverPayload<ExtArgs>[]
       signers: Prisma.$ProposalSignerPayload<ExtArgs>[]
       files: Prisma.$FilePayload<ExtArgs>[]
+      vehicleBookings: Prisma.$ProposalVehicleBookingPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -23475,6 +23607,7 @@ export namespace Prisma {
     approvers<T extends Proposal$approversArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$approversArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalApproverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     signers<T extends Proposal$signersArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$signersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalSignerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     files<T extends Proposal$filesArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    vehicleBookings<T extends Proposal$vehicleBookingsArgs<ExtArgs> = {}>(args?: Subset<T, Proposal$vehicleBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -23956,6 +24089,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
+   * Proposal.vehicleBookings
+   */
+  export type Proposal$vehicleBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    where?: ProposalVehicleBookingWhereInput
+    orderBy?: ProposalVehicleBookingOrderByWithRelationInput | ProposalVehicleBookingOrderByWithRelationInput[]
+    cursor?: ProposalVehicleBookingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProposalVehicleBookingScalarFieldEnum | ProposalVehicleBookingScalarFieldEnum[]
   }
 
   /**
@@ -39840,6 +39997,981 @@ export namespace Prisma {
 
 
   /**
+   * Model ProposalVehicleBooking
+   */
+
+  export type AggregateProposalVehicleBooking = {
+    _count: ProposalVehicleBookingCountAggregateOutputType | null
+    _avg: ProposalVehicleBookingAvgAggregateOutputType | null
+    _sum: ProposalVehicleBookingSumAggregateOutputType | null
+    _min: ProposalVehicleBookingMinAggregateOutputType | null
+    _max: ProposalVehicleBookingMaxAggregateOutputType | null
+  }
+
+  export type ProposalVehicleBookingAvgAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    vehicleId: number | null
+  }
+
+  export type ProposalVehicleBookingSumAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    vehicleId: number | null
+  }
+
+  export type ProposalVehicleBookingMinAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    vehicleId: number | null
+    startAt: Date | null
+    endAt: Date | null
+  }
+
+  export type ProposalVehicleBookingMaxAggregateOutputType = {
+    id: number | null
+    proposalId: number | null
+    vehicleId: number | null
+    startAt: Date | null
+    endAt: Date | null
+  }
+
+  export type ProposalVehicleBookingCountAggregateOutputType = {
+    id: number
+    proposalId: number
+    vehicleId: number
+    startAt: number
+    endAt: number
+    _all: number
+  }
+
+
+  export type ProposalVehicleBookingAvgAggregateInputType = {
+    id?: true
+    proposalId?: true
+    vehicleId?: true
+  }
+
+  export type ProposalVehicleBookingSumAggregateInputType = {
+    id?: true
+    proposalId?: true
+    vehicleId?: true
+  }
+
+  export type ProposalVehicleBookingMinAggregateInputType = {
+    id?: true
+    proposalId?: true
+    vehicleId?: true
+    startAt?: true
+    endAt?: true
+  }
+
+  export type ProposalVehicleBookingMaxAggregateInputType = {
+    id?: true
+    proposalId?: true
+    vehicleId?: true
+    startAt?: true
+    endAt?: true
+  }
+
+  export type ProposalVehicleBookingCountAggregateInputType = {
+    id?: true
+    proposalId?: true
+    vehicleId?: true
+    startAt?: true
+    endAt?: true
+    _all?: true
+  }
+
+  export type ProposalVehicleBookingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProposalVehicleBooking to aggregate.
+     */
+    where?: ProposalVehicleBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalVehicleBookings to fetch.
+     */
+    orderBy?: ProposalVehicleBookingOrderByWithRelationInput | ProposalVehicleBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProposalVehicleBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalVehicleBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalVehicleBookings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProposalVehicleBookings
+    **/
+    _count?: true | ProposalVehicleBookingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProposalVehicleBookingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProposalVehicleBookingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProposalVehicleBookingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProposalVehicleBookingMaxAggregateInputType
+  }
+
+  export type GetProposalVehicleBookingAggregateType<T extends ProposalVehicleBookingAggregateArgs> = {
+        [P in keyof T & keyof AggregateProposalVehicleBooking]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProposalVehicleBooking[P]>
+      : GetScalarType<T[P], AggregateProposalVehicleBooking[P]>
+  }
+
+
+
+
+  export type ProposalVehicleBookingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalVehicleBookingWhereInput
+    orderBy?: ProposalVehicleBookingOrderByWithAggregationInput | ProposalVehicleBookingOrderByWithAggregationInput[]
+    by: ProposalVehicleBookingScalarFieldEnum[] | ProposalVehicleBookingScalarFieldEnum
+    having?: ProposalVehicleBookingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProposalVehicleBookingCountAggregateInputType | true
+    _avg?: ProposalVehicleBookingAvgAggregateInputType
+    _sum?: ProposalVehicleBookingSumAggregateInputType
+    _min?: ProposalVehicleBookingMinAggregateInputType
+    _max?: ProposalVehicleBookingMaxAggregateInputType
+  }
+
+  export type ProposalVehicleBookingGroupByOutputType = {
+    id: number
+    proposalId: number
+    vehicleId: number
+    startAt: Date
+    endAt: Date
+    _count: ProposalVehicleBookingCountAggregateOutputType | null
+    _avg: ProposalVehicleBookingAvgAggregateOutputType | null
+    _sum: ProposalVehicleBookingSumAggregateOutputType | null
+    _min: ProposalVehicleBookingMinAggregateOutputType | null
+    _max: ProposalVehicleBookingMaxAggregateOutputType | null
+  }
+
+  type GetProposalVehicleBookingGroupByPayload<T extends ProposalVehicleBookingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProposalVehicleBookingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProposalVehicleBookingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProposalVehicleBookingGroupByOutputType[P]>
+            : GetScalarType<T[P], ProposalVehicleBookingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProposalVehicleBookingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    proposalId?: boolean
+    vehicleId?: boolean
+    startAt?: boolean
+    endAt?: boolean
+    proposal?: boolean | ProposalDefaultArgs<ExtArgs>
+    vehicle?: boolean | VehicleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["proposalVehicleBooking"]>
+
+
+
+  export type ProposalVehicleBookingSelectScalar = {
+    id?: boolean
+    proposalId?: boolean
+    vehicleId?: boolean
+    startAt?: boolean
+    endAt?: boolean
+  }
+
+  export type ProposalVehicleBookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "proposalId" | "vehicleId" | "startAt" | "endAt", ExtArgs["result"]["proposalVehicleBooking"]>
+  export type ProposalVehicleBookingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    proposal?: boolean | ProposalDefaultArgs<ExtArgs>
+    vehicle?: boolean | VehicleDefaultArgs<ExtArgs>
+  }
+
+  export type $ProposalVehicleBookingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProposalVehicleBooking"
+    objects: {
+      proposal: Prisma.$ProposalPayload<ExtArgs>
+      vehicle: Prisma.$VehiclePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      proposalId: number
+      vehicleId: number
+      startAt: Date
+      endAt: Date
+    }, ExtArgs["result"]["proposalVehicleBooking"]>
+    composites: {}
+  }
+
+  type ProposalVehicleBookingGetPayload<S extends boolean | null | undefined | ProposalVehicleBookingDefaultArgs> = $Result.GetResult<Prisma.$ProposalVehicleBookingPayload, S>
+
+  type ProposalVehicleBookingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProposalVehicleBookingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProposalVehicleBookingCountAggregateInputType | true
+    }
+
+  export interface ProposalVehicleBookingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProposalVehicleBooking'], meta: { name: 'ProposalVehicleBooking' } }
+    /**
+     * Find zero or one ProposalVehicleBooking that matches the filter.
+     * @param {ProposalVehicleBookingFindUniqueArgs} args - Arguments to find a ProposalVehicleBooking
+     * @example
+     * // Get one ProposalVehicleBooking
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProposalVehicleBookingFindUniqueArgs>(args: SelectSubset<T, ProposalVehicleBookingFindUniqueArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProposalVehicleBooking that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProposalVehicleBookingFindUniqueOrThrowArgs} args - Arguments to find a ProposalVehicleBooking
+     * @example
+     * // Get one ProposalVehicleBooking
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProposalVehicleBookingFindUniqueOrThrowArgs>(args: SelectSubset<T, ProposalVehicleBookingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProposalVehicleBooking that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalVehicleBookingFindFirstArgs} args - Arguments to find a ProposalVehicleBooking
+     * @example
+     * // Get one ProposalVehicleBooking
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProposalVehicleBookingFindFirstArgs>(args?: SelectSubset<T, ProposalVehicleBookingFindFirstArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProposalVehicleBooking that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalVehicleBookingFindFirstOrThrowArgs} args - Arguments to find a ProposalVehicleBooking
+     * @example
+     * // Get one ProposalVehicleBooking
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProposalVehicleBookingFindFirstOrThrowArgs>(args?: SelectSubset<T, ProposalVehicleBookingFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProposalVehicleBookings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalVehicleBookingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProposalVehicleBookings
+     * const proposalVehicleBookings = await prisma.proposalVehicleBooking.findMany()
+     * 
+     * // Get first 10 ProposalVehicleBookings
+     * const proposalVehicleBookings = await prisma.proposalVehicleBooking.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const proposalVehicleBookingWithIdOnly = await prisma.proposalVehicleBooking.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProposalVehicleBookingFindManyArgs>(args?: SelectSubset<T, ProposalVehicleBookingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProposalVehicleBooking.
+     * @param {ProposalVehicleBookingCreateArgs} args - Arguments to create a ProposalVehicleBooking.
+     * @example
+     * // Create one ProposalVehicleBooking
+     * const ProposalVehicleBooking = await prisma.proposalVehicleBooking.create({
+     *   data: {
+     *     // ... data to create a ProposalVehicleBooking
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProposalVehicleBookingCreateArgs>(args: SelectSubset<T, ProposalVehicleBookingCreateArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProposalVehicleBookings.
+     * @param {ProposalVehicleBookingCreateManyArgs} args - Arguments to create many ProposalVehicleBookings.
+     * @example
+     * // Create many ProposalVehicleBookings
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProposalVehicleBookingCreateManyArgs>(args?: SelectSubset<T, ProposalVehicleBookingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ProposalVehicleBooking.
+     * @param {ProposalVehicleBookingDeleteArgs} args - Arguments to delete one ProposalVehicleBooking.
+     * @example
+     * // Delete one ProposalVehicleBooking
+     * const ProposalVehicleBooking = await prisma.proposalVehicleBooking.delete({
+     *   where: {
+     *     // ... filter to delete one ProposalVehicleBooking
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProposalVehicleBookingDeleteArgs>(args: SelectSubset<T, ProposalVehicleBookingDeleteArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProposalVehicleBooking.
+     * @param {ProposalVehicleBookingUpdateArgs} args - Arguments to update one ProposalVehicleBooking.
+     * @example
+     * // Update one ProposalVehicleBooking
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProposalVehicleBookingUpdateArgs>(args: SelectSubset<T, ProposalVehicleBookingUpdateArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProposalVehicleBookings.
+     * @param {ProposalVehicleBookingDeleteManyArgs} args - Arguments to filter ProposalVehicleBookings to delete.
+     * @example
+     * // Delete a few ProposalVehicleBookings
+     * const { count } = await prisma.proposalVehicleBooking.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProposalVehicleBookingDeleteManyArgs>(args?: SelectSubset<T, ProposalVehicleBookingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProposalVehicleBookings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalVehicleBookingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProposalVehicleBookings
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProposalVehicleBookingUpdateManyArgs>(args: SelectSubset<T, ProposalVehicleBookingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ProposalVehicleBooking.
+     * @param {ProposalVehicleBookingUpsertArgs} args - Arguments to update or create a ProposalVehicleBooking.
+     * @example
+     * // Update or create a ProposalVehicleBooking
+     * const proposalVehicleBooking = await prisma.proposalVehicleBooking.upsert({
+     *   create: {
+     *     // ... data to create a ProposalVehicleBooking
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProposalVehicleBooking we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProposalVehicleBookingUpsertArgs>(args: SelectSubset<T, ProposalVehicleBookingUpsertArgs<ExtArgs>>): Prisma__ProposalVehicleBookingClient<$Result.GetResult<Prisma.$ProposalVehicleBookingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProposalVehicleBookings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalVehicleBookingCountArgs} args - Arguments to filter ProposalVehicleBookings to count.
+     * @example
+     * // Count the number of ProposalVehicleBookings
+     * const count = await prisma.proposalVehicleBooking.count({
+     *   where: {
+     *     // ... the filter for the ProposalVehicleBookings we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProposalVehicleBookingCountArgs>(
+      args?: Subset<T, ProposalVehicleBookingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProposalVehicleBookingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProposalVehicleBooking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalVehicleBookingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProposalVehicleBookingAggregateArgs>(args: Subset<T, ProposalVehicleBookingAggregateArgs>): Prisma.PrismaPromise<GetProposalVehicleBookingAggregateType<T>>
+
+    /**
+     * Group by ProposalVehicleBooking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalVehicleBookingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProposalVehicleBookingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProposalVehicleBookingGroupByArgs['orderBy'] }
+        : { orderBy?: ProposalVehicleBookingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProposalVehicleBookingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProposalVehicleBookingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProposalVehicleBooking model
+   */
+  readonly fields: ProposalVehicleBookingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProposalVehicleBooking.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProposalVehicleBookingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    proposal<T extends ProposalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProposalDefaultArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    vehicle<T extends VehicleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VehicleDefaultArgs<ExtArgs>>): Prisma__VehicleClient<$Result.GetResult<Prisma.$VehiclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProposalVehicleBooking model
+   */
+  interface ProposalVehicleBookingFieldRefs {
+    readonly id: FieldRef<"ProposalVehicleBooking", 'Int'>
+    readonly proposalId: FieldRef<"ProposalVehicleBooking", 'Int'>
+    readonly vehicleId: FieldRef<"ProposalVehicleBooking", 'Int'>
+    readonly startAt: FieldRef<"ProposalVehicleBooking", 'DateTime'>
+    readonly endAt: FieldRef<"ProposalVehicleBooking", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProposalVehicleBooking findUnique
+   */
+  export type ProposalVehicleBookingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalVehicleBooking to fetch.
+     */
+    where: ProposalVehicleBookingWhereUniqueInput
+  }
+
+  /**
+   * ProposalVehicleBooking findUniqueOrThrow
+   */
+  export type ProposalVehicleBookingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalVehicleBooking to fetch.
+     */
+    where: ProposalVehicleBookingWhereUniqueInput
+  }
+
+  /**
+   * ProposalVehicleBooking findFirst
+   */
+  export type ProposalVehicleBookingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalVehicleBooking to fetch.
+     */
+    where?: ProposalVehicleBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalVehicleBookings to fetch.
+     */
+    orderBy?: ProposalVehicleBookingOrderByWithRelationInput | ProposalVehicleBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProposalVehicleBookings.
+     */
+    cursor?: ProposalVehicleBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalVehicleBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalVehicleBookings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProposalVehicleBookings.
+     */
+    distinct?: ProposalVehicleBookingScalarFieldEnum | ProposalVehicleBookingScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalVehicleBooking findFirstOrThrow
+   */
+  export type ProposalVehicleBookingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalVehicleBooking to fetch.
+     */
+    where?: ProposalVehicleBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalVehicleBookings to fetch.
+     */
+    orderBy?: ProposalVehicleBookingOrderByWithRelationInput | ProposalVehicleBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProposalVehicleBookings.
+     */
+    cursor?: ProposalVehicleBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalVehicleBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalVehicleBookings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProposalVehicleBookings.
+     */
+    distinct?: ProposalVehicleBookingScalarFieldEnum | ProposalVehicleBookingScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalVehicleBooking findMany
+   */
+  export type ProposalVehicleBookingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalVehicleBookings to fetch.
+     */
+    where?: ProposalVehicleBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalVehicleBookings to fetch.
+     */
+    orderBy?: ProposalVehicleBookingOrderByWithRelationInput | ProposalVehicleBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProposalVehicleBookings.
+     */
+    cursor?: ProposalVehicleBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalVehicleBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalVehicleBookings.
+     */
+    skip?: number
+    distinct?: ProposalVehicleBookingScalarFieldEnum | ProposalVehicleBookingScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalVehicleBooking create
+   */
+  export type ProposalVehicleBookingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProposalVehicleBooking.
+     */
+    data: XOR<ProposalVehicleBookingCreateInput, ProposalVehicleBookingUncheckedCreateInput>
+  }
+
+  /**
+   * ProposalVehicleBooking createMany
+   */
+  export type ProposalVehicleBookingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProposalVehicleBookings.
+     */
+    data: ProposalVehicleBookingCreateManyInput | ProposalVehicleBookingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProposalVehicleBooking update
+   */
+  export type ProposalVehicleBookingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProposalVehicleBooking.
+     */
+    data: XOR<ProposalVehicleBookingUpdateInput, ProposalVehicleBookingUncheckedUpdateInput>
+    /**
+     * Choose, which ProposalVehicleBooking to update.
+     */
+    where: ProposalVehicleBookingWhereUniqueInput
+  }
+
+  /**
+   * ProposalVehicleBooking updateMany
+   */
+  export type ProposalVehicleBookingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProposalVehicleBookings.
+     */
+    data: XOR<ProposalVehicleBookingUpdateManyMutationInput, ProposalVehicleBookingUncheckedUpdateManyInput>
+    /**
+     * Filter which ProposalVehicleBookings to update
+     */
+    where?: ProposalVehicleBookingWhereInput
+    /**
+     * Limit how many ProposalVehicleBookings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProposalVehicleBooking upsert
+   */
+  export type ProposalVehicleBookingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProposalVehicleBooking to update in case it exists.
+     */
+    where: ProposalVehicleBookingWhereUniqueInput
+    /**
+     * In case the ProposalVehicleBooking found by the `where` argument doesn't exist, create a new ProposalVehicleBooking with this data.
+     */
+    create: XOR<ProposalVehicleBookingCreateInput, ProposalVehicleBookingUncheckedCreateInput>
+    /**
+     * In case the ProposalVehicleBooking was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProposalVehicleBookingUpdateInput, ProposalVehicleBookingUncheckedUpdateInput>
+  }
+
+  /**
+   * ProposalVehicleBooking delete
+   */
+  export type ProposalVehicleBookingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+    /**
+     * Filter which ProposalVehicleBooking to delete.
+     */
+    where: ProposalVehicleBookingWhereUniqueInput
+  }
+
+  /**
+   * ProposalVehicleBooking deleteMany
+   */
+  export type ProposalVehicleBookingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProposalVehicleBookings to delete
+     */
+    where?: ProposalVehicleBookingWhereInput
+    /**
+     * Limit how many ProposalVehicleBookings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProposalVehicleBooking without action
+   */
+  export type ProposalVehicleBookingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalVehicleBooking
+     */
+    select?: ProposalVehicleBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalVehicleBooking
+     */
+    omit?: ProposalVehicleBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalVehicleBookingInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -40380,6 +41512,17 @@ export namespace Prisma {
   export type LeaveViewPermissionScalarFieldEnum = (typeof LeaveViewPermissionScalarFieldEnum)[keyof typeof LeaveViewPermissionScalarFieldEnum]
 
 
+  export const ProposalVehicleBookingScalarFieldEnum: {
+    id: 'id',
+    proposalId: 'proposalId',
+    vehicleId: 'vehicleId',
+    startAt: 'startAt',
+    endAt: 'endAt'
+  };
+
+  export type ProposalVehicleBookingScalarFieldEnum = (typeof ProposalVehicleBookingScalarFieldEnum)[keyof typeof ProposalVehicleBookingScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -40838,6 +41981,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Vehicle"> | Date | string
     isBusy?: BoolFilter<"Vehicle"> | boolean
     proposals?: ProposalListRelationFilter
+    bookings?: ProposalVehicleBookingListRelationFilter
   }
 
   export type VehicleOrderByWithRelationInput = {
@@ -40849,6 +41993,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     isBusy?: SortOrder
     proposals?: ProposalOrderByRelationAggregateInput
+    bookings?: ProposalVehicleBookingOrderByRelationAggregateInput
     _relevance?: VehicleOrderByRelevanceInput
   }
 
@@ -40864,6 +42009,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Vehicle"> | Date | string
     isBusy?: BoolFilter<"Vehicle"> | boolean
     proposals?: ProposalListRelationFilter
+    bookings?: ProposalVehicleBookingListRelationFilter
   }, "id" | "code" | "plateNumber">
 
   export type VehicleOrderByWithAggregationInput = {
@@ -42157,6 +43303,7 @@ export namespace Prisma {
     approvers?: ProposalApproverListRelationFilter
     signers?: ProposalSignerListRelationFilter
     files?: FileListRelationFilter
+    vehicleBookings?: ProposalVehicleBookingListRelationFilter
   }
 
   export type ProposalOrderByWithRelationInput = {
@@ -42187,6 +43334,7 @@ export namespace Prisma {
     approvers?: ProposalApproverOrderByRelationAggregateInput
     signers?: ProposalSignerOrderByRelationAggregateInput
     files?: FileOrderByRelationAggregateInput
+    vehicleBookings?: ProposalVehicleBookingOrderByRelationAggregateInput
     _relevance?: ProposalOrderByRelevanceInput
   }
 
@@ -42221,6 +43369,7 @@ export namespace Prisma {
     approvers?: ProposalApproverListRelationFilter
     signers?: ProposalSignerListRelationFilter
     files?: FileListRelationFilter
+    vehicleBookings?: ProposalVehicleBookingListRelationFilter
   }, "id">
 
   export type ProposalOrderByWithAggregationInput = {
@@ -43666,6 +44815,66 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"LeaveViewPermission"> | Date | string
   }
 
+  export type ProposalVehicleBookingWhereInput = {
+    AND?: ProposalVehicleBookingWhereInput | ProposalVehicleBookingWhereInput[]
+    OR?: ProposalVehicleBookingWhereInput[]
+    NOT?: ProposalVehicleBookingWhereInput | ProposalVehicleBookingWhereInput[]
+    id?: IntFilter<"ProposalVehicleBooking"> | number
+    proposalId?: IntFilter<"ProposalVehicleBooking"> | number
+    vehicleId?: IntFilter<"ProposalVehicleBooking"> | number
+    startAt?: DateTimeFilter<"ProposalVehicleBooking"> | Date | string
+    endAt?: DateTimeFilter<"ProposalVehicleBooking"> | Date | string
+    proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
+    vehicle?: XOR<VehicleScalarRelationFilter, VehicleWhereInput>
+  }
+
+  export type ProposalVehicleBookingOrderByWithRelationInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    vehicleId?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+    proposal?: ProposalOrderByWithRelationInput
+    vehicle?: VehicleOrderByWithRelationInput
+  }
+
+  export type ProposalVehicleBookingWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: ProposalVehicleBookingWhereInput | ProposalVehicleBookingWhereInput[]
+    OR?: ProposalVehicleBookingWhereInput[]
+    NOT?: ProposalVehicleBookingWhereInput | ProposalVehicleBookingWhereInput[]
+    proposalId?: IntFilter<"ProposalVehicleBooking"> | number
+    vehicleId?: IntFilter<"ProposalVehicleBooking"> | number
+    startAt?: DateTimeFilter<"ProposalVehicleBooking"> | Date | string
+    endAt?: DateTimeFilter<"ProposalVehicleBooking"> | Date | string
+    proposal?: XOR<ProposalScalarRelationFilter, ProposalWhereInput>
+    vehicle?: XOR<VehicleScalarRelationFilter, VehicleWhereInput>
+  }, "id">
+
+  export type ProposalVehicleBookingOrderByWithAggregationInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    vehicleId?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+    _count?: ProposalVehicleBookingCountOrderByAggregateInput
+    _avg?: ProposalVehicleBookingAvgOrderByAggregateInput
+    _max?: ProposalVehicleBookingMaxOrderByAggregateInput
+    _min?: ProposalVehicleBookingMinOrderByAggregateInput
+    _sum?: ProposalVehicleBookingSumOrderByAggregateInput
+  }
+
+  export type ProposalVehicleBookingScalarWhereWithAggregatesInput = {
+    AND?: ProposalVehicleBookingScalarWhereWithAggregatesInput | ProposalVehicleBookingScalarWhereWithAggregatesInput[]
+    OR?: ProposalVehicleBookingScalarWhereWithAggregatesInput[]
+    NOT?: ProposalVehicleBookingScalarWhereWithAggregatesInput | ProposalVehicleBookingScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ProposalVehicleBooking"> | number
+    proposalId?: IntWithAggregatesFilter<"ProposalVehicleBooking"> | number
+    vehicleId?: IntWithAggregatesFilter<"ProposalVehicleBooking"> | number
+    startAt?: DateTimeWithAggregatesFilter<"ProposalVehicleBooking"> | Date | string
+    endAt?: DateTimeWithAggregatesFilter<"ProposalVehicleBooking"> | Date | string
+  }
+
   export type FileCreateInput = {
     filename: string
     mimeType: string
@@ -43751,6 +44960,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     isBusy?: boolean
     proposals?: ProposalCreateNestedManyWithoutVehicleInput
+    bookings?: ProposalVehicleBookingCreateNestedManyWithoutVehicleInput
   }
 
   export type VehicleUncheckedCreateInput = {
@@ -43762,6 +44972,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     isBusy?: boolean
     proposals?: ProposalUncheckedCreateNestedManyWithoutVehicleInput
+    bookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutVehicleInput
   }
 
   export type VehicleUpdateInput = {
@@ -43772,6 +44983,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isBusy?: BoolFieldUpdateOperationsInput | boolean
     proposals?: ProposalUpdateManyWithoutVehicleNestedInput
+    bookings?: ProposalVehicleBookingUpdateManyWithoutVehicleNestedInput
   }
 
   export type VehicleUncheckedUpdateInput = {
@@ -43783,6 +44995,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isBusy?: BoolFieldUpdateOperationsInput | boolean
     proposals?: ProposalUncheckedUpdateManyWithoutVehicleNestedInput
+    bookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutVehicleNestedInput
   }
 
   export type VehicleCreateManyInput = {
@@ -45083,6 +46296,7 @@ export namespace Prisma {
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateInput = {
@@ -45110,6 +46324,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUpdateInput = {
@@ -45136,6 +46351,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateInput = {
@@ -45163,6 +46379,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalCreateManyInput = {
@@ -46701,6 +47918,57 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProposalVehicleBookingCreateInput = {
+    startAt: Date | string
+    endAt: Date | string
+    proposal: ProposalCreateNestedOneWithoutVehicleBookingsInput
+    vehicle: VehicleCreateNestedOneWithoutBookingsInput
+  }
+
+  export type ProposalVehicleBookingUncheckedCreateInput = {
+    id?: number
+    proposalId: number
+    vehicleId: number
+    startAt: Date | string
+    endAt: Date | string
+  }
+
+  export type ProposalVehicleBookingUpdateInput = {
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUpdateOneRequiredWithoutVehicleBookingsNestedInput
+    vehicle?: VehicleUpdateOneRequiredWithoutBookingsNestedInput
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    vehicleId?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalVehicleBookingCreateManyInput = {
+    id?: number
+    proposalId: number
+    vehicleId: number
+    startAt: Date | string
+    endAt: Date | string
+  }
+
+  export type ProposalVehicleBookingUpdateManyMutationInput = {
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    vehicleId?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -46927,7 +48195,17 @@ export namespace Prisma {
     none?: ProposalWhereInput
   }
 
+  export type ProposalVehicleBookingListRelationFilter = {
+    every?: ProposalVehicleBookingWhereInput
+    some?: ProposalVehicleBookingWhereInput
+    none?: ProposalVehicleBookingWhereInput
+  }
+
   export type ProposalOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProposalVehicleBookingOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -49468,6 +50746,47 @@ export namespace Prisma {
     grantedById?: SortOrder
   }
 
+  export type VehicleScalarRelationFilter = {
+    is?: VehicleWhereInput
+    isNot?: VehicleWhereInput
+  }
+
+  export type ProposalVehicleBookingCountOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    vehicleId?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+  }
+
+  export type ProposalVehicleBookingAvgOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    vehicleId?: SortOrder
+  }
+
+  export type ProposalVehicleBookingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    vehicleId?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+  }
+
+  export type ProposalVehicleBookingMinOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    vehicleId?: SortOrder
+    startAt?: SortOrder
+    endAt?: SortOrder
+  }
+
+  export type ProposalVehicleBookingSumOrderByAggregateInput = {
+    id?: SortOrder
+    proposalId?: SortOrder
+    vehicleId?: SortOrder
+  }
+
   export type ProposalCreateNestedOneWithoutFilesInput = {
     create?: XOR<ProposalCreateWithoutFilesInput, ProposalUncheckedCreateWithoutFilesInput>
     connectOrCreate?: ProposalCreateOrConnectWithoutFilesInput
@@ -49561,11 +50880,25 @@ export namespace Prisma {
     connect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
   }
 
+  export type ProposalVehicleBookingCreateNestedManyWithoutVehicleInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutVehicleInput, ProposalVehicleBookingUncheckedCreateWithoutVehicleInput> | ProposalVehicleBookingCreateWithoutVehicleInput[] | ProposalVehicleBookingUncheckedCreateWithoutVehicleInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutVehicleInput | ProposalVehicleBookingCreateOrConnectWithoutVehicleInput[]
+    createMany?: ProposalVehicleBookingCreateManyVehicleInputEnvelope
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+  }
+
   export type ProposalUncheckedCreateNestedManyWithoutVehicleInput = {
     create?: XOR<ProposalCreateWithoutVehicleInput, ProposalUncheckedCreateWithoutVehicleInput> | ProposalCreateWithoutVehicleInput[] | ProposalUncheckedCreateWithoutVehicleInput[]
     connectOrCreate?: ProposalCreateOrConnectWithoutVehicleInput | ProposalCreateOrConnectWithoutVehicleInput[]
     createMany?: ProposalCreateManyVehicleInputEnvelope
     connect?: ProposalWhereUniqueInput | ProposalWhereUniqueInput[]
+  }
+
+  export type ProposalVehicleBookingUncheckedCreateNestedManyWithoutVehicleInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutVehicleInput, ProposalVehicleBookingUncheckedCreateWithoutVehicleInput> | ProposalVehicleBookingCreateWithoutVehicleInput[] | ProposalVehicleBookingUncheckedCreateWithoutVehicleInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutVehicleInput | ProposalVehicleBookingCreateOrConnectWithoutVehicleInput[]
+    createMany?: ProposalVehicleBookingCreateManyVehicleInputEnvelope
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -49590,6 +50923,20 @@ export namespace Prisma {
     deleteMany?: ProposalScalarWhereInput | ProposalScalarWhereInput[]
   }
 
+  export type ProposalVehicleBookingUpdateManyWithoutVehicleNestedInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutVehicleInput, ProposalVehicleBookingUncheckedCreateWithoutVehicleInput> | ProposalVehicleBookingCreateWithoutVehicleInput[] | ProposalVehicleBookingUncheckedCreateWithoutVehicleInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutVehicleInput | ProposalVehicleBookingCreateOrConnectWithoutVehicleInput[]
+    upsert?: ProposalVehicleBookingUpsertWithWhereUniqueWithoutVehicleInput | ProposalVehicleBookingUpsertWithWhereUniqueWithoutVehicleInput[]
+    createMany?: ProposalVehicleBookingCreateManyVehicleInputEnvelope
+    set?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    disconnect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    delete?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    update?: ProposalVehicleBookingUpdateWithWhereUniqueWithoutVehicleInput | ProposalVehicleBookingUpdateWithWhereUniqueWithoutVehicleInput[]
+    updateMany?: ProposalVehicleBookingUpdateManyWithWhereWithoutVehicleInput | ProposalVehicleBookingUpdateManyWithWhereWithoutVehicleInput[]
+    deleteMany?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
+  }
+
   export type ProposalUncheckedUpdateManyWithoutVehicleNestedInput = {
     create?: XOR<ProposalCreateWithoutVehicleInput, ProposalUncheckedCreateWithoutVehicleInput> | ProposalCreateWithoutVehicleInput[] | ProposalUncheckedCreateWithoutVehicleInput[]
     connectOrCreate?: ProposalCreateOrConnectWithoutVehicleInput | ProposalCreateOrConnectWithoutVehicleInput[]
@@ -49602,6 +50949,20 @@ export namespace Prisma {
     update?: ProposalUpdateWithWhereUniqueWithoutVehicleInput | ProposalUpdateWithWhereUniqueWithoutVehicleInput[]
     updateMany?: ProposalUpdateManyWithWhereWithoutVehicleInput | ProposalUpdateManyWithWhereWithoutVehicleInput[]
     deleteMany?: ProposalScalarWhereInput | ProposalScalarWhereInput[]
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateManyWithoutVehicleNestedInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutVehicleInput, ProposalVehicleBookingUncheckedCreateWithoutVehicleInput> | ProposalVehicleBookingCreateWithoutVehicleInput[] | ProposalVehicleBookingUncheckedCreateWithoutVehicleInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutVehicleInput | ProposalVehicleBookingCreateOrConnectWithoutVehicleInput[]
+    upsert?: ProposalVehicleBookingUpsertWithWhereUniqueWithoutVehicleInput | ProposalVehicleBookingUpsertWithWhereUniqueWithoutVehicleInput[]
+    createMany?: ProposalVehicleBookingCreateManyVehicleInputEnvelope
+    set?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    disconnect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    delete?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    update?: ProposalVehicleBookingUpdateWithWhereUniqueWithoutVehicleInput | ProposalVehicleBookingUpdateWithWhereUniqueWithoutVehicleInput[]
+    updateMany?: ProposalVehicleBookingUpdateManyWithWhereWithoutVehicleInput | ProposalVehicleBookingUpdateManyWithWhereWithoutVehicleInput[]
+    deleteMany?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
   }
 
   export type AttendanceImportLogCreateNestedManyWithoutImportedByInput = {
@@ -51585,6 +52946,13 @@ export namespace Prisma {
     connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
   }
 
+  export type ProposalVehicleBookingCreateNestedManyWithoutProposalInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutProposalInput, ProposalVehicleBookingUncheckedCreateWithoutProposalInput> | ProposalVehicleBookingCreateWithoutProposalInput[] | ProposalVehicleBookingUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutProposalInput | ProposalVehicleBookingCreateOrConnectWithoutProposalInput[]
+    createMany?: ProposalVehicleBookingCreateManyProposalInputEnvelope
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+  }
+
   export type ProposalApproverUncheckedCreateNestedManyWithoutProposalInput = {
     create?: XOR<ProposalApproverCreateWithoutProposalInput, ProposalApproverUncheckedCreateWithoutProposalInput> | ProposalApproverCreateWithoutProposalInput[] | ProposalApproverUncheckedCreateWithoutProposalInput[]
     connectOrCreate?: ProposalApproverCreateOrConnectWithoutProposalInput | ProposalApproverCreateOrConnectWithoutProposalInput[]
@@ -51604,6 +52972,13 @@ export namespace Prisma {
     connectOrCreate?: FileCreateOrConnectWithoutProposalInput | FileCreateOrConnectWithoutProposalInput[]
     createMany?: FileCreateManyProposalInputEnvelope
     connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
+  export type ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutProposalInput, ProposalVehicleBookingUncheckedCreateWithoutProposalInput> | ProposalVehicleBookingCreateWithoutProposalInput[] | ProposalVehicleBookingUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutProposalInput | ProposalVehicleBookingCreateOrConnectWithoutProposalInput[]
+    createMany?: ProposalVehicleBookingCreateManyProposalInputEnvelope
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
   }
 
   export type EnumProposalStatusFieldUpdateOperationsInput = {
@@ -51682,6 +53057,20 @@ export namespace Prisma {
     deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
+  export type ProposalVehicleBookingUpdateManyWithoutProposalNestedInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutProposalInput, ProposalVehicleBookingUncheckedCreateWithoutProposalInput> | ProposalVehicleBookingCreateWithoutProposalInput[] | ProposalVehicleBookingUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutProposalInput | ProposalVehicleBookingCreateOrConnectWithoutProposalInput[]
+    upsert?: ProposalVehicleBookingUpsertWithWhereUniqueWithoutProposalInput | ProposalVehicleBookingUpsertWithWhereUniqueWithoutProposalInput[]
+    createMany?: ProposalVehicleBookingCreateManyProposalInputEnvelope
+    set?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    disconnect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    delete?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    update?: ProposalVehicleBookingUpdateWithWhereUniqueWithoutProposalInput | ProposalVehicleBookingUpdateWithWhereUniqueWithoutProposalInput[]
+    updateMany?: ProposalVehicleBookingUpdateManyWithWhereWithoutProposalInput | ProposalVehicleBookingUpdateManyWithWhereWithoutProposalInput[]
+    deleteMany?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
+  }
+
   export type ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput = {
     create?: XOR<ProposalApproverCreateWithoutProposalInput, ProposalApproverUncheckedCreateWithoutProposalInput> | ProposalApproverCreateWithoutProposalInput[] | ProposalApproverUncheckedCreateWithoutProposalInput[]
     connectOrCreate?: ProposalApproverCreateOrConnectWithoutProposalInput | ProposalApproverCreateOrConnectWithoutProposalInput[]
@@ -51722,6 +53111,20 @@ export namespace Prisma {
     update?: FileUpdateWithWhereUniqueWithoutProposalInput | FileUpdateWithWhereUniqueWithoutProposalInput[]
     updateMany?: FileUpdateManyWithWhereWithoutProposalInput | FileUpdateManyWithWhereWithoutProposalInput[]
     deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput = {
+    create?: XOR<ProposalVehicleBookingCreateWithoutProposalInput, ProposalVehicleBookingUncheckedCreateWithoutProposalInput> | ProposalVehicleBookingCreateWithoutProposalInput[] | ProposalVehicleBookingUncheckedCreateWithoutProposalInput[]
+    connectOrCreate?: ProposalVehicleBookingCreateOrConnectWithoutProposalInput | ProposalVehicleBookingCreateOrConnectWithoutProposalInput[]
+    upsert?: ProposalVehicleBookingUpsertWithWhereUniqueWithoutProposalInput | ProposalVehicleBookingUpsertWithWhereUniqueWithoutProposalInput[]
+    createMany?: ProposalVehicleBookingCreateManyProposalInputEnvelope
+    set?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    disconnect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    delete?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    connect?: ProposalVehicleBookingWhereUniqueInput | ProposalVehicleBookingWhereUniqueInput[]
+    update?: ProposalVehicleBookingUpdateWithWhereUniqueWithoutProposalInput | ProposalVehicleBookingUpdateWithWhereUniqueWithoutProposalInput[]
+    updateMany?: ProposalVehicleBookingUpdateManyWithWhereWithoutProposalInput | ProposalVehicleBookingUpdateManyWithWhereWithoutProposalInput[]
+    deleteMany?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
   }
 
   export type ProposalCreateNestedOneWithoutSignersInput = {
@@ -52116,6 +53519,34 @@ export namespace Prisma {
     upsert?: EmployeeUpsertWithoutLeaveViewGrantedInput
     connect?: EmployeeWhereUniqueInput
     update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutLeaveViewGrantedInput, EmployeeUpdateWithoutLeaveViewGrantedInput>, EmployeeUncheckedUpdateWithoutLeaveViewGrantedInput>
+  }
+
+  export type ProposalCreateNestedOneWithoutVehicleBookingsInput = {
+    create?: XOR<ProposalCreateWithoutVehicleBookingsInput, ProposalUncheckedCreateWithoutVehicleBookingsInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutVehicleBookingsInput
+    connect?: ProposalWhereUniqueInput
+  }
+
+  export type VehicleCreateNestedOneWithoutBookingsInput = {
+    create?: XOR<VehicleCreateWithoutBookingsInput, VehicleUncheckedCreateWithoutBookingsInput>
+    connectOrCreate?: VehicleCreateOrConnectWithoutBookingsInput
+    connect?: VehicleWhereUniqueInput
+  }
+
+  export type ProposalUpdateOneRequiredWithoutVehicleBookingsNestedInput = {
+    create?: XOR<ProposalCreateWithoutVehicleBookingsInput, ProposalUncheckedCreateWithoutVehicleBookingsInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutVehicleBookingsInput
+    upsert?: ProposalUpsertWithoutVehicleBookingsInput
+    connect?: ProposalWhereUniqueInput
+    update?: XOR<XOR<ProposalUpdateToOneWithWhereWithoutVehicleBookingsInput, ProposalUpdateWithoutVehicleBookingsInput>, ProposalUncheckedUpdateWithoutVehicleBookingsInput>
+  }
+
+  export type VehicleUpdateOneRequiredWithoutBookingsNestedInput = {
+    create?: XOR<VehicleCreateWithoutBookingsInput, VehicleUncheckedCreateWithoutBookingsInput>
+    connectOrCreate?: VehicleCreateOrConnectWithoutBookingsInput
+    upsert?: VehicleUpsertWithoutBookingsInput
+    connect?: VehicleWhereUniqueInput
+    update?: XOR<XOR<VehicleUpdateToOneWithWhereWithoutBookingsInput, VehicleUpdateWithoutBookingsInput>, VehicleUncheckedUpdateWithoutBookingsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -52565,6 +53996,7 @@ export namespace Prisma {
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutFilesInput = {
@@ -52591,6 +54023,7 @@ export namespace Prisma {
     dropoffPlace?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutFilesInput = {
@@ -52675,6 +54108,7 @@ export namespace Prisma {
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutFilesInput = {
@@ -52701,6 +54135,7 @@ export namespace Prisma {
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type LeaveRequestUpsertWithWhereUniqueWithoutHandoverFileInput = {
@@ -52761,6 +54196,7 @@ export namespace Prisma {
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutVehicleInput = {
@@ -52787,6 +54223,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutVehicleInput = {
@@ -52796,6 +54233,29 @@ export namespace Prisma {
 
   export type ProposalCreateManyVehicleInputEnvelope = {
     data: ProposalCreateManyVehicleInput | ProposalCreateManyVehicleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProposalVehicleBookingCreateWithoutVehicleInput = {
+    startAt: Date | string
+    endAt: Date | string
+    proposal: ProposalCreateNestedOneWithoutVehicleBookingsInput
+  }
+
+  export type ProposalVehicleBookingUncheckedCreateWithoutVehicleInput = {
+    id?: number
+    proposalId: number
+    startAt: Date | string
+    endAt: Date | string
+  }
+
+  export type ProposalVehicleBookingCreateOrConnectWithoutVehicleInput = {
+    where: ProposalVehicleBookingWhereUniqueInput
+    create: XOR<ProposalVehicleBookingCreateWithoutVehicleInput, ProposalVehicleBookingUncheckedCreateWithoutVehicleInput>
+  }
+
+  export type ProposalVehicleBookingCreateManyVehicleInputEnvelope = {
+    data: ProposalVehicleBookingCreateManyVehicleInput | ProposalVehicleBookingCreateManyVehicleInput[]
     skipDuplicates?: boolean
   }
 
@@ -52840,6 +54300,33 @@ export namespace Prisma {
     endAt?: DateTimeNullableFilter<"Proposal"> | Date | string | null
     pickupPlace?: StringNullableFilter<"Proposal"> | string | null
     dropoffPlace?: StringNullableFilter<"Proposal"> | string | null
+  }
+
+  export type ProposalVehicleBookingUpsertWithWhereUniqueWithoutVehicleInput = {
+    where: ProposalVehicleBookingWhereUniqueInput
+    update: XOR<ProposalVehicleBookingUpdateWithoutVehicleInput, ProposalVehicleBookingUncheckedUpdateWithoutVehicleInput>
+    create: XOR<ProposalVehicleBookingCreateWithoutVehicleInput, ProposalVehicleBookingUncheckedCreateWithoutVehicleInput>
+  }
+
+  export type ProposalVehicleBookingUpdateWithWhereUniqueWithoutVehicleInput = {
+    where: ProposalVehicleBookingWhereUniqueInput
+    data: XOR<ProposalVehicleBookingUpdateWithoutVehicleInput, ProposalVehicleBookingUncheckedUpdateWithoutVehicleInput>
+  }
+
+  export type ProposalVehicleBookingUpdateManyWithWhereWithoutVehicleInput = {
+    where: ProposalVehicleBookingScalarWhereInput
+    data: XOR<ProposalVehicleBookingUpdateManyMutationInput, ProposalVehicleBookingUncheckedUpdateManyWithoutVehicleInput>
+  }
+
+  export type ProposalVehicleBookingScalarWhereInput = {
+    AND?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
+    OR?: ProposalVehicleBookingScalarWhereInput[]
+    NOT?: ProposalVehicleBookingScalarWhereInput | ProposalVehicleBookingScalarWhereInput[]
+    id?: IntFilter<"ProposalVehicleBooking"> | number
+    proposalId?: IntFilter<"ProposalVehicleBooking"> | number
+    vehicleId?: IntFilter<"ProposalVehicleBooking"> | number
+    startAt?: DateTimeFilter<"ProposalVehicleBooking"> | Date | string
+    endAt?: DateTimeFilter<"ProposalVehicleBooking"> | Date | string
   }
 
   export type AttendanceImportLogCreateWithoutImportedByInput = {
@@ -53254,6 +54741,7 @@ export namespace Prisma {
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutCreatedByInput = {
@@ -53280,6 +54768,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutCreatedByInput = {
@@ -53315,6 +54804,7 @@ export namespace Prisma {
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutProposerInput = {
@@ -53341,6 +54831,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutProposerInput = {
@@ -57957,6 +59448,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     isBusy?: boolean
+    bookings?: ProposalVehicleBookingCreateNestedManyWithoutVehicleInput
   }
 
   export type VehicleUncheckedCreateWithoutProposalsInput = {
@@ -57967,6 +59459,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     isBusy?: boolean
+    bookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutVehicleInput
   }
 
   export type VehicleCreateOrConnectWithoutProposalsInput = {
@@ -58247,6 +59740,29 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProposalVehicleBookingCreateWithoutProposalInput = {
+    startAt: Date | string
+    endAt: Date | string
+    vehicle: VehicleCreateNestedOneWithoutBookingsInput
+  }
+
+  export type ProposalVehicleBookingUncheckedCreateWithoutProposalInput = {
+    id?: number
+    vehicleId: number
+    startAt: Date | string
+    endAt: Date | string
+  }
+
+  export type ProposalVehicleBookingCreateOrConnectWithoutProposalInput = {
+    where: ProposalVehicleBookingWhereUniqueInput
+    create: XOR<ProposalVehicleBookingCreateWithoutProposalInput, ProposalVehicleBookingUncheckedCreateWithoutProposalInput>
+  }
+
+  export type ProposalVehicleBookingCreateManyProposalInputEnvelope = {
+    data: ProposalVehicleBookingCreateManyProposalInput | ProposalVehicleBookingCreateManyProposalInput[]
+    skipDuplicates?: boolean
+  }
+
   export type VehicleUpsertWithoutProposalsInput = {
     update: XOR<VehicleUpdateWithoutProposalsInput, VehicleUncheckedUpdateWithoutProposalsInput>
     create: XOR<VehicleCreateWithoutProposalsInput, VehicleUncheckedCreateWithoutProposalsInput>
@@ -58265,6 +59781,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isBusy?: BoolFieldUpdateOperationsInput | boolean
+    bookings?: ProposalVehicleBookingUpdateManyWithoutVehicleNestedInput
   }
 
   export type VehicleUncheckedUpdateWithoutProposalsInput = {
@@ -58275,6 +59792,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isBusy?: BoolFieldUpdateOperationsInput | boolean
+    bookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutVehicleNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalsCreatedInput = {
@@ -58539,6 +60057,22 @@ export namespace Prisma {
     proposalId?: IntNullableFilter<"File"> | number | null
   }
 
+  export type ProposalVehicleBookingUpsertWithWhereUniqueWithoutProposalInput = {
+    where: ProposalVehicleBookingWhereUniqueInput
+    update: XOR<ProposalVehicleBookingUpdateWithoutProposalInput, ProposalVehicleBookingUncheckedUpdateWithoutProposalInput>
+    create: XOR<ProposalVehicleBookingCreateWithoutProposalInput, ProposalVehicleBookingUncheckedCreateWithoutProposalInput>
+  }
+
+  export type ProposalVehicleBookingUpdateWithWhereUniqueWithoutProposalInput = {
+    where: ProposalVehicleBookingWhereUniqueInput
+    data: XOR<ProposalVehicleBookingUpdateWithoutProposalInput, ProposalVehicleBookingUncheckedUpdateWithoutProposalInput>
+  }
+
+  export type ProposalVehicleBookingUpdateManyWithWhereWithoutProposalInput = {
+    where: ProposalVehicleBookingScalarWhereInput
+    data: XOR<ProposalVehicleBookingUpdateManyMutationInput, ProposalVehicleBookingUncheckedUpdateManyWithoutProposalInput>
+  }
+
   export type ProposalCreateWithoutSignersInput = {
     name: string
     title: string
@@ -58562,6 +60096,7 @@ export namespace Prisma {
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutSignersInput = {
@@ -58588,6 +60123,7 @@ export namespace Prisma {
     dropoffPlace?: string | null
     approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutSignersInput = {
@@ -58723,6 +60259,7 @@ export namespace Prisma {
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutSignersInput = {
@@ -58749,6 +60286,7 @@ export namespace Prisma {
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalSignaturesInput = {
@@ -58968,6 +60506,7 @@ export namespace Prisma {
     proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
     signers?: ProposalSignerCreateNestedManyWithoutProposalInput
     files?: FileCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalUncheckedCreateWithoutApproversInput = {
@@ -58994,6 +60533,7 @@ export namespace Prisma {
     dropoffPlace?: string | null
     signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
     files?: FileUncheckedCreateNestedManyWithoutProposalInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedCreateNestedManyWithoutProposalInput
   }
 
   export type ProposalCreateOrConnectWithoutApproversInput = {
@@ -59135,6 +60675,7 @@ export namespace Prisma {
     proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutApproversInput = {
@@ -59161,6 +60702,7 @@ export namespace Prisma {
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type AssetAssignmentCreateWithoutAssetInput = {
@@ -62241,6 +63783,186 @@ export namespace Prisma {
     leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
   }
 
+  export type ProposalCreateWithoutVehicleBookingsInput = {
+    name: string
+    title: string
+    description?: string | null
+    fileId?: number | null
+    status?: $Enums.ProposalStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposalType?: $Enums.ProposalType
+    vehicleKm?: number | null
+    vehicleAmount?: number | null
+    roAmount?: number | null
+    roNumber?: string | null
+    customerName?: string | null
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    pickupPlace?: string | null
+    dropoffPlace?: string | null
+    vehicle?: VehicleCreateNestedOneWithoutProposalsInput
+    createdBy: EmployeeCreateNestedOneWithoutProposalsCreatedInput
+    proposer: EmployeeCreateNestedOneWithoutProposalsProposedInput
+    approvers?: ProposalApproverCreateNestedManyWithoutProposalInput
+    signers?: ProposalSignerCreateNestedManyWithoutProposalInput
+    files?: FileCreateNestedManyWithoutProposalInput
+  }
+
+  export type ProposalUncheckedCreateWithoutVehicleBookingsInput = {
+    id?: number
+    name: string
+    title: string
+    description?: string | null
+    fileId?: number | null
+    status?: $Enums.ProposalStatus
+    proposerId: number
+    createdById: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposalType?: $Enums.ProposalType
+    vehicleKm?: number | null
+    vehicleAmount?: number | null
+    roAmount?: number | null
+    roNumber?: string | null
+    customerName?: string | null
+    vehicleId?: number | null
+    startAt?: Date | string | null
+    endAt?: Date | string | null
+    pickupPlace?: string | null
+    dropoffPlace?: string | null
+    approvers?: ProposalApproverUncheckedCreateNestedManyWithoutProposalInput
+    signers?: ProposalSignerUncheckedCreateNestedManyWithoutProposalInput
+    files?: FileUncheckedCreateNestedManyWithoutProposalInput
+  }
+
+  export type ProposalCreateOrConnectWithoutVehicleBookingsInput = {
+    where: ProposalWhereUniqueInput
+    create: XOR<ProposalCreateWithoutVehicleBookingsInput, ProposalUncheckedCreateWithoutVehicleBookingsInput>
+  }
+
+  export type VehicleCreateWithoutBookingsInput = {
+    code: string
+    name: string
+    plateNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isBusy?: boolean
+    proposals?: ProposalCreateNestedManyWithoutVehicleInput
+  }
+
+  export type VehicleUncheckedCreateWithoutBookingsInput = {
+    id?: number
+    code: string
+    name: string
+    plateNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isBusy?: boolean
+    proposals?: ProposalUncheckedCreateNestedManyWithoutVehicleInput
+  }
+
+  export type VehicleCreateOrConnectWithoutBookingsInput = {
+    where: VehicleWhereUniqueInput
+    create: XOR<VehicleCreateWithoutBookingsInput, VehicleUncheckedCreateWithoutBookingsInput>
+  }
+
+  export type ProposalUpsertWithoutVehicleBookingsInput = {
+    update: XOR<ProposalUpdateWithoutVehicleBookingsInput, ProposalUncheckedUpdateWithoutVehicleBookingsInput>
+    create: XOR<ProposalCreateWithoutVehicleBookingsInput, ProposalUncheckedCreateWithoutVehicleBookingsInput>
+    where?: ProposalWhereInput
+  }
+
+  export type ProposalUpdateToOneWithWhereWithoutVehicleBookingsInput = {
+    where?: ProposalWhereInput
+    data: XOR<ProposalUpdateWithoutVehicleBookingsInput, ProposalUncheckedUpdateWithoutVehicleBookingsInput>
+  }
+
+  export type ProposalUpdateWithoutVehicleBookingsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fileId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumProposalStatusFieldUpdateOperationsInput | $Enums.ProposalStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposalType?: EnumProposalTypeFieldUpdateOperationsInput | $Enums.ProposalType
+    vehicleKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    vehicleAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicle?: VehicleUpdateOneWithoutProposalsNestedInput
+    createdBy?: EmployeeUpdateOneRequiredWithoutProposalsCreatedNestedInput
+    proposer?: EmployeeUpdateOneRequiredWithoutProposalsProposedNestedInput
+    approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
+    signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
+    files?: FileUpdateManyWithoutProposalNestedInput
+  }
+
+  export type ProposalUncheckedUpdateWithoutVehicleBookingsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    fileId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumProposalStatusFieldUpdateOperationsInput | $Enums.ProposalStatus
+    proposerId?: IntFieldUpdateOperationsInput | number
+    createdById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposalType?: EnumProposalTypeFieldUpdateOperationsInput | $Enums.ProposalType
+    vehicleKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    vehicleAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    roNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicleId?: NullableIntFieldUpdateOperationsInput | number | null
+    startAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
+    signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
+    files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+  }
+
+  export type VehicleUpsertWithoutBookingsInput = {
+    update: XOR<VehicleUpdateWithoutBookingsInput, VehicleUncheckedUpdateWithoutBookingsInput>
+    create: XOR<VehicleCreateWithoutBookingsInput, VehicleUncheckedCreateWithoutBookingsInput>
+    where?: VehicleWhereInput
+  }
+
+  export type VehicleUpdateToOneWithWhereWithoutBookingsInput = {
+    where?: VehicleWhereInput
+    data: XOR<VehicleUpdateWithoutBookingsInput, VehicleUncheckedUpdateWithoutBookingsInput>
+  }
+
+  export type VehicleUpdateWithoutBookingsInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    plateNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isBusy?: BoolFieldUpdateOperationsInput | boolean
+    proposals?: ProposalUpdateManyWithoutVehicleNestedInput
+  }
+
+  export type VehicleUncheckedUpdateWithoutBookingsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    plateNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isBusy?: BoolFieldUpdateOperationsInput | boolean
+    proposals?: ProposalUncheckedUpdateManyWithoutVehicleNestedInput
+  }
+
   export type LeaveRequestCreateManyHandoverFileInput = {
     id?: number
     employeeId: number
@@ -62327,6 +64049,13 @@ export namespace Prisma {
     dropoffPlace?: string | null
   }
 
+  export type ProposalVehicleBookingCreateManyVehicleInput = {
+    id?: number
+    proposalId: number
+    startAt: Date | string
+    endAt: Date | string
+  }
+
   export type ProposalUpdateWithoutVehicleInput = {
     name?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -62350,6 +64079,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutVehicleInput = {
@@ -62376,6 +64106,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateManyWithoutVehicleInput = {
@@ -62399,6 +64130,26 @@ export namespace Prisma {
     endAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pickupPlace?: NullableStringFieldUpdateOperationsInput | string | null
     dropoffPlace?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ProposalVehicleBookingUpdateWithoutVehicleInput = {
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUpdateOneRequiredWithoutVehicleBookingsNestedInput
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateWithoutVehicleInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateManyWithoutVehicleInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    proposalId?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AttendanceImportLogCreateManyImportedByInput = {
@@ -62944,6 +64695,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutCreatedByInput = {
@@ -62970,6 +64722,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateManyWithoutCreatedByInput = {
@@ -63018,6 +64771,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUpdateManyWithoutProposalNestedInput
     files?: FileUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateWithoutProposerInput = {
@@ -63044,6 +64798,7 @@ export namespace Prisma {
     approvers?: ProposalApproverUncheckedUpdateManyWithoutProposalNestedInput
     signers?: ProposalSignerUncheckedUpdateManyWithoutProposalNestedInput
     files?: FileUncheckedUpdateManyWithoutProposalNestedInput
+    vehicleBookings?: ProposalVehicleBookingUncheckedUpdateManyWithoutProposalNestedInput
   }
 
   export type ProposalUncheckedUpdateManyWithoutProposerInput = {
@@ -64097,6 +65852,13 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ProposalVehicleBookingCreateManyProposalInput = {
+    id?: number
+    vehicleId: number
+    startAt: Date | string
+    endAt: Date | string
+  }
+
   export type ProposalApproverUpdateWithoutProposalInput = {
     reason?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumLeaveStatusFieldUpdateOperationsInput | $Enums.LeaveStatus
@@ -64178,6 +65940,26 @@ export namespace Prisma {
     data?: BytesFieldUpdateOperationsInput | Bytes
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalVehicleBookingUpdateWithoutProposalInput = {
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    vehicle?: VehicleUpdateOneRequiredWithoutBookingsNestedInput
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateWithoutProposalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    vehicleId?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalVehicleBookingUncheckedUpdateManyWithoutProposalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    vehicleId?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssetAssignmentCreateManyAssetInput = {

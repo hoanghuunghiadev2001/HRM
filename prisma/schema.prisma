@@ -49,6 +49,7 @@ model Vehicle {
   isBusy      Boolean  @default(false)
 
   proposals Proposal[]
+  bookings  ProposalVehicleBooking[]
 }
 
 model Employee {
@@ -346,6 +347,7 @@ model Proposal {
   approvers ProposalApprover[]
   signers   ProposalSigner[]
   files     File[]
+  vehicleBookings ProposalVehicleBooking[]
 
   @@index([status])
   @@index([proposerId])
@@ -727,4 +729,18 @@ model LeaveViewPermission {
   @@index([departmentId])
   @@index([targetId])
   @@index([grantedById])
+}
+
+// Đề xuất xe nội bộ: mỗi dòng = 1 xe trong 1 khung giờ (1 đề xuất có nhiều dòng)
+model ProposalVehicleBooking {
+  id         Int      @id @default(autoincrement())
+  proposalId Int
+  vehicleId  Int
+  startAt    DateTime
+  endAt      DateTime
+  proposal   Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([proposalId])
+  @@index([vehicleId, startAt, endAt])
 }

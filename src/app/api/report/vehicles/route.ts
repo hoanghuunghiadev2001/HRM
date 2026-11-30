@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -29,11 +28,9 @@ export async function GET(req: NextRequest) {
       ],
     };
 
-    const vehicleFilter = vehicleIdParam
-      ? { vehicleId: Number(vehicleIdParam) }
-      : { vehicleId: { not: null } };
+    const vehicleIdNum = vehicleIdParam ? Number(vehicleIdParam) : undefined;
 
-    let dateRangeFilter: Record<string, any> = {};
+    let dateRangeFilter: { startAt?: { lte: Date }; endAt: { gte: Date } };
 
     if (dateParam) {
       // ── Dùng cho trang BÁO CÁO: lọc đúng 1 ngày cụ thể ──────────────
@@ -54,8 +51,7 @@ export async function GET(req: NextRequest) {
         999,
       );
 
-      // Lấy các proposal có khoảng [startAt, endAt] GIAO với ngày được chọn,
-      // không chỉ những proposal có startAt nằm trong ngày đó
+      // Lấy các lượt có khoảng [startAt, endAt] GIAO với ngày được chọn
       // (tránh bỏ sót ca đặt xe qua đêm, ví dụ 22h hôm trước -> 2h hôm sau).
       dateRangeFilter = {
         startAt: { lte: endOfDay },
@@ -68,22 +64,49 @@ export async function GET(req: NextRequest) {
       };
     }
 
-    const proposals = await prisma.proposal.findMany({
-      where: {
-        status: statusFilter,
-        ...vehicleFilter,
-        ...dateRangeFilter,
-      },
-      include: {
-        vehicle: true,
-        proposer: {
-          select: { name: true },
+    // 1) Lịch mới: mỗi dòng ProposalVehicleBooking = 1 xe trong 1 khung giờ
+    // 2) Đề xuất cũ chưa có booking: dùng vehicleId/startAt/endAt của Proposal
+    // → trả về cùng 1 dạng (mỗi phần tử = 1 lượt xe) để form & báo cáo dùng chung
+    const [bookings, legacy] = await Promise.all([
+      prisma.proposalVehicleBooking.findMany({
+        where: {
+          ...(vehicleIdNum ? { vehicleId: vehicleIdNum } : {}),
+          ...dateRangeFilter,
+          proposal: { status: statusFilter },
         },
-      },
-      orderBy: {
-        startAt: "asc",
-      },
-    });
+        include: {
+          vehicle: true,
+          proposal: { include: { proposer: { select: { name: true } } } },
+        },
+      }),
+      prisma.proposal.findMany({
+        where: {
+          status: statusFilter,
+          vehicleId: vehicleIdNum ?? { not: null },
+          vehicleBookings: { none: {} },
+          ...dateRangeFilter,
+        },
+        include: {
+          vehicle: true,
+          proposer: { select: { name: true } },
+        },
+      }),
+    ]);
+
+    const proposals = [
+      ...bookings.map((b) => ({
+        ...b.proposal,
+        bookingId: b.id,
+        vehicleId: b.vehicleId,
+        vehicle: b.vehicle,
+        startAt: b.startAt,
+        endAt: b.endAt,
+      })),
+      ...legacy.map((p) => ({ ...p, bookingId: null })),
+    ].sort(
+      (x, y) =>
+        new Date(x.startAt!).getTime() - new Date(y.startAt!).getTime(),
+    );
 
     const vehicles = await prisma.vehicle.findMany({
       orderBy: { name: "asc" },

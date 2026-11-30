@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import {
   DatePicker,
   Timeline,
@@ -41,6 +41,17 @@ import {
 } from "@ant-design/icons";
 import type { UploadFile, RcFile } from "antd/es/upload/interface";
 import dayjs from "dayjs";
+import VehicleSlotsEditor, {
+  BOOKING_STATUS_META,
+  type BookingStatus,
+  type VehicleBooking,
+  type VehicleSlot,
+  newSlot,
+  slotsToBookings,
+  toBookingMap,
+  validateSlots,
+  vehicleLabel,
+} from "@/components/VehicleSlotsEditor";
 import isBetween from "dayjs/plugin/isBetween";
 import ModalLoading from "@/components/modalLoading";
 import { useAppSelector } from "@/store/hook";
@@ -71,34 +82,6 @@ const EXCEPTION_THRESHOLD_PERCENT = 5;
 type ProposalTypeValue = "REGULAR" | "VEHICLE" | "VEHICLE_GRAB";
 type GrabSubType = "PERSONAL" | "CUSTOMER";
 type BrandType = "TBD" | "TMP";
-
-// ─── Trạng thái đề xuất (khớp enum ProposalStatus trong schema) ───────────────
-type BookingStatus = "pending_signatures" | "waiting_approval" | "approved";
-
-interface VehicleBooking {
-  startAt: dayjs.Dayjs;
-  endAt: dayjs.Dayjs;
-  status: BookingStatus;
-  proposerName?: string;
-}
-
-// Nhãn hiển thị & màu sắc theo từng trạng thái đề xuất
-const BOOKING_STATUS_META: Record<
-  BookingStatus,
-  { label: string; color: string; dotColor: string }
-> = {
-  approved: { label: "Đã duyệt", color: "red", dotColor: "#ff4d4f" },
-  waiting_approval: {
-    label: "Chờ phê duyệt",
-    color: "orange",
-    dotColor: "#faad14",
-  },
-  pending_signatures: {
-    label: "Chờ ký duyệt",
-    color: "gold",
-    dotColor: "#fadb14",
-  },
-};
 
 const TYPE_OPTIONS: {
   value: ProposalTypeValue;
@@ -181,8 +164,12 @@ export default function ProposalCreatorProfessional() {
     useState<ProposalTypeValue>("REGULAR");
 
   // ── State: VEHICLE ────────────────────────────────────────────────────────────
-  const [selectedVehicle, setSelectedVehicle] = useState<number | null>(null);
-  const [rangeTime, setRangeTime] = useState<any>(null);
+  // Nhiều khung giờ, mỗi khung chọn được nhiều xe
+  const [slots, setSlots] = useState<VehicleSlot[]>(() => [newSlot()]);
+  const selectedVehicleIds = useMemo(
+    () => [...new Set(slots.flatMap((s) => s.vehicleIds))],
+    [slots],
+  );
 
   // ── State: VEHICLE_GRAB ───────────────────────────────────────────────────────
   const [grabSubType, setGrabSubType] = useState<GrabSubType>("PERSONAL");
@@ -214,18 +201,7 @@ export default function ProposalCreatorProfessional() {
         setVehicles((vehJson.vehicles || []).filter((v: any) => !v.isBusy));
 
         const schedJson = schedResp.ok ? await schedResp.json() : {};
-        const mapBookings: Record<number, VehicleBooking[]> = {};
-        (schedJson.proposals || []).forEach((p: any) => {
-          if (!p.vehicleId || !p.startAt || !p.endAt) return;
-          if (!mapBookings[p.vehicleId]) mapBookings[p.vehicleId] = [];
-          mapBookings[p.vehicleId].push({
-            startAt: dayjs(p.startAt),
-            endAt: dayjs(p.endAt),
-            status: (p.status as BookingStatus) || "approved",
-            proposerName: p.proposer?.name,
-          });
-        });
-        setVehicleBookings(mapBookings);
+        setVehicleBookings(toBookingMap(schedJson.proposals || []));
 
         if (mgrResp.ok) {
           const mgrJson = await mgrResp.json();
@@ -325,49 +301,6 @@ export default function ProposalCreatorProfessional() {
     [form, autoException],
   );
 
-  // ── 4. KIỂM TRA TRÙNG LỊCH XE ────────────────────────────────────────────────
-  const findOverlappingBooking = (
-    start: dayjs.Dayjs,
-    end: dayjs.Dayjs,
-    bookings: VehicleBooking[],
-  ): VehicleBooking | undefined =>
-    bookings.find((b) => start.isBefore(b.endAt) && end.isAfter(b.startAt));
-
-  const onVehicleTimeChange = (dates: any) => {
-    if (!dates || !dates[0] || !dates[1]) {
-      setRangeTime(null);
-      return;
-    }
-    const [start, end] = dates;
-    const currentBookings = vehicleBookings[selectedVehicle!] || [];
-
-    const conflict = findOverlappingBooking(start, end, currentBookings);
-
-    if (conflict) {
-      const meta = BOOKING_STATUS_META[conflict.status];
-      modal.error({
-        title: "Trùng lịch xe!",
-        content: (
-          <div>
-            <p>
-              Khung giờ này trùng với một đề xuất{" "}
-              <strong>{meta.label.toLowerCase()}</strong>
-              {conflict.proposerName ? ` của ${conflict.proposerName}` : ""}.
-            </p>
-            <p className="text-xs text-gray-500">
-              {conflict.startAt.format("DD/MM HH:mm")} -{" "}
-              {conflict.endAt.format("DD/MM HH:mm")}
-            </p>
-            <p>Vui lòng chọn khung giờ khác.</p>
-          </div>
-        ),
-      });
-      setRangeTime(null);
-    } else {
-      setRangeTime(dates);
-    }
-  };
-
   // ── 5. XỬ LÝ FILE ─────────────────────────────────────────────────────────────
   const handleBeforeUpload = (file: RcFile) => {
     const isAllowed =
@@ -406,8 +339,6 @@ export default function ProposalCreatorProfessional() {
   const handleSubmit = async (values: any) => {
     if (proposalType === "REGULAR" && fileList.length === 0)
       return message.warning("Vui lòng đính kèm tài liệu!");
-    if (proposalType === "VEHICLE" && !rangeTime)
-      return message.warning("Vui lòng chọn thời gian sử dụng xe!");
     if (
       proposalType === "VEHICLE_GRAB" &&
       grabSubType === "CUSTOMER" &&
@@ -416,21 +347,10 @@ export default function ProposalCreatorProfessional() {
       return message.warning("Không xác định được chi nhánh của bạn!");
 
     // Kiểm tra lại lần cuối trước khi submit
-    if (proposalType === "VEHICLE" && rangeTime && selectedVehicle) {
-      const currentBookings = vehicleBookings[selectedVehicle] || [];
-      const conflict = findOverlappingBooking(
-        rangeTime[0],
-        rangeTime[1],
-        currentBookings,
-      );
-      if (conflict) {
-        const meta = BOOKING_STATUS_META[conflict.status];
-        modal.error({
-          title: "Trùng lịch xe!",
-          content: `Khung giờ này vừa bị trùng với một đề xuất ${meta.label.toLowerCase()}${
-            conflict.proposerName ? ` của ${conflict.proposerName}` : ""
-          }. Vui lòng chọn lại.`,
-        });
+    if (proposalType === "VEHICLE") {
+      const err = validateSlots(slots, vehicles, vehicleBookings);
+      if (err) {
+        modal.error({ title: "Chưa thể gửi đề xuất", content: err });
         return;
       }
     }
@@ -464,9 +384,10 @@ export default function ProposalCreatorProfessional() {
       }
 
       if (proposalType === "VEHICLE") {
-        formData.append("vehicleId", String(selectedVehicle));
-        formData.append("startAt", rangeTime[0].toISOString());
-        formData.append("endAt", rangeTime[1].toISOString());
+        formData.append(
+          "vehicleBookings",
+          JSON.stringify(slotsToBookings(slots)),
+        );
         formData.append("dropoffPlace", values.dropoffPlace || "");
       }
 
@@ -502,8 +423,7 @@ export default function ProposalCreatorProfessional() {
     previewFiles.forEach((f: any) => URL.revokeObjectURL(f.url));
     setFileList([]);
     setPreviewFiles([]);
-    setRangeTime(null);
-    setSelectedVehicle(null);
+    setSlots([newSlot()]);
     setProposalType("REGULAR");
     setGrabSubType("PERSONAL");
     setIsException(false);
@@ -735,35 +655,20 @@ export default function ProposalCreatorProfessional() {
             {/* VEHICLE: Xe nội bộ */}
             {proposalType === "VEHICLE" && (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <Form.Item label={<L>Chọn xe</L>} required>
-                  <Select
-                    placeholder="Chọn xe..."
-                    value={selectedVehicle}
-                    onChange={(v) => {
-                      setSelectedVehicle(v);
-                      setRangeTime(null);
-                    }}
-                    size="large"
+                <div className="md:col-span-2">
+                  <Form.Item
+                    label={<L>Xe và khung giờ</L>}
+                    required
+                    extra="Mỗi khung giờ chọn được nhiều xe. Cần nhiều giờ khác nhau thì bấm “Thêm khung giờ”."
                   >
-                    {vehicles.map((v) => (
-                      <Select.Option key={v.id} value={v.id}>
-                        <CarOutlined className="mr-2 text-[#ff511a]" />
-                        {v.plateNumber} - {v.name}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </Form.Item>
-                <Form.Item label={<L>Thời gian</L>} required>
-                  <RangePicker
-                    showTime
-                    format="DD/MM HH:mm"
-                    value={rangeTime}
-                    onChange={onVehicleTimeChange}
-                    size="large"
-                    className="w-full"
-                    disabled={!selectedVehicle}
-                  />
-                </Form.Item>
+                    <VehicleSlotsEditor
+                      value={slots}
+                      onChange={setSlots}
+                      vehicles={vehicles}
+                      bookingMap={vehicleBookings}
+                    />
+                  </Form.Item>
+                </div>
                 <div className="md:col-span-2">
                   <Form.Item name="dropoffPlace" label={<L>Điểm đến</L>}>
                     <Input
@@ -1167,53 +1072,73 @@ export default function ProposalCreatorProfessional() {
                   )}
                 </div>
 
-                {selectedVehicle &&
-                (vehicleBookings[selectedVehicle] || []).length > 0 ? (
-                  <Timeline
-                    mode="left"
-                    items={(vehicleBookings[selectedVehicle] || []).map(
-                      (b: VehicleBooking) => {
-                        const meta = BOOKING_STATUS_META[b.status];
-                        return {
-                          color: meta.color,
-                          dot: (
-                            <ClockCircleTwoTone twoToneColor={meta.dotColor} />
-                          ),
-                          children: (
-                            <div>
-                              <div className="text-[11px] text-slate-400">
-                                {b.startAt.format("DD/MM HH:mm")} -{" "}
-                                {b.endAt.format("HH:mm")}
-                              </div>
-                              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-                                {b.status === "approved"
-                                  ? "Đã bận"
-                                  : "Đã giữ chỗ"}
-                                <Tag
-                                  color={meta.color}
-                                  className="!m-0 !px-1.5 !text-[10px] !leading-4"
-                                >
-                                  {meta.label}
-                                </Tag>
-                              </div>
-                              {b.proposerName && (
-                                <div className="text-[11px] text-slate-400">
-                                  {b.proposerName}
-                                </div>
-                              )}
-                            </div>
-                          ),
-                        };
-                      },
-                    )}
-                  />
-                ) : (
+                {selectedVehicleIds.length === 0 ? (
                   <Empty
-                    description={
-                      selectedVehicle ? "Xe trống lịch" : "Chọn xe để xem lịch"
-                    }
+                    description="Chọn xe để xem lịch"
                     image={Empty.PRESENTED_IMAGE_SIMPLE}
                   />
+                ) : (
+                  <div className="flex flex-col gap-4">
+                    {selectedVehicleIds.map((vid) => {
+                      const list = vehicleBookings[vid] || [];
+                      return (
+                        <div key={vid}>
+                          <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+                            <CarOutlined className="text-[#ff511a]" />
+                            {vehicleLabel(vehicles.find((v) => v.id === vid))}
+                          </div>
+                          {list.length === 0 ? (
+                            <div className="pl-5 text-xs text-slate-400">
+                              Xe trống lịch
+                            </div>
+                          ) : (
+                            <Timeline
+                              mode="left"
+                              items={list.map((b: VehicleBooking) => {
+                                const meta = BOOKING_STATUS_META[b.status];
+                                return {
+                                  color: meta.color,
+                                  dot: (
+                                    <ClockCircleTwoTone
+                                      twoToneColor={meta.dotColor}
+                                    />
+                                  ),
+                                  children: (
+                                    <div>
+                                      <div className="text-[11px] text-slate-400">
+                                        {b.startAt.format("DD/MM HH:mm")} -{" "}
+                                        {b.endAt.format(
+                                          b.endAt.isSame(b.startAt, "day")
+                                            ? "HH:mm"
+                                            : "DD/MM HH:mm",
+                                        )}
+                                      </div>
+                                      <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
+                                        {b.status === "approved"
+                                          ? "Đã bận"
+                                          : "Đã giữ chỗ"}
+                                        <Tag
+                                          color={meta.color}
+                                          className="!m-0 !px-1.5 !text-[10px] !leading-4"
+                                        >
+                                          {meta.label}
+                                        </Tag>
+                                      </div>
+                                      {b.proposerName && (
+                                        <div className="text-[11px] text-slate-400">
+                                          {b.proposerName}
+                                        </div>
+                                      )}
+                                    </div>
+                                  ),
+                                };
+                              })}
+                            />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
             ) : (

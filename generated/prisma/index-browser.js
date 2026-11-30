@@ -549,6 +549,14 @@ exports.Prisma.LeaveViewPermissionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ProposalVehicleBookingScalarFieldEnum = {
+  id: 'id',
+  proposalId: 'proposalId',
+  vehicleId: 'vehicleId',
+  startAt: 'startAt',
+  endAt: 'endAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -813,7 +821,8 @@ exports.Prisma.ModelName = {
   PushSubscription: 'PushSubscription',
   NotificationPreference: 'NotificationPreference',
   UserNotification: 'UserNotification',
-  LeaveViewPermission: 'LeaveViewPermission'
+  LeaveViewPermission: 'LeaveViewPermission',
+  ProposalVehicleBooking: 'ProposalVehicleBooking'
 };
 
 /**

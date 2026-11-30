@@ -7,13 +7,11 @@ import { useParams, useRouter } from "next/navigation";
 import {
   Avatar,
   Button,
-  DatePicker,
   Form,
   Input,
   InputNumber,
   Modal,
   Progress,
-  Select,
   message,
 } from "antd";
 import { UserOutlined } from "@ant-design/icons";
@@ -36,11 +34,33 @@ import {
   Info,
 } from "lucide-react";
 import axios from "axios";
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import { useAppSelector } from "@/store/hook";
 import { formatCurrency } from "@/components/function";
+import VehicleSlotsEditor, {
+  type VehicleBooking,
+  type VehicleSlot,
+  bookingsToSlots,
+  slotsToBookings,
+  toBookingMap,
+  validateSlots,
+} from "@/components/VehicleSlotsEditor";
 
-const { RangePicker } = DatePicker;
+/** Lượt xe của đề xuất: bảng booking mới, hoặc 1 xe kiểu cũ */
+const proposalBookings = (p: any) =>
+  p?.vehicleBookings?.length
+    ? p.vehicleBookings
+    : p?.vehicleId && p?.startAt && p?.endAt
+      ? [
+          {
+            vehicleId: p.vehicleId,
+            startAt: p.startAt,
+            endAt: p.endAt,
+            vehicle: p.vehicle,
+          },
+        ]
+      : [];
+
 
 // ⚠️ Các mã cố định theo nghiệp vụ hiện tại (giữ nguyên như bản cũ)
 const DIRECTOR_SIGNER_ID = 18; // GĐ Dịch vụ
@@ -243,10 +263,10 @@ export default function ProposalDetailPage() {
   );
 
   const [editModalVisible, setEditModalVisible] = useState(false);
-  const [editVehicleId, setEditVehicleId] = useState<number | null>(null);
-  const [editTimeRange, setEditTimeRange] = useState<[Dayjs, Dayjs] | null>(
-    null,
-  );
+  const [editSlots, setEditSlots] = useState<VehicleSlot[]>([]);
+  const [editBookingMap, setEditBookingMap] = useState<
+    Record<number, VehicleBooking[]>
+  >({});
   const [remindLoading, setRemindLoading] = useState(false);
 
   const [editGrabModalVisible, setEditGrabModalVisible] = useState(false);
@@ -265,9 +285,7 @@ export default function ProposalDetailPage() {
 
       if (pRes.ok) {
         setProposal(pJson);
-        if (pJson.vehicle) setEditVehicleId(pJson.vehicle.id);
-        if (pJson.startAt && pJson.endAt)
-          setEditTimeRange([dayjs(pJson.startAt), dayjs(pJson.endAt)]);
+        setEditSlots(bookingsToSlots(proposalBookings(pJson)));
         if (pJson.vehicleAmount != null) setEditGrabAmount(pJson.vehicleAmount);
         if (pJson.vehicleKm != null) setEditGrabKm(pJson.vehicleKm);
       } else {
@@ -339,21 +357,31 @@ export default function ProposalDetailPage() {
     }
   };
 
+  // Mở hộp sửa: tải lịch xe hiện tại để báo trùng
+  const openEditVehicle = async () => {
+    setEditSlots(bookingsToSlots(proposalBookings(proposal)));
+    setEditModalVisible(true);
+    try {
+      const r = await fetch("/api/report/vehicles", { cache: "no-store" });
+      if (r.ok) setEditBookingMap(toBookingMap((await r.json()).proposals));
+    } catch {
+      /* vẫn sửa được, server sẽ kiểm tra trùng lịch */
+    }
+  };
+
   const handleUpdateProposal = async () => {
-    if (!editVehicleId || !editTimeRange)
-      return message.error("Vui lòng điền đầy đủ thông tin");
+    const err = validateSlots(editSlots, vehicles, editBookingMap, proposal?.id);
+    if (err) return message.error(err);
     setActionLoading(true);
     try {
       await axios.patch(`/api/proposals/${proposal?.id}/update`, {
-        vehicleId: editVehicleId,
-        startAt: editTimeRange[0].toISOString(),
-        endAt: editTimeRange[1].toISOString(),
+        vehicleBookings: slotsToBookings(editSlots),
       });
       message.success("Cập nhật đề xuất thành công");
       setEditModalVisible(false);
       await fetchData();
-    } catch {
-      message.error("Cập nhật thất bại");
+    } catch (e: any) {
+      message.error(e.response?.data?.error || "Cập nhật thất bại");
     } finally {
       setActionLoading(false);
     }
@@ -563,7 +591,7 @@ export default function ProposalDetailPage() {
               <Button
                 icon={<Pencil size={15} />}
                 className="!rounded-xl"
-                onClick={() => setEditModalVisible(true)}
+                onClick={openEditVehicle}
               >
                 Chỉnh sửa
               </Button>
@@ -674,16 +702,51 @@ export default function ProposalDetailPage() {
                     </>
                   ) : (
                     <>
-                      <InfoRow
-                        full
-                        label="Thời gian"
-                        value={`${toVietnamTime(proposal.startAt)} → ${toVietnamTime(proposal.endAt)}`}
-                      />
-                      <InfoRow
-                        full
-                        label="Xe"
-                        value={`${proposal.vehicle?.name || "Đang chờ điều phối"} (${proposal.vehicle?.plateNumber || "..."})`}
-                      />
+                      <div className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
+                        <div className="mb-1.5 text-xs font-medium text-slate-500">
+                          Xe và khung giờ
+                        </div>
+                        {proposalBookings(proposal).length === 0 ? (
+                          <div className="text-sm text-slate-500">
+                            Đang chờ điều phối
+                          </div>
+                        ) : (
+                          <div className="flex flex-col gap-2">
+                            {bookingsToSlots(proposalBookings(proposal)).map(
+                              (slot) => (
+                                <div
+                                  key={slot.key}
+                                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5"
+                                >
+                                  <div className="text-sm font-semibold text-slate-800">
+                                    {toVietnamTime(slot.range![0].toISOString())}{" "}
+                                    → {toVietnamTime(slot.range![1].toISOString())}
+                                  </div>
+                                  <div className="mt-1 flex flex-wrap gap-1">
+                                    {slot.vehicleIds.map((vid) => {
+                                      const v =
+                                        proposalBookings(proposal).find(
+                                          (b: any) => b.vehicleId === vid,
+                                        )?.vehicle ||
+                                        vehicles.find((x) => x.id === vid);
+                                      return (
+                                        <span
+                                          key={vid}
+                                          className="rounded-md bg-white px-2 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200"
+                                        >
+                                          {v
+                                            ? `${v.name} (${v.plateNumber || v.code || "..."})`
+                                            : `Xe #${vid}`}
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              ),
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </>
                   )}
                 </>
@@ -919,8 +982,9 @@ export default function ProposalDetailPage() {
 
       {isAdmin && (
         <Modal
-          title="Chỉnh sửa đề xuất"
+          title="Chỉnh sửa xe và khung giờ"
           open={editModalVisible}
+          width={640}
           onCancel={() => setEditModalVisible(false)}
           onOk={handleUpdateProposal}
           okText="Lưu"
@@ -928,29 +992,14 @@ export default function ProposalDetailPage() {
           confirmLoading={actionLoading}
           centered
         >
-          <Form layout="vertical">
-            <Form.Item label="Chọn xe" required>
-              <Select
-                size="large"
-                value={editVehicleId ?? undefined}
-                onChange={(v) => setEditVehicleId(v)}
-                placeholder="Chọn xe"
-                options={vehicles.map((v) => ({
-                  value: v.id,
-                  label: `${v.name} (${v.plateNumber})`,
-                }))}
-              />
-            </Form.Item>
-            <Form.Item label="Thời gian" required>
-              <RangePicker
-                size="large"
-                showTime
-                value={editTimeRange ?? undefined}
-                onChange={(d) => setEditTimeRange(d as [Dayjs, Dayjs])}
-                className="!w-full"
-              />
-            </Form.Item>
-          </Form>
+          <VehicleSlotsEditor
+            value={editSlots}
+            onChange={setEditSlots}
+            vehicles={vehicles}
+            bookingMap={editBookingMap}
+            excludeProposalId={proposal?.id}
+            size="middle"
+          />
         </Modal>
       )}
 

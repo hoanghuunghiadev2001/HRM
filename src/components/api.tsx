@@ -204,6 +204,8 @@ export interface CreateProposalFormData {
   vehicleId?: number; // Nếu là đề xuất xe, id của xe
   startAt?: Date | string; // Giờ bắt đầu sử dụng xe
   endAt?: Date | string; // Giờ kết thúc sử dụng xe
+  // Xe nội bộ: nhiều xe × nhiều khung giờ
+  vehicleBookings?: { vehicleId: number; startAt: Date; endAt: Date }[];
   dropoffPlace?: string; // Điểm trả (tùy chọn)
 
   // Các field mới cho loại xe đưa đón khách

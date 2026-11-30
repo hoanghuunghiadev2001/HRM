@@ -6,6 +6,13 @@ import { type NextRequest, NextResponse } from "next/server";
 import { ProposalService } from "../../../lib/proposal-service";
 import jwt from "jsonwebtoken";
 import { CreateProposalFormData } from "@/components/api";
+import {
+  BookingInput,
+  conflictMessage,
+  findBookingConflicts,
+  legacyFields,
+  parseBookings,
+} from "@/lib/vehicle-bookings";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
@@ -97,19 +104,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (proposalType === "VEHICLE" && (!vehicleId || !startAt || !endAt)) {
-      return NextResponse.json(
-        { error: "Thiếu thông tin lịch trình xe" },
-        { status: 400 },
-      );
-    }
+    // Xe nội bộ: nhiều xe × nhiều khung giờ ("vehicleBookings" JSON);
+    // vẫn nhận kiểu cũ 1 xe (vehicleId/startAt/endAt)
+    let vehicleBookings: BookingInput[] | undefined;
+    if (proposalType === "VEHICLE") {
+      const raw = formData.get("vehicleBookings");
+      const parsed = raw
+        ? parseBookings(raw)
+        : vehicleId && startAt && endAt
+          ? parseBookings([{ vehicleId, startAt, endAt }])
+          : { error: "Thiếu thông tin lịch trình xe" };
+      if ("error" in parsed)
+        return NextResponse.json({ error: parsed.error }, { status: 400 });
+      vehicleBookings = parsed.bookings;
 
-    // Sửa lại đoạn số 6: Validation
-    if (proposalType === "VEHICLE" && (!vehicleId || !startAt || !endAt)) {
-      return NextResponse.json(
-        { error: "Thiếu thông tin lịch trình xe" },
-        { status: 400 },
-      );
+      const conflicts = await findBookingConflicts(vehicleBookings);
+      if (conflicts.length)
+        return NextResponse.json(
+          { error: conflictMessage(conflicts) },
+          { status: 409 },
+        );
     }
 
     if (
@@ -134,9 +148,9 @@ export async function POST(request: NextRequest) {
       signerIds,
       approverIds,
       proposalType,
-      vehicleId,
-      startAt,
-      endAt,
+      ...(vehicleBookings
+        ? { ...legacyFields(vehicleBookings), vehicleBookings }
+        : { vehicleId, startAt, endAt }),
       dropoffPlace,
       customerName: customerName ?? undefined,
       roNumber: roNumber ?? undefined,
