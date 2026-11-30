@@ -2,13 +2,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { Button, DatePicker, Drawer, InputNumber, Select, message } from "antd";
+import { App, Button, Drawer } from "antd";
 import dayjs, { Dayjs } from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { useEffect, useState } from "react";
 import { StatusLeave } from "./function";
 import LeaveDaysTable from "./LeaveDaysTable";
+import LeaveEditModal from "./LeaveEditModal";
 import { leaveTypesOf } from "@/lib/leave-shared";
 import { useAppSelector } from "@/store/hook";
 import { DownloadOutlined } from "@ant-design/icons";
@@ -19,19 +20,12 @@ import {
   History,
   IdCard,
   Paperclip,
+  PencilLine,
 } from "lucide-react";
 
 // Extend plugin
 dayjs.extend(utc);
 dayjs.extend(timezone);
-
-interface UpdateLeaveRequestPayload {
-  id: number; // ID đơn nghỉ phép
-  leaveType?: string; // loại phép mới (tùy chọn)
-  startDate?: string; // ngày bắt đầu mới (ISO)
-  endDate?: string; // ngày kết thúc mới (ISO)
-  totalHours?: number;
-}
 
 interface ApiResponse<T> {
   message: string;
@@ -59,17 +53,6 @@ const statusStyle: Record<string, { dot: string; pill: string }> = {
   pending: { dot: "bg-orange-400", pill: "bg-orange-50 text-orange-600" },
   revoked: { dot: "bg-slate-400", pill: "bg-slate-100 text-slate-600" },
 };
-
-const leaveOptions = [
-  { value: "PN", label: "PN - Phép năm" },
-  { value: "NB", label: "NB - Nghỉ bù" },
-  { value: "PC", label: "PC - Phép cưới" },
-  { value: "Cgt", label: "CGT - Công tác" },
-  { value: "PB", label: "PB - Phép bệnh" },
-  { value: "TS", label: "TS - Thai sản" },
-  { value: "PR", label: "PR - Phép riêng" },
-  { value: "PT", label: "PT - Phép tang" },
-];
 
 const Section = ({
   icon,
@@ -106,97 +89,55 @@ const InfoTile = ({
   </div>
 );
 
-const EditField = ({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) => (
-  <div>
-    <label className="mb-1.5 block text-[13px] font-semibold text-slate-700">
-      {label}
-    </label>
-    {children}
-  </div>
-);
-
 const ModalDetailLeave = ({
   onClose,
   open,
   title,
   infoRequetLeave,
 }: ModalDetailLeaveProps) => {
-  const { employeeCode } = useAppSelector((state) => state.user);
-  const [leaveType, setLeaveType] = useState<string>(
-    infoRequetLeave?.leaveType || "PN",
-  );
-  const [startDate, setStartDate] = useState<Dayjs | null>(
-    infoRequetLeave
-      ? dayjs.utc(infoRequetLeave.startDate).tz("Asia/Ho_Chi_Minh")
-      : null,
-  );
-  const [endDate, setEndDate] = useState<Dayjs | null>(
-    infoRequetLeave
-      ? dayjs.utc(infoRequetLeave.endDate).tz("Asia/Ho_Chi_Minh")
-      : null,
-  );
+  const { message, modal } = App.useApp();
+  const { employeeCode, role } = useAppSelector((state) => state.user);
+  const isAdmin = role === "ADMIN";
   const [createdAt, setcreatedAt] = useState<Dayjs | null>();
   const [loading, setLoading] = useState(false);
-  const [totalHours, setTotalHours] = useState<number>(
-    infoRequetLeave?.totalHours || 0,
-  );
+  const [editOpen, setEditOpen] = useState(false);
+  const [myScope, setMyScope] = useState<{
+    canEdit: boolean;
+    brand: string | null;
+  } | null>(null);
+  const [editLogs, setEditLogs] = useState<any[]>([]);
 
   const [original, rejectPart] = (infoRequetLeave?.reason || "").split("---");
 
   useEffect(() => {
     if (infoRequetLeave) {
-      setLeaveType(infoRequetLeave.leaveType || "PN");
-      setStartDate(dayjs.utc(infoRequetLeave.startDate).tz("Asia/Ho_Chi_Minh"));
-      setEndDate(dayjs.utc(infoRequetLeave.endDate).tz("Asia/Ho_Chi_Minh"));
-      setTotalHours(infoRequetLeave.totalHours || 0);
       setcreatedAt(dayjs(infoRequetLeave.createdAt).tz("Asia/Ho_Chi_Minh"));
     }
   }, [infoRequetLeave]);
 
-  // API cập nhật đơn (ADMIN)
-  async function updateLeaveRequest(payload: UpdateLeaveRequestPayload) {
-    try {
-      setLoading(true);
-      const response = await fetch("/api/leave/all-requests", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const result: ApiResponse<any> = await response.json();
-      if (!response.ok) throw new Error(result.message || "Cập nhật thất bại");
-      message.success(result.message);
-      onClose();
-    } catch (error: any) {
-      message.error(error.message || "Cập nhật thất bại");
-      console.error("Lỗi khi cập nhật:", error.message);
-    } finally {
-      setLoading(false);
-    }
-  }
+  // Phạm vi được cập nhật phép của mình (khi danh sách không gửi sẵn canEdit)
+  useEffect(() => {
+    if (!open || myScope || infoRequetLeave?.canEdit !== undefined) return;
+    fetch("/api/leave/edit?me=1", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => j && setMyScope(j))
+      .catch(() => {});
+  }, [open, myScope, infoRequetLeave?.canEdit]);
 
-  const handleUpdate = () => {
-    if (!infoRequetLeave) return;
-    if (startDate && endDate && startDate.isAfter(endDate)) {
-      message.error("Ngày bắt đầu không được lớn hơn ngày kết thúc");
+  // Lịch sử cập nhật của đơn
+  useEffect(() => {
+    if (!open || !infoRequetLeave?.id) {
+      setEditLogs([]);
       return;
     }
-    updateLeaveRequest({
-      id: infoRequetLeave.id,
-      leaveType,
-      startDate: startDate?.toISOString(),
-      endDate: endDate?.toISOString(),
-      totalHours: totalHours,
-    });
-  };
+    fetch(`/api/leave/edit?id=${infoRequetLeave.id}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setEditLogs(j?.logs ?? []))
+      .catch(() => setEditLogs([]));
+  }, [open, infoRequetLeave?.id]);
 
   // --- API rút đơn ---
-  async function handleRevoke() {
+  async function doRevoke() {
     if (!infoRequetLeave) return;
     try {
       setLoading(true);
@@ -211,23 +152,31 @@ const ModalDetailLeave = ({
       onClose();
     } catch (error: any) {
       message.error(error.message || "Rút đơn thất bại");
-      console.error("Lỗi khi rút đơn:", error.message);
     } finally {
       setLoading(false);
     }
   }
+  const handleRevoke = () =>
+    modal.confirm({
+      title: "Rút đơn nghỉ phép?",
+      content:
+        infoRequetLeave?.status === "approved"
+          ? "Đơn này ĐÃ ĐƯỢC DUYỆT. Rút đơn sẽ hủy ngày nghỉ và thông báo cho người xin phép và người duyệt."
+          : "Người duyệt sẽ nhận thông báo đơn đã được rút, không cần duyệt nữa.",
+      okText: "Rút đơn",
+      okButtonProps: { danger: true },
+      cancelText: "Không",
+      onOk: doRevoke,
+    });
 
-  // --- API xóa đơn ---
-  async function handleDelete() {
+  // --- API xóa đơn (Admin) ---
+  async function doDelete() {
     if (!infoRequetLeave) return;
     try {
       setLoading(true);
       const response = await fetch(
         `/api/leave/all-requests?id=${infoRequetLeave.id}`,
-        {
-          method: "DELETE",
-          headers: { "Content-Type": "application/json" },
-        },
+        { method: "DELETE" },
       );
       const result: ApiResponse<any> = await response.json();
       if (!response.ok) throw new Error(result.message || "Xóa đơn thất bại");
@@ -235,31 +184,35 @@ const ModalDetailLeave = ({
       onClose();
     } catch (error: any) {
       message.error(error.message || "Xóa đơn thất bại");
-      console.error("Lỗi khi xóa đơn:", error.message);
     } finally {
       setLoading(false);
     }
   }
+  const handleDelete = () =>
+    modal.confirm({
+      title: "Xóa hẳn đơn này?",
+      content:
+        "Đơn sẽ bị xóa vĩnh viễn, không khôi phục được. Nếu chỉ muốn hủy đơn, hãy dùng nút Rút đơn.",
+      okText: "Xóa vĩnh viễn",
+      okButtonProps: { danger: true },
+      cancelText: "Không",
+      onOk: doDelete,
+    });
 
-  // Kiểm tra điều kiện hiển thị nút rút đơn
-  const now = dayjs().tz("Asia/Ho_Chi_Minh");
-  const start = infoRequetLeave
-    ? dayjs.utc(infoRequetLeave.startDate).tz("Asia/Ho_Chi_Minh")
-    : null;
-
+  const status = infoRequetLeave?.status;
   const isOwner = employeeCode === infoRequetLeave?.employee?.employeeCode;
-  const isSpecialUser = employeeCode === "01375";
-  const isEditor =
-    employeeCode === "01375" ||
-    employeeCode === "00898" ||
-    employeeCode === "01558";
 
+  // Người tạo: rút khi đơn chưa được duyệt. Admin: rút cả đơn đã duyệt.
   const canRevoke =
-    (isOwner || isSpecialUser) &&
-    (infoRequetLeave?.status === "pending" ||
-      infoRequetLeave?.status === "approved") &&
-    start &&
-    start.isAfter(now);
+    (isOwner && status === "pending") ||
+    (isAdmin && (status === "pending" || status === "approved"));
+
+  // Admin / người được cấp quyền cập nhật phép (đúng chi nhánh)
+  const canEdit: boolean =
+    infoRequetLeave?.canEdit ??
+    (!!myScope?.canEdit &&
+      (!myScope.brand || myScope.brand === infoRequetLeave?.employee?.brand) &&
+      (status === "pending" || status === "approved"));
 
   const fmtFull = (d?: string) =>
     d ? dayjs.utc(d).tz("Asia/Ho_Chi_Minh").format("HH:mm - DD/MM/YYYY") : "-";
@@ -289,43 +242,42 @@ const ModalDetailLeave = ({
         footer: { padding: "12px 16px" },
       }}
       footer={
-        canRevoke || isEditor ? (
+        canRevoke || canEdit || isAdmin ? (
           <div className="flex flex-wrap items-center justify-end gap-2">
+            {isAdmin && (
+              <Button
+                size="large"
+                danger
+                onClick={handleDelete}
+                disabled={loading}
+                className="flex-1 sm:flex-none"
+              >
+                Xóa đơn
+              </Button>
+            )}
             {canRevoke && (
               <Button
                 danger
                 type="primary"
                 size="large"
                 onClick={handleRevoke}
+                loading={loading}
+                className="flex-1 sm:flex-none"
+              >
+                Rút đơn
+              </Button>
+            )}
+            {canEdit && (
+              <Button
+                size="large"
+                type="primary"
+                icon={<PencilLine size={16} />}
+                onClick={() => setEditOpen(true)}
                 disabled={loading}
                 className="flex-1 sm:flex-none"
               >
-                {loading ? "Đang rút đơn..." : "Rút đơn"}
+                Cập nhật phép
               </Button>
-            )}
-            {isEditor && (
-              <>
-                <Button
-                  size="large"
-                  danger
-                  onClick={handleDelete}
-                  disabled={loading}
-                  className="flex-1 sm:flex-none"
-                >
-                  {loading ? "Đang xóa..." : "Xóa đơn"}
-                </Button>
-                {!infoRequetLeave?.days?.length && (
-                  <Button
-                    size="large"
-                    type="primary"
-                    onClick={handleUpdate}
-                    disabled={loading}
-                    className="flex-1 sm:flex-none"
-                  >
-                    {loading ? "Đang cập nhật..." : "Cập nhật"}
-                  </Button>
-                )}
-              </>
             )}
           </div>
         ) : null
@@ -371,51 +323,6 @@ const ModalDetailLeave = ({
 
       {/* Chi tiết đơn */}
       <Section icon={<FileText size={15} />} title="Chi tiết đơn">
-        {isEditor && !infoRequetLeave?.days?.length ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <EditField label="Loại phép">
-                <Select
-                  size="large"
-                  value={leaveType}
-                  onChange={setLeaveType}
-                  options={leaveOptions}
-                  style={{ width: "100%" }}
-                />
-              </EditField>
-            </div>
-            <EditField label="Bắt đầu">
-              <DatePicker
-                size="large"
-                showTime
-                value={startDate}
-                onChange={(val) => setStartDate(val)}
-                format="DD/MM/YYYY HH:mm"
-                style={{ width: "100%" }}
-              />
-            </EditField>
-            <EditField label="Kết thúc">
-              <DatePicker
-                size="large"
-                showTime
-                value={endDate}
-                onChange={(val) => setEndDate(val)}
-                format="DD/MM/YYYY HH:mm"
-                style={{ width: "100%" }}
-              />
-            </EditField>
-            <EditField label="Tổng thời gian (giờ)">
-              <InputNumber
-                size="large"
-                min={0}
-                value={totalHours}
-                onChange={(val) => setTotalHours(val || 0)}
-                disabled={loading}
-                style={{ width: "100%" }}
-              />
-            </EditField>
-          </div>
-        ) : (
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <InfoTile
               label="Loại phép"
@@ -436,7 +343,6 @@ const ModalDetailLeave = ({
               value={fmtFull(infoRequetLeave?.endDate)}
             />
           </div>
-        )}
         <LeaveDaysTable days={infoRequetLeave?.days} />
 
         <div className="mt-3 rounded-xl bg-slate-50 px-3.5 py-3 ring-1 ring-slate-100">
@@ -545,6 +451,59 @@ const ModalDetailLeave = ({
           </ol>
         )}
       </Section>
+
+      {editLogs.length > 0 && (
+        <Section icon={<PencilLine size={15} />} title="Lịch sử cập nhật">
+          <div className="space-y-2.5">
+            {editLogs.map((l) => (
+              <div
+                key={l.id}
+                className="rounded-xl bg-amber-50/60 px-3.5 py-3 text-sm ring-1 ring-amber-100"
+              >
+                <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
+                  <span>
+                    <b className="text-slate-800">{l.by}</b> ({l.employeeCode})
+                  </span>
+                  <span>
+                    {dayjs(l.at).tz("Asia/Ho_Chi_Minh").format("HH:mm DD/MM/YYYY")}
+                  </span>
+                </div>
+                <div className="mt-1 text-slate-800">
+                  <b>Lý do:</b> {l.note}
+                </div>
+                <div className="mt-1.5 grid gap-2 text-xs sm:grid-cols-2">
+                  <div className="text-slate-400">
+                    <div className="font-semibold uppercase tracking-wide">Trước</div>
+                    {l.before.map((t: string, i: number) => (
+                      <div key={i} className="line-through decoration-slate-300">
+                        {t}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-slate-700">
+                    <div className="font-semibold uppercase tracking-wide text-emerald-600">
+                      Sau
+                    </div>
+                    {l.after.map((t: string, i: number) => (
+                      <div key={i}>{t}</div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <LeaveEditModal
+        open={editOpen}
+        leave={infoRequetLeave}
+        onClose={() => setEditOpen(false)}
+        onSaved={() => {
+          setEditOpen(false);
+          onClose();
+        }}
+      />
     </Drawer>
   );
 };

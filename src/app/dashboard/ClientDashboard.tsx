@@ -19,6 +19,7 @@ import {
   History,
   FileBadge,
   ShieldCheck,
+  PencilLine,
   BellRing,
   PieChart,
   PackagePlus,
@@ -276,6 +277,11 @@ export default function ClientDashboard({
             key: "/dashboard/ke-toan",
             icon: <Banknote size={17} />,
             label: "Kế toán thanh toán",
+          },
+          {
+            key: "/dashboard/allRequests/editors",
+            icon: <PencilLine size={17} />,
+            label: "Người cập nhật phép",
           },
           {
             key: "/dashboard/allRequests/permissions",

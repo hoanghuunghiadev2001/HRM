@@ -102,6 +102,9 @@ model Employee {
   proposalPrints                ProposalPrintLog[]
   accountant                    Accountant?                 @relation("AccountantEmployee")
   accountantsGranted            Accountant[]                @relation("AccountantGranter")
+  leaveEditor                   LeaveEditor?                @relation("LeaveEditorEmployee")
+  leaveEditorsGranted           LeaveEditor[]               @relation("LeaveEditorGranter")
+  leaveEdits                    LeaveEditLog[]
 
   @@index([employeeCode])
   @@index([managerId])
@@ -185,6 +188,7 @@ model LeaveRequest {
   updatedAt     DateTime            @updatedAt
   approvalSteps LeaveApprovalStep[]
   days          LeaveRequestDay[]
+  editLogs      LeaveEditLog[]
   employee      Employee            @relation(fields: [employeeId], references: [id])
 
   // ⭐ New: chỉ một file biên bản bàn giao
@@ -783,4 +787,33 @@ model Accountant {
   grantedBy   Employee @relation("AccountantGranter", fields: [grantedById], references: [id])
 
   @@index([grantedById])
+}
+
+// Nhân viên được Admin cho phép sửa đơn phép của mọi người (brand null = tất cả chi nhánh)
+model LeaveEditor {
+  id          Int        @id @default(autoincrement())
+  employeeId  Int        @unique
+  brand       BrandType?
+  grantedById Int
+  createdAt   DateTime   @default(now())
+  employee    Employee   @relation("LeaveEditorEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee   @relation("LeaveEditorGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
+}
+
+// Nhật ký sửa đơn phép (ai sửa, lúc nào, trước / sau, lý do)
+model LeaveEditLog {
+  id             Int          @id @default(autoincrement())
+  leaveRequestId Int
+  editedById     Int
+  editedAt       DateTime     @default(now())
+  note           String       @db.VarChar(500)
+  before         String       @db.Text
+  after          String       @db.Text
+  leaveRequest   LeaveRequest @relation(fields: [leaveRequestId], references: [id], onDelete: Cascade)
+  editedBy       Employee     @relation(fields: [editedById], references: [id])
+
+  @@index([leaveRequestId])
+  @@index([editedById])
 }

@@ -13,26 +13,18 @@ import { getAuthUser } from "@/lib/auth-server";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import {
   LEAVE_LABEL,
-  LEAVE_TYPES,
-  LeaveDayInput,
   LeaveSessionCode,
-  SESSION_TIME,
-  dayTimes,
   formatPeriod,
   groupLeavePeriods,
   hoursToDays,
-  isValidTime,
-  sessionFromTime,
-  toMinutes,
-  workHoursBetween,
 } from "@/lib/leave-shared";
-import { TZ, dbDateKey, toDbDate } from "@/lib/leave-balance";
+import { dbDateKey, toDbDate } from "@/lib/leave-balance";
+import { normalizeLeaveDays, findLeaveOverlap } from "@/lib/leave-days-server";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(customParseFormat);
 
-const fmtDay = (key: string) => dayjs(key, "YYYY-MM-DD").format("DD/MM/YYYY");
 
 /** Các khoảng nghỉ (gộp ngày liên tiếp) cho email */
 function buildDaysDetail(
@@ -341,175 +333,14 @@ export async function POST(req: Request) {
     }
 
     // ===== Chuẩn hoá danh sách ngày nghỉ =====
-    const rawDays: LeaveDayInput[] = Array.isArray(payload.days)
-      ? payload.days
-      : [];
-    if (rawDays.length === 0) {
-      return NextResponse.json(
-        { error: "Vui lòng chọn ít nhất 1 ngày nghỉ." },
-        { status: 400 },
-      );
-    }
-    if (rawDays.length > 120) {
-      return NextResponse.json(
-        { error: "Một đơn tối đa 120 ngày nghỉ." },
-        { status: 400 },
-      );
-    }
-
-    const days = rawDays
-      .map((d) => {
-        // client cũ chỉ gửi session → quy ra giờ
-        const fallback =
-          SESSION_TIME[(d.session ?? "FULL") as LeaveSessionCode] ??
-          SESSION_TIME.FULL;
-        return {
-          date: String(d.date ?? ""),
-          startTime: d.startTime ?? fallback.start,
-          endTime: d.endTime ?? fallback.end,
-          leaveType: String(d.leaveType ?? ""),
-        };
-      })
-      .sort((a, b) =>
-        a.date === b.date
-          ? a.startTime.localeCompare(b.startTime)
-          : a.date.localeCompare(b.date),
-      );
-
-    for (const d of days) {
-      if (
-        !/^\d{4}-\d{2}-\d{2}$/.test(d.date) ||
-        !dayjs(d.date, "YYYY-MM-DD", true).isValid()
-      ) {
-        return NextResponse.json(
-          { error: `Ngày nghỉ không hợp lệ: ${d.date}` },
-          { status: 400 },
-        );
-      }
-      if (
-        !isValidTime(d.startTime) ||
-        !isValidTime(d.endTime) ||
-        toMinutes(d.startTime) >= toMinutes(d.endTime)
-      ) {
-        return NextResponse.json(
-          { error: `Giờ nghỉ ngày ${fmtDay(d.date)} không hợp lệ.` },
-          { status: 400 },
-        );
-      }
-      if (workHoursBetween(d.startTime, d.endTime) <= 0) {
-        return NextResponse.json(
-          {
-            error: `Khoảng ${d.startTime}–${d.endTime} ngày ${fmtDay(d.date)} không nằm trong giờ làm việc.`,
-          },
-          { status: 400 },
-        );
-      }
-      if (!(LEAVE_TYPES as readonly string[]).includes(d.leaveType)) {
-        return NextResponse.json(
-          { error: `Loại phép không hợp lệ (${fmtDay(d.date)}).` },
-          { status: 400 },
-        );
-      }
-    }
-
-    // Các khoảng giờ trong cùng 1 ngày không được chồng nhau
-    for (let i = 1; i < days.length; i++) {
-      const prev = days[i - 1];
-      const cur = days[i];
-      if (
-        prev.date === cur.date &&
-        toMinutes(cur.startTime) < toMinutes(prev.endTime)
-      ) {
-        return NextResponse.json(
-          { error: `Ngày ${fmtDay(cur.date)} có các khoảng giờ bị chồng nhau.` },
-          { status: 400 },
-        );
-      }
-    }
-
-    const dayRows = days.map((d) => ({
-      ...d,
-      session: sessionFromTime(d.startTime, d.endTime),
-      hours: workHoursBetween(d.startTime, d.endTime),
-    }));
-    const totalHours =
-      Math.round(dayRows.reduce((s, d) => s + d.hours, 0) * 100) / 100;
-
-    const first = dayRows[0];
-    const last = dayRows[dayRows.length - 1];
-    const start = dayjs.tz(`${first.date} ${first.startTime}`, TZ).toDate();
-    const end = dayjs.tz(`${last.date} ${last.endTime}`, TZ).toDate();
-
-    // Loại phép chính của đơn = loại có nhiều giờ nhất (dùng cho báo cáo cũ)
-    const hoursByType: Record<string, number> = {};
-    dayRows.forEach(
-      (d) =>
-        (hoursByType[d.leaveType] = (hoursByType[d.leaveType] ?? 0) + d.hours),
-    );
-    const leaveType = Object.entries(hoursByType).sort(
-      (a, b) => b[1] - a[1],
-    )[0][0];
+    const norm = normalizeLeaveDays(payload.days);
+    if ("error" in norm)
+      return NextResponse.json({ error: norm.error }, { status: 400 });
+    const { dayRows, totalHours, start, end, leaveType } = norm;
 
     // ===== Kiểm tra trùng giờ với đơn đang chờ / đã duyệt =====
-    const existing = await prisma.leaveRequest.findMany({
-      where: {
-        employeeId,
-        status: { in: [LeaveStatus.pending, LeaveStatus.approved] },
-        startDate: { lte: end },
-        endDate: { gte: start },
-      },
-      select: {
-        id: true,
-        startDate: true,
-        endDate: true,
-        days: {
-          select: { date: true, session: true, startTime: true, endTime: true },
-        },
-      },
-    });
-    for (const ex of existing) {
-      // ngày → các khoảng [phút bắt đầu, phút kết thúc)
-      const exIntervals = new Map<string, [number, number][]>();
-      const push = (k: string, iv: [number, number]) =>
-        exIntervals.set(k, [...(exIntervals.get(k) ?? []), iv]);
-      if (ex.days.length > 0) {
-        ex.days.forEach((d) => {
-          const t = dayTimes(d);
-          push(dbDateKey(d.date), [toMinutes(t.start), toMinutes(t.end)]);
-        });
-      } else {
-        // đơn cũ dạng khoảng liên tục
-        const exStart = dayjs(ex.startDate).tz(TZ);
-        const exEnd = dayjs(ex.endDate).tz(TZ);
-        let cur = exStart.startOf("day");
-        while (!cur.isAfter(exEnd, "day")) {
-          const k = cur.format("YYYY-MM-DD");
-          const from = cur.isSame(exStart, "day")
-            ? exStart.hour() * 60 + exStart.minute()
-            : 0;
-          const to = cur.isSame(exEnd, "day")
-            ? exEnd.hour() * 60 + exEnd.minute()
-            : 24 * 60;
-          push(k, [from, to]);
-          cur = cur.add(1, "day");
-        }
-      }
-      for (const d of dayRows) {
-        const a1 = toMinutes(d.startTime);
-        const b1 = toMinutes(d.endTime);
-        const clash = (exIntervals.get(d.date) ?? []).some(
-          ([a2, b2]) => a1 < b2 && a2 < b1,
-        );
-        if (clash) {
-          return NextResponse.json(
-            {
-              error: `Ngày ${fmtDay(d.date)} (${d.startTime}–${d.endTime}) trùng với đơn nghỉ #${ex.id} (đang chờ hoặc đã duyệt).`,
-            },
-            { status: 400 },
-          );
-        }
-      }
-    }
+    const overlap = await findLeaveOverlap(employeeId, norm);
+    if (overlap) return NextResponse.json({ error: overlap }, { status: 400 });
 
     // Không giới hạn số ngày nghỉ: phép năm chỉ dùng để thống kê / hiển thị còn lại
 
@@ -660,6 +491,24 @@ export async function PUT(req: Request) {
     }
 
     const { stepId, approverId, decision, comment } = await req.json();
+
+    // Đơn đã rút / đã xử lý xong thì không duyệt nữa
+    const target = await prisma.leaveApprovalStep.findUnique({
+      where: { id: stepId },
+      select: { leaveRequest: { select: { status: true } } },
+    });
+    if (!target)
+      return NextResponse.json({ error: "Không tìm thấy step." }, { status: 404 });
+    if (target.leaveRequest.status !== LeaveStatus.pending)
+      return NextResponse.json(
+        {
+          error:
+            target.leaveRequest.status === LeaveStatus.revoked
+              ? "Đơn này đã được người tạo rút, không cần duyệt nữa."
+              : "Đơn này đã được xử lý xong.",
+        },
+        { status: 409 },
+      );
 
     // 1️⃣ Cập nhật trạng thái người duyệt hiện tại
     await prisma.leaveApprovalStepApprover.updateMany({

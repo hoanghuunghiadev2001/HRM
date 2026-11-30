@@ -102,24 +102,27 @@ model Employee {
   proposalPrints                ProposalPrintLog[]
   accountant                    Accountant?                 @relation("AccountantEmployee")
   accountantsGranted            Accountant[]                @relation("AccountantGranter")
+  leaveEditor                   LeaveEditor?                @relation("LeaveEditorEmployee")
+  leaveEditorsGranted           LeaveEditor[]               @relation("LeaveEditorGranter")
+  leaveEdits                    LeaveEditLog[]
 
   @@index([employeeCode])
   @@index([managerId])
 }
 
 model Department {
-  id           Int        @id @default(autoincrement())
-  name         String     @unique
-  abbreviation String     @unique
-  description  String?
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  headId       Int?       @unique
-  directorId   Int?       @unique
-  director     Employee?  @relation("DepartmentDirector", fields: [directorId], references: [id])
-  head         Employee?  @relation("DepartmentHead", fields: [headId], references: [id])
-  positions    Position[]
-  workInfos    WorkInfo[]
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  abbreviation         String                @unique
+  description          String?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  headId               Int?                  @unique
+  directorId           Int?                  @unique
+  director             Employee?             @relation("DepartmentDirector", fields: [directorId], references: [id])
+  head                 Employee?             @relation("DepartmentHead", fields: [headId], references: [id])
+  positions            Position[]
+  workInfos            WorkInfo[]
   leaveViewPermissions LeaveViewPermission[]
 }
 
@@ -185,6 +188,7 @@ model LeaveRequest {
   updatedAt     DateTime            @updatedAt
   approvalSteps LeaveApprovalStep[]
   days          LeaveRequestDay[]
+  editLogs      LeaveEditLog[]
   employee      Employee            @relation(fields: [employeeId], references: [id])
 
   // ⭐ New: chỉ một file biên bản bàn giao
@@ -354,12 +358,12 @@ model Proposal {
   paidById      Int?
   paidNote      String?   @db.VarChar(255)
 
-  vehicle   Vehicle?           @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
-  createdBy Employee           @relation("ProposalCreatedBy", fields: [createdById], references: [id])
-  proposer  Employee           @relation("ProposalProposer", fields: [proposerId], references: [id])
-  approvers ProposalApprover[]
-  signers   ProposalSigner[]
-  files     File[]
+  vehicle         Vehicle?                 @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  createdBy       Employee                 @relation("ProposalCreatedBy", fields: [createdById], references: [id])
+  proposer        Employee                 @relation("ProposalProposer", fields: [proposerId], references: [id])
+  approvers       ProposalApprover[]
+  signers         ProposalSigner[]
+  files           File[]
   vehicleBookings ProposalVehicleBooking[]
   paidBy          Employee?                @relation("ProposalPaidBy", fields: [paidById], references: [id])
   printLogs       ProposalPrintLog[]
@@ -783,4 +787,33 @@ model Accountant {
   grantedBy   Employee @relation("AccountantGranter", fields: [grantedById], references: [id])
 
   @@index([grantedById])
+}
+
+// Nhân viên được Admin cho phép sửa đơn phép của mọi người (brand null = tất cả chi nhánh)
+model LeaveEditor {
+  id          Int        @id @default(autoincrement())
+  employeeId  Int        @unique
+  brand       BrandType?
+  grantedById Int
+  createdAt   DateTime   @default(now())
+  employee    Employee   @relation("LeaveEditorEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee   @relation("LeaveEditorGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
+}
+
+// Nhật ký sửa đơn phép (ai sửa, lúc nào, trước / sau, lý do)
+model LeaveEditLog {
+  id             Int          @id @default(autoincrement())
+  leaveRequestId Int
+  editedById     Int
+  editedAt       DateTime     @default(now())
+  note           String       @db.VarChar(500)
+  before         String       @db.Text
+  after          String       @db.Text
+  leaveRequest   LeaveRequest @relation(fields: [leaveRequestId], references: [id], onDelete: Cascade)
+  editedBy       Employee     @relation(fields: [editedById], references: [id])
+
+  @@index([leaveRequestId])
+  @@index([editedById])
 }

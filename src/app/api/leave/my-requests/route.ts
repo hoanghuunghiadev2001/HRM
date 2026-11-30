@@ -160,52 +160,81 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    if (leave.employeeId !== userId && decoded.role !== "ADMIN") {
+    const isAdmin = decoded.role === "ADMIN";
+    const isOwner = leave.employeeId === userId;
+    if (!isOwner && !isAdmin) {
       return NextResponse.json(
-        { message: "Bạn không có quyền thu hồi đơn này" },
+        { message: "Bạn không có quyền rút đơn này" },
         { status: 403 },
       );
     }
 
-    const now = dayjs().tz("Asia/Ho_Chi_Minh");
-    const startDate = dayjs.utc(leave.startDate).tz("Asia/Ho_Chi_Minh");
-
-    if (now.isAfter(startDate)) {
+    // Người tạo: chỉ rút khi đơn CHƯA được duyệt xong.
+    // Admin: rút được cả đơn đã duyệt.
+    if (leave.status !== "pending" && !(isAdmin && leave.status === "approved")) {
       return NextResponse.json(
-        { message: "Không thể thu hồi đơn vì đã tới ngày nghỉ" },
+        {
+          message:
+            leave.status === "approved"
+              ? "Đơn đã được duyệt, không thể rút. Vui lòng liên hệ Admin / người phụ trách phép để điều chỉnh."
+              : "Đơn này không còn ở trạng thái chờ duyệt",
+        },
         { status: 400 },
       );
     }
 
-    // Cập nhật trạng thái thành revoked
-    const revokedLeave = await prisma.leaveRequest.update({
-      where: { id: leaveRequestId },
+    const startDate = dayjs.utc(leave.startDate).tz("Asia/Ho_Chi_Minh");
+
+    // Chỉ đổi khi trạng thái chưa bị đổi giữa chừng (vd người duyệt vừa bấm duyệt)
+    const changed = await prisma.leaveRequest.updateMany({
+      where: { id: leaveRequestId, status: leave.status },
       data: { status: "revoked" },
     });
+    if (changed.count === 0) {
+      return NextResponse.json(
+        { message: "Trạng thái đơn vừa thay đổi, vui lòng tải lại trang" },
+        { status: 409 },
+      );
+    }
 
-    // Lấy danh sách email người đã duyệt
-    const approverEmails = leave.approvalSteps
-      .flatMap((step) => step.approvers)
-      .map((a) => a.approver?.contactInfo?.email)
-      .filter(Boolean) as string[];
+    // Người liên quan: tất cả người duyệt + người tạo (nếu Admin rút hộ)
+    const actor = isOwner
+      ? leave.employee?.name || "Nhân viên"
+      : (
+          await prisma.employee.findUnique({
+            where: { id: userId },
+            select: { name: true },
+          })
+        )?.name || "Admin";
+    const recipients = [
+      ...leave.approvalSteps
+        .flatMap((step) => step.approvers)
+        .map((a) => a.approver?.contactInfo?.email),
+      ...(isOwner ? [] : [leave.employee?.contactInfo?.email]),
+    ].filter(Boolean) as string[];
 
-    // Gửi mail thông báo
-    if (approverEmails.length > 0) {
+    if (recipients.length > 0) {
       const employeeName = leave.employee?.name || "Nhân viên";
       const startVN = startDate.format("DD/MM/YYYY HH:mm");
       const endVN = dayjs
         .utc(leave.endDate)
         .tz("Asia/Ho_Chi_Minh")
         .format("DD/MM/YYYY HH:mm");
+      const wasApproved = leave.status === "approved";
 
       await sendEmail({
-        to: approverEmails,
-        subject: `Thông báo: Đơn nghỉ phép của ${employeeName} đã bị thu hồi`,
+        to: [...new Set(recipients)],
+        subject: `Thông báo: Đơn nghỉ phép của ${employeeName} đã được rút`,
+        push: {
+          title: `${employeeName} đã rút đơn nghỉ phép`,
+          body: `${startVN} → ${endVN}${isOwner ? "" : ` · rút bởi ${actor}`}. Không cần duyệt đơn này nữa.`,
+          link: "/dashboard/allRequests",
+        },
         html: `
     <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-      <h2 style="color: #2F54EB;">Thông báo thu hồi đơn nghỉ phép</h2>
+      <h2 style="color: #2F54EB;">Thông báo rút đơn nghỉ phép</h2>
       <p>Xin chào,</p>
-      <p>Đơn nghỉ phép của <strong>${employeeName}</strong> đã bị <span style="color: #EB2128; font-weight: bold;">thu hồi</span>.</p>
+      <p>Đơn nghỉ phép của <strong>${employeeName}</strong>${wasApproved ? " (đã duyệt)" : ""} đã được <span style="color: #EB2128; font-weight: bold;">rút</span>${isOwner ? "" : ` bởi <strong>${actor}</strong>`}.</p>
       <table style="border-collapse: collapse; margin-top: 10px;">
         <tr>
           <td style="padding: 6px 12px; font-weight: bold; border: 1px solid #ccc;">Ngày bắt đầu</td>
@@ -216,7 +245,7 @@ export async function PUT(req: NextRequest) {
           <td style="padding: 6px 12px; border: 1px solid #ccc;">${endVN}</td>
         </tr>
       </table>
-      <p>Vui lòng cập nhật thông tin công việc và điều chỉnh kế hoạch nếu cần.</p>
+      <p>${wasApproved ? "Vui lòng cập nhật kế hoạch công việc nếu cần." : "Anh/Chị không cần duyệt đơn này nữa."}</p>
       <p style="margin-top: 20px; color: #555; font-size: 0.9em;">Email này được gửi tự động, vui lòng không trả lời.</p>
     </div>
   `,
@@ -224,11 +253,11 @@ export async function PUT(req: NextRequest) {
     }
 
     return NextResponse.json({
-      message: "Thu hồi thành công",
-      data: revokedLeave,
+      message: "Đã rút đơn",
+      data: { id: leave.id, status: "revoked" },
     });
   } catch (error) {
     console.error("Lỗi khi thu hồi đơn nghỉ phép:", error);
-    return NextResponse.json({ message: "Thu hồi thất bại" }, { status: 500 });
+    return NextResponse.json({ message: "Rút đơn thất bại" }, { status: 500 });
   }
 }

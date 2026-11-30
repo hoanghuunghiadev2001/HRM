@@ -578,6 +578,24 @@ exports.Prisma.AccountantScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.LeaveEditorScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  brand: 'brand',
+  grantedById: 'grantedById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.LeaveEditLogScalarFieldEnum = {
+  id: 'id',
+  leaveRequestId: 'leaveRequestId',
+  editedById: 'editedById',
+  editedAt: 'editedAt',
+  note: 'note',
+  before: 'before',
+  after: 'after'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -750,6 +768,12 @@ exports.Prisma.UserNotificationOrderByRelevanceFieldEnum = {
   body: 'body',
   link: 'link'
 };
+
+exports.Prisma.LeaveEditLogOrderByRelevanceFieldEnum = {
+  note: 'note',
+  before: 'before',
+  after: 'after'
+};
 exports.Sex = exports.$Enums.Sex = {
   MALE: 'MALE',
   FEMALE: 'FEMALE'
@@ -848,7 +872,9 @@ exports.Prisma.ModelName = {
   LeaveViewPermission: 'LeaveViewPermission',
   ProposalVehicleBooking: 'ProposalVehicleBooking',
   ProposalPrintLog: 'ProposalPrintLog',
-  Accountant: 'Accountant'
+  Accountant: 'Accountant',
+  LeaveEditor: 'LeaveEditor',
+  LeaveEditLog: 'LeaveEditLog'
 };
 
 /**

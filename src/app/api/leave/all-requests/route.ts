@@ -6,6 +6,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { LeaveStatus, Prisma } from "../../../../../generated/prisma";
 import jwt from "jsonwebtoken";
+import {
+  getLeaveEditScope,
+  inEditScope,
+  scopeEmployeeWhere,
+} from "@/lib/leave-editor";
 
 interface JWTPayload {
   id: number;
@@ -79,6 +84,7 @@ export async function GET(req: NextRequest) {
     }
 
     const userLevel = currentUser.workInfo?.position?.level || 0;
+    const editScope = await getLeaveEditScope(decoded.id, decoded.role);
 
     // ============================================================
     // 4. FILTER EMPLOYEE
@@ -287,6 +293,20 @@ export async function GET(req: NextRequest) {
           employee: { ...searchFilter, id: { in: grantTargetIds } },
         });
 
+      // Người được cấp quyền cập nhật phép: thấy đơn của mọi người trong chi nhánh / tất cả
+      if (editScope) {
+        const deptNum = Number(departmentIdParam);
+        branches.push({
+          employee: {
+            ...searchFilter,
+            ...scopeEmployeeWhere(editScope),
+            ...(departmentIdParam && !Number.isNaN(deptNum)
+              ? { workInfo: { is: { departmentId: deptNum } } }
+              : {}),
+          },
+        });
+      }
+
       leaveFilter.OR = branches;
     }
 
@@ -377,6 +397,11 @@ export async function GET(req: NextRequest) {
 
         approvalHistory,
 
+        // được sửa đơn này không (Admin / người được cấp quyền đúng chi nhánh)
+        canEdit:
+          inEditScope(editScope, request.employee.brand) &&
+          (request.status === "pending" || request.status === "approved"),
+
         approversSummary: approvalHistory
           .map(
             (approver) =>
@@ -393,6 +418,7 @@ export async function GET(req: NextRequest) {
     // ============================================================
     return NextResponse.json({
       data: processedData,
+      editScope: editScope ? { brand: editScope.brand } : null,
       total,
       page,
       pageSize,
