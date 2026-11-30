@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Hướng dẫn sử dụng HRM – Toyota Bình Dương</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { --brand: #ff511a; --navy: #0f2342; --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2.5px solid var(--brand); break-after: avoid; }
+  h2 .num { color: var(--brand); margin-right: 6px; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  section.chapter { break-before: page; }
+  section.cont { margin-top: 5mm; }
+  section.cont > h3:first-child { margin-top: 2mm !important; }
+  .grid2 figure { margin: 0; }
+  figure.third img { width: 60%; margin: 0 auto; }
+  figure.small img { width: 45%; margin: 0 auto; }
+  figure.w85 img { width: 85%; margin: 0 auto; }
+  ol.steps { margin: 0 0 3mm; padding-left: 0; list-style: none; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2mm; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0.2mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  ul { margin: 0 0 3mm; padding-left: 6mm; }
+  ul li { margin-bottom: 1mm; }
+  b.ui { background: #fff3ed; color: #c2410c; padding: 0 4px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  figure.half img { width: 78%; margin: 0 auto; }
+  figcaption { font-size: 9pt; color: var(--muted); text-align: center; margin-top: 1.5mm; font-style: italic; }
+  .note, .tip, .warn { border-radius: 8px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; font-size: 10pt; }
+  .tip { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .note { background: var(--soft); border-left: 4px solid var(--muted); }
+  .warn { background: #fff7ed; border-left: 4px solid var(--brand); }
+  .tip b:first-child, .note b:first-child, .warn b:first-child { display: block; margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.8pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 1.8mm 2.5mm; text-align: left; vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: var(--soft); }
+  /* Bìa */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(150deg, #0f2342 0%, #16325f 58%, #ff511a 140%); color: #fff; border-radius: 10px; padding: 22mm 18mm; }
+  .cover .brand { font-size: 13pt; letter-spacing: 3px; font-weight: 700; opacity: .9; }
+  .cover h1 { color: #fff; font-size: 34pt; margin: 0 0 4mm; }
+  .cover .sub { font-size: 14pt; opacity: .9; }
+  .cover .meta { font-size: 10.5pt; opacity: .85; border-top: 1px solid rgba(255,255,255,.3); padding-top: 5mm; }
+  .cover .chips span { display: inline-block; border: 1px solid rgba(255,255,255,.4); border-radius: 20px; padding: 1.5mm 4mm; margin: 0 2mm 2mm 0; font-size: 10pt; }
+  /* Mục lục */
+  .toc { list-style: none; padding: 0; margin: 0; }
+  .toc li { display: flex; align-items: baseline; padding: 2.2mm 0; border-bottom: 1px dashed var(--line); font-size: 11pt; }
+  .toc .n { color: var(--brand); font-weight: 700; width: 9mm; }
+  .toc .d { color: var(--muted); font-size: 9.5pt; margin-left: auto; padding-left: 4mm; text-align: right; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= BÌA ================= -->
+<div class="cover">
+  <div class="brand">TOYOTA BÌNH DƯƠNG</div>
+  <div>
+    <h1>Hướng dẫn sử dụng<br/>hệ thống HRM</h1>
+    <div class="sub">Dành cho nhân viên và quản lý</div>
+    <div class="chips" style="margin-top:9mm">
+      <span>Bật &amp; xem thông báo</span><span>Tạo phiếu nghỉ phép</span><span>Duyệt phép</span>
+      <span>Tạo đề xuất</span><span>Đặt xe nội bộ</span><span>Ký &amp; duyệt đề xuất</span>
+    </div>
+  </div>
+  <div class="meta">
+    Phiên bản tháng 11/2026 · Phòng IT<br/>
+    Địa chỉ truy cập: <b>https://hrm.toyotabinhduong.com.vn</b>
+  </div>
+</div>
+
+<!-- ================= MỤC LỤC ================= -->
+<section class="chapter">
+  <h2>Mục lục</h2>
+  <ul class="toc">
+    <li><span class="n">1</span>Đăng nhập và làm quen màn hình<span class="d">Mọi người</span></li>
+    <li><span class="n">2</span>Bật thông báo trên máy tính / điện thoại<span class="d">Mọi người – nên làm đầu tiên</span></li>
+    <li><span class="n">3</span>Xem thông báo (chuông)<span class="d">Mọi người</span></li>
+    <li><span class="n">4</span>Tạo phiếu nghỉ phép<span class="d">Mọi người</span></li>
+    <li><span class="n">5</span>Duyệt phiếu nghỉ phép<span class="d">Quản lý / người duyệt</span></li>
+    <li><span class="n">6</span>Tạo đề xuất (văn bản, xe nội bộ, xe GSM)<span class="d">Mọi người</span></li>
+    <li><span class="n">7</span>Theo dõi, ký và phê duyệt đề xuất<span class="d">Mọi người / người ký</span></li>
+    <li><span class="n">8</span>Hồ sơ cá nhân, chấm công, lịch xe<span class="d">Tham khảo</span></li>
+    <li><span class="n">9</span>Câu hỏi thường gặp<span class="d">Khi gặp sự cố</span></li>
+  </ul>
+  <div class="tip" style="margin-top:8mm">
+    <b>Mẹo đọc nhanh</b>
+    Chữ có nền cam như <b class="ui">Tạo phiếu yêu cầu</b> là tên nút hoặc mục menu đúng như trên màn hình.
+    Menu chính nằm ở cột bên trái; trên điện thoại bấm biểu tượng ☰ ở góc trên để mở menu.
+  </div>
+  <div class="note">
+    <b>Lưu ý</b>
+    Tùy chức vụ, menu của bạn có thể ít mục hơn ảnh minh họa (ảnh chụp từ tài khoản quản trị).
+    Thông tin cá nhân trong một số ảnh đã được làm mờ.
+  </div>
+</section>
+
+<!-- ================= 1. ĐĂNG NHẬP ================= -->
+<section class="chapter">
+  <h2><span class="num">1</span>Đăng nhập và làm quen màn hình</h2>
+  <ol class="steps">
+    <li>Mở trình duyệt <b>Chrome</b> hoặc <b>Edge</b> (điện thoại Android: Chrome; iPhone: Safari), vào <b>https://hrm.toyotabinhduong.com.vn</b>.</li>
+    <li>Nhập <b>Mã nhân viên</b> (MSNV) và <b>Mật khẩu</b>. Tích <b class="ui">Lưu mật khẩu?</b> nếu dùng máy riêng.</li>
+    <li>Bấm <b class="ui">Đăng nhập</b>.</li>
+  </ol>
+  <p>Sau khi đăng nhập, màn hình gồm 3 vùng:</p>
+  <ul>
+    <li><b>Cột menu bên trái</b>: Hồ sơ, Phiếu yêu cầu, Đề xuất, Chấm công, Thực đơn…</li>
+    <li><b>Góc trên bên phải</b>: biểu tượng <b>chuông 🔔</b> (thông báo) và <b>tên của bạn</b> (bấm vào để mở Cài đặt thông báo, Đổi mật khẩu, Đăng xuất).</li>
+    <li><b>Vùng giữa</b>: nội dung của trang đang mở.</li>
+  </ul>
+  <div class="grid2" style="grid-template-columns: 0.75fr 1.25fr; align-items: start; break-inside: avoid; margin: 3mm 0 4mm;">
+    <figure><img src="img/01-dang-nhap.png" /><figcaption>Hình 1.1 – Màn hình đăng nhập</figcaption></figure>
+    <figure><img src="img/03-ho-so.png" /><figcaption>Hình 1.2 – Trang Hồ sơ: menu bên trái, chuông và tên ở góc trên</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 2. BẬT THÔNG BÁO ================= -->
+<section class="chapter">
+  <h2><span class="num">2</span>Bật thông báo trên máy tính / điện thoại</h2>
+  <p>Khi bật, thiết bị sẽ <b>hiện thông báo ngay</b> lúc có đề xuất cần ký, phiếu nghỉ cần duyệt, kết quả duyệt… kể cả khi bạn không mở HRM.
+     Mỗi thiết bị (máy tính, điện thoại) cần bật riêng một lần.</p>
+
+  <h3>2.1. Bật nhanh khi vừa vào HRM</h3>
+  <ol class="steps">
+    <li>Khi mở HRM, hộp <b>“Bật thông báo HRM”</b> tự hiện ra. Bấm <b class="ui">Bật ngay</b>.</li>
+    <li>Trình duyệt hiện hộp hỏi ở góc trên bên trái (cạnh thanh địa chỉ): chọn <b class="ui">Cho phép</b> (Allow).</li>
+    <li>Thấy thông báo <i>“Đã bật thông báo trên thiết bị này”</i> là xong.</li>
+  </ol>
+  <figure><img src="img/02-nhac-bat-thong-bao.png" /><figcaption>Hình 2.1 – Hộp nhắc bật thông báo khi vào HRM</figcaption></figure>
+  <div class="note"><b>Bấm “Để sau”?</b> Hộp nhắc sẽ hiện lại ở lần mở HRM tiếp theo. Nếu trình duyệt đã cho phép từ trước, HRM tự bật mà không hỏi lại.</div>
+
+  <h3>2.2. Lỡ bấm “Chặn” (Block)</h3>
+  <ol class="steps">
+    <li>Bấm biểu tượng <b>ổ khóa 🔒</b> (hoặc biểu tượng cài đặt) ở bên trái thanh địa chỉ.</li>
+    <li>Tìm mục <b>Thông báo</b> (Notifications) → chọn <b class="ui">Cho phép</b>.</li>
+    <li>Tải lại trang (phím <b>F5</b>).</li>
+  </ol>
+
+  <h3>2.3. Điện thoại iPhone / iPad</h3>
+  <p>iPhone chỉ nhận thông báo khi mở HRM <b>từ biểu tượng ngoài màn hình chính</b> (cần iOS 16.4 trở lên):</p>
+  <ol class="steps">
+    <li>Mở HRM bằng <b>Safari</b> → bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) → <b class="ui">Thêm vào MH chính</b>.</li>
+    <li>Thoát Safari, mở HRM bằng biểu tượng vừa tạo ngoài màn hình chính, đăng nhập rồi bấm <b class="ui">Bật ngay</b>.</li>
+  </ol>
+  <div class="warn"><b>Mở link HRM từ Zalo / Facebook?</b> Trình duyệt bên trong Zalo, Facebook không nhận được thông báo. Bấm <b>⋮</b> hoặc <b>•••</b> → <b>“Mở bằng trình duyệt”</b> (Chrome hoặc Safari) rồi bật lại.</div>
+</section>
+
+<section class="cont">
+  <h3 style="margin-top:0">2.4. Cài đặt thông báo</h3>
+  <p>Bấm vào <b>tên của bạn</b> ở góc trên bên phải → <b class="ui">Cài đặt thông báo</b>.</p>
+  <figure class="third"><img src="img/07-menu-tai-khoan.png" /><figcaption>Hình 2.2 – Menu tài khoản</figcaption></figure>
+  <figure class="half"><img src="img/08-cai-dat-thong-bao.png" /><figcaption>Hình 2.3 – Trang Cài đặt thông báo</figcaption></figure>
+  <table>
+    <tr><th style="width:32%">Công tắc</th><th>Ý nghĩa</th></tr>
+    <tr><td>Thông báo qua email</td><td>Nhận email khi có việc mới. Tắt nếu chỉ muốn nhận thông báo nổi.</td></tr>
+    <tr><td>Thông báo nổi</td><td>Bật/tắt thông báo nổi cho <b>cả tài khoản</b> (mọi thiết bị).</td></tr>
+    <tr><td>Âm thanh thông báo</td><td>Phát tiếng “ting” khi có thông báo mới lúc đang mở HRM (áp dụng cho thiết bị đang dùng).</td></tr>
+    <tr><td>Thông báo nổi trên thiết bị này</td><td>Bật/tắt riêng cho máy đang dùng. Khi đang bật sẽ có nút <b class="ui">Gửi thông báo thử</b> để kiểm tra.</td></tr>
+  </table>
+  <div class="note"><b>Lưu ý</b> Email đặt lại mật khẩu và kích hoạt tài khoản luôn được gửi, kể cả khi tắt thông báo email.</div>
+</section>
+
+<!-- ================= 3. XEM THÔNG BÁO ================= -->
+<section class="chapter">
+  <h2><span class="num">3</span>Xem thông báo (chuông)</h2>
+  <ol class="steps">
+    <li>Biểu tượng <b>chuông 🔔</b> ở góc trên có <b>số màu đỏ</b> = số thông báo chưa đọc.</li>
+    <li>Bấm vào chuông để mở danh sách. Thông báo chưa đọc được in đậm.</li>
+    <li>Bấm vào một thông báo → HRM <b>mở đúng trang</b> cần xử lý (phiếu nghỉ, đề xuất…) và đánh dấu đã đọc.</li>
+    <li>Bấm <b class="ui">Cài đặt thông báo</b> ở cuối danh sách để vào trang cài đặt (mục 2.4).</li>
+  </ol>
+  <figure><img src="img/06-chuong-thong-bao.png" /><figcaption>Hình 3.1 – Danh sách thông báo khi bấm chuông</figcaption></figure>
+  <div class="tip"><b>Thông báo nổi trên màn hình</b> Khi có việc mới, góc màn hình máy tính (hoặc thanh thông báo điện thoại) hiện thông báo của HRM. Bấm vào thông báo đó để mở thẳng trang cần xử lý.</div>
+</section>
+
+<!-- ================= 4. TẠO PHÉP ================= -->
+<section class="chapter">
+  <h2><span class="num">4</span>Tạo phiếu nghỉ phép</h2>
+  <p>Vào menu <b class="ui">Phiếu yêu cầu</b>. Trang này cho biết <b>số ngày phép năm còn lại</b>, số ngày đã nghỉ theo từng loại phép và danh sách phiếu của bạn.</p>
+  <figure><img src="img/04-phieu-yeu-cau.png" /><figcaption>Hình 4.1 – Trang Phiếu yêu cầu</figcaption></figure>
+  <h3>4.1. Các bước tạo phiếu</h3>
+  <ol class="steps">
+    <li>Bấm <b class="ui">+ Tạo phiếu yêu cầu</b> (góc trên bên phải). Họ tên, MSNV, bộ phận, chức vụ và phép năm còn lại được điền sẵn.</li>
+    <li>Ở <b>Khoảng 1</b>: chọn <b>Từ ngày – Từ giờ</b>, <b>Đến ngày – Đến giờ</b> và <b>Loại phép</b>. Hệ thống tự bỏ qua Chủ nhật.</li>
+    <li>Nghỉ nhiều đợt rời nhau (ví dụ thứ 2 và thứ 5)? Bấm <b class="ui">+ Thêm khoảng nghỉ</b> để thêm khoảng khác, mỗi khoảng có thể là loại phép khác nhau.</li>
+  </ol>
+</section>
+
+<section class="cont">
+  <ol class="steps" style="counter-reset: s 3">
+    <li>Kéo xuống, chọn <b>Người duyệt</b>. Chọn nhiều người thì <b>người chọn đầu tiên duyệt trước</b>.</li>
+    <li>Nhập <b>Lý do</b>. Nếu có biên bản bàn giao công việc, đính kèm ở mục <b>Biên bản bàn giao (tùy chọn)</b>.</li>
+    <li>Bấm <b class="ui">Tạo mới</b>. Người duyệt sẽ nhận được thông báo ngay.</li>
+  </ol>
+  <div class="grid2" style="break-inside: avoid; margin: 3mm 0 5mm;">
+    <figure><img src="img/05-tao-phieu.png" /><figcaption>Hình 4.2 – Chọn thời gian và loại phép</figcaption></figure>
+    <figure><img src="img/05b-tao-phieu-nguoi-duyet.png" /><figcaption>Hình 4.3 – Chọn người duyệt, nhập lý do, bấm Tạo mới</figcaption></figure>
+  </div>
+
+  <h3>4.2. Theo dõi và rút phiếu</h3>
+  <ul>
+    <li>Lọc phiếu theo các nút <b class="ui">Tất cả</b> <b class="ui">Đang chờ</b> <b class="ui">Đã duyệt</b> <b class="ui">Từ chối</b> <b class="ui">Đã rút</b>.</li>
+    <li>Bấm <b class="ui">Chi tiết</b> ở một phiếu để xem ai đã duyệt, ai đang chờ.</li>
+    <li>Phiếu còn <b>đang chờ</b> mà muốn hủy: mở <b class="ui">Chi tiết</b> → bấm <b class="ui">Rút đơn</b>.</li>
+  </ul>
+  <h3>4.3. Ký hiệu loại phép</h3>
+  <table>
+    <tr><th>Mã</th><th>Loại phép</th><th>Mã</th><th>Loại phép</th></tr>
+    <tr><td>PN</td><td>Phép năm</td><td>PB</td><td>Phép bệnh</td></tr>
+    <tr><td>NB</td><td>Nghỉ bù</td><td>TS</td><td>Thai sản</td></tr>
+    <tr><td>PC</td><td>Phép cưới</td><td>PT</td><td>Phép tang</td></tr>
+    <tr><td>Cgt</td><td>Công tác</td><td>PR</td><td>Phép riêng</td></tr>
+  </table>
+</section>
+
+<!-- ================= 5. DUYỆT PHÉP ================= -->
+<section class="chapter">
+  <h2><span class="num">5</span>Duyệt phiếu nghỉ phép <span style="font-size:11pt;color:var(--muted);font-weight:400">(quản lý / người duyệt)</span></h2>
+  <ol class="steps">
+    <li>Vào menu <b class="ui">DS yêu cầu</b>. Nút <b class="ui">Phê duyệt</b> ở góc trên có số đỏ = số phiếu đang chờ bạn duyệt.</li>
+    <li>Bấm <b class="ui">Phê duyệt</b> để mở danh sách <b>Phiếu chờ phê duyệt</b>.</li>
+    <li>Bấm <b class="ui">Chi tiết</b> ở phiếu cần xử lý, xem thời gian nghỉ, loại phép, lý do, biên bản bàn giao.</li>
+    <li>Bấm <b class="ui">Chấp nhận</b>, hoặc nhập lý do rồi bấm <b class="ui">Từ chối</b>. Người làm phiếu nhận thông báo kết quả ngay.</li>
+  </ol>
+  <figure class="half"><img src="img/14b-can-duyet.png" /><figcaption>Hình 5.1 – Danh sách phiếu chờ phê duyệt</figcaption></figure>
+  <h3>5.1. Tra cứu danh sách phiếu</h3>
+  <p>Bảng bên dưới trang <b>DS yêu cầu</b> hiển thị cùng lúc:</p>
+  <ul>
+    <li>Phiếu của nhân viên <b>trong phòng ban bạn quản lý</b>;</li>
+    <li>Phiếu <b>bạn đã duyệt hoặc từ chối</b>, kể cả phiếu của phòng ban khác gửi tới;</li>
+    <li>Phiếu của các phòng ban / nhân viên mà Admin <b>cấp thêm quyền xem</b> cho bạn.</li>
+  </ul>
+  <p>Dùng <b>Bộ lọc tìm kiếm</b> (MSNV, tên, tháng, ngày, chi nhánh) rồi bấm <b class="ui">Tìm kiếm</b>. Bấm <b class="ui">Xuất file</b> để tải danh sách ra Excel.</p>
+  <figure><img src="img/14-ds-yeu-cau.png" /><figcaption>Hình 5.2 – Trang DS yêu cầu</figcaption></figure>
+</section>
+
+<!-- ================= 6. ĐỀ XUẤT ================= -->
+<section class="chapter">
+  <h2><span class="num">6</span>Tạo đề xuất</h2>
+  <p>Vào menu <b class="ui">Đề xuất</b> → <b class="ui">Tạo đề xuất</b>. Ở mục <b>Loại hình</b> có 3 lựa chọn:</p>
+  <table>
+    <tr><th style="width:24%">Loại hình</th><th>Dùng khi</th></tr>
+    <tr><td><b>Văn bản</b></td><td>Đề xuất chung: thanh toán, mua sắm, in ấn… Bắt buộc đính kèm file PDF hoặc ảnh.</td></tr>
+    <tr><td><b>Sử dụng xe</b></td><td>Mượn xe nội bộ của công ty (chọn được nhiều xe, nhiều khung giờ).</td></tr>
+    <tr><td><b>Đặt xe GSM</b></td><td>Đặt xe ngoài (GSM) cho cá nhân hoặc đưa đón khách hàng.</td></tr>
+  </table>
+
+  <h3>6.1. Đề xuất văn bản</h3>
+  <ol class="steps">
+    <li>Chọn <b class="ui">Văn bản</b>, nhập <b>Tiêu đề đề xuất</b> và <b>Nội dung tóm tắt</b>.</li>
+    <li>Kéo thả hoặc bấm vào ô <b>“Kéo thả hoặc bấm để chọn tập tin”</b> để đính kèm (nhiều file PDF / ảnh). Bấm vào tên file để xem trước ở cột bên phải.</li>
+    <li>Ở <b>Luồng phê duyệt</b>: chọn người <b>Kiểm duyệt</b> (ký trước) và người <b>Phê duyệt</b>.</li>
+    <li>Bấm <b class="ui">Gửi đề xuất</b> (góc trên bên phải).</li>
+  </ol>
+  <figure><img src="img/09-de-xuat-van-ban.png" /><figcaption>Hình 6.1 – Tạo đề xuất văn bản</figcaption></figure>
+</section>
+
+<section class="cont">
+  <h3 style="margin-top:0">6.2. Đề xuất sử dụng xe nội bộ</h3>
+  <ol class="steps">
+    <li>Chọn <b class="ui">Sử dụng xe</b>, nhập tiêu đề và nội dung.</li>
+    <li>Ở <b>Xe và khung giờ</b> → <b>Khung giờ 1</b>: chọn thời gian <b>Bắt đầu → Kết thúc</b>, rồi chọn <b>một hoặc nhiều xe</b> trong ô <i>“Chọn 1 hoặc nhiều xe”</i>.</li>
+    <li>Cần thêm giờ khác (ví dụ sáng đi 1 xe, chiều đi 2 xe)? Bấm <b class="ui">+ Thêm khung giờ</b>. Khung mới tự điền sẵn các xe của khung trước, bạn sửa lại nếu cần.</li>
+    <li>Nhập <b>Điểm đến</b>. Luồng duyệt xe nội bộ được điền sẵn (quản lý của bạn ký, bộ phận điều xe duyệt).</li>
+    <li>Bấm <b class="ui">Gửi đề xuất</b>.</li>
+  </ol>
+  <figure><img src="img/10-de-xuat-xe.png" /><figcaption>Hình 6.2 – Chọn xe và khung giờ</figcaption></figure>
+  <div class="tip"><b>Tránh trùng lịch</b>
+    Xe đã có người đặt trong giờ bạn chọn sẽ hiện chữ <b>“(bận)”</b> và không chọn được. Cột <b>Lịch xe</b> bên phải hiện lịch đã đặt của từng xe bạn đang chọn
+    (đỏ: đã duyệt · cam: chờ phê duyệt · vàng: chờ ký). Khi gửi, hệ thống kiểm tra lại một lần nữa; nếu vừa có người đặt trùng sẽ báo để bạn chọn lại.</div>
+  <p>Ví dụ: cần 2 xe đi từ 8:00–12:00 và 1 xe đi tiếp 14:00–17:00 → Khung giờ 1 chọn 8:00–12:00 + 2 xe; bấm <b>Thêm khung giờ</b>, Khung giờ 2 chọn 14:00–17:00 + 1 xe. Cuối khung hiện <i>“Tổng 3 lượt xe”</i>.</p>
+</section>
+
+<section class="cont">
+  <h3 style="margin-top:0">6.3. Đặt xe GSM</h3>
+  <ol class="steps">
+    <li>Chọn <b class="ui">Đặt xe GSM</b>, nhập tiêu đề và nội dung.</li>
+    <li>Chọn đối tượng: <b class="ui">Cá nhân</b> (đi công việc) hoặc <b class="ui">Khách hàng</b> (đưa đón khách).</li>
+    <li>Nhập <b>Điểm bắt đầu</b>, <b>Điểm kết thúc</b>, <b>Số KM ước tính</b>, <b>Tiền xe ước tính</b>.
+        Nếu là khách hàng: nhập thêm <b>Tên khách hàng</b>, <b>Số RO</b> và <b>Giá trị RO</b>.</li>
+    <li>Kiểm tra luồng duyệt (được điền sẵn theo chi nhánh) rồi bấm <b class="ui">Gửi đề xuất</b>.</li>
+  </ol>
+  <div class="note"><b>Ngoại lệ</b> Nếu tiền xe lớn hơn 5% giá trị RO, hệ thống tự đánh dấu <b>ngoại lệ</b> và thêm người ký theo quy định.</div>
+  <figure><img src="img/11-de-xuat-gsm.png" /><figcaption>Hình 6.3 – Đặt xe GSM</figcaption></figure>
+</section>
+
+<!-- ================= 7. QUẢN LÝ ĐỀ XUẤT ================= -->
+<section class="chapter">
+  <h2><span class="num">7</span>Theo dõi, ký và phê duyệt đề xuất</h2>
+  <p>Vào menu <b class="ui">Đề xuất</b> → <b class="ui">Quản lý đề xuất</b>. Có 3 thẻ:</p>
+  <table>
+    <tr><th style="width:28%">Thẻ</th><th>Nội dung</th></tr>
+    <tr><td><b>Đề xuất của tôi</b></td><td>Các đề xuất bạn đã tạo và trạng thái hiện tại.</td></tr>
+    <tr><td><b>Cần ký</b></td><td>Đề xuất đang chờ <b>bạn ký (kiểm duyệt)</b>.</td></tr>
+    <tr><td><b>Cần phê duyệt</b></td><td>Đề xuất đã ký xong, đang chờ <b>bạn phê duyệt</b>.</td></tr>
+  </table>
+  <figure><img src="img/12-quan-ly-de-xuat.png" /><figcaption>Hình 7.1 – Trang Quản lý đề xuất</figcaption></figure>
+  <h3>7.1. Ký / phê duyệt một đề xuất</h3>
+  <ol class="steps">
+    <li>Mở thẻ <b class="ui">Cần ký</b> hoặc <b class="ui">Cần phê duyệt</b> → bấm <b class="ui">Xem</b> ở đề xuất cần xử lý (hoặc bấm vào thông báo / email).</li>
+    <li>Đọc nội dung, xem file đính kèm (bấm biểu tượng mắt để xem PDF), xe và khung giờ (nếu là đề xuất xe).</li>
+    <li>Bấm <b class="ui">Đồng ý</b> (có thể ghi lý do), hoặc <b class="ui">Từ chối</b> và nhập lý do.</li>
+  </ol>
+</section>
+
+<section class="cont">
+  <figure style="margin-top:0"><img src="img/13-chi-tiet-de-xuat.png" /><figcaption>Hình 7.2 – Chi tiết đề xuất: tiến độ ký duyệt, xe và khung giờ, người ký / người duyệt</figcaption></figure>
+  <ul>
+    <li><b>Tiến độ ký duyệt</b> (góc phải) cho biết đã có bao nhiêu người ký/duyệt.</li>
+    <li>Mục <b>Nhân sự liên quan</b> hiển thị người đề xuất, từng người ký, người duyệt và thời điểm xử lý.</li>
+    <li>Người tạo đề xuất có thể bấm <b class="ui">Nhắc duyệt</b> để gửi lời nhắc tới người đang giữ đề xuất.</li>
+  </ul>
+  <div class="tip"><b>Ký duyệt qua email</b> Email thông báo đề xuất có sẵn nút đồng ý / từ chối, bấm trực tiếp trong email cũng được ghi nhận như trên HRM.</div>
+</section>
+
+<!-- ================= 8. HỒ SƠ, CHẤM CÔNG, LỊCH XE ================= -->
+<section class="chapter">
+  <h2><span class="num">8</span>Hồ sơ cá nhân, chấm công, lịch xe</h2>
+  <h3 style="margin-top:0">8.1. Hồ sơ</h3>
+  <p>Menu <b class="ui">Hồ sơ</b>: xem thực đơn hôm nay, cập nhật <b>số điện thoại, email, người quản lý</b> rồi bấm <b class="ui">Lưu thay đổi</b>.
+     Email đúng giúp bạn nhận được thông báo và email đặt lại mật khẩu.</p>
+  <h3>8.2. Chấm công</h3>
+  <p>Menu <b class="ui">Chấm công</b>: tra cứu giờ vào, giờ ra, tổng giờ làm theo khoảng ngày. Chọn ngày ở ô <b>Theo ngày</b> rồi bấm <b class="ui">Tìm kiếm</b>.</p>
+  <figure class="w85"><img src="img/16-cham-cong.png" /><figcaption>Hình 8.1 – Trang Chấm công</figcaption></figure>
+</section>
+
+<section class="cont">
+  <h3 style="margin-top:0">8.3. Lịch xe</h3>
+  <p>Menu <b class="ui">Đề xuất</b> → <b class="ui">Lịch xe</b>: xem xe nào đã được đặt theo từng khung 30 phút. Bấm <b class="ui">Hôm qua</b> / <b class="ui">Hôm nay</b> / <b class="ui">Ngày mai</b> hoặc chọn ngày cụ thể.
+     Nên xem lịch trước khi tạo đề xuất xe để chọn xe còn trống.</p>
+  <figure class="w85"><img src="img/15-lich-xe.png" /><figcaption>Hình 8.2 – Lịch sử dụng xe trong ngày</figcaption></figure>
+</section>
+
+<!-- ================= 9. FAQ ================= -->
+<section class="chapter">
+  <h2><span class="num">9</span>Câu hỏi thường gặp</h2>
+  <table>
+    <tr><th style="width:36%">Tình huống</th><th>Cách xử lý</th></tr>
+    <tr><td>Không thấy hộp “Bật thông báo HRM”</td><td>Có thể bạn đã bấm “Để sau” trong lần mở này. Đóng tab, mở lại HRM; hoặc vào <b>tên của bạn → Cài đặt thông báo</b> → bật <b>Thông báo nổi trên thiết bị này</b>.</td></tr>
+    <tr><td>Báo “Bạn đã chặn thông báo”</td><td>Làm theo mục 2.2: ổ khóa cạnh thanh địa chỉ → Thông báo → Cho phép → F5.</td></tr>
+    <tr><td>Báo “Không đăng ký được trình nhận thông báo”</td><td>Tải lại trang (Ctrl + F5). Vẫn lỗi: chụp màn hình cả dòng <b>“Chi tiết: …”</b> màu xám bên dưới và gửi Phòng IT.</td></tr>
+    <tr><td>Đã bật nhưng không thấy thông báo nổi</td><td>Vào Cài đặt thông báo → bấm <b>Gửi thông báo thử</b>. Không hiện: kiểm tra chế độ “Không làm phiền” / “Tập trung” của Windows hoặc điện thoại, và quyền thông báo của Chrome/Edge trong cài đặt máy.</td></tr>
+    <tr><td>iPhone không có nút bật thông báo</td><td>Phải mở HRM từ biểu tượng ngoài màn hình chính (mục 2.3), iOS 16.4 trở lên.</td></tr>
+    <tr><td>Chọn xe báo “(bận)”</td><td>Xe đã có người đặt trong giờ đó. Đổi giờ, chọn xe khác, hoặc xem menu Lịch xe để tìm xe trống.</td></tr>
+    <tr><td>Gửi phép nhầm</td><td>Phiếu còn đang chờ: Phiếu yêu cầu → Chi tiết → Rút đơn, rồi tạo phiếu mới.</td></tr>
+    <tr><td>Quên mật khẩu / cần đổi mật khẩu</td><td>Đổi: bấm tên của bạn → Đổi mật khẩu. Quên: liên hệ Phòng IT.</td></tr>
+  </table>
+  <div class="warn" style="margin-top:8mm"><b>Cần hỗ trợ thêm?</b> Liên hệ <b>Phòng IT</b>, kèm ảnh chụp màn hình lỗi và mô tả bạn đang làm gì khi gặp lỗi.</div>
+</section>
+
+</body>
+</html>
