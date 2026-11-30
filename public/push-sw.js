@@ -43,10 +43,30 @@ self.addEventListener("push", (event) => {
   );
 });
 
+// Thông báo cũ từng mang link nút "Duyệt nhanh" (/api/proposals/email-action...&direct=1)
+// → bấm vào là duyệt luôn. Không bao giờ mở link /api/ khi bấm thông báo:
+// nút duyệt nhanh → trang chi tiết đề xuất, link API khác → trang chủ.
+function safeLink(link) {
+  if (!link) return "/dashboard";
+  try {
+    const u = new URL(link, self.location.origin);
+    if (!/^\/+api\//i.test(u.pathname)) return link;
+    if (u.pathname.includes("/proposals/email-action")) {
+      const t = (u.searchParams.get("token-hrm") || "").replace(/-/g, "+").replace(/_/g, "/");
+      const raw = atob(t + "=".repeat((4 - (t.length % 4)) % 4));
+      const id = Number(raw.split("|")[0]);
+      return id > 0 ? "/dashboard/proposal/my-proposals/" + id : "/dashboard/proposal/my-proposals";
+    }
+  } catch (e) {
+    /* link hỏng */
+  }
+  return "/dashboard";
+}
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const { link, notificationId } = event.notification.data || {};
-  const url = new URL(link || "/dashboard", self.location.origin).href;
+  const url = new URL(safeLink(link), self.location.origin).href;
 
   event.waitUntil(
     (async () => {

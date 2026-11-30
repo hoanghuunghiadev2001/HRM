@@ -147,7 +147,11 @@ const APP_ORIGINS = [
   })
   .filter(Boolean) as string[];
 
-/** Link nội bộ đầu tiên trong email (để bấm thông báo mở đúng trang). */
+/**
+ * Link TRANG nội bộ đầu tiên trong email (để bấm thông báo mở đúng trang).
+ * Bỏ qua link /api/... — đặc biệt nút "Duyệt / Từ chối" nhanh trong email
+ * (/api/proposals/email-action?...&direct=1): lấy nhầm nó thì bấm thông báo là DUYỆT LUÔN.
+ */
 export function extractInternalLink(html: string): string | null {
   const link = findInternalLink(html);
   // detailUrlRequest có "/" cuối + code nối thêm "/request" → "//request"
@@ -158,16 +162,26 @@ function findInternalLink(html: string): string | null {
   const re = /href\s*=\s*["']([^"']+)["']/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {
-    const href = m[1].trim();
-    if (href.startsWith("/") && !href.startsWith("//")) return href;
-    try {
-      const u = new URL(href);
-      if (APP_ORIGINS.includes(u.origin)) return u.pathname + u.search + u.hash;
-    } catch {
-      /* không phải URL */
+    const href = m[1].trim().replace(/&amp;/g, "&");
+    let path: string | null = null;
+    if (href.startsWith("/") && !href.startsWith("//")) path = href;
+    else {
+      try {
+        const u = new URL(href);
+        if (APP_ORIGINS.includes(u.origin))
+          path = u.pathname + u.search + u.hash;
+      } catch {
+        /* không phải URL */
+      }
     }
+    if (path && !isApiPath(path)) return path;
   }
   return null;
+}
+
+/** Link gọi API (duyệt nhanh / tải file) — không dùng làm link mở trang của thông báo */
+export function isApiPath(path: string) {
+  return /^\/+api\//i.test(path);
 }
 
 /** Chuyển HTML email thành đoạn văn bản ngắn cho thông báo. */

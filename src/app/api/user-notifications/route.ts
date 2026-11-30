@@ -3,6 +3,7 @@
 // PATCH { ids?: number[], all?: true }   → đánh dấu đã đọc
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { safeNotificationLink } from "@/lib/notification-link";
 import { getAuthUser } from "@/lib/auth-server";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +46,10 @@ export async function GET(req: NextRequest) {
   });
 
   return NextResponse.json({
-    items: items.slice(0, limit),
+    // link cũ trỏ vào API (nút duyệt nhanh) → đổi thành trang chi tiết
+    items: items
+      .slice(0, limit)
+      .map((it) => ({ ...it, link: safeNotificationLink(it.link) })),
     hasMore: items.length > limit,
     unread,
     latestId: latest?.id ?? 0,

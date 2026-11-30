@@ -6,6 +6,7 @@ import {
   htmlToSnippet,
   sendPushToEmployees,
 } from "@/lib/push";
+import { safeNotificationLink } from "@/lib/notification-link";
 
 export const transporter = nodemailer.createTransport({
   service: "gmail",
@@ -114,7 +115,9 @@ export async function sendEmail({
       push?.title ?? (subject.replace(/^\s*\[[^\]]*\]\s*/, "") || subject)
     ).slice(0, 200);
     const body = (push?.body ?? htmlToSnippet(html)).slice(0, 1000);
-    const link = (push?.link ?? extractInternalLink(html) ?? "/dashboard").slice(
+    const link = safeNotificationLink(
+      push?.link ?? extractInternalLink(html) ?? "/dashboard",
+    ).slice(
       0,
       300,
     );

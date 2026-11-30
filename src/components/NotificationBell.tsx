@@ -11,6 +11,7 @@ import {
   playNotificationSound,
   unlockNotificationSound,
 } from "@/lib/notification-sound";
+import { safeNotificationLink } from "@/lib/notification-link";
 
 dayjs.extend(relativeTime);
 
@@ -124,7 +125,7 @@ export default function NotificationBell({ isMobile }: { isMobile: boolean }) {
   const openItem = (it: Item) => {
     if (!it.readAt) markRead({ ids: [it.id] });
     setOpen(false);
-    if (it.link) router.push(it.link);
+    if (it.link) router.push(safeNotificationLink(it.link));
   };
 
   const list = (
