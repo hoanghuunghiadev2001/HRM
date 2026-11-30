@@ -141,7 +141,7 @@ const EmptyState = ({ text }: { text: string }) => (
 
 /* ---------- Trang chính ---------- */
 export default function AttendancePage() {
-  const { role, department, departmentID, name } = useAppSelector(
+  const { role, department, departmentID } = useAppSelector(
     (state) => state.user,
   );
 
@@ -203,7 +203,8 @@ export default function AttendancePage() {
       try {
         const res = await fetchAttendances({
           msnv: f.msnv,
-          name: role === "USER" ? (name ?? "") : f.name,
+          // Server tự giới hạn theo quyền (bản thân + phòng ban/nhân viên được cấp quyền xem)
+          name: f.name,
           department: role === "ADMIN" ? f.dept : (departmentID ?? ""),
           fromDate: f.from,
           toDate: f.to,
@@ -225,7 +226,7 @@ export default function AttendancePage() {
         if (myReq === reqId.current) setLoading(false);
       }
     },
-    [role, name, departmentID],
+    [role, departmentID],
   );
 
   const fetchImportHistory = async () => {
@@ -533,7 +534,7 @@ export default function AttendancePage() {
           {/* Bộ lọc */}
           <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-6">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-              {role !== "USER" && (
+              {(
                 <div className="flex flex-col lg:col-span-2">
                   <FieldLabel icon={<IdCard size={14} />}>MSNV</FieldLabel>
                   <Input
@@ -547,7 +548,7 @@ export default function AttendancePage() {
                 </div>
               )}
 
-              {role !== "USER" && (
+              {(
                 <div className="flex flex-col lg:col-span-3">
                   <FieldLabel icon={<User size={14} />}>Tên NV</FieldLabel>
                   <Input
@@ -562,9 +563,7 @@ export default function AttendancePage() {
               )}
 
               <div
-                className={`flex flex-col ${
-                  role === "USER" ? "lg:col-span-6" : "lg:col-span-4"
-                }`}
+                className="flex flex-col lg:col-span-4"
               >
                 <FieldLabel icon={<CalendarDays size={14} />}>
                   Theo ngày

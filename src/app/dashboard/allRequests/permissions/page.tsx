@@ -246,11 +246,12 @@ export default function LeaveViewPermissionsPage() {
           </div>
           <div className="leading-tight">
             <h2 className="m-0 text-xl font-bold text-slate-900">
-              Phân quyền xem DS yêu cầu
+              Phân quyền xem phép &amp; chấm công
             </h2>
             <p className="m-0 text-xs text-slate-500">
-              Cho phép một người xem đơn của cả phòng ban hoặc của từng nhân
-              viên, thêm vào phần họ đang được xem sẵn.
+              Cho phép một người xem phiếu yêu cầu (DS yêu cầu) và chấm công của
+              cả phòng ban hoặc của từng nhân viên, thêm vào phần họ đang được
+              xem sẵn.
             </p>
           </div>
         </div>
@@ -316,7 +317,7 @@ export default function LeaveViewPermissionsPage() {
           </div>
           <div>
             <div className="mb-1 text-sm font-medium text-slate-700">
-              Xem toàn bộ đơn của phòng ban
+              Xem phiếu yêu cầu &amp; chấm công của cả phòng ban
             </div>
             <Select
               mode="multiple"
@@ -334,7 +335,7 @@ export default function LeaveViewPermissionsPage() {
           </div>
           <div>
             <div className="mb-1 text-sm font-medium text-slate-700">
-              Xem đơn của từng nhân viên
+              Xem phiếu yêu cầu &amp; chấm công của từng nhân viên
             </div>
             <Select
               mode="multiple"

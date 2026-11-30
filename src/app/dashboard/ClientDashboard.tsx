@@ -257,7 +257,7 @@ export default function ClientDashboard({
           {
             key: "/dashboard/allRequests/permissions",
             icon: <ShieldCheck size={17} />,
-            label: "Quyền xem DS yêu cầu",
+            label: "Quyền xem phép & chấm công",
           },
           {
             key: "/dashboard/leave-balance",

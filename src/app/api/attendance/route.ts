@@ -48,6 +48,37 @@ function calcHours(checkIn: Date | null, checkOut: Date | null): number {
 // GET
 // ======================================================
 
+/**
+ * Phòng ban / nhân viên mà Admin cấp quyền xem cho người này
+ * (bảng LeaveViewPermission — dùng chung cho "DS yêu cầu" và "Chấm công").
+ * Lỗi đọc quyền (vd chưa có bảng) thì bỏ qua, không làm hỏng trang.
+ */
+async function grantedEmployeeConditions(
+  viewerId: number,
+): Promise<Prisma.EmployeeWhereInput[]> {
+  const grants = await prisma.leaveViewPermission
+    .findMany({
+      where: { viewerId },
+      select: { departmentId: true, targetId: true },
+    })
+    .catch((e) => {
+      console.error("⚠️ Không đọc được LeaveViewPermission:", e);
+      return [];
+    });
+  const deptIds = grants
+    .map((g) => g.departmentId)
+    .filter((v): v is number => v !== null);
+  const targetIds = grants
+    .map((g) => g.targetId)
+    .filter((v): v is number => v !== null);
+  return [
+    ...(deptIds.length
+      ? [{ workInfo: { departmentId: { in: deptIds } } }]
+      : []),
+    ...(targetIds.length ? [{ id: { in: targetIds } }] : []),
+  ];
+}
+
 export async function GET(req: NextRequest) {
   try {
     // ==================================================
@@ -287,21 +318,9 @@ export async function GET(req: NextRequest) {
         );
       }
 
-      if (
-        !currentUser.workInfo?.departmentId ||
-        !currentUser.workInfo?.position?.level
-      ) {
-        return NextResponse.json({
-          total: 0,
-          page,
-          pageSize,
-          data: [],
-        });
-      }
+      const managerDeptId = currentUser.workInfo?.departmentId;
 
-      const managerDeptId = currentUser.workInfo.departmentId;
-
-      const managerLevel = currentUser.workInfo.position.level;
+      const managerLevel = currentUser.workInfo?.position?.level;
 
       /**
        * QUAN TRỌNG:
@@ -313,24 +332,30 @@ export async function GET(req: NextRequest) {
        * - cùng brand
        */
 
-      employeeWhere.brand = currentUser.brand;
-
       employeeWhere.OR = [
         {
           id: currentUser.id,
         },
 
-        {
-          workInfo: {
-            departmentId: managerDeptId,
+        ...(managerDeptId && managerLevel
+          ? [
+              {
+                brand: currentUser.brand,
+                workInfo: {
+                  departmentId: managerDeptId,
 
-            position: {
-              level: {
-                lt: managerLevel,
+                  position: {
+                    level: {
+                      lt: managerLevel,
+                    },
+                  },
+                },
               },
-            },
-          },
-        },
+            ]
+          : []),
+
+        // Quyền xem do Admin cấp (dùng chung với "DS yêu cầu")
+        ...(await grantedEmployeeConditions(currentUser.id)),
       ];
 
       // Filter MSNV / tên
@@ -365,7 +390,16 @@ export async function GET(req: NextRequest) {
        * USER chỉ xem chính mình
        */
 
-      employeeWhere.id = currentUser.id;
+      // + phòng ban / nhân viên được Admin cấp quyền xem (dùng chung với "DS yêu cầu")
+      employeeWhere.OR = [
+        { id: currentUser.id },
+        ...(await grantedEmployeeConditions(currentUser.id)),
+      ];
+
+      const searchConditions: Prisma.EmployeeWhereInput[] = [];
+      if (msnv) searchConditions.push({ employeeCode: { contains: msnv } });
+      if (name) searchConditions.push({ name: { contains: name } });
+      if (searchConditions.length > 0) employeeWhere.AND = searchConditions;
     }
 
     // ==================================================
