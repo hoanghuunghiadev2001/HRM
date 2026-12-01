@@ -107,6 +107,7 @@ export default function LeaveEditModal({
     setRows((prev) => {
       const last = prev[prev.length - 1];
       let next = last ? dayjs(last.date).add(1, "day") : dayjs();
+      // ngày kế tiếp sau dòng cuối (bỏ Chủ nhật; cần Chủ nhật thì chọn lại ngày)
       if (next.day() === 0) next = next.add(1, "day");
       return [
         ...prev,
@@ -235,7 +236,6 @@ export default function LeaveEditModal({
                   format="ddd DD/MM/YYYY"
                   allowClear={false}
                   inputReadOnly
-                  disabledDate={(d) => d.day() === 0}
                   onChange={(v) => v && update(r.id, { date: v.format(KEY) })}
                   style={{ width: 160 }}
                 />

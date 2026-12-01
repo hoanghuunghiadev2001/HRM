@@ -6,6 +6,7 @@ import {
   formatPeriod,
   groupLeavePeriods,
   hoursToDays,
+  isSunday,
 } from "@/lib/leave-shared";
 
 /** Các khoảng nghỉ của 1 đơn (gộp các ngày liên tiếp) + tổng theo loại phép */
@@ -21,7 +22,10 @@ export default function LeaveDaysTable({ days }: { days?: LeaveDayRecord[] }) {
   return (
     <div className="mt-3 overflow-hidden rounded-xl ring-1 ring-slate-200">
       <div className="bg-slate-50 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-        Khoảng nghỉ ({periods.length}) · không tính Chủ nhật
+        Khoảng nghỉ ({periods.length}) ·{" "}
+        {days.some((d) => isSunday(d.date.slice(0, 10)))
+          ? "có tính Chủ nhật"
+          : "không tính Chủ nhật"}
       </div>
       <div className="divide-y divide-slate-100">
         {periods.map((p, i) => (

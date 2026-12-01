@@ -10,6 +10,7 @@ import {
   Upload,
   Button,
   TimePicker,
+  Checkbox,
   message,
 } from "antd";
 import type { RcFile, UploadFile } from "antd/es/upload/interface";
@@ -61,6 +62,7 @@ interface PeriodRow {
   startTime: string; // HH:mm — giờ bắt đầu ngày đầu
   endTime: string; // HH:mm — giờ kết thúc ngày cuối
   leaveType: string;
+  includeSunday: boolean; // được phân công làm Chủ nhật → tính cả CN
 }
 
 const DATE_FMT = "DD/MM/YYYY";
@@ -74,6 +76,7 @@ const newPeriod = (leaveType = "PN"): PeriodRow => ({
   startTime: "08:00",
   endTime: "17:00",
   leaveType,
+  includeSunday: false,
 });
 
 /** Tách khoảng thành từng ngày (bỏ CN) + tính giờ */
@@ -85,6 +88,7 @@ function expandRow(p: PeriodRow) {
     startTime: p.startTime,
     endTime: p.endTime,
     leaveType: p.leaveType,
+    includeSunday: p.includeSunday,
   }).map((d) => ({
     ...d,
     hours:
@@ -277,7 +281,9 @@ const ModalCreateNewRequest: React.FC<ModalCreateNewRequestProps> = ({
       }
       if (!p.leaveType) issues.push(`${label}chưa chọn loại phép.`);
       if (days.length === 0) {
-        issues.push(`${label}chỉ toàn Chủ nhật.`);
+        issues.push(
+          `${label}chỉ toàn Chủ nhật — tick "Tính cả Chủ nhật" nếu được phân công làm Chủ nhật.`,
+        );
         return;
       }
       if (
@@ -414,7 +420,7 @@ const ModalCreateNewRequest: React.FC<ModalCreateNewRequestProps> = ({
             Tạo phiếu yêu cầu
           </p>
           <p className="m-0 mt-0.5 text-xs font-normal text-slate-500">
-            Chọn khoảng nghỉ (tự bỏ qua Chủ nhật), có thể thêm nhiều khoảng
+            Chọn khoảng nghỉ (mặc định bỏ qua Chủ nhật), có thể thêm nhiều khoảng
           </p>
         </div>
       }
@@ -524,7 +530,7 @@ const ModalCreateNewRequest: React.FC<ModalCreateNewRequestProps> = ({
             {expanded.map(({ period: p, days }, idx) => {
               const hours = roundDays(days.reduce((s, d) => s + d.hours, 0));
               const sundays =
-                p.from && p.to
+                p.from && p.to && !p.includeSunday
                   ? p.to.diff(p.from, "day") +
                     1 -
                     workingDaysBetween(
@@ -613,6 +619,21 @@ const ModalCreateNewRequest: React.FC<ModalCreateNewRequestProps> = ({
                         style={{ width: 96 }}
                         size="large"
                       />
+                    </div>
+                    <div className="col-span-2 -mt-0.5">
+                      <Checkbox
+                        checked={p.includeSunday}
+                        onChange={(e) =>
+                          updatePeriod(p.id, { includeSunday: e.target.checked })
+                        }
+                      >
+                        <span className="text-[13px] text-slate-600">
+                          Tính cả Chủ nhật{" "}
+                          <span className="text-slate-400">
+                            (được phân công làm Chủ nhật)
+                          </span>
+                        </span>
+                      </Checkbox>
                     </div>
                     <div className="col-span-2">
                       <MiniLabel>Loại phép</MiniLabel>

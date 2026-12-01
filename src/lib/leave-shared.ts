@@ -186,13 +186,28 @@ export function nextWorkingDay(key: string) {
   return d.toISOString().slice(0, 10);
 }
 
-/** Các ngày trong khoảng [from, to], bỏ qua Chủ nhật */
-export function workingDaysBetween(from: string, to: string) {
+/** Ngày kế tiếp theo lịch (kể cả Chủ nhật) */
+export function nextDay(key: string) {
+  const d = new Date(`${key}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+export const isSunday = (key: string) =>
+  new Date(`${key}T00:00:00Z`).getUTCDay() === 0;
+
+/** Các ngày trong khoảng [from, to], bỏ qua Chủ nhật (trừ khi includeSunday) */
+export function workingDaysBetween(
+  from: string,
+  to: string,
+  includeSunday = false,
+) {
   const out: string[] = [];
   const d = new Date(`${from}T00:00:00Z`);
   const end = new Date(`${to}T00:00:00Z`);
   while (d <= end && out.length < 400) {
-    if (d.getUTCDay() !== 0) out.push(d.toISOString().slice(0, 10));
+    if (includeSunday || d.getUTCDay() !== 0)
+      out.push(d.toISOString().slice(0, 10));
     d.setUTCDate(d.getUTCDate() + 1);
   }
   return out;
@@ -204,11 +219,13 @@ export interface LeavePeriodInput {
   startTime: string; // giờ bắt đầu ngày đầu tiên
   endTime: string; // giờ kết thúc ngày cuối cùng
   leaveType: string;
+  /** Tính cả Chủ nhật (nhân viên được phân công làm Chủ nhật) */
+  includeSunday?: boolean;
 }
 
-/** Tách 1 khoảng nghỉ thành từng ngày (bỏ Chủ nhật) */
+/** Tách 1 khoảng nghỉ thành từng ngày (bỏ Chủ nhật, trừ khi includeSunday) */
 export function expandPeriod(p: LeavePeriodInput): LeaveDayInput[] {
-  return workingDaysBetween(p.from, p.to).map((date) => ({
+  return workingDaysBetween(p.from, p.to, !!p.includeSunday).map((date) => ({
     date,
     leaveType: p.leaveType,
     startTime: date === p.from ? p.startTime : WORK_WINDOWS[0][0],
@@ -252,7 +269,7 @@ export function groupLeavePeriods(
       last.leaveType === d.leaveType &&
       last.endTime === WORK_WINDOWS[1][1] &&
       d.t.start === WORK_WINDOWS[0][0] &&
-      nextWorkingDay(last.to) === d.key
+      (nextWorkingDay(last.to) === d.key || nextDay(last.to) === d.key)
     ) {
       last.to = d.key;
       last.endTime = d.t.end;
