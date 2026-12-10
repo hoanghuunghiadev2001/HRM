@@ -1,5 +1,6 @@
 import { NextResponse, NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 // Hàm xác định cấp bậc từ tên chức danh
 function getLevelFromPositionName(name: string): number {
@@ -20,6 +21,9 @@ function getLevelFromPositionName(name: string): number {
 
 // GET: Lấy danh sách chức danh theo phòng ban
 export async function GET(request: NextRequest) {
+  const guard = requireUser(request);
+  if (guard instanceof Response) return guard;
+
   const url = new URL(request.url);
   const departmentIdStr = url.pathname.split("/").at(-2);
 
@@ -56,6 +60,9 @@ export async function GET(request: NextRequest) {
 
 // POST: Tạo chức danh mới trong phòng ban
 export async function POST(request: NextRequest) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   const url = new URL(request.url);
   const departmentIdStr = url.pathname.split("/").at(-2);
 

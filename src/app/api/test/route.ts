@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
 import ZKLib from "node-zklib";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 const MACHINES = [
   // { ip: "192.168.48.49", port: 4370 },
@@ -9,6 +10,9 @@ const MACHINES = [
 ];
 
 export async function GET(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   const url = new URL(req.url);
   const qDate = url.searchParams.get("date"); // "YYYY-MM-DD"
   const targetDate = qDate ?? new Date().toISOString().split("T")[0];

@@ -3,8 +3,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import ExcelJS from "exceljs";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 export async function POST(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File;

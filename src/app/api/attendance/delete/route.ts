@@ -3,8 +3,12 @@
 
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 export async function DELETE(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const { searchParams } = new URL(req.url);
     const dateStr = searchParams.get("date");

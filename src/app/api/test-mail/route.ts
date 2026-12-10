@@ -2,8 +2,12 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     // 1. Cấu hình transporter (sử dụng Gmail hoặc SMTP server khác)
     const transporter = nodemailer.createTransport({

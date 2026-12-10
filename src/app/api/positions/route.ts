@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 // Tính level từ tên chức vụ nếu FE không gửi
 function getLevelFromPositionName(name: string): number {
@@ -14,6 +15,9 @@ function getLevelFromPositionName(name: string): number {
 }
 
 export async function PATCH(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const posIdStr = req.nextUrl.searchParams.get("posId");
     const positionId = Number(posIdStr);
@@ -68,6 +72,9 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const posIdStr = req.nextUrl.searchParams.get("posId");
     const positionId = Number(posIdStr);

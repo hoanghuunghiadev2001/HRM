@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import dayjs from "dayjs";
 import weekOfYear from "dayjs/plugin/weekOfYear";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 dayjs.extend(weekOfYear);
 
@@ -10,6 +11,9 @@ type Brand = "TBD" | "TMP";
 const parseBrand = (v: unknown): Brand => (v === "TMP" ? "TMP" : "TBD");
 
 export async function GET(request: Request) {
+  const guard = requireUser(request);
+  if (guard instanceof Response) return guard;
+
   try {
     const { searchParams } = new URL(request.url);
 
@@ -34,6 +38,9 @@ export async function GET(request: Request) {
 
 // POST: Tạo thực đơn cho TUẦN SAU
 export async function POST(request: Request) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await request.json();
 

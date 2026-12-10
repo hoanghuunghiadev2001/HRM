@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { NextRequest, NextResponse } from "next/server";
+import { requireUser, isSalarySystem } from "@/lib/api-auth";
 import { prisma } from "@/lib/prisma"; // Đảm bảo đường dẫn này đúng với dự án của bạn
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }, // Next.js 15 khuyến nghị dùng Promise cho params
 ) {
+  const guard = requireUser(req, isSalarySystem, "Chỉ người phụ trách bảng lương hệ thống mới được thao tác");
+  if (guard instanceof Response) return guard;
+
   try {
     // 1. Lấy ID từ params (await nếu dùng Next.js 15)
     const { id } = await params;
@@ -73,6 +77,9 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const guard = requireUser(req, isSalarySystem, "Chỉ người phụ trách bảng lương hệ thống mới được thao tác");
+  if (guard instanceof Response) return guard;
+
   try {
     const { id } = await params;
     const salaryId = parseInt(id);

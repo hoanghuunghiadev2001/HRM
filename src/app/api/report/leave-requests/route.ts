@@ -7,9 +7,13 @@ import {
   LeaveTypeEnum,
   Prisma,
 } from "../../../../../generated/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 // [GET] Lấy danh sách đơn nghỉ có phân trang + lọc
 export async function GET(request: Request) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status") as LeaveStatus | null;
@@ -140,6 +144,9 @@ async function calculateLeaveStats() {
 
 // [POST] Tạo đơn xin nghỉ mới
 export async function POST(request: Request) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await request.json();
     const { employeeId, leaveType, startDate, endDate, totalHours, reason } =

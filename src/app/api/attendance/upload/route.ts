@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -69,6 +70,9 @@ function calcHours(
 }
 
 export async function POST(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File | null;

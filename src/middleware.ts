@@ -19,12 +19,70 @@ function decodeJwt(token: string) {
   }
 }
 
-export function middleware(req: NextRequest) {
+// ── Bảo vệ API: mọi /api/* phải đăng nhập (token hợp lệ), trừ các đường dẫn công khai ──
+// Mỗi API vẫn tự kiểm tra vai trò (ADMIN, kế toán...) bên trong.
+const PUBLIC_API = [
+  "/api/auth/login", // đăng nhập
+  "/api/auth/logout",
+  "/api/zalo/", // đăng nhập / liên kết Zalo (OAuth)
+  "/api/proposals/email-action", // nút Duyệt / Từ chối trong email (có token riêng)
+  "/api/proposals/grab-report/verify", // QR xác thực trên bản in báo cáo GSM (có mã băm)
+  "/api/notifications/active", // thông báo bảo trì hệ thống
+];
+
+const isPublicApi = (pathname: string) =>
+  PUBLIC_API.some((p) => (p.endsWith("/") ? pathname.startsWith(p) : pathname === p || pathname.startsWith(p + "/")));
+
+const b64urlToBytes = (s: string) => {
+  const b64 = s.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+};
+
+/** Kiểm tra chữ ký HS256 + hạn dùng của JWT (Web Crypto, chạy được ở Edge) */
+async function verifyJwt(token: string): Promise<boolean> {
+  try {
+    const [h, p, s] = token.split(".");
+    if (!h || !p || !s) return false;
+    const header = JSON.parse(new TextDecoder().decode(b64urlToBytes(h)));
+    if (header.alg !== "HS256") return false;
+    const key = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(process.env.JWT_SECRET || "your-secret-key"),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["verify"],
+    );
+    const ok = await crypto.subtle.verify(
+      "HMAC",
+      key,
+      b64urlToBytes(s),
+      new TextEncoder().encode(`${h}.${p}`),
+    );
+    if (!ok) return false;
+    const payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(p)));
+    return !payload.exp || payload.exp * 1000 > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // 👉 1. Bỏ qua hoàn toàn các request gọi vào thư mục /api
+  if (pathname.startsWith("/api")) {
+    if (req.method === "OPTIONS" || isPublicApi(pathname)) return NextResponse.next();
+    const apiToken = req.cookies.get("token-hrm")?.value;
+    if (!apiToken || !(await verifyJwt(apiToken)))
+      return NextResponse.json(
+        { error: "Vui lòng đăng nhập", message: "Vui lòng đăng nhập" },
+        { status: 401 },
+      );
+    return NextResponse.next();
+  }
+
+  // 👉 1. Bỏ qua các tài nguyên tĩnh / trang đăng nhập
   if (
-    pathname.startsWith("/api") ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/images") ||
@@ -86,9 +144,9 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-// ✅ Matcher loại trừ tuyệt đối /api ra khỏi tầm quét của middleware
+// Matcher: trang giao diện + /api (API được kiểm tra đăng nhập ở đầu middleware)
 export const config = {
   matcher: [
-    "/((?!api|_next|login|favicon|icons|storage|manifest|robots|images|sw\.js|push-sw\.js|workbox-).*)",
+    "/((?!_next|login|favicon|icons|storage|manifest|robots|images|sw\.js|push-sw\.js|workbox-).*)",
   ],
 };

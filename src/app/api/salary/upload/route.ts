@@ -2,8 +2,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as XLSX from "xlsx";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isSalarySystem } from "@/lib/api-auth";
 
 export async function POST(req: NextRequest) {
+  const guard = requireUser(req, isSalarySystem, "Chỉ người phụ trách bảng lương hệ thống mới được thao tác");
+  if (guard instanceof Response) return guard;
+
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File;

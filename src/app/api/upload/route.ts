@@ -2,8 +2,12 @@ import "server-only";
 import { writeFile } from "fs/promises";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
+import { requireUser } from "@/lib/api-auth";
 
 export async function POST(req: NextRequest) {
+  const guard = requireUser(req);
+  if (guard instanceof Response) return guard;
+
   const data = await req.formData();
   const file = data.get("image") as File;
 

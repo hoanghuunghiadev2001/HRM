@@ -4,6 +4,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { LeaveTypeEnum, Prisma } from "../../../../../generated/prisma";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 // Giao diện đơn nghỉ kèm thông tin nhân viên
 type LeaveRequestWithEmployee = Prisma.LeaveRequestGetPayload<{
@@ -33,6 +34,9 @@ function hoursByType(req: LeaveRequestWithEmployee): Record<string, number> {
 }
 
 export async function GET(request: Request) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const { searchParams } = new URL(request.url);
     const startDate = searchParams.get("startDate");

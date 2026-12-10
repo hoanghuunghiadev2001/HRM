@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireUser } from "@/lib/api-auth";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const guard = requireUser(req);
+  if (guard instanceof Response) return guard;
+
   try {
     const employees = await prisma.employee.findMany({
       where: {

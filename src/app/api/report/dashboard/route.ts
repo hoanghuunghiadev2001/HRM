@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 const CACHE_TTL_MS = 60_000; // cache 60s mỗi instance server
@@ -146,7 +147,10 @@ async function buildDashboard() {
   };
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     if (cache && cache.expires > Date.now()) {
       return NextResponse.json(cache.data, {

@@ -29,6 +29,11 @@ import {
   Banknote,
 } from "lucide-react";
 import {
+  SALARY_PERMISSION_MENU_CODES,
+  canUseSalarySystem,
+  canViewGsmReport,
+} from "@/lib/access-lists";
+import {
   BellOutlined,
   CloseOutlined,
   DownOutlined,
@@ -125,19 +130,11 @@ export default function ClientDashboard({
   /* Cấu hình menu (giữ nguyên toàn bộ logic phân quyền)                 */
   /* ------------------------------------------------------------------ */
   const navItems: NavItem[] = useMemo(() => {
-    const canViewSalarySystem =
-      employeeCode === "01375" ||
-      employeeCode === "00939" ||
-      employeeCode === "00019" ||
-      employeeCode === "00016";
+    // Danh sách mã dùng chung với API (src/lib/access-lists.ts)
+    const canViewSalarySystem = canUseSalarySystem(employeeCode);
     const canManageSalaryPermission =
-      employeeCode === "01375" || employeeCode === "00019";
-    const canViewGSM =
-      employeeCode === "01375" ||
-      employeeCode === "CSKHTBD" ||
-      employeeCode === "00016" ||
-      employeeCode === "00019" ||
-      employeeCode === "CSKHTMP";
+      SALARY_PERMISSION_MENU_CODES.includes(employeeCode ?? "");
+    const canViewGSM = canViewGsmReport(employeeCode);
 
     const list: (NavItem | false)[] = [
       {

@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isSalarySystem } from "@/lib/api-auth";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const guard = requireUser(req, isSalarySystem, "Chỉ người phụ trách bảng lương hệ thống mới được thao tác");
+  if (guard instanceof Response) return guard;
+
   try {
     const batches = await prisma.salaryBatch.findMany({
       orderBy: {

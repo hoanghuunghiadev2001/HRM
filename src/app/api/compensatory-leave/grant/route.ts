@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { subWeeks, endOfWeek, startOfDay, endOfDay } from "date-fns";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
-export async function POST() {
+export async function POST(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     // 1️⃣ Chủ nhật tuần trước
     const lastWeek = subWeeks(new Date(), 1);

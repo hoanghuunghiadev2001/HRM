@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 function getLevelFromPositionName(name: string): number {
   const lowerName = name.toLowerCase();
@@ -16,6 +17,9 @@ function getLevelFromPositionName(name: string): number {
 }
 
 export async function POST(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await req.json();
     const { departments } = body;

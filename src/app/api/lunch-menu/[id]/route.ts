@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 const EDITABLE_FIELDS = [
   "dayOfWeek",
@@ -20,6 +21,9 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const id = parseInt((await params).id);
     if (Number.isNaN(id)) {
@@ -60,6 +64,9 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const id = parseInt((await params).id);
     await prisma.lunchMenu.delete({

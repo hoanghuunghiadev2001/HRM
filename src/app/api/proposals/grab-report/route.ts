@@ -8,6 +8,7 @@ import { getDefaultDateRange } from "@/lib/grab-report-utils";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import { requireUser, isGsmReportViewer } from "@/lib/api-auth";
 
 // Kích hoạt plugin xử lý múi giờ của dayjs
 dayjs.extend(utc);
@@ -16,6 +17,9 @@ dayjs.extend(timezone);
 const TZ_VN = "Asia/Ho_Chi_Minh";
 
 export async function GET(request: NextRequest) {
+  const guard = requireUser(request, isGsmReportViewer, "Bạn không có quyền xem báo cáo GSM");
+  if (guard instanceof Response) return guard;
+
   const { searchParams } = new URL(request.url);
 
   let from: Date;

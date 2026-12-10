@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { LeaveStatus } from "../../../../../generated/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -14,6 +15,9 @@ dayjs.extend(timezone);
 const TZ = "Asia/Ho_Chi_Minh";
 
 export async function GET(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const { searchParams } = new URL(req.url);
     const month = searchParams.get("month"); // format: YYYY-MM

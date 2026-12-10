@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 import { sendEmail } from "@/lib/mail";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 function generateRandomPassword(length = 10) {
   const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -36,6 +37,9 @@ function generateRandomPassword(length = 10) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await req.json();
     const { id, isActive } = body;

@@ -2,6 +2,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { sendNotificationMail } from "@/lib/notificationMailer";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 /**
  * =========================================================
@@ -9,6 +10,9 @@ import { sendNotificationMail } from "@/lib/notificationMailer";
  * =========================================================
  */
 export async function POST(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await req.json();
 
@@ -126,7 +130,10 @@ export async function POST(req: Request) {
  * GET NOTIFICATIONS
  * =========================================================
  */
-export async function GET() {
+export async function GET(req: Request) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const notifications = await prisma.notification.findMany({
       orderBy: {

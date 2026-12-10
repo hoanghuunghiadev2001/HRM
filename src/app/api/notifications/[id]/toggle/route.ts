@@ -1,10 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 export async function PATCH(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   const { isActive } = await req.json();
   const id = Number((await params).id);
 
@@ -47,6 +51,9 @@ export async function DELETE(
   _: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const guard = requireUser(_, isAdmin);
+  if (guard instanceof Response) return guard;
+
   const id = Number((await params).id);
 
   if (Number.isNaN(id)) {

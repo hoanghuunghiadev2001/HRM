@@ -11,12 +11,16 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { WorkStatus } from "../../../../../generated/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 // Kích hoạt plugin
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
 export async function POST(request: NextRequest) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const formData = await request.formData();
     const batchJson = formData.get("batch") as string;

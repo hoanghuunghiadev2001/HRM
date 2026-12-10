@@ -2,9 +2,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isSalarySystem } from "@/lib/api-auth";
 
 // [GET]: Lấy danh sách lương
 export async function GET(req: NextRequest) {
+  const guard = requireUser(req, isSalarySystem, "Chỉ người phụ trách bảng lương hệ thống mới được thao tác");
+  if (guard instanceof Response) return guard;
+
   try {
     const { searchParams } = new URL(req.url);
 
@@ -72,6 +76,9 @@ export async function GET(req: NextRequest) {
 
 // [POST]: Tạo mới thủ công 1 bản ghi lương
 export async function POST(req: NextRequest) {
+  const guard = requireUser(req, isSalarySystem, "Chỉ người phụ trách bảng lương hệ thống mới được thao tác");
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await req.json();
     const { employeeId, month, year, type, ...data } = body;

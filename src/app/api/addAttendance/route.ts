@@ -1,8 +1,12 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
 import { type NextRequest, NextResponse } from "next/server";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 export async function POST(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const { employeeCode, timeScan } = await req.json();
 

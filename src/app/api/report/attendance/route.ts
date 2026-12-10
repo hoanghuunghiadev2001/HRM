@@ -6,6 +6,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -24,6 +25,9 @@ type AttendanceWithEmployeeFlat = Attendance & {
 
 // ----------------- GET Handler -----------------
 export async function GET(request: Request) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const { searchParams } = new URL(request.url);
     const startDate = searchParams.get("startDate");
@@ -211,6 +215,9 @@ function calculateAttendanceStats(
 
 // ----------------- POST Handler -----------------
 export async function POST(request: Request) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await request.json();
     const { employeeId, date, checkInTime, checkOutTime } = body;

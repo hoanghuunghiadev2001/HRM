@@ -9,6 +9,7 @@ import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import isBetween from "dayjs/plugin/isBetween";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -17,6 +18,9 @@ dayjs.extend(isBetween);
 const TIME_ZONE = "Asia/Ho_Chi_Minh";
 
 export async function POST(req: NextRequest) {
+  const guard = requireUser(req, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const body = await req.json();
     const { week, department } = body;

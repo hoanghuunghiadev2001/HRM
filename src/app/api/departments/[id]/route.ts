@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 export async function GET(request: NextRequest) {
+  const guard = requireUser(request);
+  if (guard instanceof Response) return guard;
+
   const url = new URL(request.url);
   const parts = url.pathname.split("/");
   // Ví dụ pathname = /api/departments/8 => parts = ["", "api", "departments", "8"]
@@ -35,6 +39,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   const url = new URL(request.url);
   const idStr = url.pathname.split("/")[3];
 
@@ -71,6 +78,9 @@ export async function PATCH(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   const url = new URL(request.url);
   const idStr = url.pathname.split("/")[3];
 

@@ -1,7 +1,11 @@
 import { importEmployees } from "@/lib/action";
 import { type NextRequest, NextResponse } from "next/server";
+import { requireUser, isAdmin } from "@/lib/api-auth";
 
 export async function POST(request: NextRequest) {
+  const guard = requireUser(request, isAdmin);
+  if (guard instanceof Response) return guard;
+
   try {
     const formData = await request.formData();
     const result = await importEmployees(formData);
