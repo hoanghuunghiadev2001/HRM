@@ -28,6 +28,10 @@ const PUBLIC_API = [
   "/api/proposals/email-action", // nút Duyệt / Từ chối trong email (có token riêng)
   "/api/proposals/grab-report/verify", // QR xác thực trên bản in báo cáo GSM (có mã băm)
   "/api/notifications/active", // thông báo bảo trì hệ thống
+  // Server nội bộ đẩy dữ liệu máy chấm công: không có cookie, API tự kiểm tra
+  // khóa bí mật ở header "Authorization: Bearer ..." (sai khóa → 401)
+  "/api/attendance/sync",
+  "/api/attendance/reconcile", // zk-service đối soát dữ liệu (cùng khóa Bearer, chỉ đọc)
 ];
 
 const isPublicApi = (pathname: string) =>

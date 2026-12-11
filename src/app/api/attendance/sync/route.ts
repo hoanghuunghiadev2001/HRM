@@ -1,12 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
+import { isMachineRequest } from "@/lib/machine-secret";
 import { AttendanceLogicService } from "@/services/attendance-logic.service";
 
 export async function POST(req: Request) {
   try {
     // 1. Kiểm tra Authorization (API Secret)
-    const authHeader = req.headers.get("authorization");
-    if (authHeader !== `Bearer ${process.env.JWT_SECRET}`) {
+    // Server nội bộ (máy chấm công) gọi với "Authorization: Bearer <JWT_SECRET>".
+    // Không có khóa trong .env thì từ chối hết (tránh lọt "Bearer undefined").
+    if (!isMachineRequest(req)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const contentType = req.headers.get("content-type");
