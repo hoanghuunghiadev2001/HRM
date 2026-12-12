@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
+import { isGlobalAdminId } from "@/lib/api-auth";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
@@ -30,8 +31,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ isAccountant: !!row });
   }
 
-  if (user.role !== "ADMIN")
-    return NextResponse.json({ error: "Không có quyền" }, { status: 403 });
+  if (!(await isGlobalAdminId(user.id)))
+    return NextResponse.json({ error: "Chỉ Admin global mới được xem phân quyền" }, { status: 403 });
 
   const rows = await prisma.accountant.findMany({
     include: {
@@ -73,9 +74,9 @@ export async function PUT(req: NextRequest) {
   const user = getUser(req);
   if (!user)
     return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
-  if (user.role !== "ADMIN")
+  if (!(await isGlobalAdminId(user.id)))
     return NextResponse.json(
-      { error: "Chỉ Admin mới được chọn kế toán" },
+      { error: "Chỉ Admin global mới được phân quyền" },
       { status: 403 },
     );
 

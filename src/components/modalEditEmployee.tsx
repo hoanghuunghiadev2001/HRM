@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useAccess } from "@/lib/use-access";
 import React, { useEffect, useState } from "react";
 import {
   Button,
@@ -108,10 +109,11 @@ const ModalEditEmployee = ({
   // `global` có thể chưa có trong redux user type => đọc an toàn
   const currentUser = useAppSelector((state) => state.user) as any;
   const role: string = currentUser?.role;
-  const isGlobalUser: boolean = currentUser?.global === true;
-
-  // Chỉ Global Admin mới được cấp / bỏ quyền Global
-  const isGlobalAdmin = role === "ADMIN" && isGlobalUser;
+  // Admin global (đọc từ server — redux không lưu cờ global)
+  const { isGlobalAdmin } = useAccess();
+  // Cấp / gỡ vai trò ADMIN là phân quyền → chỉ Admin global
+  const targetIsAdmin = (employeeInfo as any)?.role === "ADMIN";
+  const lockRole = role !== "ADMIN" || (targetIsAdmin && !isGlobalAdmin);
 
   const maxDate = dayjs();
 
@@ -446,9 +448,9 @@ const ModalEditEmployee = ({
                   <Select
                     placeholder="Vai trò"
                     allowClear
-                    disabled={role !== "ADMIN"}
+                    disabled={lockRole}
                   >
-                    {role === "ADMIN" ? (
+                    {isGlobalAdmin || targetIsAdmin ? (
                       <Option value="ADMIN">ADMIN</Option>
                     ) : (
                       ""

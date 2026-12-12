@@ -55,6 +55,7 @@ export default function ScopedPermissionPage({
   const [employees, setEmployees] = useState<Emp[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [denied, setDenied] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -67,7 +68,8 @@ export default function ScopedPermissionPage({
         const list: Row[] = (await aRes.json())[listKey] ?? [];
         setSaved(list);
         setRows(list);
-      } else message.error("Không tải được danh sách");
+      } else if (aRes.status === 403) setDenied(true);
+      else message.error("Không tải được danh sách");
       if (eRes.ok) setEmployees((await eRes.json()).data ?? []);
     } finally {
       setLoading(false);
@@ -132,6 +134,15 @@ export default function ScopedPermissionPage({
       },
     ]);
   };
+
+  if (denied)
+    return (
+      <div className="mx-auto mt-10 max-w-md rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#ff511a]">{icon}</div>
+        <div className="font-bold text-slate-900">Chỉ Admin global mới xem được trang này</div>
+        <p className="m-0 mt-1 text-sm text-slate-500">Các trang phân quyền chỉ dành cho Admin global.</p>
+      </div>
+    );
 
   const dirty =
     JSON.stringify(rows.map((r) => [r.employeeId, r.brand])) !==

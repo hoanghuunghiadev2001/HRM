@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import { prisma } from "@/lib/prisma";
 import { v2 as cloudinary } from "cloudinary";
-import { requireUser, isAdmin } from "@/lib/api-auth";
+import { requireUser, isAdmin, isGlobalAdminId } from "@/lib/api-auth";
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
@@ -70,6 +70,14 @@ export async function POST(req: NextRequest) {
       workInfo,
       contactInfo,
     } = body;
+
+    // Tạo tài khoản ADMIN là phân quyền → chỉ Admin global
+    if (role === "ADMIN" && !(await isGlobalAdminId(guard.id))) {
+      return NextResponse.json(
+        { message: "Chỉ Admin global mới được tạo tài khoản ADMIN", error: "Chỉ Admin global mới được tạo tài khoản ADMIN" },
+        { status: 403 },
+      );
+    }
 
     // Validate các trường bắt buộc
     if (

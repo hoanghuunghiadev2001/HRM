@@ -6,14 +6,15 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthUser } from "@/lib/auth-server";
 import type { BrandType } from "../../../../../generated/prisma";
+import { isGlobalAdminId } from "@/lib/api-auth";
 
 const BRANDS = ["TBD", "TMP"];
 
 export async function GET() {
   const user = await getAuthUser();
   if (!user) return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
-  if (user.role !== "ADMIN")
-    return NextResponse.json({ error: "Không có quyền" }, { status: 403 });
+  if (!(await isGlobalAdminId(user.id)))
+    return NextResponse.json({ error: "Chỉ Admin global mới được xem phân quyền" }, { status: 403 });
 
   const rows = await prisma.leaveEditor.findMany({
     include: {
@@ -54,9 +55,9 @@ export async function GET() {
 export async function PUT(req: Request) {
   const user = await getAuthUser();
   if (!user) return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
-  if (user.role !== "ADMIN")
+  if (!(await isGlobalAdminId(user.id)))
     return NextResponse.json(
-      { error: "Chỉ Admin mới được phân quyền cập nhật phép" },
+      { error: "Chỉ Admin global mới được phân quyền" },
       { status: 403 },
     );
 

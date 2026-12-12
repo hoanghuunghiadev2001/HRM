@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { verifyToken } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { isGlobalAdminId } from "@/lib/api-auth";
 
 import { v2 as cloudinary } from "cloudinary";
 
@@ -325,6 +326,7 @@ export async function PATCH(req: NextRequest) {
     const isManager = user.role === "MANAGER";
     const isSelf = employee.id === user.id;
 
+
     /**
      * ==========================
      * QUYỀN SỬA
@@ -382,6 +384,19 @@ export async function PATCH(req: NextRequest) {
     }
 
     const body = await req.json();
+
+    // Cấp / gỡ vai trò ADMIN là phân quyền → chỉ Admin global
+    if (
+      typeof body.role === "string" &&
+      body.role !== employee.role &&
+      (body.role === "ADMIN" || employee.role === "ADMIN") &&
+      !(await isGlobalAdminId(user.id))
+    ) {
+      return NextResponse.json(
+        { message: "Chỉ Admin global mới được cấp / gỡ vai trò ADMIN" },
+        { status: 403 },
+      );
+    }
 
     /**
      * ==========================

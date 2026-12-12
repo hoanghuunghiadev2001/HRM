@@ -3,6 +3,7 @@
 //        if (guard instanceof Response) return guard;
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 import { canUseSalarySystem, canViewGsmReport } from "@/lib/access-lists";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
@@ -48,6 +49,31 @@ export function requireUser(
     return NextResponse.json({ error: "Vui lòng đăng nhập" }, { status: 401 });
   if (allow && !allow(user))
     return NextResponse.json({ error: message }, { status: 403 });
+  return user;
+}
+
+/**
+ * Admin global (role ADMIN + cờ global, đang hoạt động) — đọc thẳng database,
+ * không tin cờ trong token (token có thể cũ sau khi bị gỡ quyền).
+ */
+export async function isGlobalAdminId(id: number) {
+  const e = await prisma.employee.findUnique({
+    where: { id },
+    select: { role: true, global: true, isActive: true },
+  });
+  return !!e && e.role === "ADMIN" && e.global === true && e.isActive;
+}
+
+/** Chỉ admin global — dùng cho các trang / API phân quyền */
+export async function requireGlobalAdmin(req: Request): Promise<ApiUser | Response> {
+  const user = getApiUser(req);
+  if (!user)
+    return NextResponse.json({ error: "Vui lòng đăng nhập" }, { status: 401 });
+  if (!(await isGlobalAdminId(user.id)))
+    return NextResponse.json(
+      { error: "Chỉ Admin global mới được xem và phân quyền" },
+      { status: 403 },
+    );
   return user;
 }
 

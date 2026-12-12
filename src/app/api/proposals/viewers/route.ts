@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { getAuthUser } from "@/lib/auth-server";
 import { getProposalViewScope } from "@/lib/proposal-access";
 import type { BrandType } from "../../../../../generated/prisma";
+import { isGlobalAdminId } from "@/lib/api-auth";
 
 const BRANDS = ["TBD", "TMP"];
 
@@ -19,8 +20,8 @@ export async function GET(req: NextRequest) {
     const scope = await getProposalViewScope(user.id);
     return NextResponse.json({ canViewAll: !!scope, brand: scope?.brand ?? null });
   }
-  if (user.role !== "ADMIN")
-    return NextResponse.json({ error: "Không có quyền" }, { status: 403 });
+  if (!(await isGlobalAdminId(user.id)))
+    return NextResponse.json({ error: "Chỉ Admin global mới được xem phân quyền" }, { status: 403 });
 
   const rows = await prisma.proposalViewer.findMany({
     include: {
@@ -58,8 +59,8 @@ export async function GET(req: NextRequest) {
 export async function PUT(req: Request) {
   const user = await getAuthUser();
   if (!user) return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
-  if (user.role !== "ADMIN")
-    return NextResponse.json({ error: "Chỉ Admin mới được phân quyền xem đề xuất" }, { status: 403 });
+  if (!(await isGlobalAdminId(user.id)))
+    return NextResponse.json({ error: "Chỉ Admin global mới được phân quyền" }, { status: 403 });
 
   const body = (await req.json().catch(() => ({}))) as { viewers?: unknown };
   if (!Array.isArray(body.viewers))

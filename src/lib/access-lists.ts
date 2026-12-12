@@ -4,8 +4,6 @@
 /** Xem / nhập / sửa Bảng lương hệ thống */
 export const SALARY_SYSTEM_CODES = ["01375", "00939", "00019", "00016"];
 
-/** Thấy menu Phân quyền xem lương (API vẫn yêu cầu ADMIN) */
-export const SALARY_PERMISSION_MENU_CODES = ["01375", "00019"];
 
 /** Xem Báo cáo GSM */
 export const GSM_REPORT_CODES = ["01375", "CSKHTBD", "00016", "00019", "CSKHTMP"];

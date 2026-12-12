@@ -2,12 +2,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
+import { isGlobalAdminId } from "@/lib/api-auth";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
-function adminOnly(role: string) {
-  return role === "ADMIN";
-}
 
 /** Lấy decoded token, trả về null nếu lỗi */
 function getDecoded(req: NextRequest) {
@@ -36,7 +34,7 @@ export async function GET(req: NextRequest) {
     : undefined;
 
   // Người dùng thường chỉ có thể xem permissions của chính mình
-  if (!adminOnly(decoded.role)) {
+  if (!(await isGlobalAdminId(decoded.id))) {
     const perms = await prisma.salaryViewPermission.findMany({
       where: { viewerId: decoded.id, isActive: true },
       select: {
@@ -138,9 +136,9 @@ export async function POST(req: NextRequest) {
   const decoded = getDecoded(req);
   if (!decoded)
     return NextResponse.json({ message: "Chưa xác thực" }, { status: 401 });
-  if (!adminOnly(decoded.role))
+  if (!(await isGlobalAdminId(decoded.id)))
     return NextResponse.json(
-      { message: "Chỉ Admin mới được cấp quyền" },
+      { message: "Chỉ Admin global mới được phân quyền" },
       { status: 403 },
     );
 
@@ -204,9 +202,9 @@ export async function PATCH(req: NextRequest) {
   const decoded = getDecoded(req);
   if (!decoded)
     return NextResponse.json({ message: "Chưa xác thực" }, { status: 401 });
-  if (!adminOnly(decoded.role))
+  if (!(await isGlobalAdminId(decoded.id)))
     return NextResponse.json(
-      { message: "Chỉ Admin mới được sửa quyền" },
+      { message: "Chỉ Admin global mới được phân quyền" },
       { status: 403 },
     );
 
@@ -253,9 +251,9 @@ export async function DELETE(req: NextRequest) {
   const decoded = getDecoded(req);
   if (!decoded)
     return NextResponse.json({ message: "Chưa xác thực" }, { status: 401 });
-  if (!adminOnly(decoded.role))
+  if (!(await isGlobalAdminId(decoded.id)))
     return NextResponse.json(
-      { message: "Chỉ Admin mới được xóa quyền" },
+      { message: "Chỉ Admin global mới được phân quyền" },
       { status: 403 },
     );
 

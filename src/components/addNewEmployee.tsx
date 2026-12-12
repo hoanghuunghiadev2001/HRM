@@ -14,6 +14,7 @@ import {
 } from "antd";
 
 import ModalLoading from "./modalLoading";
+import { useAccess } from "@/lib/use-access";
 import { LoadingOutlined, PlusOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import Image from "next/image";
@@ -31,6 +32,8 @@ const ModalAddNewEmployee = ({
   open,
   department,
 }: ModalAddNewEmployeeProps) => {
+  // Tạo tài khoản ADMIN là phân quyền → chỉ Admin global thấy lựa chọn này
+  const { isGlobalAdmin } = useAccess();
   const [imageUrl, setImageUrl] = useState<string>();
   const [loading, setLoading] = useState(false);
   const [departments, setDepartments] = useState<Department[]>([]);
@@ -299,7 +302,7 @@ const ModalAddNewEmployee = ({
                   rules={[{ required: true }]}
                 >
                   <Select placeholder="Vài trò" allowClear>
-                    <Option value="ADMIN">ADMIN</Option>
+                    {isGlobalAdmin && <Option value="ADMIN">ADMIN</Option>}
                     <Option value="MANAGER">MANAGER</Option>
                     <Option value="USER">USER</Option>
                   </Select>

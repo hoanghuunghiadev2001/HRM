@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
+import { isGlobalAdminId } from "@/lib/api-auth";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
@@ -54,7 +55,7 @@ export async function GET(req: NextRequest) {
   const decoded = getDecoded(req);
   if (!decoded)
     return NextResponse.json({ message: "Chưa xác thực" }, { status: 401 });
-  if (decoded.role !== "ADMIN")
+  if (!(await isGlobalAdminId(decoded.id)))
     return NextResponse.json({ message: "Không có quyền" }, { status: 403 });
 
   const perms = await prisma.leaveViewPermission.findMany({
@@ -98,9 +99,9 @@ export async function PUT(req: NextRequest) {
   const decoded = getDecoded(req);
   if (!decoded)
     return NextResponse.json({ message: "Chưa xác thực" }, { status: 401 });
-  if (decoded.role !== "ADMIN")
+  if (!(await isGlobalAdminId(decoded.id)))
     return NextResponse.json(
-      { message: "Chỉ Admin mới được set quyền" },
+      { message: "Chỉ Admin global mới được phân quyền" },
       { status: 403 },
     );
 

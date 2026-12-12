@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   PencilLine,
   Eye,
+  KeyRound,
   BellRing,
   PieChart,
   PackagePlus,
@@ -29,8 +30,8 @@ import {
   Wallet,
   Banknote,
 } from "lucide-react";
+import { useAccess } from "@/lib/use-access";
 import {
-  SALARY_PERMISSION_MENU_CODES,
   canUseSalarySystem,
   canViewGsmReport,
 } from "@/lib/access-lists";
@@ -97,6 +98,9 @@ export default function ClientDashboard({
     setAvt(avatar ? avatar : "/storage/avt-default.webp");
   }, [avatar]);
 
+  // Admin global: thấy và chỉnh các trang phân quyền
+  const { isGlobalAdmin } = useAccess();
+
   // Kế toán: được thấy mục "Xác thực đề xuất" (quét QR bản in, đánh dấu đã thanh toán)
   const [isAccountant, setIsAccountant] = useState(false);
   // Được Admin cho xem Thống kê xe lái thử
@@ -133,8 +137,6 @@ export default function ClientDashboard({
   const navItems: NavItem[] = useMemo(() => {
     // Danh sách mã dùng chung với API (src/lib/access-lists.ts)
     const canViewSalarySystem = canUseSalarySystem(employeeCode);
-    const canManageSalaryPermission =
-      SALARY_PERMISSION_MENU_CODES.includes(employeeCode ?? "");
     const canViewGSM = canViewGsmReport(employeeCode);
 
     const list: (NavItem | false)[] = [
@@ -211,15 +213,6 @@ export default function ClientDashboard({
                 },
               ]
             : []),
-          ...(canManageSalaryPermission
-            ? [
-                {
-                  key: "/dashboard/salary/permissions",
-                  icon: <ShieldCheck size={17} />,
-                  label: "Phân quyền xem lương",
-                },
-              ]
-            : []),
           ...(isAdmin !== "USER"
             ? [
                 {
@@ -287,6 +280,28 @@ export default function ClientDashboard({
             label: "Phòng ban",
           },
           {
+            key: "/dashboard/leave-balance",
+            icon: <CalendarCheck size={17} />,
+            label: "Quản lý phép năm",
+          },
+          {
+            key: "/dashboard/maintenance",
+            icon: <BellRing size={17} />,
+            label: "Thông Báo hệ thống",
+          },
+          {
+            key: "/dashboard/LunchMenuModuleAD",
+            icon: <Utensils size={17} />,
+            label: "QL Thực đơn",
+          },
+        ],
+      },
+      isGlobalAdmin && {
+        key: "group-permissions",
+        icon: <KeyRound size={19} />,
+        label: "Phân quyền",
+        children: [
+          {
             key: "/dashboard/ke-toan",
             icon: <Banknote size={17} />,
             label: "Kế toán thanh toán",
@@ -312,19 +327,9 @@ export default function ClientDashboard({
             label: "Quyền xem phép & chấm công",
           },
           {
-            key: "/dashboard/leave-balance",
-            icon: <CalendarCheck size={17} />,
-            label: "Quản lý phép năm",
-          },
-          {
-            key: "/dashboard/maintenance",
-            icon: <BellRing size={17} />,
-            label: "Thông Báo hệ thống",
-          },
-          {
-            key: "/dashboard/LunchMenuModuleAD",
-            icon: <Utensils size={17} />,
-            label: "QL Thực đơn",
+            key: "/dashboard/salary/permissions",
+            icon: <ShieldCheck size={17} />,
+            label: "Phân quyền xem lương",
           },
         ],
       },
@@ -341,7 +346,7 @@ export default function ClientDashboard({
     ];
 
     return list.filter(Boolean) as NavItem[];
-  }, [isAdmin, employeeCode, isAccountant, canViewTestDrive]);
+  }, [isAdmin, employeeCode, isAccountant, canViewTestDrive, isGlobalAdmin]);
 
   // Chuyển cấu hình -> items của antd Menu
   const Menus: MenuItem[] = useMemo(() => {
