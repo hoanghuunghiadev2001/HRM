@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
 import { sha256Of } from "@/lib/file-service";
 import { formatCode, isAccountant, normalizeCode } from "@/lib/proposal-verify";
+import { canViewProposal } from "@/lib/proposal-access";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
@@ -86,6 +87,27 @@ export async function GET(req: NextRequest) {
       { status: 404 },
     );
 
+  const accountant = await isAccountant(user.id);
+
+  // Người không liên quan quét QR: chỉ thấy bản in thật / giả, trạng thái duyệt và thanh toán.
+  // Nội dung, file, người ký chỉ dành cho kế toán, Admin, người liên quan, người được xem tất cả.
+  const fullAccess =
+    accountant || user.role === "ADMIN" || (await canViewProposal(user.id, p.id));
+  if (!fullAccess)
+    return NextResponse.json({
+      limited: true,
+      code: formatCode(code),
+      proposal: { id: p.id, status: p.status, proposalType: p.proposalType, createdAt: p.createdAt },
+      payment: p.paidAt ? { paidAt: p.paidAt } : null,
+      filesTampered: false,
+      files: [],
+      printCount: p.printCount,
+      printLogs: [],
+      canMarkPaid: false,
+      isAccountant: false,
+      canUndoPaid: false,
+    });
+
   // So vân tay: nội dung file hiện tại có giống lúc tải lên không
   const files = p.files.map((f) => {
     const current = sha256Of(Buffer.from(f.data));
@@ -99,8 +121,6 @@ export async function GET(req: NextRequest) {
       intact: f.sha256 ? f.sha256 === current : null,
     };
   });
-
-  const accountant = await isAccountant(user.id);
 
   return NextResponse.json({
     code: formatCode(code),

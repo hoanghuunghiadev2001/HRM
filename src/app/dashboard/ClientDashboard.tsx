@@ -20,6 +20,7 @@ import {
   FileBadge,
   ShieldCheck,
   PencilLine,
+  Eye,
   BellRing,
   PieChart,
   PackagePlus,
@@ -289,6 +290,11 @@ export default function ClientDashboard({
             key: "/dashboard/ke-toan",
             icon: <Banknote size={17} />,
             label: "Kế toán thanh toán",
+          },
+          {
+            key: "/dashboard/proposal/viewers",
+            icon: <Eye size={17} />,
+            label: "Quyền xem đề xuất",
           },
           {
             key: "/dashboard/test-drives/viewers",

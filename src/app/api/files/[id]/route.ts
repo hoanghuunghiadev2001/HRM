@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import jwt from "jsonwebtoken";
+import { canViewProposal } from "@/lib/proposal-access";
 import { PDFDocument, rgb, degrees } from "pdf-lib";
 import fs from "fs";
 import path from "path";
@@ -91,6 +92,13 @@ export async function GET(
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET) as { id: number };
+
+    // In bản đề xuất: chỉ người liên quan / được cấp quyền xem tất cả
+    if (!(await canViewProposal(decoded.id, id)))
+      return NextResponse.json(
+        { error: "Bạn không có quyền xem đề xuất này" },
+        { status: 403 },
+      );
 
     const proposal = await prisma.proposal.findUnique({
       where: { id },

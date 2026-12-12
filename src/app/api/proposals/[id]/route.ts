@@ -3,6 +3,7 @@
 import { ProposalService } from "@/lib/proposal-service";
 import { type NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
+import { canViewProposal } from "@/lib/proposal-access";
 import { prisma } from "@/lib/prisma";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
@@ -129,6 +130,13 @@ export async function GET(request: NextRequest) {
         { status: 400 },
       );
     }
+
+    // Chỉ người liên quan hoặc người được cấp quyền xem tất cả mới xem được
+    if (!(await canViewProposal(employeeId, proposalId)))
+      return NextResponse.json(
+        { error: "Bạn không có quyền xem đề xuất này" },
+        { status: 403 },
+      );
 
     const result = await ProposalService.getProposal(
       proposalId,

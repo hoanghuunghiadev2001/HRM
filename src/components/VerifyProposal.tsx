@@ -247,12 +247,21 @@ export default function VerifyProposal({ code }: { code: string }) {
         </div>
       </div>
 
-      {data.paymentHistory && (
+      {data.limited && (
+        <div className="rounded-2xl bg-white p-5 text-sm text-slate-600 shadow-sm ring-1 ring-slate-200">
+          Bản in là <b>đề xuất thật</b> của hệ thống (#{p.id}). Bạn chỉ xem được trạng thái — nội dung,
+          file đính kèm và người ký chỉ dành cho người liên quan, kế toán và người được cấp quyền xem đề
+          xuất.
+        </div>
+      )}
+
+      {!data.limited && data.paymentHistory && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-800">
           Lịch sử: {data.paymentHistory}
         </div>
       )}
 
+      {!data.limited && (<>
       {/* Thông tin đề xuất */}
       <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -383,6 +392,8 @@ export default function VerifyProposal({ code }: { code: string }) {
           Dòng chân trang “In lần N” trên tờ giấy phải khớp với một lần in ở đây.
         </p>
       </div>
+
+      </>)}
 
       <Modal
         open={payOpen}

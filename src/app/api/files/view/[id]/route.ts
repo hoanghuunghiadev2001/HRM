@@ -3,6 +3,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
+import { prisma } from "@/lib/prisma";
+import { canViewProposal } from "@/lib/proposal-access";
+import { isAccountant } from "@/lib/proposal-verify";
 import { FileService } from "@/lib/file-service";
 import { PDFDocument, rgb } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit"; // ✅ Bắt buộc
@@ -85,11 +88,21 @@ export async function GET(
     const token = req.cookies.get("token-hrm")?.value;
     if (!token) return new NextResponse("Không có token", { status: 401 });
 
+    let viewer: { id: number; role?: string };
     try {
-      jwt.verify(token, JWT_SECRET);
+      viewer = jwt.verify(token, JWT_SECRET) as { id: number; role?: string };
     } catch {
       return new NextResponse("Token không hợp lệ", { status: 401 });
     }
+
+    // File thuộc đề xuất: chỉ người liên quan / được cấp quyền xem tất cả / kế toán (trang xác thực QR)
+    const owner = await prisma.file.findUnique({ where: { id }, select: { proposalId: true } });
+    if (
+      owner?.proposalId &&
+      !(await canViewProposal(viewer.id, owner.proposalId)) &&
+      !(await isAccountant(viewer.id))
+    )
+      return new NextResponse("Bạn không có quyền xem file này", { status: 403 });
 
     const fileBuffer = await FileService.getFileBuffer(id);
     const fileInfo = await FileService.getFileData(id);

@@ -107,6 +107,8 @@ model Employee {
   leaveEditorsGranted           LeaveEditor[]               @relation("LeaveEditorGranter")
   testDriveViewer               TestDriveViewer?            @relation("TestDriveViewerEmployee")
   testDriveViewersGranted       TestDriveViewer[]           @relation("TestDriveViewerGranter")
+  proposalViewer                ProposalViewer?             @relation("ProposalViewerEmployee")
+  proposalViewersGranted        ProposalViewer[]            @relation("ProposalViewerGranter")
   leaveEdits                    LeaveEditLog[]
 
   @@index([employeeCode])
@@ -837,6 +839,20 @@ model TestDriveViewer {
   createdAt   DateTime   @default(now())
   employee    Employee   @relation("TestDriveViewerEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
   grantedBy   Employee   @relation("TestDriveViewerGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
+}
+
+// Người được Admin cho xem TẤT CẢ đề xuất (brand null = tất cả chi nhánh).
+// Ngoài danh sách này, mỗi người chỉ xem đề xuất mình liên quan (lập / tạo hộ / ký / duyệt).
+model ProposalViewer {
+  id          Int        @id @default(autoincrement())
+  employeeId  Int        @unique
+  brand       BrandType?
+  grantedById Int
+  createdAt   DateTime   @default(now())
+  employee    Employee   @relation("ProposalViewerEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee   @relation("ProposalViewerGranter", fields: [grantedById], references: [id])
 
   @@index([grantedById])
 }

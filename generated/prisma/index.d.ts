@@ -208,6 +208,11 @@ export type LeaveEditLog = $Result.DefaultSelection<Prisma.$LeaveEditLogPayload>
  * 
  */
 export type TestDriveViewer = $Result.DefaultSelection<Prisma.$TestDriveViewerPayload>
+/**
+ * Model ProposalViewer
+ * 
+ */
+export type ProposalViewer = $Result.DefaultSelection<Prisma.$ProposalViewerPayload>
 
 /**
  * Enums
@@ -860,6 +865,16 @@ export class PrismaClient<
     * ```
     */
   get testDriveViewer(): Prisma.TestDriveViewerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.proposalViewer`: Exposes CRUD operations for the **ProposalViewer** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProposalViewers
+    * const proposalViewers = await prisma.proposalViewer.findMany()
+    * ```
+    */
+  get proposalViewer(): Prisma.ProposalViewerDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1339,7 +1354,8 @@ export namespace Prisma {
     Accountant: 'Accountant',
     LeaveEditor: 'LeaveEditor',
     LeaveEditLog: 'LeaveEditLog',
-    TestDriveViewer: 'TestDriveViewer'
+    TestDriveViewer: 'TestDriveViewer',
+    ProposalViewer: 'ProposalViewer'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1358,7 +1374,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission" | "proposalVehicleBooking" | "proposalPrintLog" | "accountant" | "leaveEditor" | "leaveEditLog" | "testDriveViewer"
+      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission" | "proposalVehicleBooking" | "proposalPrintLog" | "accountant" | "leaveEditor" | "leaveEditLog" | "testDriveViewer" | "proposalViewer"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3936,6 +3952,72 @@ export namespace Prisma {
           }
         }
       }
+      ProposalViewer: {
+        payload: Prisma.$ProposalViewerPayload<ExtArgs>
+        fields: Prisma.ProposalViewerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProposalViewerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProposalViewerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload>
+          }
+          findFirst: {
+            args: Prisma.ProposalViewerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProposalViewerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload>
+          }
+          findMany: {
+            args: Prisma.ProposalViewerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload>[]
+          }
+          create: {
+            args: Prisma.ProposalViewerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload>
+          }
+          createMany: {
+            args: Prisma.ProposalViewerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ProposalViewerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload>
+          }
+          update: {
+            args: Prisma.ProposalViewerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProposalViewerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProposalViewerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ProposalViewerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalViewerPayload>
+          }
+          aggregate: {
+            args: Prisma.ProposalViewerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProposalViewer>
+          }
+          groupBy: {
+            args: Prisma.ProposalViewerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProposalViewerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProposalViewerCountArgs<ExtArgs>
+            result: $Utils.Optional<ProposalViewerCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4071,6 +4153,7 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorOmit
     leaveEditLog?: LeaveEditLogOmit
     testDriveViewer?: TestDriveViewerOmit
+    proposalViewer?: ProposalViewerOmit
   }
 
   /* Types for Logging */
@@ -4252,6 +4335,7 @@ export namespace Prisma {
     accountantsGranted: number
     leaveEditorsGranted: number
     testDriveViewersGranted: number
+    proposalViewersGranted: number
     leaveEdits: number
   }
 
@@ -4286,6 +4370,7 @@ export namespace Prisma {
     accountantsGranted?: boolean | EmployeeCountOutputTypeCountAccountantsGrantedArgs
     leaveEditorsGranted?: boolean | EmployeeCountOutputTypeCountLeaveEditorsGrantedArgs
     testDriveViewersGranted?: boolean | EmployeeCountOutputTypeCountTestDriveViewersGrantedArgs
+    proposalViewersGranted?: boolean | EmployeeCountOutputTypeCountProposalViewersGrantedArgs
     leaveEdits?: boolean | EmployeeCountOutputTypeCountLeaveEditsArgs
   }
 
@@ -4508,6 +4593,13 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountTestDriveViewersGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TestDriveViewerWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountProposalViewersGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalViewerWhereInput
   }
 
   /**
@@ -7320,6 +7412,8 @@ export namespace Prisma {
     leaveEditorsGranted?: boolean | Employee$leaveEditorsGrantedArgs<ExtArgs>
     testDriveViewer?: boolean | Employee$testDriveViewerArgs<ExtArgs>
     testDriveViewersGranted?: boolean | Employee$testDriveViewersGrantedArgs<ExtArgs>
+    proposalViewer?: boolean | Employee$proposalViewerArgs<ExtArgs>
+    proposalViewersGranted?: boolean | Employee$proposalViewersGrantedArgs<ExtArgs>
     leaveEdits?: boolean | Employee$leaveEditsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
@@ -7384,6 +7478,8 @@ export namespace Prisma {
     leaveEditorsGranted?: boolean | Employee$leaveEditorsGrantedArgs<ExtArgs>
     testDriveViewer?: boolean | Employee$testDriveViewerArgs<ExtArgs>
     testDriveViewersGranted?: boolean | Employee$testDriveViewersGrantedArgs<ExtArgs>
+    proposalViewer?: boolean | Employee$proposalViewerArgs<ExtArgs>
+    proposalViewersGranted?: boolean | Employee$proposalViewersGrantedArgs<ExtArgs>
     leaveEdits?: boolean | Employee$leaveEditsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -7430,6 +7526,8 @@ export namespace Prisma {
       leaveEditorsGranted: Prisma.$LeaveEditorPayload<ExtArgs>[]
       testDriveViewer: Prisma.$TestDriveViewerPayload<ExtArgs> | null
       testDriveViewersGranted: Prisma.$TestDriveViewerPayload<ExtArgs>[]
+      proposalViewer: Prisma.$ProposalViewerPayload<ExtArgs> | null
+      proposalViewersGranted: Prisma.$ProposalViewerPayload<ExtArgs>[]
       leaveEdits: Prisma.$LeaveEditLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -7826,6 +7924,8 @@ export namespace Prisma {
     leaveEditorsGranted<T extends Employee$leaveEditorsGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveEditorsGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveEditorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     testDriveViewer<T extends Employee$testDriveViewerArgs<ExtArgs> = {}>(args?: Subset<T, Employee$testDriveViewerArgs<ExtArgs>>): Prisma__TestDriveViewerClient<$Result.GetResult<Prisma.$TestDriveViewerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     testDriveViewersGranted<T extends Employee$testDriveViewersGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$testDriveViewersGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestDriveViewerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    proposalViewer<T extends Employee$proposalViewerArgs<ExtArgs> = {}>(args?: Subset<T, Employee$proposalViewerArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    proposalViewersGranted<T extends Employee$proposalViewersGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$proposalViewersGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveEdits<T extends Employee$leaveEditsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveEditsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveEditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -9101,6 +9201,49 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TestDriveViewerScalarFieldEnum | TestDriveViewerScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.proposalViewer
+   */
+  export type Employee$proposalViewerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    where?: ProposalViewerWhereInput
+  }
+
+  /**
+   * Employee.proposalViewersGranted
+   */
+  export type Employee$proposalViewersGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    where?: ProposalViewerWhereInput
+    orderBy?: ProposalViewerOrderByWithRelationInput | ProposalViewerOrderByWithRelationInput[]
+    cursor?: ProposalViewerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProposalViewerScalarFieldEnum | ProposalViewerScalarFieldEnum[]
   }
 
   /**
@@ -46844,6 +46987,981 @@ export namespace Prisma {
 
 
   /**
+   * Model ProposalViewer
+   */
+
+  export type AggregateProposalViewer = {
+    _count: ProposalViewerCountAggregateOutputType | null
+    _avg: ProposalViewerAvgAggregateOutputType | null
+    _sum: ProposalViewerSumAggregateOutputType | null
+    _min: ProposalViewerMinAggregateOutputType | null
+    _max: ProposalViewerMaxAggregateOutputType | null
+  }
+
+  export type ProposalViewerAvgAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+  }
+
+  export type ProposalViewerSumAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+  }
+
+  export type ProposalViewerMinAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    brand: $Enums.BrandType | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type ProposalViewerMaxAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    brand: $Enums.BrandType | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type ProposalViewerCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    brand: number
+    grantedById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ProposalViewerAvgAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+  }
+
+  export type ProposalViewerSumAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+  }
+
+  export type ProposalViewerMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    brand?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type ProposalViewerMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    brand?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type ProposalViewerCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    brand?: true
+    grantedById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ProposalViewerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProposalViewer to aggregate.
+     */
+    where?: ProposalViewerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalViewers to fetch.
+     */
+    orderBy?: ProposalViewerOrderByWithRelationInput | ProposalViewerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProposalViewerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalViewers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalViewers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProposalViewers
+    **/
+    _count?: true | ProposalViewerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProposalViewerAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProposalViewerSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProposalViewerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProposalViewerMaxAggregateInputType
+  }
+
+  export type GetProposalViewerAggregateType<T extends ProposalViewerAggregateArgs> = {
+        [P in keyof T & keyof AggregateProposalViewer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProposalViewer[P]>
+      : GetScalarType<T[P], AggregateProposalViewer[P]>
+  }
+
+
+
+
+  export type ProposalViewerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalViewerWhereInput
+    orderBy?: ProposalViewerOrderByWithAggregationInput | ProposalViewerOrderByWithAggregationInput[]
+    by: ProposalViewerScalarFieldEnum[] | ProposalViewerScalarFieldEnum
+    having?: ProposalViewerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProposalViewerCountAggregateInputType | true
+    _avg?: ProposalViewerAvgAggregateInputType
+    _sum?: ProposalViewerSumAggregateInputType
+    _min?: ProposalViewerMinAggregateInputType
+    _max?: ProposalViewerMaxAggregateInputType
+  }
+
+  export type ProposalViewerGroupByOutputType = {
+    id: number
+    employeeId: number
+    brand: $Enums.BrandType | null
+    grantedById: number
+    createdAt: Date
+    _count: ProposalViewerCountAggregateOutputType | null
+    _avg: ProposalViewerAvgAggregateOutputType | null
+    _sum: ProposalViewerSumAggregateOutputType | null
+    _min: ProposalViewerMinAggregateOutputType | null
+    _max: ProposalViewerMaxAggregateOutputType | null
+  }
+
+  type GetProposalViewerGroupByPayload<T extends ProposalViewerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProposalViewerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProposalViewerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProposalViewerGroupByOutputType[P]>
+            : GetScalarType<T[P], ProposalViewerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProposalViewerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    brand?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["proposalViewer"]>
+
+
+
+  export type ProposalViewerSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    brand?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+  }
+
+  export type ProposalViewerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "brand" | "grantedById" | "createdAt", ExtArgs["result"]["proposalViewer"]>
+  export type ProposalViewerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $ProposalViewerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProposalViewer"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+      grantedBy: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      employeeId: number
+      brand: $Enums.BrandType | null
+      grantedById: number
+      createdAt: Date
+    }, ExtArgs["result"]["proposalViewer"]>
+    composites: {}
+  }
+
+  type ProposalViewerGetPayload<S extends boolean | null | undefined | ProposalViewerDefaultArgs> = $Result.GetResult<Prisma.$ProposalViewerPayload, S>
+
+  type ProposalViewerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProposalViewerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProposalViewerCountAggregateInputType | true
+    }
+
+  export interface ProposalViewerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProposalViewer'], meta: { name: 'ProposalViewer' } }
+    /**
+     * Find zero or one ProposalViewer that matches the filter.
+     * @param {ProposalViewerFindUniqueArgs} args - Arguments to find a ProposalViewer
+     * @example
+     * // Get one ProposalViewer
+     * const proposalViewer = await prisma.proposalViewer.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProposalViewerFindUniqueArgs>(args: SelectSubset<T, ProposalViewerFindUniqueArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProposalViewer that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProposalViewerFindUniqueOrThrowArgs} args - Arguments to find a ProposalViewer
+     * @example
+     * // Get one ProposalViewer
+     * const proposalViewer = await prisma.proposalViewer.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProposalViewerFindUniqueOrThrowArgs>(args: SelectSubset<T, ProposalViewerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProposalViewer that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalViewerFindFirstArgs} args - Arguments to find a ProposalViewer
+     * @example
+     * // Get one ProposalViewer
+     * const proposalViewer = await prisma.proposalViewer.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProposalViewerFindFirstArgs>(args?: SelectSubset<T, ProposalViewerFindFirstArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProposalViewer that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalViewerFindFirstOrThrowArgs} args - Arguments to find a ProposalViewer
+     * @example
+     * // Get one ProposalViewer
+     * const proposalViewer = await prisma.proposalViewer.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProposalViewerFindFirstOrThrowArgs>(args?: SelectSubset<T, ProposalViewerFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProposalViewers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalViewerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProposalViewers
+     * const proposalViewers = await prisma.proposalViewer.findMany()
+     * 
+     * // Get first 10 ProposalViewers
+     * const proposalViewers = await prisma.proposalViewer.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const proposalViewerWithIdOnly = await prisma.proposalViewer.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProposalViewerFindManyArgs>(args?: SelectSubset<T, ProposalViewerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProposalViewer.
+     * @param {ProposalViewerCreateArgs} args - Arguments to create a ProposalViewer.
+     * @example
+     * // Create one ProposalViewer
+     * const ProposalViewer = await prisma.proposalViewer.create({
+     *   data: {
+     *     // ... data to create a ProposalViewer
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProposalViewerCreateArgs>(args: SelectSubset<T, ProposalViewerCreateArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProposalViewers.
+     * @param {ProposalViewerCreateManyArgs} args - Arguments to create many ProposalViewers.
+     * @example
+     * // Create many ProposalViewers
+     * const proposalViewer = await prisma.proposalViewer.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProposalViewerCreateManyArgs>(args?: SelectSubset<T, ProposalViewerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ProposalViewer.
+     * @param {ProposalViewerDeleteArgs} args - Arguments to delete one ProposalViewer.
+     * @example
+     * // Delete one ProposalViewer
+     * const ProposalViewer = await prisma.proposalViewer.delete({
+     *   where: {
+     *     // ... filter to delete one ProposalViewer
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProposalViewerDeleteArgs>(args: SelectSubset<T, ProposalViewerDeleteArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProposalViewer.
+     * @param {ProposalViewerUpdateArgs} args - Arguments to update one ProposalViewer.
+     * @example
+     * // Update one ProposalViewer
+     * const proposalViewer = await prisma.proposalViewer.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProposalViewerUpdateArgs>(args: SelectSubset<T, ProposalViewerUpdateArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProposalViewers.
+     * @param {ProposalViewerDeleteManyArgs} args - Arguments to filter ProposalViewers to delete.
+     * @example
+     * // Delete a few ProposalViewers
+     * const { count } = await prisma.proposalViewer.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProposalViewerDeleteManyArgs>(args?: SelectSubset<T, ProposalViewerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProposalViewers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalViewerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProposalViewers
+     * const proposalViewer = await prisma.proposalViewer.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProposalViewerUpdateManyArgs>(args: SelectSubset<T, ProposalViewerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ProposalViewer.
+     * @param {ProposalViewerUpsertArgs} args - Arguments to update or create a ProposalViewer.
+     * @example
+     * // Update or create a ProposalViewer
+     * const proposalViewer = await prisma.proposalViewer.upsert({
+     *   create: {
+     *     // ... data to create a ProposalViewer
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProposalViewer we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProposalViewerUpsertArgs>(args: SelectSubset<T, ProposalViewerUpsertArgs<ExtArgs>>): Prisma__ProposalViewerClient<$Result.GetResult<Prisma.$ProposalViewerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProposalViewers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalViewerCountArgs} args - Arguments to filter ProposalViewers to count.
+     * @example
+     * // Count the number of ProposalViewers
+     * const count = await prisma.proposalViewer.count({
+     *   where: {
+     *     // ... the filter for the ProposalViewers we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProposalViewerCountArgs>(
+      args?: Subset<T, ProposalViewerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProposalViewerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProposalViewer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalViewerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProposalViewerAggregateArgs>(args: Subset<T, ProposalViewerAggregateArgs>): Prisma.PrismaPromise<GetProposalViewerAggregateType<T>>
+
+    /**
+     * Group by ProposalViewer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalViewerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProposalViewerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProposalViewerGroupByArgs['orderBy'] }
+        : { orderBy?: ProposalViewerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProposalViewerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProposalViewerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProposalViewer model
+   */
+  readonly fields: ProposalViewerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProposalViewer.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProposalViewerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    grantedBy<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProposalViewer model
+   */
+  interface ProposalViewerFieldRefs {
+    readonly id: FieldRef<"ProposalViewer", 'Int'>
+    readonly employeeId: FieldRef<"ProposalViewer", 'Int'>
+    readonly brand: FieldRef<"ProposalViewer", 'BrandType'>
+    readonly grantedById: FieldRef<"ProposalViewer", 'Int'>
+    readonly createdAt: FieldRef<"ProposalViewer", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProposalViewer findUnique
+   */
+  export type ProposalViewerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalViewer to fetch.
+     */
+    where: ProposalViewerWhereUniqueInput
+  }
+
+  /**
+   * ProposalViewer findUniqueOrThrow
+   */
+  export type ProposalViewerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalViewer to fetch.
+     */
+    where: ProposalViewerWhereUniqueInput
+  }
+
+  /**
+   * ProposalViewer findFirst
+   */
+  export type ProposalViewerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalViewer to fetch.
+     */
+    where?: ProposalViewerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalViewers to fetch.
+     */
+    orderBy?: ProposalViewerOrderByWithRelationInput | ProposalViewerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProposalViewers.
+     */
+    cursor?: ProposalViewerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalViewers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalViewers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProposalViewers.
+     */
+    distinct?: ProposalViewerScalarFieldEnum | ProposalViewerScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalViewer findFirstOrThrow
+   */
+  export type ProposalViewerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalViewer to fetch.
+     */
+    where?: ProposalViewerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalViewers to fetch.
+     */
+    orderBy?: ProposalViewerOrderByWithRelationInput | ProposalViewerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProposalViewers.
+     */
+    cursor?: ProposalViewerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalViewers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalViewers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProposalViewers.
+     */
+    distinct?: ProposalViewerScalarFieldEnum | ProposalViewerScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalViewer findMany
+   */
+  export type ProposalViewerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * Filter, which ProposalViewers to fetch.
+     */
+    where?: ProposalViewerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProposalViewers to fetch.
+     */
+    orderBy?: ProposalViewerOrderByWithRelationInput | ProposalViewerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProposalViewers.
+     */
+    cursor?: ProposalViewerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProposalViewers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProposalViewers.
+     */
+    skip?: number
+    distinct?: ProposalViewerScalarFieldEnum | ProposalViewerScalarFieldEnum[]
+  }
+
+  /**
+   * ProposalViewer create
+   */
+  export type ProposalViewerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProposalViewer.
+     */
+    data: XOR<ProposalViewerCreateInput, ProposalViewerUncheckedCreateInput>
+  }
+
+  /**
+   * ProposalViewer createMany
+   */
+  export type ProposalViewerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProposalViewers.
+     */
+    data: ProposalViewerCreateManyInput | ProposalViewerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProposalViewer update
+   */
+  export type ProposalViewerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProposalViewer.
+     */
+    data: XOR<ProposalViewerUpdateInput, ProposalViewerUncheckedUpdateInput>
+    /**
+     * Choose, which ProposalViewer to update.
+     */
+    where: ProposalViewerWhereUniqueInput
+  }
+
+  /**
+   * ProposalViewer updateMany
+   */
+  export type ProposalViewerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProposalViewers.
+     */
+    data: XOR<ProposalViewerUpdateManyMutationInput, ProposalViewerUncheckedUpdateManyInput>
+    /**
+     * Filter which ProposalViewers to update
+     */
+    where?: ProposalViewerWhereInput
+    /**
+     * Limit how many ProposalViewers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProposalViewer upsert
+   */
+  export type ProposalViewerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProposalViewer to update in case it exists.
+     */
+    where: ProposalViewerWhereUniqueInput
+    /**
+     * In case the ProposalViewer found by the `where` argument doesn't exist, create a new ProposalViewer with this data.
+     */
+    create: XOR<ProposalViewerCreateInput, ProposalViewerUncheckedCreateInput>
+    /**
+     * In case the ProposalViewer was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProposalViewerUpdateInput, ProposalViewerUncheckedUpdateInput>
+  }
+
+  /**
+   * ProposalViewer delete
+   */
+  export type ProposalViewerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+    /**
+     * Filter which ProposalViewer to delete.
+     */
+    where: ProposalViewerWhereUniqueInput
+  }
+
+  /**
+   * ProposalViewer deleteMany
+   */
+  export type ProposalViewerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProposalViewers to delete
+     */
+    where?: ProposalViewerWhereInput
+    /**
+     * Limit how many ProposalViewers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProposalViewer without action
+   */
+  export type ProposalViewerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProposalViewer
+     */
+    select?: ProposalViewerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProposalViewer
+     */
+    omit?: ProposalViewerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalViewerInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -47461,6 +48579,17 @@ export namespace Prisma {
   export type TestDriveViewerScalarFieldEnum = (typeof TestDriveViewerScalarFieldEnum)[keyof typeof TestDriveViewerScalarFieldEnum]
 
 
+  export const ProposalViewerScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    brand: 'brand',
+    grantedById: 'grantedById',
+    createdAt: 'createdAt'
+  };
+
+  export type ProposalViewerScalarFieldEnum = (typeof ProposalViewerScalarFieldEnum)[keyof typeof ProposalViewerScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -48053,6 +49182,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorListRelationFilter
     testDriveViewer?: XOR<TestDriveViewerNullableScalarRelationFilter, TestDriveViewerWhereInput> | null
     testDriveViewersGranted?: TestDriveViewerListRelationFilter
+    proposalViewer?: XOR<ProposalViewerNullableScalarRelationFilter, ProposalViewerWhereInput> | null
+    proposalViewersGranted?: ProposalViewerListRelationFilter
     leaveEdits?: LeaveEditLogListRelationFilter
   }
 
@@ -48110,6 +49241,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorOrderByRelationAggregateInput
     testDriveViewer?: TestDriveViewerOrderByWithRelationInput
     testDriveViewersGranted?: TestDriveViewerOrderByRelationAggregateInput
+    proposalViewer?: ProposalViewerOrderByWithRelationInput
+    proposalViewersGranted?: ProposalViewerOrderByRelationAggregateInput
     leaveEdits?: LeaveEditLogOrderByRelationAggregateInput
     _relevance?: EmployeeOrderByRelevanceInput
   }
@@ -48171,6 +49304,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorListRelationFilter
     testDriveViewer?: XOR<TestDriveViewerNullableScalarRelationFilter, TestDriveViewerWhereInput> | null
     testDriveViewersGranted?: TestDriveViewerListRelationFilter
+    proposalViewer?: XOR<ProposalViewerNullableScalarRelationFilter, ProposalViewerWhereInput> | null
+    proposalViewersGranted?: ProposalViewerListRelationFilter
     leaveEdits?: LeaveEditLogListRelationFilter
   }, "id" | "employeeCode">
 
@@ -51224,6 +52359,66 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"TestDriveViewer"> | Date | string
   }
 
+  export type ProposalViewerWhereInput = {
+    AND?: ProposalViewerWhereInput | ProposalViewerWhereInput[]
+    OR?: ProposalViewerWhereInput[]
+    NOT?: ProposalViewerWhereInput | ProposalViewerWhereInput[]
+    id?: IntFilter<"ProposalViewer"> | number
+    employeeId?: IntFilter<"ProposalViewer"> | number
+    brand?: EnumBrandTypeNullableFilter<"ProposalViewer"> | $Enums.BrandType | null
+    grantedById?: IntFilter<"ProposalViewer"> | number
+    createdAt?: DateTimeFilter<"ProposalViewer"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type ProposalViewerOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    brand?: SortOrderInput | SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    grantedBy?: EmployeeOrderByWithRelationInput
+  }
+
+  export type ProposalViewerWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    employeeId?: number
+    AND?: ProposalViewerWhereInput | ProposalViewerWhereInput[]
+    OR?: ProposalViewerWhereInput[]
+    NOT?: ProposalViewerWhereInput | ProposalViewerWhereInput[]
+    brand?: EnumBrandTypeNullableFilter<"ProposalViewer"> | $Enums.BrandType | null
+    grantedById?: IntFilter<"ProposalViewer"> | number
+    createdAt?: DateTimeFilter<"ProposalViewer"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "employeeId">
+
+  export type ProposalViewerOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    brand?: SortOrderInput | SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    _count?: ProposalViewerCountOrderByAggregateInput
+    _avg?: ProposalViewerAvgOrderByAggregateInput
+    _max?: ProposalViewerMaxOrderByAggregateInput
+    _min?: ProposalViewerMinOrderByAggregateInput
+    _sum?: ProposalViewerSumOrderByAggregateInput
+  }
+
+  export type ProposalViewerScalarWhereWithAggregatesInput = {
+    AND?: ProposalViewerScalarWhereWithAggregatesInput | ProposalViewerScalarWhereWithAggregatesInput[]
+    OR?: ProposalViewerScalarWhereWithAggregatesInput[]
+    NOT?: ProposalViewerScalarWhereWithAggregatesInput | ProposalViewerScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ProposalViewer"> | number
+    employeeId?: IntWithAggregatesFilter<"ProposalViewer"> | number
+    brand?: EnumBrandTypeNullableWithAggregatesFilter<"ProposalViewer"> | $Enums.BrandType | null
+    grantedById?: IntWithAggregatesFilter<"ProposalViewer"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"ProposalViewer"> | Date | string
+  }
+
   export type FileCreateInput = {
     filename: string
     mimeType: string
@@ -51435,6 +52630,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -51491,6 +52688,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -51546,6 +52745,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -51602,6 +52803,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -54696,6 +55899,57 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProposalViewerCreateInput = {
+    brand?: $Enums.BrandType | null
+    createdAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutProposalViewerInput
+    grantedBy: EmployeeCreateNestedOneWithoutProposalViewersGrantedInput
+  }
+
+  export type ProposalViewerUncheckedCreateInput = {
+    id?: number
+    employeeId: number
+    brand?: $Enums.BrandType | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type ProposalViewerUpdateInput = {
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutProposalViewerNestedInput
+    grantedBy?: EmployeeUpdateOneRequiredWithoutProposalViewersGrantedNestedInput
+  }
+
+  export type ProposalViewerUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalViewerCreateManyInput = {
+    id?: number
+    employeeId: number
+    brand?: $Enums.BrandType | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type ProposalViewerUpdateManyMutationInput = {
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalViewerUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -55201,6 +56455,17 @@ export namespace Prisma {
     none?: TestDriveViewerWhereInput
   }
 
+  export type ProposalViewerNullableScalarRelationFilter = {
+    is?: ProposalViewerWhereInput | null
+    isNot?: ProposalViewerWhereInput | null
+  }
+
+  export type ProposalViewerListRelationFilter = {
+    every?: ProposalViewerWhereInput
+    some?: ProposalViewerWhereInput
+    none?: ProposalViewerWhereInput
+  }
+
   export type LeaveEditLogListRelationFilter = {
     every?: LeaveEditLogWhereInput
     some?: LeaveEditLogWhereInput
@@ -55284,6 +56549,10 @@ export namespace Prisma {
   }
 
   export type TestDriveViewerOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProposalViewerOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -57804,6 +59073,42 @@ export namespace Prisma {
     grantedById?: SortOrder
   }
 
+  export type ProposalViewerCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    brand?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ProposalViewerAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+  }
+
+  export type ProposalViewerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    brand?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ProposalViewerMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    brand?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ProposalViewerSumOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+  }
+
   export type ProposalCreateNestedOneWithoutFilesInput = {
     create?: XOR<ProposalCreateWithoutFilesInput, ProposalUncheckedCreateWithoutFilesInput>
     connectOrCreate?: ProposalCreateOrConnectWithoutFilesInput
@@ -58246,6 +59551,19 @@ export namespace Prisma {
     connect?: TestDriveViewerWhereUniqueInput | TestDriveViewerWhereUniqueInput[]
   }
 
+  export type ProposalViewerCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<ProposalViewerCreateWithoutEmployeeInput, ProposalViewerUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutEmployeeInput
+    connect?: ProposalViewerWhereUniqueInput
+  }
+
+  export type ProposalViewerCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<ProposalViewerCreateWithoutGrantedByInput, ProposalViewerUncheckedCreateWithoutGrantedByInput> | ProposalViewerCreateWithoutGrantedByInput[] | ProposalViewerUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutGrantedByInput | ProposalViewerCreateOrConnectWithoutGrantedByInput[]
+    createMany?: ProposalViewerCreateManyGrantedByInputEnvelope
+    connect?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+  }
+
   export type LeaveEditLogCreateNestedManyWithoutEditedByInput = {
     create?: XOR<LeaveEditLogCreateWithoutEditedByInput, LeaveEditLogUncheckedCreateWithoutEditedByInput> | LeaveEditLogCreateWithoutEditedByInput[] | LeaveEditLogUncheckedCreateWithoutEditedByInput[]
     connectOrCreate?: LeaveEditLogCreateOrConnectWithoutEditedByInput | LeaveEditLogCreateOrConnectWithoutEditedByInput[]
@@ -58509,6 +59827,19 @@ export namespace Prisma {
     connectOrCreate?: TestDriveViewerCreateOrConnectWithoutGrantedByInput | TestDriveViewerCreateOrConnectWithoutGrantedByInput[]
     createMany?: TestDriveViewerCreateManyGrantedByInputEnvelope
     connect?: TestDriveViewerWhereUniqueInput | TestDriveViewerWhereUniqueInput[]
+  }
+
+  export type ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<ProposalViewerCreateWithoutEmployeeInput, ProposalViewerUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutEmployeeInput
+    connect?: ProposalViewerWhereUniqueInput
+  }
+
+  export type ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<ProposalViewerCreateWithoutGrantedByInput, ProposalViewerUncheckedCreateWithoutGrantedByInput> | ProposalViewerCreateWithoutGrantedByInput[] | ProposalViewerUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutGrantedByInput | ProposalViewerCreateOrConnectWithoutGrantedByInput[]
+    createMany?: ProposalViewerCreateManyGrantedByInputEnvelope
+    connect?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
   }
 
   export type LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput = {
@@ -59044,6 +60375,30 @@ export namespace Prisma {
     deleteMany?: TestDriveViewerScalarWhereInput | TestDriveViewerScalarWhereInput[]
   }
 
+  export type ProposalViewerUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<ProposalViewerCreateWithoutEmployeeInput, ProposalViewerUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutEmployeeInput
+    upsert?: ProposalViewerUpsertWithoutEmployeeInput
+    disconnect?: ProposalViewerWhereInput | boolean
+    delete?: ProposalViewerWhereInput | boolean
+    connect?: ProposalViewerWhereUniqueInput
+    update?: XOR<XOR<ProposalViewerUpdateToOneWithWhereWithoutEmployeeInput, ProposalViewerUpdateWithoutEmployeeInput>, ProposalViewerUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type ProposalViewerUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<ProposalViewerCreateWithoutGrantedByInput, ProposalViewerUncheckedCreateWithoutGrantedByInput> | ProposalViewerCreateWithoutGrantedByInput[] | ProposalViewerUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutGrantedByInput | ProposalViewerCreateOrConnectWithoutGrantedByInput[]
+    upsert?: ProposalViewerUpsertWithWhereUniqueWithoutGrantedByInput | ProposalViewerUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: ProposalViewerCreateManyGrantedByInputEnvelope
+    set?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    disconnect?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    delete?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    connect?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    update?: ProposalViewerUpdateWithWhereUniqueWithoutGrantedByInput | ProposalViewerUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: ProposalViewerUpdateManyWithWhereWithoutGrantedByInput | ProposalViewerUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: ProposalViewerScalarWhereInput | ProposalViewerScalarWhereInput[]
+  }
+
   export type LeaveEditLogUpdateManyWithoutEditedByNestedInput = {
     create?: XOR<LeaveEditLogCreateWithoutEditedByInput, LeaveEditLogUncheckedCreateWithoutEditedByInput> | LeaveEditLogCreateWithoutEditedByInput[] | LeaveEditLogUncheckedCreateWithoutEditedByInput[]
     connectOrCreate?: LeaveEditLogCreateOrConnectWithoutEditedByInput | LeaveEditLogCreateOrConnectWithoutEditedByInput[]
@@ -59556,6 +60911,30 @@ export namespace Prisma {
     update?: TestDriveViewerUpdateWithWhereUniqueWithoutGrantedByInput | TestDriveViewerUpdateWithWhereUniqueWithoutGrantedByInput[]
     updateMany?: TestDriveViewerUpdateManyWithWhereWithoutGrantedByInput | TestDriveViewerUpdateManyWithWhereWithoutGrantedByInput[]
     deleteMany?: TestDriveViewerScalarWhereInput | TestDriveViewerScalarWhereInput[]
+  }
+
+  export type ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<ProposalViewerCreateWithoutEmployeeInput, ProposalViewerUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutEmployeeInput
+    upsert?: ProposalViewerUpsertWithoutEmployeeInput
+    disconnect?: ProposalViewerWhereInput | boolean
+    delete?: ProposalViewerWhereInput | boolean
+    connect?: ProposalViewerWhereUniqueInput
+    update?: XOR<XOR<ProposalViewerUpdateToOneWithWhereWithoutEmployeeInput, ProposalViewerUpdateWithoutEmployeeInput>, ProposalViewerUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<ProposalViewerCreateWithoutGrantedByInput, ProposalViewerUncheckedCreateWithoutGrantedByInput> | ProposalViewerCreateWithoutGrantedByInput[] | ProposalViewerUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: ProposalViewerCreateOrConnectWithoutGrantedByInput | ProposalViewerCreateOrConnectWithoutGrantedByInput[]
+    upsert?: ProposalViewerUpsertWithWhereUniqueWithoutGrantedByInput | ProposalViewerUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: ProposalViewerCreateManyGrantedByInputEnvelope
+    set?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    disconnect?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    delete?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    connect?: ProposalViewerWhereUniqueInput | ProposalViewerWhereUniqueInput[]
+    update?: ProposalViewerUpdateWithWhereUniqueWithoutGrantedByInput | ProposalViewerUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: ProposalViewerUpdateManyWithWhereWithoutGrantedByInput | ProposalViewerUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: ProposalViewerScalarWhereInput | ProposalViewerScalarWhereInput[]
   }
 
   export type LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput = {
@@ -61212,6 +62591,34 @@ export namespace Prisma {
     update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutTestDriveViewersGrantedInput, EmployeeUpdateWithoutTestDriveViewersGrantedInput>, EmployeeUncheckedUpdateWithoutTestDriveViewersGrantedInput>
   }
 
+  export type EmployeeCreateNestedOneWithoutProposalViewerInput = {
+    create?: XOR<EmployeeCreateWithoutProposalViewerInput, EmployeeUncheckedCreateWithoutProposalViewerInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalViewerInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutProposalViewersGrantedInput = {
+    create?: XOR<EmployeeCreateWithoutProposalViewersGrantedInput, EmployeeUncheckedCreateWithoutProposalViewersGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalViewersGrantedInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutProposalViewerNestedInput = {
+    create?: XOR<EmployeeCreateWithoutProposalViewerInput, EmployeeUncheckedCreateWithoutProposalViewerInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalViewerInput
+    upsert?: EmployeeUpsertWithoutProposalViewerInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutProposalViewerInput, EmployeeUpdateWithoutProposalViewerInput>, EmployeeUncheckedUpdateWithoutProposalViewerInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutProposalViewersGrantedNestedInput = {
+    create?: XOR<EmployeeCreateWithoutProposalViewersGrantedInput, EmployeeUncheckedCreateWithoutProposalViewersGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutProposalViewersGrantedInput
+    upsert?: EmployeeUpsertWithoutProposalViewersGrantedInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutProposalViewersGrantedInput, EmployeeUpdateWithoutProposalViewersGrantedInput>, EmployeeUncheckedUpdateWithoutProposalViewersGrantedInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -62226,6 +63633,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -62281,6 +63690,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -62340,6 +63751,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -62395,6 +63808,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -63606,6 +65021,47 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProposalViewerCreateWithoutEmployeeInput = {
+    brand?: $Enums.BrandType | null
+    createdAt?: Date | string
+    grantedBy: EmployeeCreateNestedOneWithoutProposalViewersGrantedInput
+  }
+
+  export type ProposalViewerUncheckedCreateWithoutEmployeeInput = {
+    id?: number
+    brand?: $Enums.BrandType | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type ProposalViewerCreateOrConnectWithoutEmployeeInput = {
+    where: ProposalViewerWhereUniqueInput
+    create: XOR<ProposalViewerCreateWithoutEmployeeInput, ProposalViewerUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type ProposalViewerCreateWithoutGrantedByInput = {
+    brand?: $Enums.BrandType | null
+    createdAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutProposalViewerInput
+  }
+
+  export type ProposalViewerUncheckedCreateWithoutGrantedByInput = {
+    id?: number
+    employeeId: number
+    brand?: $Enums.BrandType | null
+    createdAt?: Date | string
+  }
+
+  export type ProposalViewerCreateOrConnectWithoutGrantedByInput = {
+    where: ProposalViewerWhereUniqueInput
+    create: XOR<ProposalViewerCreateWithoutGrantedByInput, ProposalViewerUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type ProposalViewerCreateManyGrantedByInputEnvelope = {
+    data: ProposalViewerCreateManyGrantedByInput | ProposalViewerCreateManyGrantedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LeaveEditLogCreateWithoutEditedByInput = {
     editedAt?: Date | string
     note: string
@@ -63821,6 +65277,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -63876,6 +65334,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -64773,6 +66233,57 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TestDriveViewer"> | Date | string
   }
 
+  export type ProposalViewerUpsertWithoutEmployeeInput = {
+    update: XOR<ProposalViewerUpdateWithoutEmployeeInput, ProposalViewerUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<ProposalViewerCreateWithoutEmployeeInput, ProposalViewerUncheckedCreateWithoutEmployeeInput>
+    where?: ProposalViewerWhereInput
+  }
+
+  export type ProposalViewerUpdateToOneWithWhereWithoutEmployeeInput = {
+    where?: ProposalViewerWhereInput
+    data: XOR<ProposalViewerUpdateWithoutEmployeeInput, ProposalViewerUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type ProposalViewerUpdateWithoutEmployeeInput = {
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    grantedBy?: EmployeeUpdateOneRequiredWithoutProposalViewersGrantedNestedInput
+  }
+
+  export type ProposalViewerUncheckedUpdateWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalViewerUpsertWithWhereUniqueWithoutGrantedByInput = {
+    where: ProposalViewerWhereUniqueInput
+    update: XOR<ProposalViewerUpdateWithoutGrantedByInput, ProposalViewerUncheckedUpdateWithoutGrantedByInput>
+    create: XOR<ProposalViewerCreateWithoutGrantedByInput, ProposalViewerUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type ProposalViewerUpdateWithWhereUniqueWithoutGrantedByInput = {
+    where: ProposalViewerWhereUniqueInput
+    data: XOR<ProposalViewerUpdateWithoutGrantedByInput, ProposalViewerUncheckedUpdateWithoutGrantedByInput>
+  }
+
+  export type ProposalViewerUpdateManyWithWhereWithoutGrantedByInput = {
+    where: ProposalViewerScalarWhereInput
+    data: XOR<ProposalViewerUpdateManyMutationInput, ProposalViewerUncheckedUpdateManyWithoutGrantedByInput>
+  }
+
+  export type ProposalViewerScalarWhereInput = {
+    AND?: ProposalViewerScalarWhereInput | ProposalViewerScalarWhereInput[]
+    OR?: ProposalViewerScalarWhereInput[]
+    NOT?: ProposalViewerScalarWhereInput | ProposalViewerScalarWhereInput[]
+    id?: IntFilter<"ProposalViewer"> | number
+    employeeId?: IntFilter<"ProposalViewer"> | number
+    brand?: EnumBrandTypeNullableFilter<"ProposalViewer"> | $Enums.BrandType | null
+    grantedById?: IntFilter<"ProposalViewer"> | number
+    createdAt?: DateTimeFilter<"ProposalViewer"> | Date | string
+  }
+
   export type LeaveEditLogUpsertWithWhereUniqueWithoutEditedByInput = {
     where: LeaveEditLogWhereUniqueInput
     update: XOR<LeaveEditLogUpdateWithoutEditedByInput, LeaveEditLogUncheckedUpdateWithoutEditedByInput>
@@ -64853,6 +66364,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -64908,6 +66421,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -64967,6 +66482,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -65022,6 +66539,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -65185,6 +66704,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -65240,6 +66761,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -65305,6 +66828,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -65360,6 +66885,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -65645,6 +67172,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -65700,6 +67229,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -65830,6 +67361,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -65885,6 +67418,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -65969,6 +67504,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -66024,6 +67561,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -66094,6 +67633,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -66149,6 +67690,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -66284,6 +67827,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -66339,6 +67884,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -66510,6 +68057,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -66565,6 +68114,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -66739,6 +68290,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -66794,6 +68347,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -66864,6 +68419,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -66919,6 +68476,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -67098,6 +68657,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -67153,6 +68714,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -67243,6 +68806,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -67298,6 +68863,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -67405,6 +68972,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -67460,6 +69029,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -67546,6 +69117,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -67601,6 +69174,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -67673,6 +69248,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -67728,6 +69305,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -67822,6 +69401,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -67877,6 +69458,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -67972,6 +69555,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -68027,6 +69612,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -68152,6 +69739,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -68207,6 +69796,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -68368,6 +69959,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -68423,6 +70016,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -68508,6 +70103,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -68563,6 +70160,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -68622,6 +70221,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -68677,6 +70278,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -68846,6 +70449,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -68901,6 +70506,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -68992,6 +70599,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69047,6 +70656,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69144,6 +70755,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69199,6 +70812,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69264,6 +70879,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69319,6 +70936,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69463,6 +71082,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69518,6 +71139,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69668,6 +71291,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -69723,6 +71348,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -69879,6 +71506,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69934,6 +71563,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -69988,6 +71619,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -70043,6 +71676,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -70193,6 +71828,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -70248,6 +71885,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -70453,6 +72092,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -70508,6 +72149,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -70567,6 +72210,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -70622,6 +72267,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -70720,6 +72367,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -70775,6 +72424,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -70840,6 +72491,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -70895,6 +72548,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -70949,6 +72604,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -71004,6 +72661,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -71074,6 +72733,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -71129,6 +72790,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -71183,6 +72846,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -71238,6 +72903,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -71334,6 +73001,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -71389,6 +73058,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -71604,6 +73275,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -71659,6 +73332,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -71745,6 +73420,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -71800,6 +73477,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -71854,6 +73533,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -71909,6 +73590,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -71968,6 +73651,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -72023,6 +73708,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -72082,6 +73769,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -72137,6 +73826,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -72207,6 +73898,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72262,6 +73955,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72327,6 +74022,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72382,6 +74079,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72447,6 +74146,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72502,6 +74203,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72556,6 +74259,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -72611,6 +74316,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -72681,6 +74388,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72736,6 +74445,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72790,6 +74501,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -72845,6 +74558,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -72915,6 +74630,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -72970,6 +74687,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73024,6 +74743,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -73079,6 +74800,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -73149,6 +74872,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73204,6 +74929,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73258,6 +74985,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -73313,6 +75042,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -73402,6 +75133,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -73457,6 +75190,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -73516,6 +75251,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -73571,6 +75308,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -73641,6 +75380,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73696,6 +75437,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73797,6 +75540,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73852,6 +75597,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73917,6 +75664,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -73972,6 +75721,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -74330,6 +76081,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -74385,6 +76138,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -74541,6 +76296,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -74596,6 +76353,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -74650,6 +76409,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -74705,6 +76466,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -74764,6 +76527,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -74819,6 +76584,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -74889,6 +76656,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -74944,6 +76713,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -75009,6 +76780,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -75064,6 +76837,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -75118,6 +76893,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -75173,6 +76950,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -75232,6 +77011,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -75287,6 +77068,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -75357,6 +77140,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -75412,6 +77197,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -75477,6 +77264,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -75532,6 +77321,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -75627,6 +77418,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveEditsInput = {
@@ -75682,6 +77475,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveEditsInput = {
@@ -75798,6 +77593,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveEditsInput = {
@@ -75853,6 +77650,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type EmployeeCreateWithoutTestDriveViewerInput = {
@@ -75906,6 +77705,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -75961,6 +77762,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -76020,6 +77823,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
     leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
   }
 
@@ -76075,6 +77880,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
     leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
     testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
   }
 
@@ -76145,6 +77952,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -76200,6 +78009,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -76265,6 +78076,8 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -76320,6 +78133,492 @@ export namespace Prisma {
     leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+  }
+
+  export type EmployeeCreateWithoutProposalViewerInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutProposalViewerInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalUncheckedCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutProposalViewerInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutProposalViewerInput, EmployeeUncheckedCreateWithoutProposalViewerInput>
+  }
+
+  export type EmployeeCreateWithoutProposalViewersGrantedInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutProposalViewersGrantedInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalUncheckedCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutProposalViewersGrantedInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutProposalViewersGrantedInput, EmployeeUncheckedCreateWithoutProposalViewersGrantedInput>
+  }
+
+  export type EmployeeUpsertWithoutProposalViewerInput = {
+    update: XOR<EmployeeUpdateWithoutProposalViewerInput, EmployeeUncheckedUpdateWithoutProposalViewerInput>
+    create: XOR<EmployeeCreateWithoutProposalViewerInput, EmployeeUncheckedCreateWithoutProposalViewerInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutProposalViewerInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutProposalViewerInput, EmployeeUncheckedUpdateWithoutProposalViewerInput>
+  }
+
+  export type EmployeeUpdateWithoutProposalViewerInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutProposalViewerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUncheckedUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+  }
+
+  export type EmployeeUpsertWithoutProposalViewersGrantedInput = {
+    update: XOR<EmployeeUpdateWithoutProposalViewersGrantedInput, EmployeeUncheckedUpdateWithoutProposalViewersGrantedInput>
+    create: XOR<EmployeeCreateWithoutProposalViewersGrantedInput, EmployeeUncheckedCreateWithoutProposalViewersGrantedInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutProposalViewersGrantedInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutProposalViewersGrantedInput, EmployeeUncheckedUpdateWithoutProposalViewersGrantedInput>
+  }
+
+  export type EmployeeUpdateWithoutProposalViewersGrantedInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutProposalViewersGrantedInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUncheckedUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -76974,6 +79273,13 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type ProposalViewerCreateManyGrantedByInput = {
+    id?: number
+    employeeId: number
+    brand?: $Enums.BrandType | null
+    createdAt?: Date | string
+  }
+
   export type LeaveEditLogCreateManyEditedByInput = {
     id?: number
     leaveRequestId: number
@@ -77053,6 +79359,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
   }
 
@@ -77108,6 +79416,8 @@ export namespace Prisma {
     leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
     testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
     testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
   }
 
@@ -78331,6 +80641,26 @@ export namespace Prisma {
   }
 
   export type TestDriveViewerUncheckedUpdateManyWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalViewerUpdateWithoutGrantedByInput = {
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutProposalViewerNestedInput
+  }
+
+  export type ProposalViewerUncheckedUpdateWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalViewerUncheckedUpdateManyWithoutGrantedByInput = {
     id?: IntFieldUpdateOperationsInput | number
     employeeId?: IntFieldUpdateOperationsInput | number
     brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null

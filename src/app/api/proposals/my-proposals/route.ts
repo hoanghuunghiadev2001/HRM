@@ -1,219 +1,217 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+// Danh sách đề xuất theo tab:
+//   todo     — đang tới lượt mình ký / duyệt
+//   mine     — mình đề xuất hoặc tạo hộ
+//   involved — mình nằm trong danh sách ký / duyệt
+//   all      — tất cả (chỉ người được Admin cấp quyền, theo chi nhánh của người đề xuất)
+// Mỗi người chỉ xem đề xuất mình liên quan — kể cả Admin, trừ khi được cấp quyền xem tất cả.
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
+import type { Prisma } from "../../../../../generated/prisma";
+import { getProposalViewScope, scopeWhere } from "@/lib/proposal-access";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
+const TABS = ["todo", "mine", "involved", "all"] as const;
+type Tab = (typeof TABS)[number];
 
-function parseYMDToStart(ymd?: string) {
-  if (!ymd) return undefined;
-  const [y, m, d] = ymd.split("-").map((s) => Number(s));
-  // new Date(year, monthIndex, day, hour, minute, second, ms)
-  return new Date(y, m - 1, d, 0, 0, 0, 0);
-}
-function parseYMDToEnd(ymd?: string) {
-  if (!ymd) return undefined;
-  const [y, m, d] = ymd.split("-").map((s) => Number(s));
-  return new Date(y, m - 1, d, 23, 59, 59, 999);
+const VN_OFFSET = "+07:00";
+const dayStart = (ymd: string) => new Date(`${ymd}T00:00:00${VN_OFFSET}`);
+const dayEnd = (ymd: string) => new Date(`${ymd}T23:59:59.999${VN_OFFSET}`);
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+const person = { select: { id: true, name: true, employeeCode: true } };
+const listInclude = {
+  files: { select: { id: true } },
+  proposer: {
+    select: {
+      id: true,
+      name: true,
+      employeeCode: true,
+      brand: true,
+      workInfo: { select: { department: { select: { name: true } } } },
+    },
+  },
+  createdBy: person,
+  signers: { select: { level: true, status: true, signerId: true, signer: person }, orderBy: { level: "asc" as const } },
+  approvers: { select: { level: true, status: true, approverId: true, approver: person }, orderBy: { level: "asc" as const } },
+} satisfies Prisma.ProposalInclude;
+
+/** Người đang tới lượt (cấp nhỏ nhất còn "pending") */
+function currentStep(p: any): { step: "sign" | "approve"; people: { id: number; name: string }[] } | null {
+  if (p.status === "pending_signatures") {
+    const pending = p.signers.filter((s: any) => s.status === "pending");
+    if (!pending.length) return null;
+    const min = Math.min(...pending.map((s: any) => s.level ?? 0));
+    return { step: "sign", people: pending.filter((s: any) => (s.level ?? 0) === min).map((s: any) => s.signer) };
+  }
+  if (p.status === "waiting_approval") {
+    const pending = p.approvers.filter((a: any) => a.status === "pending");
+    if (!pending.length) return null;
+    const min = Math.min(...pending.map((a: any) => a.level ?? 0));
+    return { step: "approve", people: pending.filter((a: any) => (a.level ?? 0) === min).map((a: any) => a.approver) };
+  }
+  return null;
 }
 
 export async function GET(request: NextRequest) {
+  let me: { id: number; role: string };
   try {
-    // ===== Xác thực token =====
     const token = request.cookies.get("token-hrm")?.value;
-    if (!token) {
-      return NextResponse.json(
-        { error: "Thiếu token xác thực" },
-        { status: 401 },
-      );
-    }
+    if (!token) throw new Error();
+    me = jwt.verify(token, JWT_SECRET) as typeof me;
+  } catch {
+    return NextResponse.json({ error: "Vui lòng đăng nhập" }, { status: 401 });
+  }
 
-    const decoded = jwt.verify(token, JWT_SECRET) as {
-      id: number;
-      role: string;
-      employeeCode: string;
-    };
-    const employeeId = decoded.id;
-    const role = decoded.role;
-    const employeeCode = decoded.employeeCode;
+  const sp = request.nextUrl.searchParams;
+  const tab = (TABS as readonly string[]).includes(sp.get("tab") || "") ? (sp.get("tab") as Tab) : "todo";
+  const page = Math.max(1, parseInt(sp.get("page") || "1", 10) || 1);
+  const pageSize = Math.min(100, Math.max(5, parseInt(sp.get("pageSize") || "10", 10) || 10));
+  const search = (sp.get("search") || "").trim();
+  const status = sp.get("status");
+  const proposalType = sp.get("proposalType");
+  const departmentId = Number(sp.get("departmentId")) || null;
+  const brand = sp.get("brand");
+  const from = sp.get("createdFrom");
+  const to = sp.get("createdTo");
 
-    // ===== Params =====
-    const { searchParams } = request.nextUrl;
-    const page = parseInt(searchParams.get("page") || "1", 10);
-    const pageSize = parseInt(searchParams.get("pageSize") || "10", 10);
-    const search = searchParams.get("search") || "";
-    const status = searchParams.get("status");
-    const proposalType = searchParams.get("proposalType");
-    const departmentId = searchParams.get("departmentId"); // THÊM DÒNG NÀY
-    const createdFrom = searchParams.get("createdFrom") || undefined;
-    const createdTo = searchParams.get("createdTo") || undefined;
-    const skip = (page - 1) * pageSize;
-
-    // ===== Build search filter =====
-    const searchFilter: any = {
-      AND: [],
-    };
-
-    // Search text: title, name, createdBy.name
-    if (search) {
-      searchFilter.OR = [
+  // ===== Bộ lọc chung =====
+  const filters: Prisma.ProposalWhereInput[] = [];
+  if (search) {
+    const idMatch = search.replace(/^#/, "");
+    filters.push({
+      OR: [
         { title: { contains: search } },
         { name: { contains: search } },
         { proposer: { name: { contains: search } } },
-      ];
+        { proposer: { employeeCode: { contains: search } } },
+        ...(/^\d+$/.test(idMatch) ? [{ id: Number(idMatch) }] : []),
+      ],
+    });
+  }
+  if (status) filters.push({ status: status as any });
+  if (proposalType === "TEST_DRIVE") filters.push({ proposalType: "VEHICLE", testDrive: true });
+  else if (proposalType) filters.push({ proposalType: proposalType as any });
+  if (departmentId) filters.push({ proposer: { workInfo: { departmentId } } });
+  if (brand === "TBD" || brand === "TMP") filters.push({ proposer: { brand } });
+  if ((from && DAY.test(from)) || (to && DAY.test(to)))
+    filters.push({
+      createdAt: {
+        ...(from && DAY.test(from) ? { gte: dayStart(from) } : {}),
+        ...(to && DAY.test(to) ? { lte: dayEnd(to) } : {}),
+      },
+    });
+
+  try {
+    // ===== Việc đang tới lượt mình (để đếm, đánh dấu và tab "todo") =====
+    const candidates = await prisma.proposal.findMany({
+      where: {
+        AND: filters,
+        OR: [
+          { status: "pending_signatures", signers: { some: { signerId: me.id, status: "pending" } } },
+          { status: "waiting_approval", approvers: { some: { approverId: me.id, status: "pending" } } },
+        ],
+      },
+      select: {
+        id: true,
+        status: true,
+        signers: { select: { level: true, status: true, signerId: true, signer: person } },
+        approvers: { select: { level: true, status: true, approverId: true, approver: person } },
+      },
+    });
+    const myAction = new Map<number, "sign" | "approve">();
+    for (const c of candidates) {
+      const cur = currentStep(c);
+      if (cur && cur.people.some((p) => p.id === me.id)) myAction.set(c.id, cur.step);
     }
 
-    // Filter theo trạng thái
-    if (status) {
-      searchFilter.status = status;
-    }
-    if (departmentId) {
-      searchFilter.AND.push({
-        proposer: {
-          workInfo: {
-            departmentId: parseInt(departmentId, 10),
-          },
-        },
-      });
-    }
+    const scope = await getProposalViewScope(me.id);
+    const tabWhere: Record<Tab, Prisma.ProposalWhereInput | null> = {
+      todo: { id: { in: [...myAction.keys()] } },
+      mine: { OR: [{ proposerId: me.id }, { createdById: me.id }] },
+      involved: {
+        OR: [{ signers: { some: { signerId: me.id } } }, { approvers: { some: { approverId: me.id } } }],
+      },
+      all: scope ? scopeWhere(scope) : null,
+    };
 
-    // Filter theo loại proposal
-    if (proposalType) {
-      searchFilter.proposalType = proposalType;
-    }
+    if (tab === "all" && !scope)
+      return NextResponse.json(
+        { error: "Bạn chưa được cấp quyền xem tất cả đề xuất" },
+        { status: 403 },
+      );
 
-    // Filter theo ngày tạo (FIXED)
-    if (createdFrom || createdTo) {
-      // Nếu cả hai bằng nhau (chọn 1 ngày), dùng startOfDay..endOfDay
-      const fromDate = createdFrom ? parseYMDToStart(createdFrom) : undefined;
-      const toDate = createdTo ? parseYMDToEnd(createdTo) : undefined;
+    const where: Prisma.ProposalWhereInput = { AND: [...filters, tabWhere[tab]!] };
+    const countOf = (t: Tab) =>
+      t === "todo"
+        ? Promise.resolve(myAction.size)
+        : tabWhere[t]
+          ? prisma.proposal.count({ where: { AND: [...filters, tabWhere[t]!] } })
+          : Promise.resolve(null);
 
-      // Nếu chỉ truyền createdTo từ frontend (ví dụ user chỉ chọn 1 tham số), vẫn xử lý đúng
-      searchFilter.createdAt = {};
-      if (fromDate) searchFilter.createdAt.gte = fromDate;
-      if (toDate) searchFilter.createdAt.lte = toDate;
-    }
-
-    // ===== 1. CREATED PROPOSALS =====
-    const createdWhere =
-      role === "ADMIN" || employeeCode === "00016" || employeeCode === "00019"
-        ? { ...searchFilter }
-        : {
-            AND: [
-              searchFilter,
-              {
-                OR: [
-                  { createdById: employeeId },
-                  { signers: { some: { signerId: employeeId } } },
-                  { approvers: { some: { approverId: employeeId } } },
-                ],
-              },
-            ],
-          };
-
-    const [created, createdTotal] = await Promise.all([
+    const [rows, total, cMine, cInvolved, cAll] = await Promise.all([
       prisma.proposal.findMany({
-        where: createdWhere,
-        include: defaultInclude(),
-        skip,
-        take: pageSize,
+        where,
+        include: listInclude,
         orderBy: { createdAt: "desc" },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
       }),
-      prisma.proposal.count({ where: createdWhere }),
+      prisma.proposal.count({ where }),
+      countOf("mine"),
+      countOf("involved"),
+      countOf("all"),
     ]);
 
-    // ===== 2. NEED TO SIGN =====
-    const need_to_sign_all = await prisma.proposal.findMany({
-      where: {
-        ...searchFilter,
-        signers: { some: { status: "pending", signerId: employeeId } },
-      },
-      include: { ...defaultInclude(), signers: true },
+    const data = rows.map((p) => {
+      const cur = currentStep(p);
+      const people = [...p.signers, ...p.approvers];
+      return {
+        id: p.id,
+        name: p.name,
+        title: p.title,
+        description: p.description,
+        status: p.status,
+        proposalType: p.proposalType,
+        testDrive: p.testDrive,
+        createdAt: p.createdAt,
+        vehicleAmount: p.vehicleAmount,
+        paidAt: p.paidAt,
+        fileCount: p.files.length,
+        proposer: {
+          id: p.proposer.id,
+          name: p.proposer.name,
+          employeeCode: p.proposer.employeeCode,
+          brand: p.proposer.brand,
+          department: p.proposer.workInfo?.department?.name ?? null,
+        },
+        createdBy: p.createdBy,
+        progress: {
+          done: people.filter((x) => x.status === "approved").length,
+          total: people.length,
+        },
+        waiting: cur ? { step: cur.step, names: cur.people.map((x) => x.name) } : null,
+        myAction: myAction.get(p.id) ?? null,
+        isMine: p.proposerId === me.id || p.createdById === me.id,
+      };
     });
 
-    const need_to_sign_filtered = need_to_sign_all.filter((p) => {
-      if (p.status !== "pending_signatures") return false;
-
-      const pending = p.signers.filter((s) => s.status === "pending");
-
-      if (pending.length === 0) return false;
-      const minLevel = Math.min(...pending.map((s) => s.level));
-      return pending.some(
-        (s) => s.level === minLevel && s.signerId === employeeId,
-      );
-    });
-
-    const needToSignTotal = need_to_sign_filtered.length;
-    const need_to_sign = need_to_sign_filtered.slice(skip, skip + pageSize);
-
-    // ===== 3. NEED TO APPROVE =====
-    const need_to_approve_all = await prisma.proposal.findMany({
-      where: {
-        ...searchFilter,
-        status: "waiting_approval",
-        approvers: { some: { status: "pending", approverId: employeeId } },
-      },
-      include: { ...defaultInclude(), approvers: true },
-    });
-
-    const need_to_approve_filtered = need_to_approve_all.filter((p) => {
-      const pending = p.approvers.filter((a) => a.status === "pending");
-      if (pending.length === 0) return false;
-      const minLevel = Math.min(...pending.map((a) => Number(a.level)));
-      return pending.some(
-        (a) => a.level === minLevel && a.approverId === employeeId,
-      );
-    });
-
-    const needToApproveTotal = need_to_approve_filtered.length;
-    const need_to_approve = need_to_approve_filtered.slice(
-      skip,
-      skip + pageSize,
-    );
-
-    // ===== Response =====
     return NextResponse.json({
+      tab,
       page,
       pageSize,
-      search,
-      status,
-      proposalType,
-      created: { data: created, total: createdTotal },
-      need_to_sign: { data: need_to_sign, total: needToSignTotal },
-      need_to_approve: { data: need_to_approve, total: needToApproveTotal },
+      total,
+      data,
+      counts: { todo: myAction.size, mine: cMine, involved: cInvolved, all: cAll },
+      canViewAll: !!scope,
+      scopeBrand: scope?.brand ?? null,
     });
   } catch (error) {
-    console.error("❌ Lỗi khi lấy proposal:", error);
-    return NextResponse.json(
-      { message: "Lỗi máy chủ nội bộ" },
-      { status: 500 },
-    );
+    console.error("❌ Lỗi khi lấy danh sách đề xuất:", error);
+    return NextResponse.json({ error: "Lỗi máy chủ nội bộ" }, { status: 500 });
   }
-}
-
-// ===== INCLUDE MẶC ĐỊNH =====
-function defaultInclude() {
-  return {
-    files: {
-      select: { id: true, filename: true, mimeType: true, fileSize: true },
-    },
-    proposer: { select: { id: true, name: true, employeeCode: true } },
-    createdBy: { select: { id: true, name: true, employeeCode: true } },
-    signers: {
-      select: {
-        level: true,
-        status: true,
-        signerId: true,
-        signer: { select: { id: true, name: true, employeeCode: true } },
-      },
-    },
-    approvers: {
-      select: {
-        level: true,
-        status: true,
-        approverId: true,
-        approver: { select: { id: true, name: true, employeeCode: true } },
-      },
-    },
-  };
 }
