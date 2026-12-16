@@ -624,6 +624,41 @@ exports.Prisma.ProposalVehicleCancellerScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.HolidayScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  name: 'name',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AttendanceAlertExemptScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  note: 'note',
+  grantedById: 'grantedById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AttendanceAlertLogScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  date: 'date',
+  status: 'status',
+  toEmails: 'toEmails',
+  ccEmails: 'ccEmails',
+  error: 'error',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AppSettingScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -803,6 +838,26 @@ exports.Prisma.LeaveEditLogOrderByRelevanceFieldEnum = {
   before: 'before',
   after: 'after'
 };
+
+exports.Prisma.HolidayOrderByRelevanceFieldEnum = {
+  name: 'name'
+};
+
+exports.Prisma.AttendanceAlertExemptOrderByRelevanceFieldEnum = {
+  note: 'note'
+};
+
+exports.Prisma.AttendanceAlertLogOrderByRelevanceFieldEnum = {
+  status: 'status',
+  toEmails: 'toEmails',
+  ccEmails: 'ccEmails',
+  error: 'error'
+};
+
+exports.Prisma.AppSettingOrderByRelevanceFieldEnum = {
+  key: 'key',
+  value: 'value'
+};
 exports.Sex = exports.$Enums.Sex = {
   MALE: 'MALE',
   FEMALE: 'FEMALE'
@@ -907,7 +962,11 @@ exports.Prisma.ModelName = {
   LeaveEditLog: 'LeaveEditLog',
   TestDriveViewer: 'TestDriveViewer',
   ProposalViewer: 'ProposalViewer',
-  ProposalVehicleCanceller: 'ProposalVehicleCanceller'
+  ProposalVehicleCanceller: 'ProposalVehicleCanceller',
+  Holiday: 'Holiday',
+  AttendanceAlertExempt: 'AttendanceAlertExempt',
+  AttendanceAlertLog: 'AttendanceAlertLog',
+  AppSetting: 'AppSetting'
 };
 
 /**

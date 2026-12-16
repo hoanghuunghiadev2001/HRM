@@ -32,6 +32,7 @@ const PUBLIC_API = [
   // khóa bí mật ở header "Authorization: Bearer ..." (sai khóa → 401)
   "/api/attendance/sync",
   "/api/attendance/reconcile", // zk-service đối soát dữ liệu (cùng khóa Bearer, chỉ đọc)
+  "/api/cron/attendance-alert", // cảnh báo không chấm công vào (khóa Bearer, API tự kiểm tra)
 ];
 
 const isPublicApi = (pathname: string) =>

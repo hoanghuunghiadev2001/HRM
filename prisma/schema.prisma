@@ -112,6 +112,9 @@ model Employee {
   proposalVehicleCanceller         ProposalVehicleCanceller?   @relation("ProposalVehicleCancellerEmployee")
   proposalVehicleCancellersGranted ProposalVehicleCanceller[]  @relation("ProposalVehicleCancellerGranter")
   leaveEdits                       LeaveEditLog[]
+  attendanceAlertExempt            AttendanceAlertExempt?      @relation("AttendanceAlertExemptEmployee")
+  attendanceAlertExemptsGranted    AttendanceAlertExempt[]     @relation("AttendanceAlertExemptGranter")
+  attendanceAlertLogs              AttendanceAlertLog[]
 
   @@index([employeeCode])
   @@index([managerId])
@@ -870,4 +873,52 @@ model ProposalVehicleCanceller {
   grantedBy   Employee   @relation("ProposalVehicleCancellerGranter", fields: [grantedById], references: [id])
 
   @@index([grantedById])
+}
+
+/// Ngày nghỉ lễ (theo ngày VN) — không gửi cảnh báo "không có chấm công vào"
+model Holiday {
+  id          Int      @id @default(autoincrement())
+  date        DateTime @unique @db.Date
+  name        String   @db.VarChar(200)
+  createdById Int?
+  createdAt   DateTime @default(now())
+}
+
+/// Nhân viên được miễn cảnh báo "không có chấm công vào" (lãnh đạo, người không chấm công...)
+model AttendanceAlertExempt {
+  id          Int      @id @default(autoincrement())
+  employeeId  Int      @unique
+  note        String?  @db.VarChar(255)
+  grantedById Int
+  createdAt   DateTime @default(now())
+  employee    Employee @relation("AttendanceAlertExemptEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee @relation("AttendanceAlertExemptGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
+}
+
+/// Nhật ký email "không có chấm công vào": mỗi nhân viên tối đa 1 dòng / ngày (chống gửi trùng)
+/// status: sending | sent | failed | skipped (không có email / đã tắt mail)
+model AttendanceAlertLog {
+  id         Int      @id @default(autoincrement())
+  employeeId Int
+  date       DateTime @db.Date
+  status     String   @db.VarChar(20)
+  toEmails   String?  @db.Text
+  ccEmails   String?  @db.Text
+  error      String?  @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, date])
+  @@index([date])
+}
+
+/// Cài đặt hệ thống dạng khóa / giá trị (vd attendanceAlert.enabled = "true")
+model AppSetting {
+  key         String   @id @db.VarChar(100)
+  value       String   @db.Text
+  updatedById Int?
+  updatedAt   DateTime @updatedAt
 }

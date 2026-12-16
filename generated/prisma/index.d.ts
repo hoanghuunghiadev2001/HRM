@@ -218,6 +218,27 @@ export type ProposalViewer = $Result.DefaultSelection<Prisma.$ProposalViewerPayl
  * Người được Admin cho RÚT đề xuất xe (nội bộ + GSM) kể cả khi đã duyệt; brand null = tất cả chi nhánh
  */
 export type ProposalVehicleCanceller = $Result.DefaultSelection<Prisma.$ProposalVehicleCancellerPayload>
+/**
+ * Model Holiday
+ * Ngày nghỉ lễ (theo ngày VN) — không gửi cảnh báo "không có chấm công vào"
+ */
+export type Holiday = $Result.DefaultSelection<Prisma.$HolidayPayload>
+/**
+ * Model AttendanceAlertExempt
+ * Nhân viên được miễn cảnh báo "không có chấm công vào" (lãnh đạo, người không chấm công...)
+ */
+export type AttendanceAlertExempt = $Result.DefaultSelection<Prisma.$AttendanceAlertExemptPayload>
+/**
+ * Model AttendanceAlertLog
+ * Nhật ký email "không có chấm công vào": mỗi nhân viên tối đa 1 dòng / ngày (chống gửi trùng)
+ * status: sending | sent | failed | skipped (không có email / đã tắt mail)
+ */
+export type AttendanceAlertLog = $Result.DefaultSelection<Prisma.$AttendanceAlertLogPayload>
+/**
+ * Model AppSetting
+ * Cài đặt hệ thống dạng khóa / giá trị (vd attendanceAlert.enabled = "true")
+ */
+export type AppSetting = $Result.DefaultSelection<Prisma.$AppSettingPayload>
 
 /**
  * Enums
@@ -890,6 +911,46 @@ export class PrismaClient<
     * ```
     */
   get proposalVehicleCanceller(): Prisma.ProposalVehicleCancellerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.holiday`: Exposes CRUD operations for the **Holiday** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Holidays
+    * const holidays = await prisma.holiday.findMany()
+    * ```
+    */
+  get holiday(): Prisma.HolidayDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.attendanceAlertExempt`: Exposes CRUD operations for the **AttendanceAlertExempt** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AttendanceAlertExempts
+    * const attendanceAlertExempts = await prisma.attendanceAlertExempt.findMany()
+    * ```
+    */
+  get attendanceAlertExempt(): Prisma.AttendanceAlertExemptDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.attendanceAlertLog`: Exposes CRUD operations for the **AttendanceAlertLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AttendanceAlertLogs
+    * const attendanceAlertLogs = await prisma.attendanceAlertLog.findMany()
+    * ```
+    */
+  get attendanceAlertLog(): Prisma.AttendanceAlertLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.appSetting`: Exposes CRUD operations for the **AppSetting** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AppSettings
+    * const appSettings = await prisma.appSetting.findMany()
+    * ```
+    */
+  get appSetting(): Prisma.AppSettingDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1371,7 +1432,11 @@ export namespace Prisma {
     LeaveEditLog: 'LeaveEditLog',
     TestDriveViewer: 'TestDriveViewer',
     ProposalViewer: 'ProposalViewer',
-    ProposalVehicleCanceller: 'ProposalVehicleCanceller'
+    ProposalVehicleCanceller: 'ProposalVehicleCanceller',
+    Holiday: 'Holiday',
+    AttendanceAlertExempt: 'AttendanceAlertExempt',
+    AttendanceAlertLog: 'AttendanceAlertLog',
+    AppSetting: 'AppSetting'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1390,7 +1455,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission" | "proposalVehicleBooking" | "proposalPrintLog" | "accountant" | "leaveEditor" | "leaveEditLog" | "testDriveViewer" | "proposalViewer" | "proposalVehicleCanceller"
+      modelProps: "file" | "vehicle" | "employee" | "department" | "position" | "workInfo" | "contactInfo" | "leaveRequest" | "leaveRequestDay" | "leaveBalance" | "leaveApprovalStep" | "leaveApprovalStepApprover" | "attendanceImportLog" | "attendance" | "kPI" | "kPIEmployee" | "kPIEntry" | "proposal" | "proposalSigner" | "proposalApprover" | "emailActionToken" | "asset" | "assetAssignment" | "notification" | "compensatoryLeave" | "lunchMenu" | "salary" | "salaryBatch" | "salaryViewPermission" | "pushSubscription" | "notificationPreference" | "userNotification" | "leaveViewPermission" | "proposalVehicleBooking" | "proposalPrintLog" | "accountant" | "leaveEditor" | "leaveEditLog" | "testDriveViewer" | "proposalViewer" | "proposalVehicleCanceller" | "holiday" | "attendanceAlertExempt" | "attendanceAlertLog" | "appSetting"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4100,6 +4165,270 @@ export namespace Prisma {
           }
         }
       }
+      Holiday: {
+        payload: Prisma.$HolidayPayload<ExtArgs>
+        fields: Prisma.HolidayFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HolidayFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HolidayFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload>
+          }
+          findFirst: {
+            args: Prisma.HolidayFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HolidayFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload>
+          }
+          findMany: {
+            args: Prisma.HolidayFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload>[]
+          }
+          create: {
+            args: Prisma.HolidayCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload>
+          }
+          createMany: {
+            args: Prisma.HolidayCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.HolidayDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload>
+          }
+          update: {
+            args: Prisma.HolidayUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload>
+          }
+          deleteMany: {
+            args: Prisma.HolidayDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HolidayUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.HolidayUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HolidayPayload>
+          }
+          aggregate: {
+            args: Prisma.HolidayAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHoliday>
+          }
+          groupBy: {
+            args: Prisma.HolidayGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HolidayGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HolidayCountArgs<ExtArgs>
+            result: $Utils.Optional<HolidayCountAggregateOutputType> | number
+          }
+        }
+      }
+      AttendanceAlertExempt: {
+        payload: Prisma.$AttendanceAlertExemptPayload<ExtArgs>
+        fields: Prisma.AttendanceAlertExemptFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AttendanceAlertExemptFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AttendanceAlertExemptFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload>
+          }
+          findFirst: {
+            args: Prisma.AttendanceAlertExemptFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AttendanceAlertExemptFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload>
+          }
+          findMany: {
+            args: Prisma.AttendanceAlertExemptFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload>[]
+          }
+          create: {
+            args: Prisma.AttendanceAlertExemptCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload>
+          }
+          createMany: {
+            args: Prisma.AttendanceAlertExemptCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.AttendanceAlertExemptDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload>
+          }
+          update: {
+            args: Prisma.AttendanceAlertExemptUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload>
+          }
+          deleteMany: {
+            args: Prisma.AttendanceAlertExemptDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AttendanceAlertExemptUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AttendanceAlertExemptUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertExemptPayload>
+          }
+          aggregate: {
+            args: Prisma.AttendanceAlertExemptAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAttendanceAlertExempt>
+          }
+          groupBy: {
+            args: Prisma.AttendanceAlertExemptGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AttendanceAlertExemptGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AttendanceAlertExemptCountArgs<ExtArgs>
+            result: $Utils.Optional<AttendanceAlertExemptCountAggregateOutputType> | number
+          }
+        }
+      }
+      AttendanceAlertLog: {
+        payload: Prisma.$AttendanceAlertLogPayload<ExtArgs>
+        fields: Prisma.AttendanceAlertLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AttendanceAlertLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AttendanceAlertLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload>
+          }
+          findFirst: {
+            args: Prisma.AttendanceAlertLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AttendanceAlertLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload>
+          }
+          findMany: {
+            args: Prisma.AttendanceAlertLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload>[]
+          }
+          create: {
+            args: Prisma.AttendanceAlertLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload>
+          }
+          createMany: {
+            args: Prisma.AttendanceAlertLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.AttendanceAlertLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload>
+          }
+          update: {
+            args: Prisma.AttendanceAlertLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.AttendanceAlertLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AttendanceAlertLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AttendanceAlertLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AttendanceAlertLogPayload>
+          }
+          aggregate: {
+            args: Prisma.AttendanceAlertLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAttendanceAlertLog>
+          }
+          groupBy: {
+            args: Prisma.AttendanceAlertLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AttendanceAlertLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AttendanceAlertLogCountArgs<ExtArgs>
+            result: $Utils.Optional<AttendanceAlertLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      AppSetting: {
+        payload: Prisma.$AppSettingPayload<ExtArgs>
+        fields: Prisma.AppSettingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AppSettingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AppSettingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          findFirst: {
+            args: Prisma.AppSettingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AppSettingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          findMany: {
+            args: Prisma.AppSettingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+          }
+          create: {
+            args: Prisma.AppSettingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          createMany: {
+            args: Prisma.AppSettingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.AppSettingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          update: {
+            args: Prisma.AppSettingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          deleteMany: {
+            args: Prisma.AppSettingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AppSettingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AppSettingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          aggregate: {
+            args: Prisma.AppSettingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAppSetting>
+          }
+          groupBy: {
+            args: Prisma.AppSettingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AppSettingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AppSettingCountArgs<ExtArgs>
+            result: $Utils.Optional<AppSettingCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4237,6 +4566,10 @@ export namespace Prisma {
     testDriveViewer?: TestDriveViewerOmit
     proposalViewer?: ProposalViewerOmit
     proposalVehicleCanceller?: ProposalVehicleCancellerOmit
+    holiday?: HolidayOmit
+    attendanceAlertExempt?: AttendanceAlertExemptOmit
+    attendanceAlertLog?: AttendanceAlertLogOmit
+    appSetting?: AppSettingOmit
   }
 
   /* Types for Logging */
@@ -4421,6 +4754,8 @@ export namespace Prisma {
     proposalViewersGranted: number
     proposalVehicleCancellersGranted: number
     leaveEdits: number
+    attendanceAlertExemptsGranted: number
+    attendanceAlertLogs: number
   }
 
   export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4457,6 +4792,8 @@ export namespace Prisma {
     proposalViewersGranted?: boolean | EmployeeCountOutputTypeCountProposalViewersGrantedArgs
     proposalVehicleCancellersGranted?: boolean | EmployeeCountOutputTypeCountProposalVehicleCancellersGrantedArgs
     leaveEdits?: boolean | EmployeeCountOutputTypeCountLeaveEditsArgs
+    attendanceAlertExemptsGranted?: boolean | EmployeeCountOutputTypeCountAttendanceAlertExemptsGrantedArgs
+    attendanceAlertLogs?: boolean | EmployeeCountOutputTypeCountAttendanceAlertLogsArgs
   }
 
   // Custom InputTypes
@@ -4699,6 +5036,20 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountLeaveEditsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LeaveEditLogWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountAttendanceAlertExemptsGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AttendanceAlertExemptWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountAttendanceAlertLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AttendanceAlertLogWhereInput
   }
 
 
@@ -7509,6 +7860,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: boolean | Employee$proposalVehicleCancellerArgs<ExtArgs>
     proposalVehicleCancellersGranted?: boolean | Employee$proposalVehicleCancellersGrantedArgs<ExtArgs>
     leaveEdits?: boolean | Employee$leaveEditsArgs<ExtArgs>
+    attendanceAlertExempt?: boolean | Employee$attendanceAlertExemptArgs<ExtArgs>
+    attendanceAlertExemptsGranted?: boolean | Employee$attendanceAlertExemptsGrantedArgs<ExtArgs>
+    attendanceAlertLogs?: boolean | Employee$attendanceAlertLogsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
 
@@ -7577,6 +7931,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: boolean | Employee$proposalVehicleCancellerArgs<ExtArgs>
     proposalVehicleCancellersGranted?: boolean | Employee$proposalVehicleCancellersGrantedArgs<ExtArgs>
     leaveEdits?: boolean | Employee$leaveEditsArgs<ExtArgs>
+    attendanceAlertExempt?: boolean | Employee$attendanceAlertExemptArgs<ExtArgs>
+    attendanceAlertExemptsGranted?: boolean | Employee$attendanceAlertExemptsGrantedArgs<ExtArgs>
+    attendanceAlertLogs?: boolean | Employee$attendanceAlertLogsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -7627,6 +7984,9 @@ export namespace Prisma {
       proposalVehicleCanceller: Prisma.$ProposalVehicleCancellerPayload<ExtArgs> | null
       proposalVehicleCancellersGranted: Prisma.$ProposalVehicleCancellerPayload<ExtArgs>[]
       leaveEdits: Prisma.$LeaveEditLogPayload<ExtArgs>[]
+      attendanceAlertExempt: Prisma.$AttendanceAlertExemptPayload<ExtArgs> | null
+      attendanceAlertExemptsGranted: Prisma.$AttendanceAlertExemptPayload<ExtArgs>[]
+      attendanceAlertLogs: Prisma.$AttendanceAlertLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -8027,6 +8387,9 @@ export namespace Prisma {
     proposalVehicleCanceller<T extends Employee$proposalVehicleCancellerArgs<ExtArgs> = {}>(args?: Subset<T, Employee$proposalVehicleCancellerArgs<ExtArgs>>): Prisma__ProposalVehicleCancellerClient<$Result.GetResult<Prisma.$ProposalVehicleCancellerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     proposalVehicleCancellersGranted<T extends Employee$proposalVehicleCancellersGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$proposalVehicleCancellersGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalVehicleCancellerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveEdits<T extends Employee$leaveEditsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$leaveEditsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveEditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    attendanceAlertExempt<T extends Employee$attendanceAlertExemptArgs<ExtArgs> = {}>(args?: Subset<T, Employee$attendanceAlertExemptArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    attendanceAlertExemptsGranted<T extends Employee$attendanceAlertExemptsGrantedArgs<ExtArgs> = {}>(args?: Subset<T, Employee$attendanceAlertExemptsGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    attendanceAlertLogs<T extends Employee$attendanceAlertLogsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$attendanceAlertLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9411,6 +9774,73 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LeaveEditLogScalarFieldEnum | LeaveEditLogScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.attendanceAlertExempt
+   */
+  export type Employee$attendanceAlertExemptArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    where?: AttendanceAlertExemptWhereInput
+  }
+
+  /**
+   * Employee.attendanceAlertExemptsGranted
+   */
+  export type Employee$attendanceAlertExemptsGrantedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    where?: AttendanceAlertExemptWhereInput
+    orderBy?: AttendanceAlertExemptOrderByWithRelationInput | AttendanceAlertExemptOrderByWithRelationInput[]
+    cursor?: AttendanceAlertExemptWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AttendanceAlertExemptScalarFieldEnum | AttendanceAlertExemptScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.attendanceAlertLogs
+   */
+  export type Employee$attendanceAlertLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    where?: AttendanceAlertLogWhereInput
+    orderBy?: AttendanceAlertLogOrderByWithRelationInput | AttendanceAlertLogOrderByWithRelationInput[]
+    cursor?: AttendanceAlertLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AttendanceAlertLogScalarFieldEnum | AttendanceAlertLogScalarFieldEnum[]
   }
 
   /**
@@ -49080,6 +49510,3817 @@ export namespace Prisma {
 
 
   /**
+   * Model Holiday
+   */
+
+  export type AggregateHoliday = {
+    _count: HolidayCountAggregateOutputType | null
+    _avg: HolidayAvgAggregateOutputType | null
+    _sum: HolidaySumAggregateOutputType | null
+    _min: HolidayMinAggregateOutputType | null
+    _max: HolidayMaxAggregateOutputType | null
+  }
+
+  export type HolidayAvgAggregateOutputType = {
+    id: number | null
+    createdById: number | null
+  }
+
+  export type HolidaySumAggregateOutputType = {
+    id: number | null
+    createdById: number | null
+  }
+
+  export type HolidayMinAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    name: string | null
+    createdById: number | null
+    createdAt: Date | null
+  }
+
+  export type HolidayMaxAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    name: string | null
+    createdById: number | null
+    createdAt: Date | null
+  }
+
+  export type HolidayCountAggregateOutputType = {
+    id: number
+    date: number
+    name: number
+    createdById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type HolidayAvgAggregateInputType = {
+    id?: true
+    createdById?: true
+  }
+
+  export type HolidaySumAggregateInputType = {
+    id?: true
+    createdById?: true
+  }
+
+  export type HolidayMinAggregateInputType = {
+    id?: true
+    date?: true
+    name?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type HolidayMaxAggregateInputType = {
+    id?: true
+    date?: true
+    name?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type HolidayCountAggregateInputType = {
+    id?: true
+    date?: true
+    name?: true
+    createdById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type HolidayAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Holiday to aggregate.
+     */
+    where?: HolidayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Holidays to fetch.
+     */
+    orderBy?: HolidayOrderByWithRelationInput | HolidayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HolidayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Holidays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Holidays.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Holidays
+    **/
+    _count?: true | HolidayCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HolidayAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HolidaySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HolidayMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HolidayMaxAggregateInputType
+  }
+
+  export type GetHolidayAggregateType<T extends HolidayAggregateArgs> = {
+        [P in keyof T & keyof AggregateHoliday]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHoliday[P]>
+      : GetScalarType<T[P], AggregateHoliday[P]>
+  }
+
+
+
+
+  export type HolidayGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HolidayWhereInput
+    orderBy?: HolidayOrderByWithAggregationInput | HolidayOrderByWithAggregationInput[]
+    by: HolidayScalarFieldEnum[] | HolidayScalarFieldEnum
+    having?: HolidayScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HolidayCountAggregateInputType | true
+    _avg?: HolidayAvgAggregateInputType
+    _sum?: HolidaySumAggregateInputType
+    _min?: HolidayMinAggregateInputType
+    _max?: HolidayMaxAggregateInputType
+  }
+
+  export type HolidayGroupByOutputType = {
+    id: number
+    date: Date
+    name: string
+    createdById: number | null
+    createdAt: Date
+    _count: HolidayCountAggregateOutputType | null
+    _avg: HolidayAvgAggregateOutputType | null
+    _sum: HolidaySumAggregateOutputType | null
+    _min: HolidayMinAggregateOutputType | null
+    _max: HolidayMaxAggregateOutputType | null
+  }
+
+  type GetHolidayGroupByPayload<T extends HolidayGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HolidayGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HolidayGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HolidayGroupByOutputType[P]>
+            : GetScalarType<T[P], HolidayGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HolidaySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    name?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["holiday"]>
+
+
+
+  export type HolidaySelectScalar = {
+    id?: boolean
+    date?: boolean
+    name?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+  }
+
+  export type HolidayOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "date" | "name" | "createdById" | "createdAt", ExtArgs["result"]["holiday"]>
+
+  export type $HolidayPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Holiday"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      date: Date
+      name: string
+      createdById: number | null
+      createdAt: Date
+    }, ExtArgs["result"]["holiday"]>
+    composites: {}
+  }
+
+  type HolidayGetPayload<S extends boolean | null | undefined | HolidayDefaultArgs> = $Result.GetResult<Prisma.$HolidayPayload, S>
+
+  type HolidayCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HolidayFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HolidayCountAggregateInputType | true
+    }
+
+  export interface HolidayDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Holiday'], meta: { name: 'Holiday' } }
+    /**
+     * Find zero or one Holiday that matches the filter.
+     * @param {HolidayFindUniqueArgs} args - Arguments to find a Holiday
+     * @example
+     * // Get one Holiday
+     * const holiday = await prisma.holiday.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HolidayFindUniqueArgs>(args: SelectSubset<T, HolidayFindUniqueArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Holiday that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HolidayFindUniqueOrThrowArgs} args - Arguments to find a Holiday
+     * @example
+     * // Get one Holiday
+     * const holiday = await prisma.holiday.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HolidayFindUniqueOrThrowArgs>(args: SelectSubset<T, HolidayFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Holiday that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayFindFirstArgs} args - Arguments to find a Holiday
+     * @example
+     * // Get one Holiday
+     * const holiday = await prisma.holiday.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HolidayFindFirstArgs>(args?: SelectSubset<T, HolidayFindFirstArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Holiday that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayFindFirstOrThrowArgs} args - Arguments to find a Holiday
+     * @example
+     * // Get one Holiday
+     * const holiday = await prisma.holiday.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HolidayFindFirstOrThrowArgs>(args?: SelectSubset<T, HolidayFindFirstOrThrowArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Holidays that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Holidays
+     * const holidays = await prisma.holiday.findMany()
+     * 
+     * // Get first 10 Holidays
+     * const holidays = await prisma.holiday.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const holidayWithIdOnly = await prisma.holiday.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HolidayFindManyArgs>(args?: SelectSubset<T, HolidayFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Holiday.
+     * @param {HolidayCreateArgs} args - Arguments to create a Holiday.
+     * @example
+     * // Create one Holiday
+     * const Holiday = await prisma.holiday.create({
+     *   data: {
+     *     // ... data to create a Holiday
+     *   }
+     * })
+     * 
+     */
+    create<T extends HolidayCreateArgs>(args: SelectSubset<T, HolidayCreateArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Holidays.
+     * @param {HolidayCreateManyArgs} args - Arguments to create many Holidays.
+     * @example
+     * // Create many Holidays
+     * const holiday = await prisma.holiday.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HolidayCreateManyArgs>(args?: SelectSubset<T, HolidayCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Holiday.
+     * @param {HolidayDeleteArgs} args - Arguments to delete one Holiday.
+     * @example
+     * // Delete one Holiday
+     * const Holiday = await prisma.holiday.delete({
+     *   where: {
+     *     // ... filter to delete one Holiday
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HolidayDeleteArgs>(args: SelectSubset<T, HolidayDeleteArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Holiday.
+     * @param {HolidayUpdateArgs} args - Arguments to update one Holiday.
+     * @example
+     * // Update one Holiday
+     * const holiday = await prisma.holiday.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HolidayUpdateArgs>(args: SelectSubset<T, HolidayUpdateArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Holidays.
+     * @param {HolidayDeleteManyArgs} args - Arguments to filter Holidays to delete.
+     * @example
+     * // Delete a few Holidays
+     * const { count } = await prisma.holiday.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HolidayDeleteManyArgs>(args?: SelectSubset<T, HolidayDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Holidays.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Holidays
+     * const holiday = await prisma.holiday.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HolidayUpdateManyArgs>(args: SelectSubset<T, HolidayUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Holiday.
+     * @param {HolidayUpsertArgs} args - Arguments to update or create a Holiday.
+     * @example
+     * // Update or create a Holiday
+     * const holiday = await prisma.holiday.upsert({
+     *   create: {
+     *     // ... data to create a Holiday
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Holiday we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HolidayUpsertArgs>(args: SelectSubset<T, HolidayUpsertArgs<ExtArgs>>): Prisma__HolidayClient<$Result.GetResult<Prisma.$HolidayPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Holidays.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayCountArgs} args - Arguments to filter Holidays to count.
+     * @example
+     * // Count the number of Holidays
+     * const count = await prisma.holiday.count({
+     *   where: {
+     *     // ... the filter for the Holidays we want to count
+     *   }
+     * })
+    **/
+    count<T extends HolidayCountArgs>(
+      args?: Subset<T, HolidayCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HolidayCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Holiday.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HolidayAggregateArgs>(args: Subset<T, HolidayAggregateArgs>): Prisma.PrismaPromise<GetHolidayAggregateType<T>>
+
+    /**
+     * Group by Holiday.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HolidayGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HolidayGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HolidayGroupByArgs['orderBy'] }
+        : { orderBy?: HolidayGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HolidayGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHolidayGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Holiday model
+   */
+  readonly fields: HolidayFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Holiday.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HolidayClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Holiday model
+   */
+  interface HolidayFieldRefs {
+    readonly id: FieldRef<"Holiday", 'Int'>
+    readonly date: FieldRef<"Holiday", 'DateTime'>
+    readonly name: FieldRef<"Holiday", 'String'>
+    readonly createdById: FieldRef<"Holiday", 'Int'>
+    readonly createdAt: FieldRef<"Holiday", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Holiday findUnique
+   */
+  export type HolidayFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * Filter, which Holiday to fetch.
+     */
+    where: HolidayWhereUniqueInput
+  }
+
+  /**
+   * Holiday findUniqueOrThrow
+   */
+  export type HolidayFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * Filter, which Holiday to fetch.
+     */
+    where: HolidayWhereUniqueInput
+  }
+
+  /**
+   * Holiday findFirst
+   */
+  export type HolidayFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * Filter, which Holiday to fetch.
+     */
+    where?: HolidayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Holidays to fetch.
+     */
+    orderBy?: HolidayOrderByWithRelationInput | HolidayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Holidays.
+     */
+    cursor?: HolidayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Holidays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Holidays.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Holidays.
+     */
+    distinct?: HolidayScalarFieldEnum | HolidayScalarFieldEnum[]
+  }
+
+  /**
+   * Holiday findFirstOrThrow
+   */
+  export type HolidayFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * Filter, which Holiday to fetch.
+     */
+    where?: HolidayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Holidays to fetch.
+     */
+    orderBy?: HolidayOrderByWithRelationInput | HolidayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Holidays.
+     */
+    cursor?: HolidayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Holidays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Holidays.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Holidays.
+     */
+    distinct?: HolidayScalarFieldEnum | HolidayScalarFieldEnum[]
+  }
+
+  /**
+   * Holiday findMany
+   */
+  export type HolidayFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * Filter, which Holidays to fetch.
+     */
+    where?: HolidayWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Holidays to fetch.
+     */
+    orderBy?: HolidayOrderByWithRelationInput | HolidayOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Holidays.
+     */
+    cursor?: HolidayWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Holidays from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Holidays.
+     */
+    skip?: number
+    distinct?: HolidayScalarFieldEnum | HolidayScalarFieldEnum[]
+  }
+
+  /**
+   * Holiday create
+   */
+  export type HolidayCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Holiday.
+     */
+    data: XOR<HolidayCreateInput, HolidayUncheckedCreateInput>
+  }
+
+  /**
+   * Holiday createMany
+   */
+  export type HolidayCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Holidays.
+     */
+    data: HolidayCreateManyInput | HolidayCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Holiday update
+   */
+  export type HolidayUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Holiday.
+     */
+    data: XOR<HolidayUpdateInput, HolidayUncheckedUpdateInput>
+    /**
+     * Choose, which Holiday to update.
+     */
+    where: HolidayWhereUniqueInput
+  }
+
+  /**
+   * Holiday updateMany
+   */
+  export type HolidayUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Holidays.
+     */
+    data: XOR<HolidayUpdateManyMutationInput, HolidayUncheckedUpdateManyInput>
+    /**
+     * Filter which Holidays to update
+     */
+    where?: HolidayWhereInput
+    /**
+     * Limit how many Holidays to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Holiday upsert
+   */
+  export type HolidayUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Holiday to update in case it exists.
+     */
+    where: HolidayWhereUniqueInput
+    /**
+     * In case the Holiday found by the `where` argument doesn't exist, create a new Holiday with this data.
+     */
+    create: XOR<HolidayCreateInput, HolidayUncheckedCreateInput>
+    /**
+     * In case the Holiday was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HolidayUpdateInput, HolidayUncheckedUpdateInput>
+  }
+
+  /**
+   * Holiday delete
+   */
+  export type HolidayDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+    /**
+     * Filter which Holiday to delete.
+     */
+    where: HolidayWhereUniqueInput
+  }
+
+  /**
+   * Holiday deleteMany
+   */
+  export type HolidayDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Holidays to delete
+     */
+    where?: HolidayWhereInput
+    /**
+     * Limit how many Holidays to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Holiday without action
+   */
+  export type HolidayDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Holiday
+     */
+    select?: HolidaySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Holiday
+     */
+    omit?: HolidayOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AttendanceAlertExempt
+   */
+
+  export type AggregateAttendanceAlertExempt = {
+    _count: AttendanceAlertExemptCountAggregateOutputType | null
+    _avg: AttendanceAlertExemptAvgAggregateOutputType | null
+    _sum: AttendanceAlertExemptSumAggregateOutputType | null
+    _min: AttendanceAlertExemptMinAggregateOutputType | null
+    _max: AttendanceAlertExemptMaxAggregateOutputType | null
+  }
+
+  export type AttendanceAlertExemptAvgAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+  }
+
+  export type AttendanceAlertExemptSumAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    grantedById: number | null
+  }
+
+  export type AttendanceAlertExemptMinAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    note: string | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type AttendanceAlertExemptMaxAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    note: string | null
+    grantedById: number | null
+    createdAt: Date | null
+  }
+
+  export type AttendanceAlertExemptCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    note: number
+    grantedById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AttendanceAlertExemptAvgAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+  }
+
+  export type AttendanceAlertExemptSumAggregateInputType = {
+    id?: true
+    employeeId?: true
+    grantedById?: true
+  }
+
+  export type AttendanceAlertExemptMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    note?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type AttendanceAlertExemptMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    note?: true
+    grantedById?: true
+    createdAt?: true
+  }
+
+  export type AttendanceAlertExemptCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    note?: true
+    grantedById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AttendanceAlertExemptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AttendanceAlertExempt to aggregate.
+     */
+    where?: AttendanceAlertExemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertExempts to fetch.
+     */
+    orderBy?: AttendanceAlertExemptOrderByWithRelationInput | AttendanceAlertExemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AttendanceAlertExemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertExempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertExempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AttendanceAlertExempts
+    **/
+    _count?: true | AttendanceAlertExemptCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AttendanceAlertExemptAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AttendanceAlertExemptSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AttendanceAlertExemptMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AttendanceAlertExemptMaxAggregateInputType
+  }
+
+  export type GetAttendanceAlertExemptAggregateType<T extends AttendanceAlertExemptAggregateArgs> = {
+        [P in keyof T & keyof AggregateAttendanceAlertExempt]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAttendanceAlertExempt[P]>
+      : GetScalarType<T[P], AggregateAttendanceAlertExempt[P]>
+  }
+
+
+
+
+  export type AttendanceAlertExemptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AttendanceAlertExemptWhereInput
+    orderBy?: AttendanceAlertExemptOrderByWithAggregationInput | AttendanceAlertExemptOrderByWithAggregationInput[]
+    by: AttendanceAlertExemptScalarFieldEnum[] | AttendanceAlertExemptScalarFieldEnum
+    having?: AttendanceAlertExemptScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AttendanceAlertExemptCountAggregateInputType | true
+    _avg?: AttendanceAlertExemptAvgAggregateInputType
+    _sum?: AttendanceAlertExemptSumAggregateInputType
+    _min?: AttendanceAlertExemptMinAggregateInputType
+    _max?: AttendanceAlertExemptMaxAggregateInputType
+  }
+
+  export type AttendanceAlertExemptGroupByOutputType = {
+    id: number
+    employeeId: number
+    note: string | null
+    grantedById: number
+    createdAt: Date
+    _count: AttendanceAlertExemptCountAggregateOutputType | null
+    _avg: AttendanceAlertExemptAvgAggregateOutputType | null
+    _sum: AttendanceAlertExemptSumAggregateOutputType | null
+    _min: AttendanceAlertExemptMinAggregateOutputType | null
+    _max: AttendanceAlertExemptMaxAggregateOutputType | null
+  }
+
+  type GetAttendanceAlertExemptGroupByPayload<T extends AttendanceAlertExemptGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AttendanceAlertExemptGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AttendanceAlertExemptGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AttendanceAlertExemptGroupByOutputType[P]>
+            : GetScalarType<T[P], AttendanceAlertExemptGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AttendanceAlertExemptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    note?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["attendanceAlertExempt"]>
+
+
+
+  export type AttendanceAlertExemptSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    note?: boolean
+    grantedById?: boolean
+    createdAt?: boolean
+  }
+
+  export type AttendanceAlertExemptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "note" | "grantedById" | "createdAt", ExtArgs["result"]["attendanceAlertExempt"]>
+  export type AttendanceAlertExemptInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    grantedBy?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $AttendanceAlertExemptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AttendanceAlertExempt"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+      grantedBy: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      employeeId: number
+      note: string | null
+      grantedById: number
+      createdAt: Date
+    }, ExtArgs["result"]["attendanceAlertExempt"]>
+    composites: {}
+  }
+
+  type AttendanceAlertExemptGetPayload<S extends boolean | null | undefined | AttendanceAlertExemptDefaultArgs> = $Result.GetResult<Prisma.$AttendanceAlertExemptPayload, S>
+
+  type AttendanceAlertExemptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AttendanceAlertExemptFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AttendanceAlertExemptCountAggregateInputType | true
+    }
+
+  export interface AttendanceAlertExemptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AttendanceAlertExempt'], meta: { name: 'AttendanceAlertExempt' } }
+    /**
+     * Find zero or one AttendanceAlertExempt that matches the filter.
+     * @param {AttendanceAlertExemptFindUniqueArgs} args - Arguments to find a AttendanceAlertExempt
+     * @example
+     * // Get one AttendanceAlertExempt
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AttendanceAlertExemptFindUniqueArgs>(args: SelectSubset<T, AttendanceAlertExemptFindUniqueArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AttendanceAlertExempt that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AttendanceAlertExemptFindUniqueOrThrowArgs} args - Arguments to find a AttendanceAlertExempt
+     * @example
+     * // Get one AttendanceAlertExempt
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AttendanceAlertExemptFindUniqueOrThrowArgs>(args: SelectSubset<T, AttendanceAlertExemptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AttendanceAlertExempt that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertExemptFindFirstArgs} args - Arguments to find a AttendanceAlertExempt
+     * @example
+     * // Get one AttendanceAlertExempt
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AttendanceAlertExemptFindFirstArgs>(args?: SelectSubset<T, AttendanceAlertExemptFindFirstArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AttendanceAlertExempt that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertExemptFindFirstOrThrowArgs} args - Arguments to find a AttendanceAlertExempt
+     * @example
+     * // Get one AttendanceAlertExempt
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AttendanceAlertExemptFindFirstOrThrowArgs>(args?: SelectSubset<T, AttendanceAlertExemptFindFirstOrThrowArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AttendanceAlertExempts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertExemptFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AttendanceAlertExempts
+     * const attendanceAlertExempts = await prisma.attendanceAlertExempt.findMany()
+     * 
+     * // Get first 10 AttendanceAlertExempts
+     * const attendanceAlertExempts = await prisma.attendanceAlertExempt.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const attendanceAlertExemptWithIdOnly = await prisma.attendanceAlertExempt.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AttendanceAlertExemptFindManyArgs>(args?: SelectSubset<T, AttendanceAlertExemptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AttendanceAlertExempt.
+     * @param {AttendanceAlertExemptCreateArgs} args - Arguments to create a AttendanceAlertExempt.
+     * @example
+     * // Create one AttendanceAlertExempt
+     * const AttendanceAlertExempt = await prisma.attendanceAlertExempt.create({
+     *   data: {
+     *     // ... data to create a AttendanceAlertExempt
+     *   }
+     * })
+     * 
+     */
+    create<T extends AttendanceAlertExemptCreateArgs>(args: SelectSubset<T, AttendanceAlertExemptCreateArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AttendanceAlertExempts.
+     * @param {AttendanceAlertExemptCreateManyArgs} args - Arguments to create many AttendanceAlertExempts.
+     * @example
+     * // Create many AttendanceAlertExempts
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AttendanceAlertExemptCreateManyArgs>(args?: SelectSubset<T, AttendanceAlertExemptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a AttendanceAlertExempt.
+     * @param {AttendanceAlertExemptDeleteArgs} args - Arguments to delete one AttendanceAlertExempt.
+     * @example
+     * // Delete one AttendanceAlertExempt
+     * const AttendanceAlertExempt = await prisma.attendanceAlertExempt.delete({
+     *   where: {
+     *     // ... filter to delete one AttendanceAlertExempt
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AttendanceAlertExemptDeleteArgs>(args: SelectSubset<T, AttendanceAlertExemptDeleteArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AttendanceAlertExempt.
+     * @param {AttendanceAlertExemptUpdateArgs} args - Arguments to update one AttendanceAlertExempt.
+     * @example
+     * // Update one AttendanceAlertExempt
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AttendanceAlertExemptUpdateArgs>(args: SelectSubset<T, AttendanceAlertExemptUpdateArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AttendanceAlertExempts.
+     * @param {AttendanceAlertExemptDeleteManyArgs} args - Arguments to filter AttendanceAlertExempts to delete.
+     * @example
+     * // Delete a few AttendanceAlertExempts
+     * const { count } = await prisma.attendanceAlertExempt.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AttendanceAlertExemptDeleteManyArgs>(args?: SelectSubset<T, AttendanceAlertExemptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AttendanceAlertExempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertExemptUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AttendanceAlertExempts
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AttendanceAlertExemptUpdateManyArgs>(args: SelectSubset<T, AttendanceAlertExemptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AttendanceAlertExempt.
+     * @param {AttendanceAlertExemptUpsertArgs} args - Arguments to update or create a AttendanceAlertExempt.
+     * @example
+     * // Update or create a AttendanceAlertExempt
+     * const attendanceAlertExempt = await prisma.attendanceAlertExempt.upsert({
+     *   create: {
+     *     // ... data to create a AttendanceAlertExempt
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AttendanceAlertExempt we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AttendanceAlertExemptUpsertArgs>(args: SelectSubset<T, AttendanceAlertExemptUpsertArgs<ExtArgs>>): Prisma__AttendanceAlertExemptClient<$Result.GetResult<Prisma.$AttendanceAlertExemptPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AttendanceAlertExempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertExemptCountArgs} args - Arguments to filter AttendanceAlertExempts to count.
+     * @example
+     * // Count the number of AttendanceAlertExempts
+     * const count = await prisma.attendanceAlertExempt.count({
+     *   where: {
+     *     // ... the filter for the AttendanceAlertExempts we want to count
+     *   }
+     * })
+    **/
+    count<T extends AttendanceAlertExemptCountArgs>(
+      args?: Subset<T, AttendanceAlertExemptCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AttendanceAlertExemptCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AttendanceAlertExempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertExemptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AttendanceAlertExemptAggregateArgs>(args: Subset<T, AttendanceAlertExemptAggregateArgs>): Prisma.PrismaPromise<GetAttendanceAlertExemptAggregateType<T>>
+
+    /**
+     * Group by AttendanceAlertExempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertExemptGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AttendanceAlertExemptGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AttendanceAlertExemptGroupByArgs['orderBy'] }
+        : { orderBy?: AttendanceAlertExemptGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AttendanceAlertExemptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAttendanceAlertExemptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AttendanceAlertExempt model
+   */
+  readonly fields: AttendanceAlertExemptFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AttendanceAlertExempt.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AttendanceAlertExemptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    grantedBy<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AttendanceAlertExempt model
+   */
+  interface AttendanceAlertExemptFieldRefs {
+    readonly id: FieldRef<"AttendanceAlertExempt", 'Int'>
+    readonly employeeId: FieldRef<"AttendanceAlertExempt", 'Int'>
+    readonly note: FieldRef<"AttendanceAlertExempt", 'String'>
+    readonly grantedById: FieldRef<"AttendanceAlertExempt", 'Int'>
+    readonly createdAt: FieldRef<"AttendanceAlertExempt", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AttendanceAlertExempt findUnique
+   */
+  export type AttendanceAlertExemptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertExempt to fetch.
+     */
+    where: AttendanceAlertExemptWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertExempt findUniqueOrThrow
+   */
+  export type AttendanceAlertExemptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertExempt to fetch.
+     */
+    where: AttendanceAlertExemptWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertExempt findFirst
+   */
+  export type AttendanceAlertExemptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertExempt to fetch.
+     */
+    where?: AttendanceAlertExemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertExempts to fetch.
+     */
+    orderBy?: AttendanceAlertExemptOrderByWithRelationInput | AttendanceAlertExemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AttendanceAlertExempts.
+     */
+    cursor?: AttendanceAlertExemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertExempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertExempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AttendanceAlertExempts.
+     */
+    distinct?: AttendanceAlertExemptScalarFieldEnum | AttendanceAlertExemptScalarFieldEnum[]
+  }
+
+  /**
+   * AttendanceAlertExempt findFirstOrThrow
+   */
+  export type AttendanceAlertExemptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertExempt to fetch.
+     */
+    where?: AttendanceAlertExemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertExempts to fetch.
+     */
+    orderBy?: AttendanceAlertExemptOrderByWithRelationInput | AttendanceAlertExemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AttendanceAlertExempts.
+     */
+    cursor?: AttendanceAlertExemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertExempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertExempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AttendanceAlertExempts.
+     */
+    distinct?: AttendanceAlertExemptScalarFieldEnum | AttendanceAlertExemptScalarFieldEnum[]
+  }
+
+  /**
+   * AttendanceAlertExempt findMany
+   */
+  export type AttendanceAlertExemptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertExempts to fetch.
+     */
+    where?: AttendanceAlertExemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertExempts to fetch.
+     */
+    orderBy?: AttendanceAlertExemptOrderByWithRelationInput | AttendanceAlertExemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AttendanceAlertExempts.
+     */
+    cursor?: AttendanceAlertExemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertExempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertExempts.
+     */
+    skip?: number
+    distinct?: AttendanceAlertExemptScalarFieldEnum | AttendanceAlertExemptScalarFieldEnum[]
+  }
+
+  /**
+   * AttendanceAlertExempt create
+   */
+  export type AttendanceAlertExemptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AttendanceAlertExempt.
+     */
+    data: XOR<AttendanceAlertExemptCreateInput, AttendanceAlertExemptUncheckedCreateInput>
+  }
+
+  /**
+   * AttendanceAlertExempt createMany
+   */
+  export type AttendanceAlertExemptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AttendanceAlertExempts.
+     */
+    data: AttendanceAlertExemptCreateManyInput | AttendanceAlertExemptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AttendanceAlertExempt update
+   */
+  export type AttendanceAlertExemptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AttendanceAlertExempt.
+     */
+    data: XOR<AttendanceAlertExemptUpdateInput, AttendanceAlertExemptUncheckedUpdateInput>
+    /**
+     * Choose, which AttendanceAlertExempt to update.
+     */
+    where: AttendanceAlertExemptWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertExempt updateMany
+   */
+  export type AttendanceAlertExemptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AttendanceAlertExempts.
+     */
+    data: XOR<AttendanceAlertExemptUpdateManyMutationInput, AttendanceAlertExemptUncheckedUpdateManyInput>
+    /**
+     * Filter which AttendanceAlertExempts to update
+     */
+    where?: AttendanceAlertExemptWhereInput
+    /**
+     * Limit how many AttendanceAlertExempts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AttendanceAlertExempt upsert
+   */
+  export type AttendanceAlertExemptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AttendanceAlertExempt to update in case it exists.
+     */
+    where: AttendanceAlertExemptWhereUniqueInput
+    /**
+     * In case the AttendanceAlertExempt found by the `where` argument doesn't exist, create a new AttendanceAlertExempt with this data.
+     */
+    create: XOR<AttendanceAlertExemptCreateInput, AttendanceAlertExemptUncheckedCreateInput>
+    /**
+     * In case the AttendanceAlertExempt was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AttendanceAlertExemptUpdateInput, AttendanceAlertExemptUncheckedUpdateInput>
+  }
+
+  /**
+   * AttendanceAlertExempt delete
+   */
+  export type AttendanceAlertExemptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+    /**
+     * Filter which AttendanceAlertExempt to delete.
+     */
+    where: AttendanceAlertExemptWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertExempt deleteMany
+   */
+  export type AttendanceAlertExemptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AttendanceAlertExempts to delete
+     */
+    where?: AttendanceAlertExemptWhereInput
+    /**
+     * Limit how many AttendanceAlertExempts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AttendanceAlertExempt without action
+   */
+  export type AttendanceAlertExemptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertExempt
+     */
+    select?: AttendanceAlertExemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertExempt
+     */
+    omit?: AttendanceAlertExemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertExemptInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AttendanceAlertLog
+   */
+
+  export type AggregateAttendanceAlertLog = {
+    _count: AttendanceAlertLogCountAggregateOutputType | null
+    _avg: AttendanceAlertLogAvgAggregateOutputType | null
+    _sum: AttendanceAlertLogSumAggregateOutputType | null
+    _min: AttendanceAlertLogMinAggregateOutputType | null
+    _max: AttendanceAlertLogMaxAggregateOutputType | null
+  }
+
+  export type AttendanceAlertLogAvgAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+  }
+
+  export type AttendanceAlertLogSumAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+  }
+
+  export type AttendanceAlertLogMinAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    date: Date | null
+    status: string | null
+    toEmails: string | null
+    ccEmails: string | null
+    error: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AttendanceAlertLogMaxAggregateOutputType = {
+    id: number | null
+    employeeId: number | null
+    date: Date | null
+    status: string | null
+    toEmails: string | null
+    ccEmails: string | null
+    error: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AttendanceAlertLogCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    date: number
+    status: number
+    toEmails: number
+    ccEmails: number
+    error: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AttendanceAlertLogAvgAggregateInputType = {
+    id?: true
+    employeeId?: true
+  }
+
+  export type AttendanceAlertLogSumAggregateInputType = {
+    id?: true
+    employeeId?: true
+  }
+
+  export type AttendanceAlertLogMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    date?: true
+    status?: true
+    toEmails?: true
+    ccEmails?: true
+    error?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AttendanceAlertLogMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    date?: true
+    status?: true
+    toEmails?: true
+    ccEmails?: true
+    error?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AttendanceAlertLogCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    date?: true
+    status?: true
+    toEmails?: true
+    ccEmails?: true
+    error?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AttendanceAlertLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AttendanceAlertLog to aggregate.
+     */
+    where?: AttendanceAlertLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertLogs to fetch.
+     */
+    orderBy?: AttendanceAlertLogOrderByWithRelationInput | AttendanceAlertLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AttendanceAlertLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AttendanceAlertLogs
+    **/
+    _count?: true | AttendanceAlertLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AttendanceAlertLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AttendanceAlertLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AttendanceAlertLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AttendanceAlertLogMaxAggregateInputType
+  }
+
+  export type GetAttendanceAlertLogAggregateType<T extends AttendanceAlertLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateAttendanceAlertLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAttendanceAlertLog[P]>
+      : GetScalarType<T[P], AggregateAttendanceAlertLog[P]>
+  }
+
+
+
+
+  export type AttendanceAlertLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AttendanceAlertLogWhereInput
+    orderBy?: AttendanceAlertLogOrderByWithAggregationInput | AttendanceAlertLogOrderByWithAggregationInput[]
+    by: AttendanceAlertLogScalarFieldEnum[] | AttendanceAlertLogScalarFieldEnum
+    having?: AttendanceAlertLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AttendanceAlertLogCountAggregateInputType | true
+    _avg?: AttendanceAlertLogAvgAggregateInputType
+    _sum?: AttendanceAlertLogSumAggregateInputType
+    _min?: AttendanceAlertLogMinAggregateInputType
+    _max?: AttendanceAlertLogMaxAggregateInputType
+  }
+
+  export type AttendanceAlertLogGroupByOutputType = {
+    id: number
+    employeeId: number
+    date: Date
+    status: string
+    toEmails: string | null
+    ccEmails: string | null
+    error: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: AttendanceAlertLogCountAggregateOutputType | null
+    _avg: AttendanceAlertLogAvgAggregateOutputType | null
+    _sum: AttendanceAlertLogSumAggregateOutputType | null
+    _min: AttendanceAlertLogMinAggregateOutputType | null
+    _max: AttendanceAlertLogMaxAggregateOutputType | null
+  }
+
+  type GetAttendanceAlertLogGroupByPayload<T extends AttendanceAlertLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AttendanceAlertLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AttendanceAlertLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AttendanceAlertLogGroupByOutputType[P]>
+            : GetScalarType<T[P], AttendanceAlertLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AttendanceAlertLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    date?: boolean
+    status?: boolean
+    toEmails?: boolean
+    ccEmails?: boolean
+    error?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["attendanceAlertLog"]>
+
+
+
+  export type AttendanceAlertLogSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    date?: boolean
+    status?: boolean
+    toEmails?: boolean
+    ccEmails?: boolean
+    error?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AttendanceAlertLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "date" | "status" | "toEmails" | "ccEmails" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["attendanceAlertLog"]>
+  export type AttendanceAlertLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $AttendanceAlertLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AttendanceAlertLog"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      employeeId: number
+      date: Date
+      status: string
+      toEmails: string | null
+      ccEmails: string | null
+      error: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["attendanceAlertLog"]>
+    composites: {}
+  }
+
+  type AttendanceAlertLogGetPayload<S extends boolean | null | undefined | AttendanceAlertLogDefaultArgs> = $Result.GetResult<Prisma.$AttendanceAlertLogPayload, S>
+
+  type AttendanceAlertLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AttendanceAlertLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AttendanceAlertLogCountAggregateInputType | true
+    }
+
+  export interface AttendanceAlertLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AttendanceAlertLog'], meta: { name: 'AttendanceAlertLog' } }
+    /**
+     * Find zero or one AttendanceAlertLog that matches the filter.
+     * @param {AttendanceAlertLogFindUniqueArgs} args - Arguments to find a AttendanceAlertLog
+     * @example
+     * // Get one AttendanceAlertLog
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AttendanceAlertLogFindUniqueArgs>(args: SelectSubset<T, AttendanceAlertLogFindUniqueArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AttendanceAlertLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AttendanceAlertLogFindUniqueOrThrowArgs} args - Arguments to find a AttendanceAlertLog
+     * @example
+     * // Get one AttendanceAlertLog
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AttendanceAlertLogFindUniqueOrThrowArgs>(args: SelectSubset<T, AttendanceAlertLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AttendanceAlertLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertLogFindFirstArgs} args - Arguments to find a AttendanceAlertLog
+     * @example
+     * // Get one AttendanceAlertLog
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AttendanceAlertLogFindFirstArgs>(args?: SelectSubset<T, AttendanceAlertLogFindFirstArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AttendanceAlertLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertLogFindFirstOrThrowArgs} args - Arguments to find a AttendanceAlertLog
+     * @example
+     * // Get one AttendanceAlertLog
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AttendanceAlertLogFindFirstOrThrowArgs>(args?: SelectSubset<T, AttendanceAlertLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AttendanceAlertLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AttendanceAlertLogs
+     * const attendanceAlertLogs = await prisma.attendanceAlertLog.findMany()
+     * 
+     * // Get first 10 AttendanceAlertLogs
+     * const attendanceAlertLogs = await prisma.attendanceAlertLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const attendanceAlertLogWithIdOnly = await prisma.attendanceAlertLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AttendanceAlertLogFindManyArgs>(args?: SelectSubset<T, AttendanceAlertLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AttendanceAlertLog.
+     * @param {AttendanceAlertLogCreateArgs} args - Arguments to create a AttendanceAlertLog.
+     * @example
+     * // Create one AttendanceAlertLog
+     * const AttendanceAlertLog = await prisma.attendanceAlertLog.create({
+     *   data: {
+     *     // ... data to create a AttendanceAlertLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends AttendanceAlertLogCreateArgs>(args: SelectSubset<T, AttendanceAlertLogCreateArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AttendanceAlertLogs.
+     * @param {AttendanceAlertLogCreateManyArgs} args - Arguments to create many AttendanceAlertLogs.
+     * @example
+     * // Create many AttendanceAlertLogs
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AttendanceAlertLogCreateManyArgs>(args?: SelectSubset<T, AttendanceAlertLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a AttendanceAlertLog.
+     * @param {AttendanceAlertLogDeleteArgs} args - Arguments to delete one AttendanceAlertLog.
+     * @example
+     * // Delete one AttendanceAlertLog
+     * const AttendanceAlertLog = await prisma.attendanceAlertLog.delete({
+     *   where: {
+     *     // ... filter to delete one AttendanceAlertLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AttendanceAlertLogDeleteArgs>(args: SelectSubset<T, AttendanceAlertLogDeleteArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AttendanceAlertLog.
+     * @param {AttendanceAlertLogUpdateArgs} args - Arguments to update one AttendanceAlertLog.
+     * @example
+     * // Update one AttendanceAlertLog
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AttendanceAlertLogUpdateArgs>(args: SelectSubset<T, AttendanceAlertLogUpdateArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AttendanceAlertLogs.
+     * @param {AttendanceAlertLogDeleteManyArgs} args - Arguments to filter AttendanceAlertLogs to delete.
+     * @example
+     * // Delete a few AttendanceAlertLogs
+     * const { count } = await prisma.attendanceAlertLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AttendanceAlertLogDeleteManyArgs>(args?: SelectSubset<T, AttendanceAlertLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AttendanceAlertLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AttendanceAlertLogs
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AttendanceAlertLogUpdateManyArgs>(args: SelectSubset<T, AttendanceAlertLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AttendanceAlertLog.
+     * @param {AttendanceAlertLogUpsertArgs} args - Arguments to update or create a AttendanceAlertLog.
+     * @example
+     * // Update or create a AttendanceAlertLog
+     * const attendanceAlertLog = await prisma.attendanceAlertLog.upsert({
+     *   create: {
+     *     // ... data to create a AttendanceAlertLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AttendanceAlertLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AttendanceAlertLogUpsertArgs>(args: SelectSubset<T, AttendanceAlertLogUpsertArgs<ExtArgs>>): Prisma__AttendanceAlertLogClient<$Result.GetResult<Prisma.$AttendanceAlertLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AttendanceAlertLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertLogCountArgs} args - Arguments to filter AttendanceAlertLogs to count.
+     * @example
+     * // Count the number of AttendanceAlertLogs
+     * const count = await prisma.attendanceAlertLog.count({
+     *   where: {
+     *     // ... the filter for the AttendanceAlertLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AttendanceAlertLogCountArgs>(
+      args?: Subset<T, AttendanceAlertLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AttendanceAlertLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AttendanceAlertLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AttendanceAlertLogAggregateArgs>(args: Subset<T, AttendanceAlertLogAggregateArgs>): Prisma.PrismaPromise<GetAttendanceAlertLogAggregateType<T>>
+
+    /**
+     * Group by AttendanceAlertLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AttendanceAlertLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AttendanceAlertLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AttendanceAlertLogGroupByArgs['orderBy'] }
+        : { orderBy?: AttendanceAlertLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AttendanceAlertLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAttendanceAlertLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AttendanceAlertLog model
+   */
+  readonly fields: AttendanceAlertLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AttendanceAlertLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AttendanceAlertLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AttendanceAlertLog model
+   */
+  interface AttendanceAlertLogFieldRefs {
+    readonly id: FieldRef<"AttendanceAlertLog", 'Int'>
+    readonly employeeId: FieldRef<"AttendanceAlertLog", 'Int'>
+    readonly date: FieldRef<"AttendanceAlertLog", 'DateTime'>
+    readonly status: FieldRef<"AttendanceAlertLog", 'String'>
+    readonly toEmails: FieldRef<"AttendanceAlertLog", 'String'>
+    readonly ccEmails: FieldRef<"AttendanceAlertLog", 'String'>
+    readonly error: FieldRef<"AttendanceAlertLog", 'String'>
+    readonly createdAt: FieldRef<"AttendanceAlertLog", 'DateTime'>
+    readonly updatedAt: FieldRef<"AttendanceAlertLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AttendanceAlertLog findUnique
+   */
+  export type AttendanceAlertLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertLog to fetch.
+     */
+    where: AttendanceAlertLogWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertLog findUniqueOrThrow
+   */
+  export type AttendanceAlertLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertLog to fetch.
+     */
+    where: AttendanceAlertLogWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertLog findFirst
+   */
+  export type AttendanceAlertLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertLog to fetch.
+     */
+    where?: AttendanceAlertLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertLogs to fetch.
+     */
+    orderBy?: AttendanceAlertLogOrderByWithRelationInput | AttendanceAlertLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AttendanceAlertLogs.
+     */
+    cursor?: AttendanceAlertLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AttendanceAlertLogs.
+     */
+    distinct?: AttendanceAlertLogScalarFieldEnum | AttendanceAlertLogScalarFieldEnum[]
+  }
+
+  /**
+   * AttendanceAlertLog findFirstOrThrow
+   */
+  export type AttendanceAlertLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertLog to fetch.
+     */
+    where?: AttendanceAlertLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertLogs to fetch.
+     */
+    orderBy?: AttendanceAlertLogOrderByWithRelationInput | AttendanceAlertLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AttendanceAlertLogs.
+     */
+    cursor?: AttendanceAlertLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AttendanceAlertLogs.
+     */
+    distinct?: AttendanceAlertLogScalarFieldEnum | AttendanceAlertLogScalarFieldEnum[]
+  }
+
+  /**
+   * AttendanceAlertLog findMany
+   */
+  export type AttendanceAlertLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AttendanceAlertLogs to fetch.
+     */
+    where?: AttendanceAlertLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AttendanceAlertLogs to fetch.
+     */
+    orderBy?: AttendanceAlertLogOrderByWithRelationInput | AttendanceAlertLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AttendanceAlertLogs.
+     */
+    cursor?: AttendanceAlertLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AttendanceAlertLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AttendanceAlertLogs.
+     */
+    skip?: number
+    distinct?: AttendanceAlertLogScalarFieldEnum | AttendanceAlertLogScalarFieldEnum[]
+  }
+
+  /**
+   * AttendanceAlertLog create
+   */
+  export type AttendanceAlertLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AttendanceAlertLog.
+     */
+    data: XOR<AttendanceAlertLogCreateInput, AttendanceAlertLogUncheckedCreateInput>
+  }
+
+  /**
+   * AttendanceAlertLog createMany
+   */
+  export type AttendanceAlertLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AttendanceAlertLogs.
+     */
+    data: AttendanceAlertLogCreateManyInput | AttendanceAlertLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AttendanceAlertLog update
+   */
+  export type AttendanceAlertLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AttendanceAlertLog.
+     */
+    data: XOR<AttendanceAlertLogUpdateInput, AttendanceAlertLogUncheckedUpdateInput>
+    /**
+     * Choose, which AttendanceAlertLog to update.
+     */
+    where: AttendanceAlertLogWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertLog updateMany
+   */
+  export type AttendanceAlertLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AttendanceAlertLogs.
+     */
+    data: XOR<AttendanceAlertLogUpdateManyMutationInput, AttendanceAlertLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AttendanceAlertLogs to update
+     */
+    where?: AttendanceAlertLogWhereInput
+    /**
+     * Limit how many AttendanceAlertLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AttendanceAlertLog upsert
+   */
+  export type AttendanceAlertLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AttendanceAlertLog to update in case it exists.
+     */
+    where: AttendanceAlertLogWhereUniqueInput
+    /**
+     * In case the AttendanceAlertLog found by the `where` argument doesn't exist, create a new AttendanceAlertLog with this data.
+     */
+    create: XOR<AttendanceAlertLogCreateInput, AttendanceAlertLogUncheckedCreateInput>
+    /**
+     * In case the AttendanceAlertLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AttendanceAlertLogUpdateInput, AttendanceAlertLogUncheckedUpdateInput>
+  }
+
+  /**
+   * AttendanceAlertLog delete
+   */
+  export type AttendanceAlertLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+    /**
+     * Filter which AttendanceAlertLog to delete.
+     */
+    where: AttendanceAlertLogWhereUniqueInput
+  }
+
+  /**
+   * AttendanceAlertLog deleteMany
+   */
+  export type AttendanceAlertLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AttendanceAlertLogs to delete
+     */
+    where?: AttendanceAlertLogWhereInput
+    /**
+     * Limit how many AttendanceAlertLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AttendanceAlertLog without action
+   */
+  export type AttendanceAlertLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AttendanceAlertLog
+     */
+    select?: AttendanceAlertLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AttendanceAlertLog
+     */
+    omit?: AttendanceAlertLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AttendanceAlertLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AppSetting
+   */
+
+  export type AggregateAppSetting = {
+    _count: AppSettingCountAggregateOutputType | null
+    _avg: AppSettingAvgAggregateOutputType | null
+    _sum: AppSettingSumAggregateOutputType | null
+    _min: AppSettingMinAggregateOutputType | null
+    _max: AppSettingMaxAggregateOutputType | null
+  }
+
+  export type AppSettingAvgAggregateOutputType = {
+    updatedById: number | null
+  }
+
+  export type AppSettingSumAggregateOutputType = {
+    updatedById: number | null
+  }
+
+  export type AppSettingMinAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedById: number | null
+    updatedAt: Date | null
+  }
+
+  export type AppSettingMaxAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedById: number | null
+    updatedAt: Date | null
+  }
+
+  export type AppSettingCountAggregateOutputType = {
+    key: number
+    value: number
+    updatedById: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AppSettingAvgAggregateInputType = {
+    updatedById?: true
+  }
+
+  export type AppSettingSumAggregateInputType = {
+    updatedById?: true
+  }
+
+  export type AppSettingMinAggregateInputType = {
+    key?: true
+    value?: true
+    updatedById?: true
+    updatedAt?: true
+  }
+
+  export type AppSettingMaxAggregateInputType = {
+    key?: true
+    value?: true
+    updatedById?: true
+    updatedAt?: true
+  }
+
+  export type AppSettingCountAggregateInputType = {
+    key?: true
+    value?: true
+    updatedById?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AppSettingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppSetting to aggregate.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AppSettings
+    **/
+    _count?: true | AppSettingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AppSettingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AppSettingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AppSettingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AppSettingMaxAggregateInputType
+  }
+
+  export type GetAppSettingAggregateType<T extends AppSettingAggregateArgs> = {
+        [P in keyof T & keyof AggregateAppSetting]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAppSetting[P]>
+      : GetScalarType<T[P], AggregateAppSetting[P]>
+  }
+
+
+
+
+  export type AppSettingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AppSettingWhereInput
+    orderBy?: AppSettingOrderByWithAggregationInput | AppSettingOrderByWithAggregationInput[]
+    by: AppSettingScalarFieldEnum[] | AppSettingScalarFieldEnum
+    having?: AppSettingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AppSettingCountAggregateInputType | true
+    _avg?: AppSettingAvgAggregateInputType
+    _sum?: AppSettingSumAggregateInputType
+    _min?: AppSettingMinAggregateInputType
+    _max?: AppSettingMaxAggregateInputType
+  }
+
+  export type AppSettingGroupByOutputType = {
+    key: string
+    value: string
+    updatedById: number | null
+    updatedAt: Date
+    _count: AppSettingCountAggregateOutputType | null
+    _avg: AppSettingAvgAggregateOutputType | null
+    _sum: AppSettingSumAggregateOutputType | null
+    _min: AppSettingMinAggregateOutputType | null
+    _max: AppSettingMaxAggregateOutputType | null
+  }
+
+  type GetAppSettingGroupByPayload<T extends AppSettingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AppSettingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AppSettingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AppSettingGroupByOutputType[P]>
+            : GetScalarType<T[P], AppSettingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AppSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedById?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["appSetting"]>
+
+
+
+  export type AppSettingSelectScalar = {
+    key?: boolean
+    value?: boolean
+    updatedById?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AppSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "value" | "updatedById" | "updatedAt", ExtArgs["result"]["appSetting"]>
+
+  export type $AppSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AppSetting"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      value: string
+      updatedById: number | null
+      updatedAt: Date
+    }, ExtArgs["result"]["appSetting"]>
+    composites: {}
+  }
+
+  type AppSettingGetPayload<S extends boolean | null | undefined | AppSettingDefaultArgs> = $Result.GetResult<Prisma.$AppSettingPayload, S>
+
+  type AppSettingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AppSettingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AppSettingCountAggregateInputType | true
+    }
+
+  export interface AppSettingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AppSetting'], meta: { name: 'AppSetting' } }
+    /**
+     * Find zero or one AppSetting that matches the filter.
+     * @param {AppSettingFindUniqueArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AppSettingFindUniqueArgs>(args: SelectSubset<T, AppSettingFindUniqueArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AppSetting that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AppSettingFindUniqueOrThrowArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AppSettingFindUniqueOrThrowArgs>(args: SelectSubset<T, AppSettingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AppSetting that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindFirstArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AppSettingFindFirstArgs>(args?: SelectSubset<T, AppSettingFindFirstArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AppSetting that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindFirstOrThrowArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AppSettingFindFirstOrThrowArgs>(args?: SelectSubset<T, AppSettingFindFirstOrThrowArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AppSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AppSettings
+     * const appSettings = await prisma.appSetting.findMany()
+     * 
+     * // Get first 10 AppSettings
+     * const appSettings = await prisma.appSetting.findMany({ take: 10 })
+     * 
+     * // Only select the `key`
+     * const appSettingWithKeyOnly = await prisma.appSetting.findMany({ select: { key: true } })
+     * 
+     */
+    findMany<T extends AppSettingFindManyArgs>(args?: SelectSubset<T, AppSettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AppSetting.
+     * @param {AppSettingCreateArgs} args - Arguments to create a AppSetting.
+     * @example
+     * // Create one AppSetting
+     * const AppSetting = await prisma.appSetting.create({
+     *   data: {
+     *     // ... data to create a AppSetting
+     *   }
+     * })
+     * 
+     */
+    create<T extends AppSettingCreateArgs>(args: SelectSubset<T, AppSettingCreateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AppSettings.
+     * @param {AppSettingCreateManyArgs} args - Arguments to create many AppSettings.
+     * @example
+     * // Create many AppSettings
+     * const appSetting = await prisma.appSetting.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AppSettingCreateManyArgs>(args?: SelectSubset<T, AppSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a AppSetting.
+     * @param {AppSettingDeleteArgs} args - Arguments to delete one AppSetting.
+     * @example
+     * // Delete one AppSetting
+     * const AppSetting = await prisma.appSetting.delete({
+     *   where: {
+     *     // ... filter to delete one AppSetting
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AppSettingDeleteArgs>(args: SelectSubset<T, AppSettingDeleteArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AppSetting.
+     * @param {AppSettingUpdateArgs} args - Arguments to update one AppSetting.
+     * @example
+     * // Update one AppSetting
+     * const appSetting = await prisma.appSetting.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AppSettingUpdateArgs>(args: SelectSubset<T, AppSettingUpdateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AppSettings.
+     * @param {AppSettingDeleteManyArgs} args - Arguments to filter AppSettings to delete.
+     * @example
+     * // Delete a few AppSettings
+     * const { count } = await prisma.appSetting.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AppSettingDeleteManyArgs>(args?: SelectSubset<T, AppSettingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AppSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AppSettings
+     * const appSetting = await prisma.appSetting.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AppSettingUpdateManyArgs>(args: SelectSubset<T, AppSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AppSetting.
+     * @param {AppSettingUpsertArgs} args - Arguments to update or create a AppSetting.
+     * @example
+     * // Update or create a AppSetting
+     * const appSetting = await prisma.appSetting.upsert({
+     *   create: {
+     *     // ... data to create a AppSetting
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AppSetting we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AppSettingUpsertArgs>(args: SelectSubset<T, AppSettingUpsertArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AppSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingCountArgs} args - Arguments to filter AppSettings to count.
+     * @example
+     * // Count the number of AppSettings
+     * const count = await prisma.appSetting.count({
+     *   where: {
+     *     // ... the filter for the AppSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends AppSettingCountArgs>(
+      args?: Subset<T, AppSettingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AppSettingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AppSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AppSettingAggregateArgs>(args: Subset<T, AppSettingAggregateArgs>): Prisma.PrismaPromise<GetAppSettingAggregateType<T>>
+
+    /**
+     * Group by AppSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AppSettingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AppSettingGroupByArgs['orderBy'] }
+        : { orderBy?: AppSettingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AppSettingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAppSettingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AppSetting model
+   */
+  readonly fields: AppSettingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AppSetting.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AppSettingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AppSetting model
+   */
+  interface AppSettingFieldRefs {
+    readonly key: FieldRef<"AppSetting", 'String'>
+    readonly value: FieldRef<"AppSetting", 'String'>
+    readonly updatedById: FieldRef<"AppSetting", 'Int'>
+    readonly updatedAt: FieldRef<"AppSetting", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AppSetting findUnique
+   */
+  export type AppSettingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting findUniqueOrThrow
+   */
+  export type AppSettingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting findFirst
+   */
+  export type AppSettingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting findFirstOrThrow
+   */
+  export type AppSettingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting findMany
+   */
+  export type AppSettingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSettings to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting create
+   */
+  export type AppSettingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to create a AppSetting.
+     */
+    data: XOR<AppSettingCreateInput, AppSettingUncheckedCreateInput>
+  }
+
+  /**
+   * AppSetting createMany
+   */
+  export type AppSettingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AppSettings.
+     */
+    data: AppSettingCreateManyInput | AppSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AppSetting update
+   */
+  export type AppSettingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to update a AppSetting.
+     */
+    data: XOR<AppSettingUpdateInput, AppSettingUncheckedUpdateInput>
+    /**
+     * Choose, which AppSetting to update.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting updateMany
+   */
+  export type AppSettingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AppSettings.
+     */
+    data: XOR<AppSettingUpdateManyMutationInput, AppSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which AppSettings to update
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting upsert
+   */
+  export type AppSettingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The filter to search for the AppSetting to update in case it exists.
+     */
+    where: AppSettingWhereUniqueInput
+    /**
+     * In case the AppSetting found by the `where` argument doesn't exist, create a new AppSetting with this data.
+     */
+    create: XOR<AppSettingCreateInput, AppSettingUncheckedCreateInput>
+    /**
+     * In case the AppSetting was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AppSettingUpdateInput, AppSettingUncheckedUpdateInput>
+  }
+
+  /**
+   * AppSetting delete
+   */
+  export type AppSettingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter which AppSetting to delete.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting deleteMany
+   */
+  export type AppSettingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppSettings to delete
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting without action
+   */
+  export type AppSettingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -49719,6 +53960,53 @@ export namespace Prisma {
   export type ProposalVehicleCancellerScalarFieldEnum = (typeof ProposalVehicleCancellerScalarFieldEnum)[keyof typeof ProposalVehicleCancellerScalarFieldEnum]
 
 
+  export const HolidayScalarFieldEnum: {
+    id: 'id',
+    date: 'date',
+    name: 'name',
+    createdById: 'createdById',
+    createdAt: 'createdAt'
+  };
+
+  export type HolidayScalarFieldEnum = (typeof HolidayScalarFieldEnum)[keyof typeof HolidayScalarFieldEnum]
+
+
+  export const AttendanceAlertExemptScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    note: 'note',
+    grantedById: 'grantedById',
+    createdAt: 'createdAt'
+  };
+
+  export type AttendanceAlertExemptScalarFieldEnum = (typeof AttendanceAlertExemptScalarFieldEnum)[keyof typeof AttendanceAlertExemptScalarFieldEnum]
+
+
+  export const AttendanceAlertLogScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    date: 'date',
+    status: 'status',
+    toEmails: 'toEmails',
+    ccEmails: 'ccEmails',
+    error: 'error',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AttendanceAlertLogScalarFieldEnum = (typeof AttendanceAlertLogScalarFieldEnum)[keyof typeof AttendanceAlertLogScalarFieldEnum]
+
+
+  export const AppSettingScalarFieldEnum: {
+    key: 'key',
+    value: 'value',
+    updatedById: 'updatedById',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AppSettingScalarFieldEnum = (typeof AppSettingScalarFieldEnum)[keyof typeof AppSettingScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -49987,6 +54275,38 @@ export namespace Prisma {
   };
 
   export type LeaveEditLogOrderByRelevanceFieldEnum = (typeof LeaveEditLogOrderByRelevanceFieldEnum)[keyof typeof LeaveEditLogOrderByRelevanceFieldEnum]
+
+
+  export const HolidayOrderByRelevanceFieldEnum: {
+    name: 'name'
+  };
+
+  export type HolidayOrderByRelevanceFieldEnum = (typeof HolidayOrderByRelevanceFieldEnum)[keyof typeof HolidayOrderByRelevanceFieldEnum]
+
+
+  export const AttendanceAlertExemptOrderByRelevanceFieldEnum: {
+    note: 'note'
+  };
+
+  export type AttendanceAlertExemptOrderByRelevanceFieldEnum = (typeof AttendanceAlertExemptOrderByRelevanceFieldEnum)[keyof typeof AttendanceAlertExemptOrderByRelevanceFieldEnum]
+
+
+  export const AttendanceAlertLogOrderByRelevanceFieldEnum: {
+    status: 'status',
+    toEmails: 'toEmails',
+    ccEmails: 'ccEmails',
+    error: 'error'
+  };
+
+  export type AttendanceAlertLogOrderByRelevanceFieldEnum = (typeof AttendanceAlertLogOrderByRelevanceFieldEnum)[keyof typeof AttendanceAlertLogOrderByRelevanceFieldEnum]
+
+
+  export const AppSettingOrderByRelevanceFieldEnum: {
+    key: 'key',
+    value: 'value'
+  };
+
+  export type AppSettingOrderByRelevanceFieldEnum = (typeof AppSettingOrderByRelevanceFieldEnum)[keyof typeof AppSettingOrderByRelevanceFieldEnum]
 
 
   /**
@@ -50316,6 +54636,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: XOR<ProposalVehicleCancellerNullableScalarRelationFilter, ProposalVehicleCancellerWhereInput> | null
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerListRelationFilter
     leaveEdits?: LeaveEditLogListRelationFilter
+    attendanceAlertExempt?: XOR<AttendanceAlertExemptNullableScalarRelationFilter, AttendanceAlertExemptWhereInput> | null
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptListRelationFilter
+    attendanceAlertLogs?: AttendanceAlertLogListRelationFilter
   }
 
   export type EmployeeOrderByWithRelationInput = {
@@ -50377,6 +54700,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerOrderByWithRelationInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerOrderByRelationAggregateInput
     leaveEdits?: LeaveEditLogOrderByRelationAggregateInput
+    attendanceAlertExempt?: AttendanceAlertExemptOrderByWithRelationInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptOrderByRelationAggregateInput
+    attendanceAlertLogs?: AttendanceAlertLogOrderByRelationAggregateInput
     _relevance?: EmployeeOrderByRelevanceInput
   }
 
@@ -50442,6 +54768,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: XOR<ProposalVehicleCancellerNullableScalarRelationFilter, ProposalVehicleCancellerWhereInput> | null
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerListRelationFilter
     leaveEdits?: LeaveEditLogListRelationFilter
+    attendanceAlertExempt?: XOR<AttendanceAlertExemptNullableScalarRelationFilter, AttendanceAlertExemptWhereInput> | null
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptListRelationFilter
+    attendanceAlertLogs?: AttendanceAlertLogListRelationFilter
   }, "id" | "employeeCode">
 
   export type EmployeeOrderByWithAggregationInput = {
@@ -53614,6 +57943,251 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ProposalVehicleCanceller"> | Date | string
   }
 
+  export type HolidayWhereInput = {
+    AND?: HolidayWhereInput | HolidayWhereInput[]
+    OR?: HolidayWhereInput[]
+    NOT?: HolidayWhereInput | HolidayWhereInput[]
+    id?: IntFilter<"Holiday"> | number
+    date?: DateTimeFilter<"Holiday"> | Date | string
+    name?: StringFilter<"Holiday"> | string
+    createdById?: IntNullableFilter<"Holiday"> | number | null
+    createdAt?: DateTimeFilter<"Holiday"> | Date | string
+  }
+
+  export type HolidayOrderByWithRelationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    name?: SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _relevance?: HolidayOrderByRelevanceInput
+  }
+
+  export type HolidayWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    date?: Date | string
+    AND?: HolidayWhereInput | HolidayWhereInput[]
+    OR?: HolidayWhereInput[]
+    NOT?: HolidayWhereInput | HolidayWhereInput[]
+    name?: StringFilter<"Holiday"> | string
+    createdById?: IntNullableFilter<"Holiday"> | number | null
+    createdAt?: DateTimeFilter<"Holiday"> | Date | string
+  }, "id" | "date">
+
+  export type HolidayOrderByWithAggregationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    name?: SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: HolidayCountOrderByAggregateInput
+    _avg?: HolidayAvgOrderByAggregateInput
+    _max?: HolidayMaxOrderByAggregateInput
+    _min?: HolidayMinOrderByAggregateInput
+    _sum?: HolidaySumOrderByAggregateInput
+  }
+
+  export type HolidayScalarWhereWithAggregatesInput = {
+    AND?: HolidayScalarWhereWithAggregatesInput | HolidayScalarWhereWithAggregatesInput[]
+    OR?: HolidayScalarWhereWithAggregatesInput[]
+    NOT?: HolidayScalarWhereWithAggregatesInput | HolidayScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Holiday"> | number
+    date?: DateTimeWithAggregatesFilter<"Holiday"> | Date | string
+    name?: StringWithAggregatesFilter<"Holiday"> | string
+    createdById?: IntNullableWithAggregatesFilter<"Holiday"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"Holiday"> | Date | string
+  }
+
+  export type AttendanceAlertExemptWhereInput = {
+    AND?: AttendanceAlertExemptWhereInput | AttendanceAlertExemptWhereInput[]
+    OR?: AttendanceAlertExemptWhereInput[]
+    NOT?: AttendanceAlertExemptWhereInput | AttendanceAlertExemptWhereInput[]
+    id?: IntFilter<"AttendanceAlertExempt"> | number
+    employeeId?: IntFilter<"AttendanceAlertExempt"> | number
+    note?: StringNullableFilter<"AttendanceAlertExempt"> | string | null
+    grantedById?: IntFilter<"AttendanceAlertExempt"> | number
+    createdAt?: DateTimeFilter<"AttendanceAlertExempt"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type AttendanceAlertExemptOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    note?: SortOrderInput | SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    grantedBy?: EmployeeOrderByWithRelationInput
+    _relevance?: AttendanceAlertExemptOrderByRelevanceInput
+  }
+
+  export type AttendanceAlertExemptWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    employeeId?: number
+    AND?: AttendanceAlertExemptWhereInput | AttendanceAlertExemptWhereInput[]
+    OR?: AttendanceAlertExemptWhereInput[]
+    NOT?: AttendanceAlertExemptWhereInput | AttendanceAlertExemptWhereInput[]
+    note?: StringNullableFilter<"AttendanceAlertExempt"> | string | null
+    grantedById?: IntFilter<"AttendanceAlertExempt"> | number
+    createdAt?: DateTimeFilter<"AttendanceAlertExempt"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    grantedBy?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "employeeId">
+
+  export type AttendanceAlertExemptOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    note?: SortOrderInput | SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+    _count?: AttendanceAlertExemptCountOrderByAggregateInput
+    _avg?: AttendanceAlertExemptAvgOrderByAggregateInput
+    _max?: AttendanceAlertExemptMaxOrderByAggregateInput
+    _min?: AttendanceAlertExemptMinOrderByAggregateInput
+    _sum?: AttendanceAlertExemptSumOrderByAggregateInput
+  }
+
+  export type AttendanceAlertExemptScalarWhereWithAggregatesInput = {
+    AND?: AttendanceAlertExemptScalarWhereWithAggregatesInput | AttendanceAlertExemptScalarWhereWithAggregatesInput[]
+    OR?: AttendanceAlertExemptScalarWhereWithAggregatesInput[]
+    NOT?: AttendanceAlertExemptScalarWhereWithAggregatesInput | AttendanceAlertExemptScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"AttendanceAlertExempt"> | number
+    employeeId?: IntWithAggregatesFilter<"AttendanceAlertExempt"> | number
+    note?: StringNullableWithAggregatesFilter<"AttendanceAlertExempt"> | string | null
+    grantedById?: IntWithAggregatesFilter<"AttendanceAlertExempt"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"AttendanceAlertExempt"> | Date | string
+  }
+
+  export type AttendanceAlertLogWhereInput = {
+    AND?: AttendanceAlertLogWhereInput | AttendanceAlertLogWhereInput[]
+    OR?: AttendanceAlertLogWhereInput[]
+    NOT?: AttendanceAlertLogWhereInput | AttendanceAlertLogWhereInput[]
+    id?: IntFilter<"AttendanceAlertLog"> | number
+    employeeId?: IntFilter<"AttendanceAlertLog"> | number
+    date?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    status?: StringFilter<"AttendanceAlertLog"> | string
+    toEmails?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    ccEmails?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    error?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    createdAt?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    updatedAt?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type AttendanceAlertLogOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    toEmails?: SortOrderInput | SortOrder
+    ccEmails?: SortOrderInput | SortOrder
+    error?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    _relevance?: AttendanceAlertLogOrderByRelevanceInput
+  }
+
+  export type AttendanceAlertLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    employeeId_date?: AttendanceAlertLogEmployeeIdDateCompoundUniqueInput
+    AND?: AttendanceAlertLogWhereInput | AttendanceAlertLogWhereInput[]
+    OR?: AttendanceAlertLogWhereInput[]
+    NOT?: AttendanceAlertLogWhereInput | AttendanceAlertLogWhereInput[]
+    employeeId?: IntFilter<"AttendanceAlertLog"> | number
+    date?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    status?: StringFilter<"AttendanceAlertLog"> | string
+    toEmails?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    ccEmails?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    error?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    createdAt?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    updatedAt?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "employeeId_date">
+
+  export type AttendanceAlertLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    toEmails?: SortOrderInput | SortOrder
+    ccEmails?: SortOrderInput | SortOrder
+    error?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AttendanceAlertLogCountOrderByAggregateInput
+    _avg?: AttendanceAlertLogAvgOrderByAggregateInput
+    _max?: AttendanceAlertLogMaxOrderByAggregateInput
+    _min?: AttendanceAlertLogMinOrderByAggregateInput
+    _sum?: AttendanceAlertLogSumOrderByAggregateInput
+  }
+
+  export type AttendanceAlertLogScalarWhereWithAggregatesInput = {
+    AND?: AttendanceAlertLogScalarWhereWithAggregatesInput | AttendanceAlertLogScalarWhereWithAggregatesInput[]
+    OR?: AttendanceAlertLogScalarWhereWithAggregatesInput[]
+    NOT?: AttendanceAlertLogScalarWhereWithAggregatesInput | AttendanceAlertLogScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"AttendanceAlertLog"> | number
+    employeeId?: IntWithAggregatesFilter<"AttendanceAlertLog"> | number
+    date?: DateTimeWithAggregatesFilter<"AttendanceAlertLog"> | Date | string
+    status?: StringWithAggregatesFilter<"AttendanceAlertLog"> | string
+    toEmails?: StringNullableWithAggregatesFilter<"AttendanceAlertLog"> | string | null
+    ccEmails?: StringNullableWithAggregatesFilter<"AttendanceAlertLog"> | string | null
+    error?: StringNullableWithAggregatesFilter<"AttendanceAlertLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AttendanceAlertLog"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AttendanceAlertLog"> | Date | string
+  }
+
+  export type AppSettingWhereInput = {
+    AND?: AppSettingWhereInput | AppSettingWhereInput[]
+    OR?: AppSettingWhereInput[]
+    NOT?: AppSettingWhereInput | AppSettingWhereInput[]
+    key?: StringFilter<"AppSetting"> | string
+    value?: StringFilter<"AppSetting"> | string
+    updatedById?: IntNullableFilter<"AppSetting"> | number | null
+    updatedAt?: DateTimeFilter<"AppSetting"> | Date | string
+  }
+
+  export type AppSettingOrderByWithRelationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedById?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _relevance?: AppSettingOrderByRelevanceInput
+  }
+
+  export type AppSettingWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: AppSettingWhereInput | AppSettingWhereInput[]
+    OR?: AppSettingWhereInput[]
+    NOT?: AppSettingWhereInput | AppSettingWhereInput[]
+    value?: StringFilter<"AppSetting"> | string
+    updatedById?: IntNullableFilter<"AppSetting"> | number | null
+    updatedAt?: DateTimeFilter<"AppSetting"> | Date | string
+  }, "key">
+
+  export type AppSettingOrderByWithAggregationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedById?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: AppSettingCountOrderByAggregateInput
+    _avg?: AppSettingAvgOrderByAggregateInput
+    _max?: AppSettingMaxOrderByAggregateInput
+    _min?: AppSettingMinOrderByAggregateInput
+    _sum?: AppSettingSumOrderByAggregateInput
+  }
+
+  export type AppSettingScalarWhereWithAggregatesInput = {
+    AND?: AppSettingScalarWhereWithAggregatesInput | AppSettingScalarWhereWithAggregatesInput[]
+    OR?: AppSettingScalarWhereWithAggregatesInput[]
+    NOT?: AppSettingScalarWhereWithAggregatesInput | AppSettingScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"AppSetting"> | string
+    value?: StringWithAggregatesFilter<"AppSetting"> | string
+    updatedById?: IntNullableWithAggregatesFilter<"AppSetting"> | number | null
+    updatedAt?: DateTimeWithAggregatesFilter<"AppSetting"> | Date | string
+  }
+
   export type FileCreateInput = {
     filename: string
     mimeType: string
@@ -53830,6 +58404,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateInput = {
@@ -53890,6 +58467,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUpdateInput = {
@@ -53949,6 +58529,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateInput = {
@@ -54009,6 +58592,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateManyInput = {
@@ -57204,6 +61790,239 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type HolidayCreateInput = {
+    date: Date | string
+    name: string
+    createdById?: number | null
+    createdAt?: Date | string
+  }
+
+  export type HolidayUncheckedCreateInput = {
+    id?: number
+    date: Date | string
+    name: string
+    createdById?: number | null
+    createdAt?: Date | string
+  }
+
+  export type HolidayUpdateInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayCreateManyInput = {
+    id?: number
+    date: Date | string
+    name: string
+    createdById?: number | null
+    createdAt?: Date | string
+  }
+
+  export type HolidayUpdateManyMutationInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HolidayUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertExemptCreateInput = {
+    note?: string | null
+    createdAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutAttendanceAlertExemptInput
+    grantedBy: EmployeeCreateNestedOneWithoutAttendanceAlertExemptsGrantedInput
+  }
+
+  export type AttendanceAlertExemptUncheckedCreateInput = {
+    id?: number
+    employeeId: number
+    note?: string | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type AttendanceAlertExemptUpdateInput = {
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutAttendanceAlertExemptNestedInput
+    grantedBy?: EmployeeUpdateOneRequiredWithoutAttendanceAlertExemptsGrantedNestedInput
+  }
+
+  export type AttendanceAlertExemptUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertExemptCreateManyInput = {
+    id?: number
+    employeeId: number
+    note?: string | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type AttendanceAlertExemptUpdateManyMutationInput = {
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertExemptUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertLogCreateInput = {
+    date: Date | string
+    status: string
+    toEmails?: string | null
+    ccEmails?: string | null
+    error?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutAttendanceAlertLogsInput
+  }
+
+  export type AttendanceAlertLogUncheckedCreateInput = {
+    id?: number
+    employeeId: number
+    date: Date | string
+    status: string
+    toEmails?: string | null
+    ccEmails?: string | null
+    error?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AttendanceAlertLogUpdateInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    toEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutAttendanceAlertLogsNestedInput
+  }
+
+  export type AttendanceAlertLogUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    toEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertLogCreateManyInput = {
+    id?: number
+    employeeId: number
+    date: Date | string
+    status: string
+    toEmails?: string | null
+    ccEmails?: string | null
+    error?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AttendanceAlertLogUpdateManyMutationInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    toEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertLogUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    toEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingCreateInput = {
+    key: string
+    value: string
+    updatedById?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUncheckedCreateInput = {
+    key: string
+    value: string
+    updatedById?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingCreateManyInput = {
+    key: string
+    value: string
+    updatedById?: number | null
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedById?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -57737,6 +62556,23 @@ export namespace Prisma {
     none?: LeaveEditLogWhereInput
   }
 
+  export type AttendanceAlertExemptNullableScalarRelationFilter = {
+    is?: AttendanceAlertExemptWhereInput | null
+    isNot?: AttendanceAlertExemptWhereInput | null
+  }
+
+  export type AttendanceAlertExemptListRelationFilter = {
+    every?: AttendanceAlertExemptWhereInput
+    some?: AttendanceAlertExemptWhereInput
+    none?: AttendanceAlertExemptWhereInput
+  }
+
+  export type AttendanceAlertLogListRelationFilter = {
+    every?: AttendanceAlertLogWhereInput
+    some?: AttendanceAlertLogWhereInput
+    none?: AttendanceAlertLogWhereInput
+  }
+
   export type AttendanceImportLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -57826,6 +62662,14 @@ export namespace Prisma {
   }
 
   export type LeaveEditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AttendanceAlertExemptOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AttendanceAlertLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -60414,6 +65258,180 @@ export namespace Prisma {
     grantedById?: SortOrder
   }
 
+  export type HolidayOrderByRelevanceInput = {
+    fields: HolidayOrderByRelevanceFieldEnum | HolidayOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type HolidayCountOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    name?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HolidayAvgOrderByAggregateInput = {
+    id?: SortOrder
+    createdById?: SortOrder
+  }
+
+  export type HolidayMaxOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    name?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HolidayMinOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    name?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type HolidaySumOrderByAggregateInput = {
+    id?: SortOrder
+    createdById?: SortOrder
+  }
+
+  export type AttendanceAlertExemptOrderByRelevanceInput = {
+    fields: AttendanceAlertExemptOrderByRelevanceFieldEnum | AttendanceAlertExemptOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type AttendanceAlertExemptCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    note?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AttendanceAlertExemptAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+  }
+
+  export type AttendanceAlertExemptMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    note?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AttendanceAlertExemptMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    note?: SortOrder
+    grantedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AttendanceAlertExemptSumOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    grantedById?: SortOrder
+  }
+
+  export type AttendanceAlertLogOrderByRelevanceInput = {
+    fields: AttendanceAlertLogOrderByRelevanceFieldEnum | AttendanceAlertLogOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type AttendanceAlertLogEmployeeIdDateCompoundUniqueInput = {
+    employeeId: number
+    date: Date | string
+  }
+
+  export type AttendanceAlertLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    toEmails?: SortOrder
+    ccEmails?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AttendanceAlertLogAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+  }
+
+  export type AttendanceAlertLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    toEmails?: SortOrder
+    ccEmails?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AttendanceAlertLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    date?: SortOrder
+    status?: SortOrder
+    toEmails?: SortOrder
+    ccEmails?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AttendanceAlertLogSumOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+  }
+
+  export type AppSettingOrderByRelevanceInput = {
+    fields: AppSettingOrderByRelevanceFieldEnum | AppSettingOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type AppSettingCountOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedById?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingAvgOrderByAggregateInput = {
+    updatedById?: SortOrder
+  }
+
+  export type AppSettingMaxOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedById?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingMinOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedById?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingSumOrderByAggregateInput = {
+    updatedById?: SortOrder
+  }
+
   export type ProposalCreateNestedOneWithoutFilesInput = {
     create?: XOR<ProposalCreateWithoutFilesInput, ProposalUncheckedCreateWithoutFilesInput>
     connectOrCreate?: ProposalCreateOrConnectWithoutFilesInput
@@ -60889,6 +65907,26 @@ export namespace Prisma {
     connect?: LeaveEditLogWhereUniqueInput | LeaveEditLogWhereUniqueInput[]
   }
 
+  export type AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutEmployeeInput, AttendanceAlertExemptUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutEmployeeInput
+    connect?: AttendanceAlertExemptWhereUniqueInput
+  }
+
+  export type AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutGrantedByInput, AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput> | AttendanceAlertExemptCreateWithoutGrantedByInput[] | AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput | AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput[]
+    createMany?: AttendanceAlertExemptCreateManyGrantedByInputEnvelope
+    connect?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+  }
+
+  export type AttendanceAlertLogCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<AttendanceAlertLogCreateWithoutEmployeeInput, AttendanceAlertLogUncheckedCreateWithoutEmployeeInput> | AttendanceAlertLogCreateWithoutEmployeeInput[] | AttendanceAlertLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AttendanceAlertLogCreateOrConnectWithoutEmployeeInput | AttendanceAlertLogCreateOrConnectWithoutEmployeeInput[]
+    createMany?: AttendanceAlertLogCreateManyEmployeeInputEnvelope
+    connect?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+  }
+
   export type AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput = {
     create?: XOR<AttendanceImportLogCreateWithoutImportedByInput, AttendanceImportLogUncheckedCreateWithoutImportedByInput> | AttendanceImportLogCreateWithoutImportedByInput[] | AttendanceImportLogUncheckedCreateWithoutImportedByInput[]
     connectOrCreate?: AttendanceImportLogCreateOrConnectWithoutImportedByInput | AttendanceImportLogCreateOrConnectWithoutImportedByInput[]
@@ -61178,6 +66216,26 @@ export namespace Prisma {
     connectOrCreate?: LeaveEditLogCreateOrConnectWithoutEditedByInput | LeaveEditLogCreateOrConnectWithoutEditedByInput[]
     createMany?: LeaveEditLogCreateManyEditedByInputEnvelope
     connect?: LeaveEditLogWhereUniqueInput | LeaveEditLogWhereUniqueInput[]
+  }
+
+  export type AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutEmployeeInput, AttendanceAlertExemptUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutEmployeeInput
+    connect?: AttendanceAlertExemptWhereUniqueInput
+  }
+
+  export type AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutGrantedByInput, AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput> | AttendanceAlertExemptCreateWithoutGrantedByInput[] | AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput | AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput[]
+    createMany?: AttendanceAlertExemptCreateManyGrantedByInputEnvelope
+    connect?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+  }
+
+  export type AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<AttendanceAlertLogCreateWithoutEmployeeInput, AttendanceAlertLogUncheckedCreateWithoutEmployeeInput> | AttendanceAlertLogCreateWithoutEmployeeInput[] | AttendanceAlertLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AttendanceAlertLogCreateOrConnectWithoutEmployeeInput | AttendanceAlertLogCreateOrConnectWithoutEmployeeInput[]
+    createMany?: AttendanceAlertLogCreateManyEmployeeInputEnvelope
+    connect?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
   }
 
   export type EnumSexFieldUpdateOperationsInput = {
@@ -61768,6 +66826,44 @@ export namespace Prisma {
     deleteMany?: LeaveEditLogScalarWhereInput | LeaveEditLogScalarWhereInput[]
   }
 
+  export type AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutEmployeeInput, AttendanceAlertExemptUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutEmployeeInput
+    upsert?: AttendanceAlertExemptUpsertWithoutEmployeeInput
+    disconnect?: AttendanceAlertExemptWhereInput | boolean
+    delete?: AttendanceAlertExemptWhereInput | boolean
+    connect?: AttendanceAlertExemptWhereUniqueInput
+    update?: XOR<XOR<AttendanceAlertExemptUpdateToOneWithWhereWithoutEmployeeInput, AttendanceAlertExemptUpdateWithoutEmployeeInput>, AttendanceAlertExemptUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutGrantedByInput, AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput> | AttendanceAlertExemptCreateWithoutGrantedByInput[] | AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput | AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput[]
+    upsert?: AttendanceAlertExemptUpsertWithWhereUniqueWithoutGrantedByInput | AttendanceAlertExemptUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: AttendanceAlertExemptCreateManyGrantedByInputEnvelope
+    set?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    disconnect?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    delete?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    connect?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    update?: AttendanceAlertExemptUpdateWithWhereUniqueWithoutGrantedByInput | AttendanceAlertExemptUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: AttendanceAlertExemptUpdateManyWithWhereWithoutGrantedByInput | AttendanceAlertExemptUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: AttendanceAlertExemptScalarWhereInput | AttendanceAlertExemptScalarWhereInput[]
+  }
+
+  export type AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<AttendanceAlertLogCreateWithoutEmployeeInput, AttendanceAlertLogUncheckedCreateWithoutEmployeeInput> | AttendanceAlertLogCreateWithoutEmployeeInput[] | AttendanceAlertLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AttendanceAlertLogCreateOrConnectWithoutEmployeeInput | AttendanceAlertLogCreateOrConnectWithoutEmployeeInput[]
+    upsert?: AttendanceAlertLogUpsertWithWhereUniqueWithoutEmployeeInput | AttendanceAlertLogUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: AttendanceAlertLogCreateManyEmployeeInputEnvelope
+    set?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    disconnect?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    delete?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    connect?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    update?: AttendanceAlertLogUpdateWithWhereUniqueWithoutEmployeeInput | AttendanceAlertLogUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: AttendanceAlertLogUpdateManyWithWhereWithoutEmployeeInput | AttendanceAlertLogUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: AttendanceAlertLogScalarWhereInput | AttendanceAlertLogScalarWhereInput[]
+  }
+
   export type AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput = {
     create?: XOR<AttendanceImportLogCreateWithoutImportedByInput, AttendanceImportLogUncheckedCreateWithoutImportedByInput> | AttendanceImportLogCreateWithoutImportedByInput[] | AttendanceImportLogUncheckedCreateWithoutImportedByInput[]
     connectOrCreate?: AttendanceImportLogCreateOrConnectWithoutImportedByInput | AttendanceImportLogCreateOrConnectWithoutImportedByInput[]
@@ -62328,6 +67424,44 @@ export namespace Prisma {
     update?: LeaveEditLogUpdateWithWhereUniqueWithoutEditedByInput | LeaveEditLogUpdateWithWhereUniqueWithoutEditedByInput[]
     updateMany?: LeaveEditLogUpdateManyWithWhereWithoutEditedByInput | LeaveEditLogUpdateManyWithWhereWithoutEditedByInput[]
     deleteMany?: LeaveEditLogScalarWhereInput | LeaveEditLogScalarWhereInput[]
+  }
+
+  export type AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutEmployeeInput, AttendanceAlertExemptUncheckedCreateWithoutEmployeeInput>
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutEmployeeInput
+    upsert?: AttendanceAlertExemptUpsertWithoutEmployeeInput
+    disconnect?: AttendanceAlertExemptWhereInput | boolean
+    delete?: AttendanceAlertExemptWhereInput | boolean
+    connect?: AttendanceAlertExemptWhereUniqueInput
+    update?: XOR<XOR<AttendanceAlertExemptUpdateToOneWithWhereWithoutEmployeeInput, AttendanceAlertExemptUpdateWithoutEmployeeInput>, AttendanceAlertExemptUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput = {
+    create?: XOR<AttendanceAlertExemptCreateWithoutGrantedByInput, AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput> | AttendanceAlertExemptCreateWithoutGrantedByInput[] | AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput[]
+    connectOrCreate?: AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput | AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput[]
+    upsert?: AttendanceAlertExemptUpsertWithWhereUniqueWithoutGrantedByInput | AttendanceAlertExemptUpsertWithWhereUniqueWithoutGrantedByInput[]
+    createMany?: AttendanceAlertExemptCreateManyGrantedByInputEnvelope
+    set?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    disconnect?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    delete?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    connect?: AttendanceAlertExemptWhereUniqueInput | AttendanceAlertExemptWhereUniqueInput[]
+    update?: AttendanceAlertExemptUpdateWithWhereUniqueWithoutGrantedByInput | AttendanceAlertExemptUpdateWithWhereUniqueWithoutGrantedByInput[]
+    updateMany?: AttendanceAlertExemptUpdateManyWithWhereWithoutGrantedByInput | AttendanceAlertExemptUpdateManyWithWhereWithoutGrantedByInput[]
+    deleteMany?: AttendanceAlertExemptScalarWhereInput | AttendanceAlertExemptScalarWhereInput[]
+  }
+
+  export type AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<AttendanceAlertLogCreateWithoutEmployeeInput, AttendanceAlertLogUncheckedCreateWithoutEmployeeInput> | AttendanceAlertLogCreateWithoutEmployeeInput[] | AttendanceAlertLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AttendanceAlertLogCreateOrConnectWithoutEmployeeInput | AttendanceAlertLogCreateOrConnectWithoutEmployeeInput[]
+    upsert?: AttendanceAlertLogUpsertWithWhereUniqueWithoutEmployeeInput | AttendanceAlertLogUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: AttendanceAlertLogCreateManyEmployeeInputEnvelope
+    set?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    disconnect?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    delete?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    connect?: AttendanceAlertLogWhereUniqueInput | AttendanceAlertLogWhereUniqueInput[]
+    update?: AttendanceAlertLogUpdateWithWhereUniqueWithoutEmployeeInput | AttendanceAlertLogUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: AttendanceAlertLogUpdateManyWithWhereWithoutEmployeeInput | AttendanceAlertLogUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: AttendanceAlertLogScalarWhereInput | AttendanceAlertLogScalarWhereInput[]
   }
 
   export type EmployeeCreateNestedOneWithoutDepartmentDirectorOfInput = {
@@ -64026,6 +69160,48 @@ export namespace Prisma {
     update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutProposalVehicleCancellersGrantedInput, EmployeeUpdateWithoutProposalVehicleCancellersGrantedInput>, EmployeeUncheckedUpdateWithoutProposalVehicleCancellersGrantedInput>
   }
 
+  export type EmployeeCreateNestedOneWithoutAttendanceAlertExemptInput = {
+    create?: XOR<EmployeeCreateWithoutAttendanceAlertExemptInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAttendanceAlertExemptInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutAttendanceAlertExemptsGrantedInput = {
+    create?: XOR<EmployeeCreateWithoutAttendanceAlertExemptsGrantedInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptsGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAttendanceAlertExemptsGrantedInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutAttendanceAlertExemptNestedInput = {
+    create?: XOR<EmployeeCreateWithoutAttendanceAlertExemptInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAttendanceAlertExemptInput
+    upsert?: EmployeeUpsertWithoutAttendanceAlertExemptInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutAttendanceAlertExemptInput, EmployeeUpdateWithoutAttendanceAlertExemptInput>, EmployeeUncheckedUpdateWithoutAttendanceAlertExemptInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutAttendanceAlertExemptsGrantedNestedInput = {
+    create?: XOR<EmployeeCreateWithoutAttendanceAlertExemptsGrantedInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptsGrantedInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAttendanceAlertExemptsGrantedInput
+    upsert?: EmployeeUpsertWithoutAttendanceAlertExemptsGrantedInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutAttendanceAlertExemptsGrantedInput, EmployeeUpdateWithoutAttendanceAlertExemptsGrantedInput>, EmployeeUncheckedUpdateWithoutAttendanceAlertExemptsGrantedInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutAttendanceAlertLogsInput = {
+    create?: XOR<EmployeeCreateWithoutAttendanceAlertLogsInput, EmployeeUncheckedCreateWithoutAttendanceAlertLogsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAttendanceAlertLogsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutAttendanceAlertLogsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutAttendanceAlertLogsInput, EmployeeUncheckedCreateWithoutAttendanceAlertLogsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutAttendanceAlertLogsInput
+    upsert?: EmployeeUpsertWithoutAttendanceAlertLogsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutAttendanceAlertLogsInput, EmployeeUpdateWithoutAttendanceAlertLogsInput>, EmployeeUncheckedUpdateWithoutAttendanceAlertLogsInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -65045,6 +70221,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSubordinatesInput = {
@@ -65104,6 +70283,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSubordinatesInput = {
@@ -65167,6 +70349,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutManagerInput = {
@@ -65226,6 +70411,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutManagerInput = {
@@ -66545,6 +71733,78 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AttendanceAlertExemptCreateWithoutEmployeeInput = {
+    note?: string | null
+    createdAt?: Date | string
+    grantedBy: EmployeeCreateNestedOneWithoutAttendanceAlertExemptsGrantedInput
+  }
+
+  export type AttendanceAlertExemptUncheckedCreateWithoutEmployeeInput = {
+    id?: number
+    note?: string | null
+    grantedById: number
+    createdAt?: Date | string
+  }
+
+  export type AttendanceAlertExemptCreateOrConnectWithoutEmployeeInput = {
+    where: AttendanceAlertExemptWhereUniqueInput
+    create: XOR<AttendanceAlertExemptCreateWithoutEmployeeInput, AttendanceAlertExemptUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertExemptCreateWithoutGrantedByInput = {
+    note?: string | null
+    createdAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutAttendanceAlertExemptInput
+  }
+
+  export type AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput = {
+    id?: number
+    employeeId: number
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AttendanceAlertExemptCreateOrConnectWithoutGrantedByInput = {
+    where: AttendanceAlertExemptWhereUniqueInput
+    create: XOR<AttendanceAlertExemptCreateWithoutGrantedByInput, AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type AttendanceAlertExemptCreateManyGrantedByInputEnvelope = {
+    data: AttendanceAlertExemptCreateManyGrantedByInput | AttendanceAlertExemptCreateManyGrantedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AttendanceAlertLogCreateWithoutEmployeeInput = {
+    date: Date | string
+    status: string
+    toEmails?: string | null
+    ccEmails?: string | null
+    error?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AttendanceAlertLogUncheckedCreateWithoutEmployeeInput = {
+    id?: number
+    date: Date | string
+    status: string
+    toEmails?: string | null
+    ccEmails?: string | null
+    error?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AttendanceAlertLogCreateOrConnectWithoutEmployeeInput = {
+    where: AttendanceAlertLogWhereUniqueInput
+    create: XOR<AttendanceAlertLogCreateWithoutEmployeeInput, AttendanceAlertLogUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertLogCreateManyEmployeeInputEnvelope = {
+    data: AttendanceAlertLogCreateManyEmployeeInput | AttendanceAlertLogCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AttendanceImportLogUpsertWithWhereUniqueWithoutImportedByInput = {
     where: AttendanceImportLogWhereUniqueInput
     update: XOR<AttendanceImportLogUpdateWithoutImportedByInput, AttendanceImportLogUncheckedUpdateWithoutImportedByInput>
@@ -66738,6 +71998,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSubordinatesInput = {
@@ -66797,6 +72060,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithWhereUniqueWithoutManagerInput = {
@@ -67824,6 +73090,88 @@ export namespace Prisma {
     after?: StringFilter<"LeaveEditLog"> | string
   }
 
+  export type AttendanceAlertExemptUpsertWithoutEmployeeInput = {
+    update: XOR<AttendanceAlertExemptUpdateWithoutEmployeeInput, AttendanceAlertExemptUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<AttendanceAlertExemptCreateWithoutEmployeeInput, AttendanceAlertExemptUncheckedCreateWithoutEmployeeInput>
+    where?: AttendanceAlertExemptWhereInput
+  }
+
+  export type AttendanceAlertExemptUpdateToOneWithWhereWithoutEmployeeInput = {
+    where?: AttendanceAlertExemptWhereInput
+    data: XOR<AttendanceAlertExemptUpdateWithoutEmployeeInput, AttendanceAlertExemptUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertExemptUpdateWithoutEmployeeInput = {
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    grantedBy?: EmployeeUpdateOneRequiredWithoutAttendanceAlertExemptsGrantedNestedInput
+  }
+
+  export type AttendanceAlertExemptUncheckedUpdateWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    grantedById?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertExemptUpsertWithWhereUniqueWithoutGrantedByInput = {
+    where: AttendanceAlertExemptWhereUniqueInput
+    update: XOR<AttendanceAlertExemptUpdateWithoutGrantedByInput, AttendanceAlertExemptUncheckedUpdateWithoutGrantedByInput>
+    create: XOR<AttendanceAlertExemptCreateWithoutGrantedByInput, AttendanceAlertExemptUncheckedCreateWithoutGrantedByInput>
+  }
+
+  export type AttendanceAlertExemptUpdateWithWhereUniqueWithoutGrantedByInput = {
+    where: AttendanceAlertExemptWhereUniqueInput
+    data: XOR<AttendanceAlertExemptUpdateWithoutGrantedByInput, AttendanceAlertExemptUncheckedUpdateWithoutGrantedByInput>
+  }
+
+  export type AttendanceAlertExemptUpdateManyWithWhereWithoutGrantedByInput = {
+    where: AttendanceAlertExemptScalarWhereInput
+    data: XOR<AttendanceAlertExemptUpdateManyMutationInput, AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByInput>
+  }
+
+  export type AttendanceAlertExemptScalarWhereInput = {
+    AND?: AttendanceAlertExemptScalarWhereInput | AttendanceAlertExemptScalarWhereInput[]
+    OR?: AttendanceAlertExemptScalarWhereInput[]
+    NOT?: AttendanceAlertExemptScalarWhereInput | AttendanceAlertExemptScalarWhereInput[]
+    id?: IntFilter<"AttendanceAlertExempt"> | number
+    employeeId?: IntFilter<"AttendanceAlertExempt"> | number
+    note?: StringNullableFilter<"AttendanceAlertExempt"> | string | null
+    grantedById?: IntFilter<"AttendanceAlertExempt"> | number
+    createdAt?: DateTimeFilter<"AttendanceAlertExempt"> | Date | string
+  }
+
+  export type AttendanceAlertLogUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: AttendanceAlertLogWhereUniqueInput
+    update: XOR<AttendanceAlertLogUpdateWithoutEmployeeInput, AttendanceAlertLogUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<AttendanceAlertLogCreateWithoutEmployeeInput, AttendanceAlertLogUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertLogUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: AttendanceAlertLogWhereUniqueInput
+    data: XOR<AttendanceAlertLogUpdateWithoutEmployeeInput, AttendanceAlertLogUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertLogUpdateManyWithWhereWithoutEmployeeInput = {
+    where: AttendanceAlertLogScalarWhereInput
+    data: XOR<AttendanceAlertLogUpdateManyMutationInput, AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type AttendanceAlertLogScalarWhereInput = {
+    AND?: AttendanceAlertLogScalarWhereInput | AttendanceAlertLogScalarWhereInput[]
+    OR?: AttendanceAlertLogScalarWhereInput[]
+    NOT?: AttendanceAlertLogScalarWhereInput | AttendanceAlertLogScalarWhereInput[]
+    id?: IntFilter<"AttendanceAlertLog"> | number
+    employeeId?: IntFilter<"AttendanceAlertLog"> | number
+    date?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    status?: StringFilter<"AttendanceAlertLog"> | string
+    toEmails?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    ccEmails?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    error?: StringNullableFilter<"AttendanceAlertLog"> | string | null
+    createdAt?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+    updatedAt?: DateTimeFilter<"AttendanceAlertLog"> | Date | string
+  }
+
   export type EmployeeCreateWithoutDepartmentDirectorOfInput = {
     employeeCode: string
     name: string
@@ -67880,6 +73228,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentDirectorOfInput = {
@@ -67939,6 +73290,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentDirectorOfInput = {
@@ -68002,6 +73356,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentHeadOfInput = {
@@ -68061,6 +73418,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentHeadOfInput = {
@@ -68228,6 +73588,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentDirectorOfInput = {
@@ -68287,6 +73650,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutDepartmentHeadOfInput = {
@@ -68356,6 +73722,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentHeadOfInput = {
@@ -68415,6 +73784,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PositionUpsertWithWhereUniqueWithoutDepartmentInput = {
@@ -68704,6 +74076,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutWorkInfoInput = {
@@ -68763,6 +74138,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutWorkInfoInput = {
@@ -68897,6 +74275,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutWorkInfoInput = {
@@ -68956,6 +74337,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PositionUpsertWithoutEmployeesInput = {
@@ -69044,6 +74428,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutContactInfoInput = {
@@ -69103,6 +74490,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutContactInfoInput = {
@@ -69177,6 +74567,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutContactInfoInput = {
@@ -69236,6 +74629,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type LeaveApprovalStepCreateWithoutLeaveRequestInput = {
@@ -69375,6 +74771,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveRequestInput = {
@@ -69434,6 +74833,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveRequestInput = {
@@ -69609,6 +75011,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveRequestInput = {
@@ -69668,6 +75073,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type FileUpsertWithoutLeaveRequestsInput = {
@@ -69846,6 +75254,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveBalancesInput = {
@@ -69905,6 +75316,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveBalancesInput = {
@@ -69979,6 +75393,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveBalancesInput = {
@@ -70038,6 +75455,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type LeaveRequestCreateWithoutApprovalStepsInput = {
@@ -70221,6 +75641,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveApprovalStepsInput = {
@@ -70280,6 +75703,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveApprovalStepsInput = {
@@ -70374,6 +75800,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveApprovalStepsInput = {
@@ -70433,6 +75862,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type LeaveApprovalStepUpsertWithoutApproversInput = {
@@ -70544,6 +75976,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAttendanceImportLogInput = {
@@ -70603,6 +76038,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAttendanceImportLogInput = {
@@ -70693,6 +76131,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAttendanceImportLogInput = {
@@ -70752,6 +76193,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type AttendanceImportLogCreateWithoutAttendancesInput = {
@@ -70828,6 +76272,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAttendanceInput = {
@@ -70887,6 +76334,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAttendanceInput = {
@@ -70985,6 +76435,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAttendanceInput = {
@@ -71044,6 +76497,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type KPIEmployeeCreateWithoutKpiInput = {
@@ -71143,6 +76599,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutKPIEmployeeInput = {
@@ -71202,6 +76661,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutKPIEmployeeInput = {
@@ -71331,6 +76793,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutKPIEmployeeInput = {
@@ -71390,6 +76855,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type KPIUpsertWithoutKpiEmployeesInput = {
@@ -71555,6 +77023,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsCancelledInput = {
@@ -71614,6 +77085,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsCancelledInput = {
@@ -71703,6 +77177,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsCreatedInput = {
@@ -71762,6 +77239,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsCreatedInput = {
@@ -71825,6 +77305,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsProposedInput = {
@@ -71884,6 +77367,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsProposedInput = {
@@ -72057,6 +77543,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalsPaidInput = {
@@ -72116,6 +77605,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalsPaidInput = {
@@ -72211,6 +77703,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsCancelledInput = {
@@ -72270,6 +77765,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type VehicleUpsertWithoutProposalsInput = {
@@ -72371,6 +77869,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsCreatedInput = {
@@ -72430,6 +77931,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalsProposedInput = {
@@ -72499,6 +78003,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsProposedInput = {
@@ -72558,6 +78065,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ProposalApproverUpsertWithWhereUniqueWithoutProposalInput = {
@@ -72706,6 +78216,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalsPaidInput = {
@@ -72765,6 +78278,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ProposalPrintLogUpsertWithWhereUniqueWithoutProposalInput = {
@@ -72919,6 +78435,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalSignaturesInput = {
@@ -72978,6 +78497,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalSignaturesInput = {
@@ -73138,6 +78660,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalSignaturesInput = {
@@ -73197,6 +78722,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutProposalApprovalsInput = {
@@ -73255,6 +78783,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalApprovalsInput = {
@@ -73314,6 +78845,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalApprovalsInput = {
@@ -73468,6 +79002,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalApprovalsInput = {
@@ -73527,6 +79064,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ProposalUpsertWithoutApproversInput = {
@@ -73736,6 +79276,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssetsReceivedInput = {
@@ -73795,6 +79338,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssetsReceivedInput = {
@@ -73858,6 +79404,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssetsIssuedInput = {
@@ -73917,6 +79466,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssetsIssuedInput = {
@@ -74019,6 +79571,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssetsReceivedInput = {
@@ -74078,6 +79633,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutAssetsIssuedInput = {
@@ -74147,6 +79705,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssetsIssuedInput = {
@@ -74206,6 +79767,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutCompensatoryLeavesInput = {
@@ -74264,6 +79828,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutCompensatoryLeavesInput = {
@@ -74323,6 +79890,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutCompensatoryLeavesInput = {
@@ -74397,6 +79967,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutCompensatoryLeavesInput = {
@@ -74456,6 +80029,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutSalariesInput = {
@@ -74514,6 +80090,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalariesInput = {
@@ -74573,6 +80152,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalariesInput = {
@@ -74673,6 +80255,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalariesInput = {
@@ -74732,6 +80317,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type SalaryBatchUpsertWithoutSalariesInput = {
@@ -74951,6 +80539,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryBatchesInput = {
@@ -75010,6 +80601,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryBatchesInput = {
@@ -75100,6 +80694,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryBatchesInput = {
@@ -75159,6 +80756,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -75217,6 +80817,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -75276,6 +80879,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsAsViewerInput = {
@@ -75339,6 +80945,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsAsTargetInput = {
@@ -75398,6 +81007,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsAsTargetInput = {
@@ -75461,6 +81073,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryViewPermissionsInput = {
@@ -75520,6 +81135,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryViewPermissionsInput = {
@@ -75594,6 +81212,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsAsViewerInput = {
@@ -75653,6 +81274,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutSalaryViewPermissionsAsTargetInput = {
@@ -75722,6 +81346,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsAsTargetInput = {
@@ -75781,6 +81408,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutSalaryViewPermissionsInput = {
@@ -75850,6 +81480,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryViewPermissionsInput = {
@@ -75909,6 +81542,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutPushSubscriptionsInput = {
@@ -75967,6 +81603,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -76026,6 +81665,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -76100,6 +81742,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -76159,6 +81804,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutNotificationPreferenceInput = {
@@ -76217,6 +81865,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutNotificationPreferenceInput = {
@@ -76276,6 +81927,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutNotificationPreferenceInput = {
@@ -76350,6 +82004,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutNotificationPreferenceInput = {
@@ -76409,6 +82066,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutUserNotificationsInput = {
@@ -76467,6 +82127,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutUserNotificationsInput = {
@@ -76526,6 +82189,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutUserNotificationsInput = {
@@ -76600,6 +82266,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutUserNotificationsInput = {
@@ -76659,6 +82328,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutLeaveViewAsViewerInput = {
@@ -76717,6 +82389,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveViewAsViewerInput = {
@@ -76776,6 +82451,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveViewAsViewerInput = {
@@ -76869,6 +82547,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveViewAsTargetInput = {
@@ -76928,6 +82609,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveViewAsTargetInput = {
@@ -76991,6 +82675,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveViewGrantedInput = {
@@ -77050,6 +82737,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveViewGrantedInput = {
@@ -77124,6 +82814,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveViewAsViewerInput = {
@@ -77183,6 +82876,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type DepartmentUpsertWithoutLeaveViewPermissionsInput = {
@@ -77288,6 +82984,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveViewAsTargetInput = {
@@ -77347,6 +83046,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutLeaveViewGrantedInput = {
@@ -77416,6 +83118,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveViewGrantedInput = {
@@ -77475,6 +83180,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ProposalCreateWithoutVehicleBookingsInput = {
@@ -77837,6 +83545,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalPrintsInput = {
@@ -77896,6 +83607,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalPrintsInput = {
@@ -78056,6 +83770,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalPrintsInput = {
@@ -78115,6 +83832,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutAccountantInput = {
@@ -78173,6 +83893,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAccountantInput = {
@@ -78232,6 +83955,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAccountantInput = {
@@ -78295,6 +84021,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAccountantsGrantedInput = {
@@ -78354,6 +84083,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAccountantsGrantedInput = {
@@ -78428,6 +84160,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAccountantInput = {
@@ -78487,6 +84222,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutAccountantsGrantedInput = {
@@ -78556,6 +84294,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAccountantsGrantedInput = {
@@ -78615,6 +84356,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutLeaveEditorInput = {
@@ -78673,6 +84417,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveEditorInput = {
@@ -78732,6 +84479,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveEditorInput = {
@@ -78795,6 +84545,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveEditorsGrantedInput = {
@@ -78854,6 +84607,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveEditorsGrantedInput = {
@@ -78928,6 +84684,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveEditorInput = {
@@ -78987,6 +84746,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutLeaveEditorsGrantedInput = {
@@ -79056,6 +84818,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveEditorsGrantedInput = {
@@ -79115,6 +84880,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type LeaveRequestCreateWithoutEditLogsInput = {
@@ -79213,6 +84981,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutLeaveEditsInput = {
@@ -79272,6 +85043,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutLeaveEditsInput = {
@@ -79392,6 +85166,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutLeaveEditsInput = {
@@ -79451,6 +85228,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutTestDriveViewerInput = {
@@ -79509,6 +85289,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutTestDriveViewerInput = {
@@ -79568,6 +85351,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutTestDriveViewerInput = {
@@ -79631,6 +85417,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutTestDriveViewersGrantedInput = {
@@ -79690,6 +85479,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutTestDriveViewersGrantedInput = {
@@ -79764,6 +85556,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutTestDriveViewerInput = {
@@ -79823,6 +85618,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutTestDriveViewersGrantedInput = {
@@ -79892,6 +85690,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutTestDriveViewersGrantedInput = {
@@ -79951,6 +85752,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutProposalViewerInput = {
@@ -80009,6 +85813,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalViewerInput = {
@@ -80068,6 +85875,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalViewerInput = {
@@ -80131,6 +85941,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalViewersGrantedInput = {
@@ -80190,6 +86003,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalViewersGrantedInput = {
@@ -80264,6 +86080,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalViewerInput = {
@@ -80323,6 +86142,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalViewersGrantedInput = {
@@ -80392,6 +86214,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalViewersGrantedInput = {
@@ -80451,6 +86276,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutProposalVehicleCancellerInput = {
@@ -80509,6 +86337,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalVehicleCancellerInput = {
@@ -80568,6 +86399,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalVehicleCancellerInput = {
@@ -80631,6 +86465,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
     proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
     leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutProposalVehicleCancellersGrantedInput = {
@@ -80690,6 +86527,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
     leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutProposalVehicleCancellersGrantedInput = {
@@ -80764,6 +86604,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalVehicleCancellerInput = {
@@ -80823,6 +86666,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUpsertWithoutProposalVehicleCancellersGrantedInput = {
@@ -80892,6 +86738,9 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutProposalVehicleCancellersGrantedInput = {
@@ -80951,6 +86800,795 @@ export namespace Prisma {
     proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeCreateWithoutAttendanceAlertExemptInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutAttendanceAlertExemptInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalUncheckedCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutAttendanceAlertExemptInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutAttendanceAlertExemptInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptInput>
+  }
+
+  export type EmployeeCreateWithoutAttendanceAlertExemptsGrantedInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertLogs?: AttendanceAlertLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutAttendanceAlertExemptsGrantedInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalUncheckedCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutAttendanceAlertExemptsGrantedInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutAttendanceAlertExemptsGrantedInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptsGrantedInput>
+  }
+
+  export type EmployeeUpsertWithoutAttendanceAlertExemptInput = {
+    update: XOR<EmployeeUpdateWithoutAttendanceAlertExemptInput, EmployeeUncheckedUpdateWithoutAttendanceAlertExemptInput>
+    create: XOR<EmployeeCreateWithoutAttendanceAlertExemptInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutAttendanceAlertExemptInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutAttendanceAlertExemptInput, EmployeeUncheckedUpdateWithoutAttendanceAlertExemptInput>
+  }
+
+  export type EmployeeUpdateWithoutAttendanceAlertExemptInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutAttendanceAlertExemptInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUncheckedUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUpsertWithoutAttendanceAlertExemptsGrantedInput = {
+    update: XOR<EmployeeUpdateWithoutAttendanceAlertExemptsGrantedInput, EmployeeUncheckedUpdateWithoutAttendanceAlertExemptsGrantedInput>
+    create: XOR<EmployeeCreateWithoutAttendanceAlertExemptsGrantedInput, EmployeeUncheckedCreateWithoutAttendanceAlertExemptsGrantedInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutAttendanceAlertExemptsGrantedInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutAttendanceAlertExemptsGrantedInput, EmployeeUncheckedUpdateWithoutAttendanceAlertExemptsGrantedInput>
+  }
+
+  export type EmployeeUpdateWithoutAttendanceAlertExemptsGrantedInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutAttendanceAlertExemptsGrantedInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUncheckedUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeCreateWithoutAttendanceAlertLogsInput = {
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentCreateNestedOneWithoutHeadInput
+    manager?: EmployeeCreateNestedOneWithoutSubordinatesInput
+    subordinates?: EmployeeCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerCreateNestedManyWithoutGrantedByInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerCreateNestedOneWithoutEmployeeInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutAttendanceAlertLogsInput = {
+    id?: number
+    employeeCode: string
+    name: string
+    gender?: $Enums.Sex
+    birthDate?: Date | string | null
+    password: string
+    role?: $Enums.Role
+    global?: boolean
+    avatar?: string | null
+    isActive?: boolean
+    managerId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand?: $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedCreateNestedManyWithoutImportedByInput
+    contactInfo?: ContactInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    departmentDirectorOf?: DepartmentUncheckedCreateNestedOneWithoutDirectorInput
+    departmentHeadOf?: DepartmentUncheckedCreateNestedOneWithoutHeadInput
+    subordinates?: EmployeeUncheckedCreateNestedManyWithoutManagerInput
+    KPIEmployee?: KPIEmployeeUncheckedCreateNestedManyWithoutEmployeeInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedCreateNestedManyWithoutApproverInput
+    LeaveRequest?: LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+    proposalsCreated?: ProposalUncheckedCreateNestedManyWithoutCreatedByInput
+    proposalsProposed?: ProposalUncheckedCreateNestedManyWithoutProposerInput
+    proposalApprovals?: ProposalApproverUncheckedCreateNestedManyWithoutApproverInput
+    proposalSignatures?: ProposalSignerUncheckedCreateNestedManyWithoutSignerInput
+    workInfo?: WorkInfoUncheckedCreateNestedOneWithoutEmployeeInput
+    Attendance?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsReceived?: AssetAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
+    assetsIssued?: AssetAssignmentUncheckedCreateNestedManyWithoutIssuedByInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedCreateNestedManyWithoutEmployeeInput
+    leaveBalances?: LeaveBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutEmployeeInput
+    notificationPreference?: NotificationPreferenceUncheckedCreateNestedOneWithoutEmployeeInput
+    userNotifications?: UserNotificationUncheckedCreateNestedManyWithoutEmployeeInput
+    salaries?: SalaryUncheckedCreateNestedManyWithoutEmployeeInput
+    salaryBatches?: SalaryBatchUncheckedCreateNestedManyWithoutCreatedByInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedCreateNestedManyWithoutViewerInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedCreateNestedManyWithoutTargetInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalsPaid?: ProposalUncheckedCreateNestedManyWithoutPaidByInput
+    proposalPrints?: ProposalPrintLogUncheckedCreateNestedManyWithoutPrintedByInput
+    proposalsCancelled?: ProposalUncheckedCreateNestedManyWithoutCancelledByInput
+    accountant?: AccountantUncheckedCreateNestedOneWithoutEmployeeInput
+    accountantsGranted?: AccountantUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEditor?: LeaveEditorUncheckedCreateNestedOneWithoutEmployeeInput
+    leaveEditorsGranted?: LeaveEditorUncheckedCreateNestedManyWithoutGrantedByInput
+    testDriveViewer?: TestDriveViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalViewer?: ProposalViewerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalViewersGranted?: ProposalViewerUncheckedCreateNestedManyWithoutGrantedByInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedCreateNestedOneWithoutEmployeeInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedCreateNestedManyWithoutGrantedByInput
+    leaveEdits?: LeaveEditLogUncheckedCreateNestedManyWithoutEditedByInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedCreateNestedOneWithoutEmployeeInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedCreateNestedManyWithoutGrantedByInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutAttendanceAlertLogsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutAttendanceAlertLogsInput, EmployeeUncheckedCreateWithoutAttendanceAlertLogsInput>
+  }
+
+  export type EmployeeUpsertWithoutAttendanceAlertLogsInput = {
+    update: XOR<EmployeeUpdateWithoutAttendanceAlertLogsInput, EmployeeUncheckedUpdateWithoutAttendanceAlertLogsInput>
+    create: XOR<EmployeeCreateWithoutAttendanceAlertLogsInput, EmployeeUncheckedCreateWithoutAttendanceAlertLogsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutAttendanceAlertLogsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutAttendanceAlertLogsInput, EmployeeUncheckedUpdateWithoutAttendanceAlertLogsInput>
+  }
+
+  export type EmployeeUpdateWithoutAttendanceAlertLogsInput = {
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUpdateOneWithoutHeadNestedInput
+    manager?: EmployeeUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: EmployeeUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUpdateManyWithoutGrantedByNestedInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutAttendanceAlertLogsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    gender?: EnumSexFieldUpdateOperationsInput | $Enums.Sex
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    global?: BoolFieldUpdateOperationsInput | boolean
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    managerId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: NullableEnumBrandTypeFieldUpdateOperationsInput | $Enums.BrandType | null
+    AttendanceImportLog?: AttendanceImportLogUncheckedUpdateManyWithoutImportedByNestedInput
+    contactInfo?: ContactInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    departmentDirectorOf?: DepartmentUncheckedUpdateOneWithoutDirectorNestedInput
+    departmentHeadOf?: DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+    subordinates?: EmployeeUncheckedUpdateManyWithoutManagerNestedInput
+    KPIEmployee?: KPIEmployeeUncheckedUpdateManyWithoutEmployeeNestedInput
+    LeaveApprovalSteps?: LeaveApprovalStepApproverUncheckedUpdateManyWithoutApproverNestedInput
+    LeaveRequest?: LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+    proposalsCreated?: ProposalUncheckedUpdateManyWithoutCreatedByNestedInput
+    proposalsProposed?: ProposalUncheckedUpdateManyWithoutProposerNestedInput
+    proposalApprovals?: ProposalApproverUncheckedUpdateManyWithoutApproverNestedInput
+    proposalSignatures?: ProposalSignerUncheckedUpdateManyWithoutSignerNestedInput
+    workInfo?: WorkInfoUncheckedUpdateOneWithoutEmployeeNestedInput
+    Attendance?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsReceived?: AssetAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    assetsIssued?: AssetAssignmentUncheckedUpdateManyWithoutIssuedByNestedInput
+    compensatoryLeaves?: CompensatoryLeaveUncheckedUpdateManyWithoutEmployeeNestedInput
+    leaveBalances?: LeaveBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutEmployeeNestedInput
+    notificationPreference?: NotificationPreferenceUncheckedUpdateOneWithoutEmployeeNestedInput
+    userNotifications?: UserNotificationUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaries?: SalaryUncheckedUpdateManyWithoutEmployeeNestedInput
+    salaryBatches?: SalaryBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+    salaryViewPermissionsAsViewer?: SalaryViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    salaryViewPermissionsAsTarget?: SalaryViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    salaryViewPermissions?: SalaryViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveViewAsViewer?: LeaveViewPermissionUncheckedUpdateManyWithoutViewerNestedInput
+    leaveViewAsTarget?: LeaveViewPermissionUncheckedUpdateManyWithoutTargetNestedInput
+    leaveViewGranted?: LeaveViewPermissionUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalsPaid?: ProposalUncheckedUpdateManyWithoutPaidByNestedInput
+    proposalPrints?: ProposalPrintLogUncheckedUpdateManyWithoutPrintedByNestedInput
+    proposalsCancelled?: ProposalUncheckedUpdateManyWithoutCancelledByNestedInput
+    accountant?: AccountantUncheckedUpdateOneWithoutEmployeeNestedInput
+    accountantsGranted?: AccountantUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEditor?: LeaveEditorUncheckedUpdateOneWithoutEmployeeNestedInput
+    leaveEditorsGranted?: LeaveEditorUncheckedUpdateManyWithoutGrantedByNestedInput
+    testDriveViewer?: TestDriveViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    testDriveViewersGranted?: TestDriveViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalViewer?: ProposalViewerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalViewersGranted?: ProposalViewerUncheckedUpdateManyWithoutGrantedByNestedInput
+    proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
+    proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
+    leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
   }
 
   export type LeaveRequestCreateManyHandoverFileInput = {
@@ -81627,6 +88265,24 @@ export namespace Prisma {
     after: string
   }
 
+  export type AttendanceAlertExemptCreateManyGrantedByInput = {
+    id?: number
+    employeeId: number
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AttendanceAlertLogCreateManyEmployeeInput = {
+    id?: number
+    date: Date | string
+    status: string
+    toEmails?: string | null
+    ccEmails?: string | null
+    error?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type AttendanceImportLogUpdateWithoutImportedByInput = {
     filename?: StringFieldUpdateOperationsInput | string
     importedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81702,6 +88358,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutManagerInput = {
@@ -81761,6 +88420,9 @@ export namespace Prisma {
     proposalVehicleCanceller?: ProposalVehicleCancellerUncheckedUpdateOneWithoutEmployeeNestedInput
     proposalVehicleCancellersGranted?: ProposalVehicleCancellerUncheckedUpdateManyWithoutGrantedByNestedInput
     leaveEdits?: LeaveEditLogUncheckedUpdateManyWithoutEditedByNestedInput
+    attendanceAlertExempt?: AttendanceAlertExemptUncheckedUpdateOneWithoutEmployeeNestedInput
+    attendanceAlertExemptsGranted?: AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByNestedInput
+    attendanceAlertLogs?: AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutManagerInput = {
@@ -83053,6 +89715,58 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     before?: StringFieldUpdateOperationsInput | string
     after?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AttendanceAlertExemptUpdateWithoutGrantedByInput = {
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutAttendanceAlertExemptNestedInput
+  }
+
+  export type AttendanceAlertExemptUncheckedUpdateWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertExemptUncheckedUpdateManyWithoutGrantedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    employeeId?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertLogUpdateWithoutEmployeeInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    toEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertLogUncheckedUpdateWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    toEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AttendanceAlertLogUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    toEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PositionCreateManyDepartmentInput = {
