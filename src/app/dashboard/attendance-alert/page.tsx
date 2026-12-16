@@ -6,6 +6,7 @@ import {
   Button,
   DatePicker,
   Input,
+  Modal,
   Popconfirm,
   Select,
   Spin,
@@ -15,7 +16,17 @@ import {
   Tag,
 } from "antd";
 import dayjs, { Dayjs } from "dayjs";
-import { BellRing, CalendarOff, History, Plus, Save, Trash2, UserX } from "lucide-react";
+import {
+  BellRing,
+  CalendarOff,
+  ChevronLeft,
+  ChevronRight,
+  History,
+  Plus,
+  Save,
+  Trash2,
+  UserX,
+} from "lucide-react";
 
 // ───────────────────────── Kiểu dữ liệu ─────────────────────────
 
@@ -120,7 +131,10 @@ const who = (r: { name: string; employeeCode: string; department: string | null 
 
 function OverviewTab({ onExempt }: { onExempt: (ids: Candidate[]) => void }) {
   const { message } = App.useApp();
-  const [date, setDate] = useState<Dayjs>(dayjs());
+  // Mặc định hôm nay; Chủ nhật thì lùi về thứ Bảy (Chủ nhật không xét)
+  const [date, setDate] = useState<Dayjs>(() =>
+    dayjs().day() === 0 ? dayjs().subtract(1, "day") : dayjs(),
+  );
   const [data, setData] = useState<Overview | null>(null);
   const [loading, setLoading] = useState(true);
   const [toggling, setToggling] = useState(false);
@@ -226,7 +240,7 @@ function OverviewTab({ onExempt }: { onExempt: (ids: Candidate[]) => void }) {
               onChange={(d) => d && setDate(d)}
               format="DD/MM/YYYY"
               allowClear={false}
-              disabledDate={(d) => d.isAfter(dayjs(), "day")}
+              disabledDate={(d) => d.isAfter(dayjs(), "day") || d.day() === 0}
             />
             {p && <span className="text-sm text-slate-500">{p.weekday}</span>}
           </div>
@@ -373,13 +387,18 @@ function OverviewTab({ onExempt }: { onExempt: (ids: Candidate[]) => void }) {
 
 function HolidayTab() {
   const { message } = App.useApp();
-  const [year, setYear] = useState(dayjs().year());
+  const [month, setMonth] = useState<Dayjs>(dayjs().startOf("month"));
   const [rows, setRows] = useState<Holiday[]>([]);
   const [loading, setLoading] = useState(true);
-  const [range, setRange] = useState<[Dayjs, Dayjs] | null>(null);
-  const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
+  // Ngày đang mở hộp thoại (thêm / xóa ngày lễ)
+  const [picked, setPicked] = useState<Dayjs | null>(null);
+  const [name, setName] = useState("");
+  // Thêm cả khoảng (vd Tết)
+  const [range, setRange] = useState<[Dayjs, Dayjs] | null>(null);
+  const [rangeName, setRangeName] = useState("");
 
+  const year = month.year();
   const load = useCallback(async () => {
     setLoading(true);
     try {
@@ -396,100 +415,226 @@ function HolidayTab() {
     load();
   }, [load]);
 
-  const add = async () => {
-    if (!range || !name.trim()) return message.warning("Chọn ngày và nhập tên ngày lễ");
+  const byDate = useMemo(() => new Map(rows.map((h) => [h.date, h])), [rows]);
+  const pickedHoliday = picked ? byDate.get(picked.format("YYYY-MM-DD")) : undefined;
+
+  const create = async (from: Dayjs, to: Dayjs, holidayName: string) => {
+    if (!holidayName.trim()) {
+      message.warning("Nhập tên ngày lễ");
+      return false;
+    }
     setSaving(true);
     try {
       const r = await fetch("/api/attendance-alert/holidays", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: range[0].format("YYYY-MM-DD"),
-          to: range[1].format("YYYY-MM-DD"),
-          name,
+          from: from.format("YYYY-MM-DD"),
+          to: to.format("YYYY-MM-DD"),
+          name: holidayName,
         }),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.ok) {
-        message.success(j.message);
-        setRange(null);
-        setName("");
-        if (range[0].year() !== year) setYear(range[0].year());
-        else await load();
-      } else message.error(j.error || "Thêm thất bại");
+      if (!r.ok) {
+        message.error(j.error || "Thêm thất bại");
+        return false;
+      }
+      message.success(j.message);
+      if (from.year() !== year) setMonth(from.startOf("month"));
+      else await load();
+      return true;
     } finally {
       setSaving(false);
     }
   };
 
   const remove = async (id: number) => {
-    const r = await fetch(`/api/attendance-alert/holidays?id=${id}`, { method: "DELETE" });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) message.success(j.message);
-    else message.error(j.error || "Xóa thất bại");
-    await load();
+    setSaving(true);
+    try {
+      const r = await fetch(`/api/attendance-alert/holidays?id=${id}`, { method: "DELETE" });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) message.success(j.message);
+      else message.error(j.error || "Xóa thất bại");
+      await load();
+    } finally {
+      setSaving(false);
+    }
   };
 
-  return (
-    <Card>
-      <div className="mb-1 text-sm font-medium text-slate-700">Thêm ngày lễ (chọn 1 ngày hoặc cả khoảng, vd Tết)</div>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <DatePicker.RangePicker
-          value={range}
-          onChange={(v) => setRange(v && v[0] && v[1] ? [v[0], v[1]] : null)}
-          format="DD/MM/YYYY"
-          className="sm:w-72"
-        />
-        <Input
-          placeholder="Tên ngày lễ (vd Tết Dương lịch)"
-          value={name}
-          maxLength={200}
-          onChange={(e) => setName(e.target.value)}
-          onPressEnter={add}
-        />
-        <Button type="primary" icon={<Plus size={16} />} loading={saving} onClick={add}>
-          Thêm
-        </Button>
-      </div>
+  const open = (d: Dayjs) => {
+    if (d.day() === 0) return; // Chủ nhật vốn đã nghỉ
+    setPicked(d);
+    setName(byDate.get(d.format("YYYY-MM-DD"))?.name ?? "");
+  };
 
-      <div className="mt-4 mb-2 flex items-center gap-2">
-        <span className="text-sm text-slate-600">Năm</span>
-        <Select
-          value={year}
-          onChange={setYear}
-          className="w-28"
-          options={[-1, 0, 1].map((d) => ({ value: dayjs().year() + d, label: dayjs().year() + d }))}
-        />
-      </div>
-      <Spin spinning={loading}>
-        <Table<Holiday>
-          rowKey="id"
-          size="small"
-          dataSource={rows}
-          pagination={false}
-          locale={{ emptyText: "Chưa khai báo ngày lễ nào trong năm" }}
-          columns={[
-            {
-              title: "Ngày",
-              width: 170,
-              render: (_, r) => {
-                const d = dayjs(r.date);
-                return `${["CN", "T2", "T3", "T4", "T5", "T6", "T7"][d.day()]}, ${d.format("DD/MM/YYYY")}`;
-              },
-            },
-            { title: "Tên", dataIndex: "name" },
-            {
-              width: 56,
-              render: (_, r) => (
-                <Popconfirm title="Xóa ngày lễ này?" okText="Xóa" cancelText="Hủy" onConfirm={() => remove(r.id)}>
-                  <Button type="text" danger icon={<Trash2 size={15} />} />
-                </Popconfirm>
-              ),
-            },
-          ]}
-        />
-      </Spin>
-    </Card>
+  const monthHolidays = rows.filter((h) => dayjs(h.date).isSame(month, "month"));
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1">
+            <Button size="small" icon={<ChevronLeft size={15} />} onClick={() => setMonth((m) => m.subtract(1, "month"))} />
+            <DatePicker
+              picker="month"
+              value={month}
+              format="[Tháng] MM/YYYY"
+              allowClear={false}
+              onChange={(v) => v && setMonth(v.startOf("month"))}
+              className="w-40"
+            />
+            <Button size="small" icon={<ChevronRight size={15} />} onClick={() => setMonth((m) => m.add(1, "month"))} />
+            <Button size="small" type="link" onClick={() => setMonth(dayjs().startOf("month"))}>
+              Tháng này
+            </Button>
+          </div>
+          <div className="flex items-center gap-3 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1">
+              <span className="h-3 w-3 rounded bg-[#ff511a]" /> Ngày lễ
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-3 w-3 rounded bg-slate-200" /> Chủ nhật (luôn nghỉ)
+            </span>
+          </div>
+        </div>
+        <div className="mb-2 text-xs text-slate-500">Bấm vào một ngày để đánh dấu / bỏ ngày lễ.</div>
+
+        <Spin spinning={loading || saving}>
+          <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500">
+            {["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((w) => (
+              <div key={w} className="py-1">
+                {w}
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-7 gap-1">
+            {Array.from({ length: (month.day() + 6) % 7 }).map((_, i) => (
+              <div key={`e${i}`} />
+            ))}
+            {Array.from({ length: month.daysInMonth() }).map((_, i) => {
+              const d = month.date(i + 1);
+              const key = d.format("YYYY-MM-DD");
+              const h = byDate.get(key);
+              const sunday = d.day() === 0;
+              const today = d.isSame(dayjs(), "day");
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={sunday}
+                  onClick={() => open(d)}
+                  title={h?.name ?? (sunday ? "Chủ nhật" : "Bấm để đánh dấu ngày lễ")}
+                  className={`flex min-h-[58px] flex-col items-start rounded-lg border p-1.5 text-left transition sm:min-h-[72px] ${
+                    h
+                      ? "border-[#ff511a] bg-[#ff511a] text-white"
+                      : sunday
+                        ? "cursor-not-allowed border-transparent bg-slate-100 text-slate-400"
+                        : "cursor-pointer border-slate-200 bg-white hover:border-[#ff511a] hover:bg-orange-50"
+                  }`}
+                >
+                  <span className={`text-sm font-semibold ${today && !h ? "text-[#ff511a]" : ""}`}>{i + 1}</span>
+                  {h && <span className="mt-0.5 line-clamp-2 text-[11px] leading-tight">{h.name}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </Spin>
+
+        {monthHolidays.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {monthHolidays.map((h) => (
+              <Tag key={h.id} color="orange" closable onClose={(e) => { e.preventDefault(); remove(h.id); }}>
+                {dayjs(h.date).format("DD/MM")} · {h.name}
+              </Tag>
+            ))}
+          </div>
+        )}
+      </Card>
+
+      <Card>
+        <div className="mb-1 text-sm font-medium text-slate-700">Thêm nhanh cả khoảng ngày (vd nghỉ Tết)</div>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <DatePicker.RangePicker
+            value={range}
+            onChange={(v) => setRange(v && v[0] && v[1] ? [v[0], v[1]] : null)}
+            format="DD/MM/YYYY"
+            className="sm:w-72"
+          />
+          <Input
+            placeholder="Tên (vd Tết Nguyên đán)"
+            value={rangeName}
+            maxLength={200}
+            onChange={(e) => setRangeName(e.target.value)}
+          />
+          <Button
+            type="primary"
+            icon={<Plus size={16} />}
+            loading={saving}
+            disabled={!range}
+            onClick={async () => {
+              if (range && (await create(range[0], range[1], rangeName))) {
+                setMonth(range[0].startOf("month"));
+                setRange(null);
+                setRangeName("");
+              }
+            }}
+          >
+            Thêm
+          </Button>
+        </div>
+      </Card>
+
+      <Modal
+        open={!!picked}
+        title={
+          picked
+            ? `${["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"][picked.day()]}, ${picked.format("DD/MM/YYYY")}`
+            : ""
+        }
+        onCancel={() => setPicked(null)}
+        footer={null}
+        destroyOnHidden
+      >
+        {pickedHoliday ? (
+          <div className="flex flex-col gap-3">
+            <div>
+              Đang là ngày lễ: <b>{pickedHoliday.name}</b>
+            </div>
+            <Button
+              danger
+              icon={<Trash2 size={15} />}
+              loading={saving}
+              onClick={async () => {
+                await remove(pickedHoliday.id);
+                setPicked(null);
+              }}
+            >
+              Bỏ ngày lễ này
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="text-sm text-slate-600">Đánh dấu là ngày nghỉ lễ — ngày này không gửi cảnh báo chấm công.</div>
+            <Input
+              autoFocus
+              placeholder="Tên ngày lễ (vd Giỗ Tổ Hùng Vương)"
+              value={name}
+              maxLength={200}
+              onChange={(e) => setName(e.target.value)}
+              onPressEnter={async () => picked && (await create(picked, picked, name)) && setPicked(null)}
+            />
+            <Button
+              type="primary"
+              icon={<Plus size={16} />}
+              loading={saving}
+              onClick={async () => picked && (await create(picked, picked, name)) && setPicked(null)}
+            >
+              Đánh dấu ngày lễ
+            </Button>
+          </div>
+        )}
+      </Modal>
+    </div>
   );
 }
 
