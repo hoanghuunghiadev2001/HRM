@@ -282,6 +282,19 @@ export default function ProposalDetailPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [cancelLoading, setCancelLoading] = useState(false);
+  // Quyền rút đề xuất xe (kể cả đã duyệt) do Admin global cấp
+  const [vehicleCancelScope, setVehicleCancelScope] = useState<{
+    brand: string | null;
+  } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/proposals/vehicle-cancellers?me=1")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) =>
+        setVehicleCancelScope(j?.canCancelVehicle ? { brand: j.brand ?? null } : null),
+      )
+      .catch(() => setVehicleCancelScope(null));
+  }, []);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -515,11 +528,24 @@ export default function ProposalDetailPage() {
       ["pending_signatures", "waiting_approval"].includes(proposal.status));
 
   // Người đề xuất / người tạo / Admin rút khi chưa duyệt xong
-  const canCancel =
-    (Number(proposal.proposerId) === Number(id) ||
-      Number(proposal.createdById) === Number(id) ||
-      isAdmin) &&
-    ["pending_signatures", "waiting_approval"].includes(proposal.status);
+  const isOwnerOrAdmin =
+    Number(proposal.proposerId) === Number(id) ||
+    Number(proposal.createdById) === Number(id) ||
+    isAdmin;
+  const isOpenProposal = ["pending_signatures", "waiting_approval"].includes(
+    proposal.status,
+  );
+  // Người được cấp quyền rút đề xuất xe: rút cả khi đã duyệt (chưa thanh toán), trong phạm vi chi nhánh
+  const canCancelVehicle =
+    !!vehicleCancelScope &&
+    (type === "VEHICLE" || type === "VEHICLE_GRAB") &&
+    (!vehicleCancelScope.brand ||
+      vehicleCancelScope.brand === proposal.proposer?.brand) &&
+    (isOpenProposal || (proposal.status === "approved" && !proposal.paidAt));
+  const canCancel = (isOwnerOrAdmin && isOpenProposal) || canCancelVehicle;
+  const cancelApproved = proposal.status === "approved";
+  // Rút đề xuất đã duyệt / rút hộ bằng quyền → bắt buộc lý do
+  const cancelNeedReason = cancelApproved || !isOwnerOrAdmin;
 
   const openAction = (kind: "approve" | "reject") => {
     setCurrentAction(proposal.statusSign ? "sign" : "approve");
@@ -982,17 +1008,32 @@ export default function ProposalDetailPage() {
       {/* ===== Modals ===== */}
       <Modal
         open={cancelOpen}
-        title="Rút đề xuất?"
+        title={cancelApproved ? "Rút đề xuất đã duyệt?" : "Rút đề xuất?"}
         okText="Rút đề xuất"
         cancelText="Không"
-        okButtonProps={{ danger: true, loading: cancelLoading }}
+        okButtonProps={{
+          danger: true,
+          loading: cancelLoading,
+          disabled: cancelNeedReason && cancelReason.trim().length < 5,
+        }}
         onOk={handleCancel}
         onCancel={() => setCancelOpen(false)}
         centered
       >
         <p className="text-sm text-slate-600">
-          Đề xuất sẽ chuyển sang <b>Đã rút</b>, không ai ký / duyệt tiếp được.
-          Người đã ký / duyệt và người đang tới lượt sẽ nhận thông báo.
+          {cancelApproved ? (
+            <>
+              Đề xuất <b>đã được duyệt</b> sẽ chuyển sang <b>Đã rút</b> và{" "}
+              <b>không còn hiệu lực</b>. Người đề xuất và tất cả người đã ký /
+              duyệt sẽ nhận thông báo kèm lý do.
+            </>
+          ) : (
+            <>
+              Đề xuất sẽ chuyển sang <b>Đã rút</b>, không ai ký / duyệt tiếp
+              được. Người đã ký / duyệt và người đang tới lượt sẽ nhận thông
+              báo.
+            </>
+          )}
           {proposal.proposalType === "VEHICLE" &&
             " Lịch xe đã giữ sẽ được giải phóng."}
         </p>
@@ -1002,7 +1043,16 @@ export default function ProposalDetailPage() {
           showCount
           value={cancelReason}
           onChange={(e) => setCancelReason(e.target.value)}
-          placeholder="Lý do rút (không bắt buộc), VD: Đổi lịch, tạo đề xuất mới"
+          status={
+            cancelNeedReason && cancelReason.trim().length > 0 && cancelReason.trim().length < 5
+              ? "error"
+              : undefined
+          }
+          placeholder={
+            cancelNeedReason
+              ? "Lý do rút (bắt buộc, ít nhất 5 ký tự), VD: Khách hủy lịch, đổi xe khác"
+              : "Lý do rút (không bắt buộc), VD: Đổi lịch, tạo đề xuất mới"
+          }
           className="!mb-5"
         />
       </Modal>

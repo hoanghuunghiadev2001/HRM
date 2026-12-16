@@ -616,6 +616,14 @@ exports.Prisma.ProposalViewerScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ProposalVehicleCancellerScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  brand: 'brand',
+  grantedById: 'grantedById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -898,7 +906,8 @@ exports.Prisma.ModelName = {
   LeaveEditor: 'LeaveEditor',
   LeaveEditLog: 'LeaveEditLog',
   TestDriveViewer: 'TestDriveViewer',
-  ProposalViewer: 'ProposalViewer'
+  ProposalViewer: 'ProposalViewer',
+  ProposalVehicleCanceller: 'ProposalVehicleCanceller'
 };
 
 /**

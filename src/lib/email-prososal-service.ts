@@ -619,6 +619,71 @@ export class EmailService {
     });
   }
 
+  /**
+   * Thông báo đề xuất đã bị rút (kể cả rút đề xuất xe đã duyệt).
+   * `to`: email người liên quan; `actorName`: người rút.
+   */
+  static async sendProposalCancelled({
+    to,
+    proposal,
+    actorName,
+    reason,
+    wasApproved,
+    onBehalf,
+  }: {
+    to: string[];
+    proposal: any;
+    actorName: string;
+    reason: string | null;
+    wasApproved: boolean;
+    onBehalf: boolean; // người rút không phải người đề xuất
+  }) {
+    const v = vehicleInfo(proposal);
+    const kind = v ? v.config.title : "Đề xuất";
+    const title = proposal.title || proposal.name || `#${proposal.id}`;
+    const accent = "#dc3545";
+
+    const html = layout({
+      accent,
+      heading: wasApproved ? `Đã rút ${kind.toLowerCase()} đã duyệt` : `${kind} đã được rút`,
+      subheading: shortTitle(title),
+      body:
+        para(
+          `<strong>${esc(actorName)}</strong> đã rút ${esc(kind.toLowerCase())} <strong>"${esc(title)}"</strong>${
+            onBehalf ? ` của <strong>${esc(proposal.proposer?.name)}</strong>` : ""
+          }.`,
+        ) +
+        notice(
+          "#f8d7da",
+          "#f5c2c7",
+          "#842029",
+          (wasApproved
+            ? `<strong>Đề xuất này đã được duyệt trước đó nhưng nay KHÔNG CÒN HIỆU LỰC.</strong>${
+                v ? " Chuyến xe / đặt xe đã bị hủy, lịch xe đã giữ được giải phóng." : ""
+              }`
+            : "<strong>Anh/Chị không cần ký / duyệt đề xuất này nữa.</strong> Các link duyệt trong email trước đó không còn tác dụng.") +
+            (reason ? `<br/><strong>Lý do:</strong> ${clipText(reason, 500, 8)}` : ""),
+        ) +
+        (v ? v.html : "") +
+        buttons([
+          { href: detailUrl(proposal.id), label: "Xem đề xuất", color: accent },
+        ]),
+    });
+
+    return sendEmail({
+      to,
+      subject: `${wasApproved ? "[ĐÃ HỦY] " : ""}${kind} "${title}" đã được rút`,
+      push: {
+        title: `${actorName} đã rút ${kind.toLowerCase()}${wasApproved ? " (đã duyệt)" : ""}`,
+        body: `"${title}"${reason ? ` · Lý do: ${reason.replace(/[.\s]+$/, "")}` : ""}${
+          wasApproved ? ". Đề xuất không còn hiệu lực." : ". Không cần ký / duyệt nữa."
+        }`.slice(0, 500),
+        link: `/dashboard/proposal/my-proposals/${proposal.id}`,
+      },
+      html,
+    });
+  }
+
   static async sendVehicleRequest(employee: any, proposal: any) {
     const v = vehicleInfo(proposal)!;
     const { config } = v;

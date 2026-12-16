@@ -1,23 +1,24 @@
-// Rút đề xuất khi chưa duyệt xong + thông báo cho người liên quan
+// Rút đề xuất + thông báo cho người liên quan
+//  - Chưa duyệt xong: người đề xuất / người tạo hộ / Admin rút được (lý do không bắt buộc)
+//  - Đề xuất xe (nội bộ + GSM): người được Admin global cấp "Quyền rút đề xuất xe"
+//    rút được trong phạm vi chi nhánh, KỂ CẢ KHI ĐÃ DUYỆT — bắt buộc nhập lý do,
+//    không rút được đề xuất đã thanh toán. Lịch xe đã giữ tự giải phóng.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
-import { sendEmail } from "@/lib/mail";
+import { EmailService } from "@/lib/email-prososal-service";
+import {
+  getVehicleCancelScope,
+  inVehicleCancelScope,
+  isVehicleProposal,
+} from "@/lib/proposal-cancel-access";
+import type { ProposalStatus } from "../../../../../../generated/prisma";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 const OPEN = ["pending_signatures", "waiting_approval"] as const;
-
-const esc = (s: string) =>
-  s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-
-const TYPE_LABEL: Record<string, string> = {
-  REGULAR: "Đề xuất",
-  VEHICLE: "Đề xuất xe nội bộ",
-  VEHICLE_GRAB: "Đề xuất xe Grab",
-};
 
 export async function POST(
   req: NextRequest,
@@ -39,7 +40,9 @@ export async function POST(
   const body = (await req.json().catch(() => ({}))) as { reason?: string };
   const reason = (body.reason ?? "").trim().slice(0, 500);
 
-  const emp = { select: { id: true, name: true, contactInfo: { select: { email: true } } } };
+  const emp = {
+    select: { id: true, name: true, brand: true, contactInfo: { select: { email: true } } },
+  };
   const p = await prisma.proposal.findUnique({
     where: { id: proposalId },
     include: {
@@ -47,34 +50,73 @@ export async function POST(
       createdBy: emp,
       signers: { include: { signer: emp }, orderBy: { level: "asc" } },
       approvers: { include: { approver: emp }, orderBy: { level: "asc" } },
+      // email đề xuất xe kèm thông tin chuyến xe
+      vehicle: true,
+      vehicleBookings: {
+        include: { vehicle: true },
+        orderBy: [{ startAt: "asc" }, { vehicleId: "asc" }],
+      },
     },
   });
   if (!p) return NextResponse.json({ error: "Không tìm thấy đề xuất" }, { status: 404 });
 
-  const isAdmin = user.role === "ADMIN";
+  const [actor, scope] = await Promise.all([
+    prisma.employee.findUnique({
+      where: { id: user.id },
+      select: { name: true, role: true, isActive: true },
+    }),
+    getVehicleCancelScope(user.id),
+  ]);
+  if (!actor?.isActive)
+    return NextResponse.json({ error: "Tài khoản không còn hoạt động" }, { status: 403 });
+
+  const isAdmin = actor.role === "ADMIN";
   const isOwner = p.proposerId === user.id || p.createdById === user.id;
-  if (!isOwner && !isAdmin)
+  const byVehiclePermission = inVehicleCancelScope(scope, {
+    proposalType: p.proposalType,
+    proposerBrand: p.proposer.brand,
+  });
+  const isOpen = (OPEN as readonly string[]).includes(p.status);
+  const wasApproved = p.status === "approved";
+
+  if (p.status === "cancelled")
+    return NextResponse.json({ error: "Đề xuất này đã được rút trước đó." }, { status: 400 });
+  if (p.status === "rejected")
+    return NextResponse.json({ error: "Đề xuất đã bị từ chối, không cần rút." }, { status: 400 });
+
+  if (wasApproved) {
+    if (!byVehiclePermission)
+      return NextResponse.json(
+        {
+          error: isVehicleProposal(p.proposalType)
+            ? "Đề xuất đã được duyệt xong — chỉ người được cấp quyền rút đề xuất xe mới rút được."
+            : "Đề xuất đã được duyệt xong, không thể rút.",
+        },
+        { status: 403 },
+      );
+    if (p.paidAt)
+      return NextResponse.json(
+        { error: "Đề xuất đã được kế toán thanh toán, không thể rút." },
+        { status: 400 },
+      );
+  } else if (!isOpen || !(isOwner || isAdmin || byVehiclePermission)) {
     return NextResponse.json(
-      { error: "Chỉ người đề xuất hoặc Admin mới được rút đề xuất" },
+      { error: "Chỉ người đề xuất, Admin hoặc người được cấp quyền rút đề xuất xe mới được rút" },
       { status: 403 },
     );
+  }
 
-  if (!(OPEN as readonly string[]).includes(p.status))
+  // Rút đề xuất đã duyệt, hoặc rút hộ bằng quyền rút đề xuất xe → bắt buộc lý do
+  const needReason = wasApproved || !(isOwner || isAdmin);
+  if (needReason && reason.length < 5)
     return NextResponse.json(
-      {
-        error:
-          p.status === "approved"
-            ? "Đề xuất đã được duyệt xong, không thể rút."
-            : p.status === "cancelled"
-              ? "Đề xuất này đã được rút trước đó."
-              : "Đề xuất đã bị từ chối, không cần rút.",
-      },
+      { error: "Vui lòng nhập lý do rút đề xuất (ít nhất 5 ký tự)" },
       { status: 400 },
     );
 
-  // Chỉ đổi khi vẫn đang chờ (tránh đè lên lúc người duyệt vừa bấm duyệt xong)
+  // Chỉ đổi khi trạng thái chưa đổi (tránh đè lên lúc người khác vừa duyệt / từ chối / thanh toán)
   const r = await prisma.proposal.updateMany({
-    where: { id: p.id, status: { in: [...OPEN] } },
+    where: { id: p.id, status: p.status as ProposalStatus, paidAt: null },
     data: {
       status: "cancelled",
       cancelledAt: new Date(),
@@ -88,7 +130,8 @@ export async function POST(
       { status: 409 },
     );
 
-  // Người liên quan: người đã ký / duyệt + người đang tới lượt (+ người đề xuất nếu Admin rút hộ)
+  // Người liên quan: người đã ký / duyệt + người đang tới lượt + người đề xuất / tạo hộ
+  // (đề xuất đã duyệt → tất cả người ký / duyệt)
   const pendingSigners = p.signers.filter((s) => s.status === "pending");
   const minSignerLevel = Math.min(...pendingSigners.map((s) => s.level ?? 0));
   const pendingApprovers = p.approvers.filter((a) => a.status === "pending");
@@ -108,39 +151,25 @@ export async function POST(
           (p.status === "waiting_approval" && (a.level ?? 0) === minApproverLevel),
       )
       .map((a) => a.approver),
-    ...(p.createdById !== user.id ? [p.createdBy] : []),
-    ...(p.proposerId !== user.id ? [p.proposer] : []),
-  ].filter((e) => e.id !== user.id);
-  const to = [...new Set(people.map((e) => e.contactInfo?.email).filter((e): e is string => !!e))];
-
-  const actor =
-    (
-      await prisma.employee.findUnique({
-        where: { id: user.id },
-        select: { name: true },
-      })
-    )?.name ?? "Admin";
-  const kind = TYPE_LABEL[p.proposalType] ?? "Đề xuất";
-  const title = p.title || p.name || `#${p.id}`;
+    ...(p.createdBy ? [p.createdBy] : []),
+    p.proposer,
+  ].filter((e) => e && e.id !== user.id);
+  const to = [
+    ...new Set(
+      people
+        .map((e) => e.contactInfo?.email?.trim().toLowerCase())
+        .filter((e): e is string => !!e),
+    ),
+  ];
 
   if (to.length) {
-    sendEmail({
+    EmailService.sendProposalCancelled({
       to,
-      subject: `${kind} "${title}" đã được rút`,
-      push: {
-        title: `${actor} đã rút ${kind.toLowerCase()}`,
-        body: `"${title}"${reason ? ` · Lý do: ${reason}` : ""}. Không cần ký / duyệt nữa.`,
-        link: `/dashboard/proposal/my-proposals/${p.id}`,
-      },
-      html: `
-<div style="font-family:Arial,sans-serif;line-height:1.6;color:#333;max-width:600px">
-  <h2 style="color:#dc2626">${esc(kind)} đã được rút</h2>
-  <p><b>${esc(actor)}</b> đã rút ${esc(kind.toLowerCase())} <b>"${esc(title)}"</b>${isOwner ? "" : ` của <b>${esc(p.proposer.name)}</b>`}.</p>
-  ${reason ? `<p><b>Lý do:</b> ${esc(reason)}</p>` : ""}
-  <p>Anh/Chị <b>không cần ký / duyệt</b> đề xuất này nữa. Các link duyệt trong email trước đó không còn tác dụng.</p>
-  <p><a href="${process.env.detailUrlRequest || ""}/proposal/my-proposals/${p.id}" style="background:#ff511a;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:bold">Xem đề xuất</a></p>
-  <p style="color:#94a3b8;font-size:12px">Email tự động từ hệ thống HRM, vui lòng không trả lời.</p>
-</div>`,
+      proposal: p,
+      actorName: actor.name ?? "Admin",
+      reason: reason || null,
+      wasApproved,
+      onBehalf: !isOwner,
     }).catch((e) => console.error("[proposal-cancel] gửi thông báo lỗi:", e));
   }
 

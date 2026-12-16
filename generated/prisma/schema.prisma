@@ -54,62 +54,64 @@ model Vehicle {
 }
 
 model Employee {
-  id                            Int                         @id @default(autoincrement())
-  employeeCode                  String                      @unique
-  name                          String
-  gender                        Sex                         @default(MALE)
-  birthDate                     DateTime?
-  password                      String
-  role                          Role                        @default(USER)
-  global                        Boolean                     @default(false)
-  avatar                        String?
-  isActive                      Boolean                     @default(true)
-  managerId                     Int?
-  createdAt                     DateTime                    @default(now())
-  updatedAt                     DateTime                    @updatedAt
-  AttendanceImportLog           AttendanceImportLog[]       @relation("EmployeeImportLogs")
-  contactInfo                   ContactInfo?
-  departmentDirectorOf          Department?                 @relation("DepartmentDirector")
-  departmentHeadOf              Department?                 @relation("DepartmentHead")
-  manager                       Employee?                   @relation("EmployeeManager", fields: [managerId], references: [id])
-  subordinates                  Employee[]                  @relation("EmployeeManager")
-  KPIEmployee                   KPIEmployee[]
-  LeaveApprovalSteps            LeaveApprovalStepApprover[] @relation("ApproverSteps")
-  LeaveRequest                  LeaveRequest[]
-  proposalsCreated              Proposal[]                  @relation("ProposalCreatedBy")
-  proposalsProposed             Proposal[]                  @relation("ProposalProposer")
-  proposalApprovals             ProposalApprover[]
-  proposalSignatures            ProposalSigner[]
-  workInfo                      WorkInfo?
-  Attendance                    Attendance[]
-  brand                         BrandType?                  @default(TBD)
-  assetsReceived                AssetAssignment[]           @relation("EmployeeAsset")
-  assetsIssued                  AssetAssignment[]           @relation("IssuedAssets")
-  compensatoryLeaves            CompensatoryLeave[]
-  leaveBalances                 LeaveBalance[]
-  pushSubscriptions             PushSubscription[]
-  notificationPreference        NotificationPreference?
-  userNotifications             UserNotification[]
-  salaries                      Salary[]
-  salaryBatches                 SalaryBatch[]
-  salaryViewPermissionsAsViewer SalaryViewPermission[]      @relation("SalaryViewer")
-  salaryViewPermissionsAsTarget SalaryViewPermission[]      @relation("SalaryTarget")
-  salaryViewPermissions         SalaryViewPermission[]      @relation("SalaryGranter")
-  leaveViewAsViewer             LeaveViewPermission[]       @relation("LeaveViewer")
-  leaveViewAsTarget             LeaveViewPermission[]       @relation("LeaveViewTarget")
-  leaveViewGranted              LeaveViewPermission[]       @relation("LeaveViewGranter")
-  proposalsPaid                 Proposal[]                  @relation("ProposalPaidBy")
-  proposalPrints                ProposalPrintLog[]
-  proposalsCancelled            Proposal[]                  @relation("ProposalCancelledBy")
-  accountant                    Accountant?                 @relation("AccountantEmployee")
-  accountantsGranted            Accountant[]                @relation("AccountantGranter")
-  leaveEditor                   LeaveEditor?                @relation("LeaveEditorEmployee")
-  leaveEditorsGranted           LeaveEditor[]               @relation("LeaveEditorGranter")
-  testDriveViewer               TestDriveViewer?            @relation("TestDriveViewerEmployee")
-  testDriveViewersGranted       TestDriveViewer[]           @relation("TestDriveViewerGranter")
-  proposalViewer                ProposalViewer?             @relation("ProposalViewerEmployee")
-  proposalViewersGranted        ProposalViewer[]            @relation("ProposalViewerGranter")
-  leaveEdits                    LeaveEditLog[]
+  id                               Int                         @id @default(autoincrement())
+  employeeCode                     String                      @unique
+  name                             String
+  gender                           Sex                         @default(MALE)
+  birthDate                        DateTime?
+  password                         String
+  role                             Role                        @default(USER)
+  global                           Boolean                     @default(false)
+  avatar                           String?
+  isActive                         Boolean                     @default(true)
+  managerId                        Int?
+  createdAt                        DateTime                    @default(now())
+  updatedAt                        DateTime                    @updatedAt
+  AttendanceImportLog              AttendanceImportLog[]       @relation("EmployeeImportLogs")
+  contactInfo                      ContactInfo?
+  departmentDirectorOf             Department?                 @relation("DepartmentDirector")
+  departmentHeadOf                 Department?                 @relation("DepartmentHead")
+  manager                          Employee?                   @relation("EmployeeManager", fields: [managerId], references: [id])
+  subordinates                     Employee[]                  @relation("EmployeeManager")
+  KPIEmployee                      KPIEmployee[]
+  LeaveApprovalSteps               LeaveApprovalStepApprover[] @relation("ApproverSteps")
+  LeaveRequest                     LeaveRequest[]
+  proposalsCreated                 Proposal[]                  @relation("ProposalCreatedBy")
+  proposalsProposed                Proposal[]                  @relation("ProposalProposer")
+  proposalApprovals                ProposalApprover[]
+  proposalSignatures               ProposalSigner[]
+  workInfo                         WorkInfo?
+  Attendance                       Attendance[]
+  brand                            BrandType?                  @default(TBD)
+  assetsReceived                   AssetAssignment[]           @relation("EmployeeAsset")
+  assetsIssued                     AssetAssignment[]           @relation("IssuedAssets")
+  compensatoryLeaves               CompensatoryLeave[]
+  leaveBalances                    LeaveBalance[]
+  pushSubscriptions                PushSubscription[]
+  notificationPreference           NotificationPreference?
+  userNotifications                UserNotification[]
+  salaries                         Salary[]
+  salaryBatches                    SalaryBatch[]
+  salaryViewPermissionsAsViewer    SalaryViewPermission[]      @relation("SalaryViewer")
+  salaryViewPermissionsAsTarget    SalaryViewPermission[]      @relation("SalaryTarget")
+  salaryViewPermissions            SalaryViewPermission[]      @relation("SalaryGranter")
+  leaveViewAsViewer                LeaveViewPermission[]       @relation("LeaveViewer")
+  leaveViewAsTarget                LeaveViewPermission[]       @relation("LeaveViewTarget")
+  leaveViewGranted                 LeaveViewPermission[]       @relation("LeaveViewGranter")
+  proposalsPaid                    Proposal[]                  @relation("ProposalPaidBy")
+  proposalPrints                   ProposalPrintLog[]
+  proposalsCancelled               Proposal[]                  @relation("ProposalCancelledBy")
+  accountant                       Accountant?                 @relation("AccountantEmployee")
+  accountantsGranted               Accountant[]                @relation("AccountantGranter")
+  leaveEditor                      LeaveEditor?                @relation("LeaveEditorEmployee")
+  leaveEditorsGranted              LeaveEditor[]               @relation("LeaveEditorGranter")
+  testDriveViewer                  TestDriveViewer?            @relation("TestDriveViewerEmployee")
+  testDriveViewersGranted          TestDriveViewer[]           @relation("TestDriveViewerGranter")
+  proposalViewer                   ProposalViewer?             @relation("ProposalViewerEmployee")
+  proposalViewersGranted           ProposalViewer[]            @relation("ProposalViewerGranter")
+  proposalVehicleCanceller         ProposalVehicleCanceller?   @relation("ProposalVehicleCancellerEmployee")
+  proposalVehicleCancellersGranted ProposalVehicleCanceller[]  @relation("ProposalVehicleCancellerGranter")
+  leaveEdits                       LeaveEditLog[]
 
   @@index([employeeCode])
   @@index([managerId])
@@ -853,6 +855,19 @@ model ProposalViewer {
   createdAt   DateTime   @default(now())
   employee    Employee   @relation("ProposalViewerEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
   grantedBy   Employee   @relation("ProposalViewerGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
+}
+
+/// Người được Admin cho RÚT đề xuất xe (nội bộ + GSM) kể cả khi đã duyệt; brand null = tất cả chi nhánh
+model ProposalVehicleCanceller {
+  id          Int        @id @default(autoincrement())
+  employeeId  Int        @unique
+  brand       BrandType?
+  grantedById Int
+  createdAt   DateTime   @default(now())
+  employee    Employee   @relation("ProposalVehicleCancellerEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee   @relation("ProposalVehicleCancellerGranter", fields: [grantedById], references: [id])
 
   @@index([grantedById])
 }

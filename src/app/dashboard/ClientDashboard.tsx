@@ -29,6 +29,7 @@ import {
   CalendarCheck,
   Wallet,
   Banknote,
+  Undo2,
 } from "lucide-react";
 import { useAccess } from "@/lib/use-access";
 import {
@@ -310,6 +311,11 @@ export default function ClientDashboard({
             key: "/dashboard/proposal/viewers",
             icon: <Eye size={17} />,
             label: "Quyền xem đề xuất",
+          },
+          {
+            key: "/dashboard/proposal/vehicle-cancellers",
+            icon: <Undo2 size={17} />,
+            label: "Quyền rút đề xuất xe",
           },
           {
             key: "/dashboard/test-drives/viewers",
