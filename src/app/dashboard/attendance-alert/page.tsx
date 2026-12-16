@@ -178,7 +178,7 @@ function OverviewTab({ onExempt }: { onExempt: (ids: Candidate[]) => void }) {
   };
 
   if (denied)
-    return <div className="p-6 text-center text-slate-500">Chỉ Admin mới xem được trang này.</div>;
+    return <div className="p-6 text-center text-slate-500">Chỉ Admin global mới xem được trang này.</div>;
 
   const p = data?.preview;
   const stat = (label: string, value: number | string, tone = "text-slate-900") => (

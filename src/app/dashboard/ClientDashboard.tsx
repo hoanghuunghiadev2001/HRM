@@ -286,11 +286,6 @@ export default function ClientDashboard({
             label: "Quản lý phép năm",
           },
           {
-            key: "/dashboard/attendance-alert",
-            icon: <Fingerprint size={17} />,
-            label: "Cảnh báo chấm công",
-          },
-          {
             key: "/dashboard/maintenance",
             icon: <BellRing size={17} />,
             label: "Thông Báo hệ thống",
@@ -336,6 +331,11 @@ export default function ClientDashboard({
             key: "/dashboard/allRequests/permissions",
             icon: <ShieldCheck size={17} />,
             label: "Quyền xem phép & chấm công",
+          },
+          {
+            key: "/dashboard/attendance-alert",
+            icon: <Fingerprint size={17} />,
+            label: "Cảnh báo chấm công",
           },
           {
             key: "/dashboard/salary/permissions",

@@ -1,4 +1,4 @@
-// Admin: nhân viên được miễn cảnh báo "không có chấm công vào"
+// Admin global: nhân viên được miễn cảnh báo "không có chấm công vào"
 //   GET                                   → danh sách
 //   PUT { exempts: [{ employeeId, note }] } → ghi đè danh sách
 export const runtime = "nodejs";
@@ -6,10 +6,10 @@ export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { isAdmin, requireUser } from "@/lib/api-auth";
+import { requireGlobalAdmin } from "@/lib/api-auth";
 
 export async function GET(req: Request) {
-  const user = requireUser(req, isAdmin);
+  const user = await requireGlobalAdmin(req);
   if (user instanceof Response) return user;
   const rows = await prisma.attendanceAlertExempt.findMany({
     include: {
@@ -43,7 +43,7 @@ export async function GET(req: Request) {
 }
 
 export async function PUT(req: Request) {
-  const user = requireUser(req, isAdmin);
+  const user = await requireGlobalAdmin(req);
   if (user instanceof Response) return user;
   const body = (await req.json().catch(() => ({}))) as { exempts?: unknown };
   if (!Array.isArray(body.exempts))

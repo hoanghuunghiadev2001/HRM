@@ -1,4 +1,4 @@
-// Admin: cài đặt + xem trước cảnh báo "không có chấm công vào"
+// Admin global: cài đặt + xem trước cảnh báo "không có chấm công vào"
 //   GET ?date=YYYY-MM-DD  → trạng thái bật/tắt, danh sách sẽ gửi (dry-run) + nhật ký đã gửi ngày đó
 //   PUT { enabled }       → bật / tắt gửi tự động
 export const runtime = "nodejs";
@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { isAdmin, requireUser } from "@/lib/api-auth";
+import { requireGlobalAdmin } from "@/lib/api-auth";
 import {
   CHECK_TIME,
   dbDate,
@@ -20,7 +20,7 @@ import {
 } from "@/lib/attendance-alert";
 
 export async function GET(req: NextRequest) {
-  const user = requireUser(req, isAdmin);
+  const user = await requireGlobalAdmin(req);
   if (user instanceof Response) return user;
   const raw = req.nextUrl.searchParams.get("date");
   const date = raw ? parseDateKey(raw) : vnTodayKey();
@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PUT(req: Request) {
-  const user = requireUser(req, isAdmin);
+  const user = await requireGlobalAdmin(req);
   if (user instanceof Response) return user;
   const body = (await req.json().catch(() => ({}))) as { enabled?: unknown };
   if (typeof body.enabled !== "boolean")

@@ -1,4 +1,4 @@
-// Admin: ngày nghỉ lễ (không gửi cảnh báo chấm công)
+// Admin global: ngày nghỉ lễ (không gửi cảnh báo chấm công)
 //   GET ?year=2026           → danh sách
 //   POST { from, to?, name } → thêm 1 ngày hoặc cả khoảng ngày (vd Tết)
 //   DELETE ?id=1             → xóa
@@ -8,11 +8,11 @@ export const dynamic = "force-dynamic";
 import dayjs from "dayjs";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { isAdmin, requireUser } from "@/lib/api-auth";
+import { requireGlobalAdmin } from "@/lib/api-auth";
 import { dbDate, parseDateKey, vnNow } from "@/lib/attendance-alert";
 
 export async function GET(req: NextRequest) {
-  const user = requireUser(req, isAdmin);
+  const user = await requireGlobalAdmin(req);
   if (user instanceof Response) return user;
   const year = Number(req.nextUrl.searchParams.get("year")) || vnNow().year();
   const rows = await prisma.holiday.findMany({
@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: Request) {
-  const user = requireUser(req, isAdmin);
+  const user = await requireGlobalAdmin(req);
   if (user instanceof Response) return user;
   const body = (await req.json().catch(() => ({}))) as { from?: unknown; to?: unknown; name?: unknown };
   const from = parseDateKey(body.from);
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const user = requireUser(req, isAdmin);
+  const user = await requireGlobalAdmin(req);
   if (user instanceof Response) return user;
   const id = Number(req.nextUrl.searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0)
