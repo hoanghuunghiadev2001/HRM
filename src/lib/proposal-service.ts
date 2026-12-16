@@ -521,6 +521,12 @@ export class ProposalService {
               proposer: { include: { contactInfo: true } },
               signers: { orderBy: { level: "asc" } },
               approvers: { orderBy: { level: "asc" } },
+              // email ký / duyệt đề xuất xe cần xe + khung giờ
+              vehicle: true,
+              vehicleBookings: {
+                include: { vehicle: true },
+                orderBy: [{ startAt: "asc" }, { vehicleId: "asc" }],
+              },
             },
           });
         },
@@ -688,6 +694,12 @@ export class ProposalService {
             include: {
               proposer: { include: { contactInfo: true } },
               approvers: { orderBy: { level: "asc" } },
+              // email duyệt đề xuất xe cần xe + khung giờ
+              vehicle: true,
+              vehicleBookings: {
+                include: { vehicle: true },
+                orderBy: [{ startAt: "asc" }, { vehicleId: "asc" }],
+              },
             },
           });
         },

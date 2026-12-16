@@ -2,225 +2,435 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { sendEmail } from "./mail";
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Khung email dùng chung — responsive (điện thoại / máy tính).
+// Dùng bảng (table) + style inline vì Gmail/Outlook không hỗ trợ flex/grid;
+// @media trong <style> để xếp nút + dòng thông tin theo chiều dọc trên mobile.
+// Không đính kèm / không gửi link file ra ngoài: người nhận xem file trong HRM.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const FONT =
+  "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+/** Thoát ký tự HTML cho dữ liệu người dùng nhập */
+const esc = (v: unknown) =>
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ]!,
+  );
+
+/** Văn bản nhiều dòng (giữ xuống dòng) */
+const text = (v: unknown) => esc(v).replace(/\r?\n/g, "<br/>");
+
+/**
+ * Mô tả / lý do có thể rất dài → chỉ hiện phần đầu (tối đa `maxChars` ký tự,
+ * `maxLines` dòng) để nút Duyệt / Từ chối không bị đẩy xuống quá xa.
+ * Nội dung đầy đủ xem trong HRM.
+ */
+function clipText(v: unknown, maxChars = 300, maxLines = 5) {
+  const raw = String(v ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n") // gộp nhiều dòng trống
+    .trim();
+  let s = raw;
+  const lines = s.split("\n");
+  if (lines.length > maxLines) s = lines.slice(0, maxLines).join("\n");
+  if (s.length > maxChars) {
+    s = s.slice(0, maxChars);
+    const cut = s.lastIndexOf(" ");
+    if (cut > maxChars * 0.7) s = s.slice(0, cut); // không cắt giữa chữ
+  }
+  if (s.length >= raw.length) return text(raw);
+  return `${text(s.trimEnd())}… <span style="color:#6b7280;font-weight:400;font-style:italic;">(đã rút gọn — xem đầy đủ trong HRM)</span>`;
+}
+
+const descOf = (p: any) =>
+  p?.description ? clipText(p.description) : "Không có mô tả";
+
+/** Tiêu đề quá dài trên header thì rút gọn */
+const shortTitle = (t: unknown, max = 140) => {
+  const s = String(t ?? "");
+  return esc(s.length > max ? `${s.slice(0, max).trimEnd()}…` : s);
+};
+
+const detailUrl = (id: number | string) =>
+  `${process.env.detailUrlRequest}/proposal/my-proposals/${id}`;
+
+const fmtDate = (d: any) =>
+  new Date(d ?? Date.now()).toLocaleDateString("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
+  });
+
+const fmtDateTime = (d: any) =>
+  d
+    ? new Date(d).toLocaleString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      })
+    : "---";
+
+function layout({
+  accent,
+  heading,
+  subheading,
+  body,
+}: {
+  accent: string;
+  heading: string;
+  subheading?: string;
+  body: string;
+}) {
+  return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="x-apple-disable-message-reformatting" />
+<style>
+  a { color: inherit; }
+  @media only screen and (max-width: 620px) {
+    .hrm-wrap { padding: 12px 8px !important; }
+    .hrm-head { padding: 18px 16px !important; }
+    .hrm-body { padding: 20px 16px !important; }
+    .hrm-foot { padding: 16px !important; }
+    .hrm-h1 { font-size: 18px !important; }
+    .hrm-btn { display: block !important; width: 100% !important; box-sizing: border-box !important; margin: 0 0 10px 0 !important; }
+    .hrm-info td { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+    .hrm-info td.hrm-lbl { padding: 10px 12px 0 !important; }
+    .hrm-info td.hrm-val { padding: 2px 12px 10px !important; border-top: 0 !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f0f2f5;-webkit-text-size-adjust:100%;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f0f2f5;">
+  <tr>
+    <td class="hrm-wrap" align="center" style="padding:24px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+        style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;border-collapse:separate;overflow:hidden;">
+        <tr>
+          <td class="hrm-head" style="background:${accent};padding:22px 28px;font-family:${FONT};">
+            <p style="margin:0 0 4px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:rgba(255,255,255,.85);">Hệ thống HRM</p>
+            <h1 class="hrm-h1" style="margin:0;font-size:20px;line-height:1.35;font-weight:700;color:#ffffff;">${heading}</h1>
+            ${
+              subheading
+                ? `<p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.9);word-break:break-word;">${subheading}</p>`
+                : ""
+            }
+          </td>
+        </tr>
+        <tr>
+          <td class="hrm-body" style="padding:28px;font-family:${FONT};font-size:15px;line-height:1.6;color:#1f2937;word-break:break-word;overflow-wrap:anywhere;">
+            ${body}
+          </td>
+        </tr>
+        <tr>
+          <td class="hrm-foot" style="padding:18px 28px;background:#f8f9fa;border-top:1px solid #eeeeee;text-align:center;font-family:${FONT};">
+            <p style="margin:0;font-size:12px;line-height:1.5;color:#888888;">Email này được gửi tự động từ hệ thống HRM. Vui lòng không trả lời email này.</p>
+            <p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#888888;">© ${new Date().getFullYear()} Công ty cổ phần Toyota Bình Dương.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>`;
+}
+
+const para = (html: string) =>
+  `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1f2937;">${html}</p>`;
+
+/** Bảng thông tin nhãn – giá trị (trên mobile tự xếp dọc) */
+function infoTable(rows: [string, string][], accent?: string, title?: string) {
+  const body = rows
+    .map(
+      ([label, value], i) => `
+      <tr>
+        <td class="hrm-lbl" style="padding:9px 12px;width:36%;vertical-align:top;font-size:13px;color:#6b7280;${i ? "border-top:1px solid #eef0f2;" : ""}">${label}</td>
+        <td class="hrm-val" style="padding:9px 12px;vertical-align:top;font-size:14px;color:#111827;font-weight:500;${i ? "border-top:1px solid #eef0f2;" : ""}">${value}</td>
+      </tr>`,
+    )
+    .join("");
+  return `
+  <div style="margin:16px 0;">
+    ${
+      title
+        ? `<p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;">${title}</p>`
+        : ""
+    }
+    <table role="presentation" class="hrm-info" width="100%" cellpadding="0" cellspacing="0" border="0"
+      style="width:100%;background:#f8f9fa;border:1px solid #e9ecef;${accent ? `border-left:4px solid ${accent};` : ""}border-radius:8px;border-collapse:separate;">
+      ${body}
+    </table>
+  </div>`;
+}
+
+/** Hộp thông báo màu */
+const notice = (bg: string, border: string, color: string, html: string) => `
+  <div style="background:${bg};border:1px solid ${border};border-radius:8px;padding:14px 16px;margin:16px 0;color:${color};font-size:14px;line-height:1.6;">
+    ${html}
+  </div>`;
+
+/** Hàng nút — máy tính nằm ngang, điện thoại xếp dọc full width */
+function buttons(list: { href: string; label: string; color: string }[]) {
+  return `
+  <div style="text-align:center;margin:24px 0 8px;">
+    ${list
+      .map(
+        (b) =>
+          `<a class="hrm-btn" href="${b.href}" target="_blank"
+             style="display:inline-block;background:${b.color};color:#ffffff;text-decoration:none;font-family:${FONT};font-size:15px;font-weight:700;line-height:1.2;padding:13px 26px;margin:4px 6px;border-radius:8px;text-align:center;">${b.label}</a>`,
+      )
+      .join("")}
+  </div>`;
+}
+
+/** Link "xem chi tiết" phụ (dạng nút viền) */
+const detailButton = (id: number | string, label: string, color: string) => `
+  <div style="text-align:center;margin:8px 0 0;">
+    <a class="hrm-btn" href="${detailUrl(id)}" target="_blank"
+       style="display:inline-block;background:#ffffff;color:${color};border:1.5px solid ${color};text-decoration:none;font-family:${FONT};font-size:14px;font-weight:600;line-height:1.2;padding:11px 24px;margin:4px 6px;border-radius:8px;text-align:center;">${label}</a>
+  </div>`;
+
+const emailOf = (e: any) =>
+  e?.contactInfo?.email || `${e?.employeeCode}@company.com`;
+
+/**
+ * Thông tin chuyến xe cho đề xuất xe nội bộ (VEHICLE) / GSM (VEHICLE_GRAB).
+ * Trả null nếu không phải đề xuất xe. Dùng cho email ký / duyệt / nhắc nhở
+ * để mọi người trong luồng đều thấy xe, giờ đi – về, lộ trình, chi phí.
+ */
+function vehicleInfo(proposal: any) {
+  if (proposal?.proposalType !== "VEHICLE" && proposal?.proposalType !== "VEHICLE_GRAB")
+    return null;
+  const isInternal = proposal.proposalType === "VEHICLE";
+  const isGrabCustomer =
+    proposal.proposalType === "VEHICLE_GRAB" &&
+    proposal.grabSubType === "CUSTOMER";
+  const isGrabPersonal =
+    proposal.proposalType === "VEHICLE_GRAB" &&
+    proposal.grabSubType === "PERSONAL";
+
+  // ── Cấu hình header theo loại ──────────────────────────────────────────────
+  const config = isInternal
+    ? {
+        color: "#7950f2",
+        icon: "🚗",
+        title: "Điều xe nội bộ",
+        subjectPrefix: "Điều xe nội bộ",
+      }
+    : isGrabCustomer
+      ? {
+          color: "#f59f00",
+          icon: "🛺",
+          title: "Đặt xe GSM — Khách hàng",
+          subjectPrefix: `GSM Khách hàng${proposal.isException ? " – Ngoại lệ" : ""}`,
+        }
+      : {
+          color: "#1971c2",
+          icon: "🚕",
+          title: "Đặt xe GSM — Cá nhân",
+          subjectPrefix: "GSM Cá nhân",
+        };
+
+  // ── Helper: format tiền VND ────────────────────────────────────────────────
+  const vnd = (v: any) =>
+    v
+      ? new Intl.NumberFormat("vi-VN", {
+          style: "currency",
+          currency: "VND",
+        }).format(Number(v))
+      : "---";
+
+  const route = `<span style="color:${config.color};font-weight:600;">${esc(proposal.pickupPlace || "---")}</span> → <span style="color:${config.color};font-weight:600;">${esc(proposal.dropoffPlace || "---")}</span>`;
+
+  // ── Nội dung bảng theo từng loại ───────────────────────────────────────────
+  const roPercent =
+    proposal.roAmount &&
+    proposal.vehicleAmount &&
+    Number(proposal.roAmount) > 0
+      ? (Number(proposal.vehicleAmount) / Number(proposal.roAmount)) * 100
+      : null;
+
+  const card = (title: string, rows: [string, string][]) =>
+    infoTable(rows, config.color, title);
+
+  const tableContent = isInternal
+    ? card("Thông tin chuyến xe", [
+        ["Người đề xuất", esc(proposal.proposer?.name || "---")],
+        ...(proposal.testDrive
+          ? ([["Mục đích", `<b style="color:#7c3aed">Xe lái thử</b>`]] as [string, string][])
+          : []),
+        ["Lộ trình", route],
+        ...((proposal.vehicleBookings?.length
+          ? [
+              [
+                "Xe và khung giờ",
+                proposal.vehicleBookings
+                  .map(
+                    (b: any) =>
+                      `${esc(b.vehicle?.name || "Xe")}${b.vehicle?.plateNumber ? ` (${esc(b.vehicle.plateNumber)})` : ""}: ${fmtDateTime(b.startAt)} → ${fmtDateTime(b.endAt)}`,
+                  )
+                  .join("<br/>"),
+              ],
+            ]
+          : [
+              [
+                "Phương tiện",
+                proposal.vehicle?.name
+                  ? esc(proposal.vehicle.name)
+                  : "<em style='color:#aaa'>Đang chờ điều phối</em>",
+              ],
+              ["Thời gian đi", fmtDateTime(proposal.startAt)],
+              ["Thời gian về", fmtDateTime(proposal.endAt)],
+            ]) as [string, string][]),
+      ])
+    : isGrabCustomer
+      ? card("Thông tin khách hàng & RO", [
+          ["Người đề xuất", esc(proposal.proposer?.name || "---")],
+          ["Khách hàng", esc(proposal.customerName || "---")],
+          ["Số RO", esc(proposal.roNumber || "---")],
+        ]) +
+        card("Thông tin chuyến đi", [
+          ["Lộ trình", route],
+          [
+            "Số KM ước tính",
+            proposal.vehicleKm ? `${esc(proposal.vehicleKm)} km` : "---",
+          ],
+          ["Tiền xe ước tính", vnd(proposal.vehicleAmount)],
+        ]) +
+        card("Tài chính", [
+          ["Giá trị RO", vnd(proposal.roAmount)],
+          [
+            "Tỷ lệ tiền xe / RO",
+            roPercent !== null
+              ? `<span style="color:${roPercent > 5 ? "#c92a2a" : "#2b8a3e"};font-weight:600;">${roPercent.toFixed(2)}%${roPercent > 5 ? " ⚠ Ngoại lệ" : ""}</span>`
+              : "---",
+          ],
+        ])
+      : /* isGrabPersonal */
+        card("Thông tin chuyến đi", [
+          ["Người đề xuất", esc(proposal.proposer?.name || "---")],
+          ["Lộ trình", route],
+          [
+            "Số KM ước tính",
+            proposal.vehicleKm ? `${esc(proposal.vehicleKm)} km` : "---",
+          ],
+          ["Tiền ước tính", vnd(proposal.vehicleAmount)],
+        ]);
+
+  // ── Banner ngoại lệ (chỉ GSM khách hàng) ──────────────────────────────────
+  const exceptionBanner =
+    isGrabCustomer && proposal.isException
+      ? notice(
+          "#fff3cd",
+          "#ffd43b",
+          "#856404",
+          "⚠ <strong>Trường hợp ngoại lệ</strong> — Chi phí xe vượt ngưỡng 5% giá trị RO. Yêu cầu thêm bước phê duyệt cấp cao.",
+        )
+      : "";
+
+  // ── Ghi chú (chỉ xe nội bộ & GSM cá nhân) ────────────────────────────────
+  const noteBlock =
+    !isGrabCustomer && proposal.description
+      ? notice(
+          isInternal ? "#f5f3ff" : "#e7f5ff",
+          isInternal ? "#e5dbff" : "#d0ebff",
+          isInternal ? "#5f4dd0" : "#1864ab",
+          `<strong>Ghi chú:</strong> ${clipText(proposal.description, 200, 4)}`,
+        )
+      : "";
+
+  return {
+    config,
+    html: tableContent + exceptionBanner + noteBlock,
+  };
+}
+
 export class EmailService {
   static async sendSignatureRequest(employee: any, proposal: any) {
-    const fileLink = proposal.fileUrl
-      ? `<p style="margin-top: 15px; font-size: 14px;"><a href="${proposal.fileUrl}" target="_blank" style="color: #007bff; text-decoration: none; font-weight: bold;"><span style="vertical-align: middle; margin-right: 5px;">📎</span> Tải file đề xuất</a></p>`
-      : "";
     console.log(
-      `[EmailService] Sending signature request to ${
-        employee.contactInfo?.email || employee.employeeCode
-      }@company.com for proposal ${
-        proposal.title
-      }. File link: ${fileLink.substring(0, 100)}...`,
+      `[EmailService] Sending signature request to ${emailOf(employee)} for proposal ${proposal.title}`,
     );
-    const emailData = {
-      to: [
-        employee.contactInfo?.email || `${employee.employeeCode}@company.com`,
-      ],
-      subject: `Yêu cầu đồng ý đề xuất: ${proposal.title}`,
-      html: `
-        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #eeeeee;">
-            <h1 style="color: #333333; margin: 0; font-size: 24px;">Hệ thống HRM</h1>
-          </div>
+    const v = vehicleInfo(proposal);
+    const accent = v?.config.color ?? "#0d6efd";
+    const remind = proposal.isReminder ? "🔔 Nhắc nhở: " : "";
+    const html = layout({
+      accent,
+      heading: `${remind}Yêu cầu đồng ý ${v ? `— ${v.config.icon} ${v.config.title}` : "đề xuất"}`,
+      subheading: shortTitle(proposal.title),
+      body:
+        para(`Xin chào <strong>${esc(employee.name)}</strong>,`) +
+        para(
+          `Bạn được yêu cầu đồng ý cho đề xuất <strong style="color:${accent};">${esc(proposal.title)}</strong>.`,
+        ) +
+        (v
+          ? v.html
+          : infoTable([
+              ["Mô tả", descOf(proposal)],
+              ["Người đề xuất", esc(proposal.proposer?.name)],
+              ["Ngày tạo", fmtDate(proposal.createdAt)],
+            ])) +
+        para("Vui lòng xem chi tiết và đưa ra quyết định.") +
+        buttons([
+          { href: proposal.approveLink, label: "✅ Đồng ý", color: "#198754" },
+          { href: proposal.rejectLink, label: "❌ Từ chối", color: "#dc3545" },
+        ]) +
+        detailButton(proposal.id, "Xem đề xuất", accent),
+    });
 
-          <div style="padding: 20px 0;">
-            <h2 style="color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-top: 0; font-size: 20px;">
-              Yêu cầu đồng ý đề xuất
-            </h2>
-            <p style="font-size: 16px; color: #333;">Xin chào <strong>${
-              employee.name
-            }</strong>,</p>
-            <p style="font-size: 16px; color: #333;">
-              Bạn được yêu cầu đồng ý cho đề xuất: <strong style="color: #007bff;">${
-                proposal.title
-              }</strong>
-            </p>
-            
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px solid #e9ecef;">
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Mô tả:</strong> ${
-                proposal.description || "Không có mô tả"
-              }</p>
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Người đề xuất:</strong> ${
-                proposal.proposer.name
-              }</p>
-              <p style="margin: 0; font-size: 14px; color: #555;"><strong>Ngày tạo:</strong> ${new Date(
-                proposal.createdAt,
-              ).toLocaleDateString("vi-VN")}</p>
-            </div>
-            
-            ${fileLink}
-            
-            <p style="font-size: 16px; color: #333; margin-top: 20px;">Vui lòng truy cập hệ thống để xem chi tiết và đưa ra quyết định.</p>
-<div style="text-align:center; margin:30px 0;">
-  <a href="${proposal.approveLink}" 
-     style="
-        background: linear-gradient(90deg,#28a745,#1e7e34);
-        color: white;
-        padding: 14px 32px;
-        text-decoration: none;
-        border-radius: 8px;
-        display: inline-block;
-        font-weight: bold;
-        font-size: 16px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        margin-right:12px;
-        transition: all 0.2s ease-in-out;
-     "
-     onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';"
-     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';">
-    ✅ Đồng ý
-  </a>
-  <a href="${proposal.rejectLink}" 
-     style="
-        background: linear-gradient(90deg,#dc3545,#a71d2a);
-        color: white;
-        padding: 14px 32px;
-        text-decoration: none;
-        border-radius: 8px;
-        display: inline-block;
-        font-weight: bold;
-        font-size: 16px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        transition: all 0.2s ease-in-out;
-     "
-     onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';"
-     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';">
-    ❌ Từ chối
-  </a>
-</div>
-            <div style="text-align: center; margin: 30px 0;">
-              <a href="${process.env.detailUrlRequest}/proposal/my-proposals/${
-                proposal.id
-              }" 
-                style="background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; font-size: 16px;">
-                Xem đề xuất
-              </a>
-            </div>
-          </div>
-
-          <div style="text-align: center; padding-top: 20px; border-top: 1px solid #eeeeee; margin-top: 20px;">
-            <p style="font-size: 12px; color: #888888; margin: 0;">
-              Email này được gửi tự động từ hệ thống HRM. Vui lòng không trả lời email này.
-            </p>
-            <p style="font-size: 12px; color: #888888; margin: 5px 0 0;">
-              © ${new Date().getFullYear()} Công ty cổ phần Toyota Bình Dương. All rights reserved.
-            </p>
-          </div>
-        </div>
-      `,
-    };
-    return sendEmail(emailData);
+    return sendEmail({
+      to: [emailOf(employee)],
+      subject: `${proposal.isReminder ? "[Nhắc nhở] " : ""}Yêu cầu đồng ý ${v ? `[${v.config.subjectPrefix}]` : "đề xuất:"} ${proposal.title}`,
+      html,
+    });
   }
 
   static async sendApprovalRequest(employee: any, proposal: any) {
-    const fileLink = proposal.fileUrl
-      ? `<p style="margin-top: 15px; font-size: 14px;"><a href="${proposal.fileUrl}" target="_blank" style="color: #28a745; text-decoration: none; font-weight: bold;"><span style="vertical-align: middle; margin-right: 5px;">📎</span> Tải file đề xuất</a></p>`
-      : "";
-    const emailData = {
-      to: [
-        employee.contactInfo?.email || `${employee.employeeCode}@company.com`,
-      ],
-      subject: `Yêu cầu phê duyệt đề xuất: ${proposal.title}`,
-      html: `
-        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #eeeeee;">
-            <h1 style="color: #333333; margin: 0; font-size: 24px;">Hệ thống HRM</h1>
-          </div>
+    const v = vehicleInfo(proposal);
+    const accent = v?.config.color ?? "#198754";
+    const remind = proposal.isReminder ? "🔔 Nhắc nhở: " : "";
+    const html = layout({
+      accent,
+      heading: `${remind}Yêu cầu phê duyệt ${v ? `— ${v.config.icon} ${v.config.title}` : "đề xuất"}`,
+      subheading: shortTitle(proposal.title),
+      body:
+        para(`Xin chào <strong>${esc(employee.name)}</strong>,`) +
+        para(
+          `Đề xuất <strong style="color:${accent};">${esc(proposal.title)}</strong> đã được tất cả người liên quan đồng ý. Bây giờ cần sự phê duyệt của bạn.`,
+        ) +
+        (v
+          ? v.html
+          : infoTable([
+              ["Mô tả", descOf(proposal)],
+              ["Người đề xuất", esc(proposal.proposer?.name)],
+              ["Ngày tạo", fmtDate(proposal.createdAt)],
+            ])) +
+        notice(
+          "#d1e7dd",
+          "#badbcc",
+          "#0f5132",
+          "<strong>✅ Tất cả người đồng ý đã xác nhận.</strong> Đang chờ phê duyệt từ bạn.",
+        ) +
+        buttons([
+          { href: proposal.approveLink, label: "✅ Duyệt", color: "#198754" },
+          { href: proposal.rejectLink, label: "❌ Từ chối", color: "#dc3545" },
+        ]) +
+        detailButton(proposal.id, "Xem chi tiết", accent),
+    });
 
-          <div style="padding: 20px 0;">
-            <h2 style="color: #28a745; border-bottom: 2px solid #28a745; padding-bottom: 10px; margin-top: 0; font-size: 20px;">
-              Yêu cầu phê duyệt đề xuất
-            </h2>
-            <p style="font-size: 16px; color: #333;">Xin chào <strong>${
-              employee.name
-            }</strong>,</p>
-            <p style="font-size: 16px; color: #333;">
-              Đề xuất <strong style="color: #28a745;">${
-                proposal.title
-              }</strong> đã được tất cả người liên quan đồng ý.
-            </p>
-            <p style="font-size: 16px; color: #333;">Bây giờ cần sự phê duyệt của bạn.</p>
-            
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px solid #e9ecef;">
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Mô tả:</strong> ${
-                proposal.description || "Không có mô tả"
-              }</p>
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Người đề xuất:</strong> ${
-                proposal.proposer.name
-              }</p>
-              <p style="margin: 0; font-size: 14px; color: #555;"><strong>Ngày tạo:</strong> ${new Date(
-                proposal.createdAt,
-              ).toLocaleDateString("vi-VN")}</p>
-            </div>
-            
-            ${fileLink}
-            
-            <div style="background: #d4edda; border: 1px solid #c3e6cb; padding: 15px; border-radius: 5px; margin: 20px 0;">
-              <p style="margin: 0; color: #155724; font-size: 15px; font-weight: bold;">
-                ✅ Tất cả người đồng ý đã xác nhận. Đang chờ phê duyệt từ bạn.
-              </p>
-            </div>
-           <div style="text-align:center; margin:30px 0;">
-  <a href="${proposal.approveLink}" 
-     style="
-        background: linear-gradient(90deg,#28a745,#1e7e34);
-        color: white;
-        padding: 14px 32px;
-        text-decoration: none;
-        border-radius: 8px;
-        display: inline-block;
-        font-weight: bold;
-        font-size: 16px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        margin-right:12px;
-        transition: all 0.2s ease-in-out;
-     "
-     onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';"
-     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';">
-    ✅ Duyệt
-  </a>
-  <a href="${proposal.rejectLink}" 
-     style="
-        background: linear-gradient(90deg,#dc3545,#a71d2a);
-        color: white;
-        padding: 14px 32px;
-        text-decoration: none;
-        border-radius: 8px;
-        display: inline-block;
-        font-weight: bold;
-        font-size: 16px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        transition: all 0.2s ease-in-out;
-     "
-     onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';"
-     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';">
-    ❌ Từ chối
-  </a>
-</div>
-            <div style="text-align: center; margin: 30px 0;">
-              <a href="${process.env.detailUrlRequest}/proposal/my-proposals/${
-                proposal.id
-              }" 
-                style="background: #28a745; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; font-size: 16px;">
-               Xem chi tiết 
-              </a>
-            </div>
-          </div>
-
-          <div style="text-align: center; padding-top: 20px; border-top: 1px solid #eeeeee; margin-top: 20px;">
-            <p style="font-size: 12px; color: #888888; margin: 0;">
-              Email này được gửi tự động từ hệ thống HRM. Vui lòng không trả lời email này.
-            </p>
-            <p style="font-size: 12px; color: #888888; margin: 5px 0 0;">
-              © ${new Date().getFullYear()} Công ty cổ phần Toyota Bình Dương. All rights reserved.
-            </p>
-          </div>
-        </div>
-      `,
-    };
-    return sendEmail(emailData);
+    return sendEmail({
+      to: [emailOf(employee)],
+      subject: `${proposal.isReminder ? "[Nhắc nhở] " : ""}Yêu cầu phê duyệt ${v ? `[${v.config.subjectPrefix}]` : "đề xuất:"} ${proposal.title}`,
+      html,
+    });
   }
 
   static async sendStatusUpdate(
@@ -232,17 +442,19 @@ export class EmailService {
     const statusConfig = {
       approved: {
         text: "đã được phê duyệt",
-        color: "#28a745",
+        color: "#198754",
         icon: "✅",
-        bgColor: "#d4edda",
-        borderColor: "#c3e6cb",
+        bgColor: "#d1e7dd",
+        borderColor: "#badbcc",
+        textColor: "#0f5132",
       },
       rejected: {
         text: "đã bị từ chối",
         color: "#dc3545",
         icon: "❌",
         bgColor: "#f8d7da",
-        borderColor: "#f5c6cb",
+        borderColor: "#f5c2c7",
+        textColor: "#842029",
       },
     };
     const config =
@@ -250,171 +462,79 @@ export class EmailService {
       statusConfig.approved;
 
     console.log(
-      `[EmailService] Sending status update to ${
-        employee.contactInfo?.email || employee.employeeCode
-      }@company.com for proposal ${proposal.title}. Status: ${status}`,
+      `[EmailService] Sending status update to ${emailOf(employee)} for proposal ${proposal.title}. Status: ${status}`,
     );
 
-    const emailData = {
-      to: [
-        employee.contactInfo?.email || `${employee.employeeCode}@company.com`,
-      ],
+    const html = layout({
+      accent: config.color,
+      heading: "Cập nhật trạng thái đề xuất",
+      subheading: shortTitle(proposal.title),
+      body:
+        para(`Xin chào <strong>${esc(employee.name)}</strong>,`) +
+        notice(
+          config.bgColor,
+          config.borderColor,
+          config.textColor,
+          `<strong>${config.icon} Đề xuất "${esc(proposal.title)}" ${config.text}.</strong>${
+            status === "rejected" && reason
+              ? `<br/><span style="font-size:14px;"><strong>Lý do từ chối:</strong> ${clipText(reason, 300, 5)}</span>`
+              : ""
+          }`,
+        ) +
+        infoTable([
+          ["Mô tả", descOf(proposal)],
+          ["Người đề xuất", esc(proposal.proposer?.name)],
+          ["Ngày cập nhật", fmtDate(new Date())],
+        ]) +
+        buttons([
+          { href: detailUrl(proposal.id), label: "Xem chi tiết", color: config.color },
+        ]),
+    });
+
+    return sendEmail({
+      to: [emailOf(employee)],
       subject: `Cập nhật trạng thái đề xuất: ${proposal.title}`,
-      html: `
-      <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-        <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #eeeeee;">
-          <h1 style="color: #333333; margin: 0; font-size: 24px;">Hệ thống HRM</h1>
-        </div>
-
-        <div style="padding: 20px 0;">
-          <h2 style="color: #333; border-bottom: 2px solid ${
-            config.color
-          }; padding-bottom: 10px; margin-top: 0; font-size: 20px;">
-            Cập nhật trạng thái đề xuất
-          </h2>
-          <p style="font-size: 16px; color: #333;">Xin chào <strong>${
-            employee.name
-          }</strong>,</p>
-          
-          <div style="background: ${config.bgColor}; border: 1px solid ${
-            config.borderColor
-          }; padding: 15px; border-radius: 5px; margin: 20px 0;">
-            <p style="margin: 0; color: ${
-              config.color
-            }; font-size: 16px; font-weight: bold;">
-              ${config.icon} Đề xuất <strong>${proposal.title}</strong> ${
-                config.text
-              }.
-            </p>
-            ${
-              status === "rejected" && reason
-                ? `<p style="margin: 8px 0 0; color: ${config.color}; font-size: 14px;">
-                     <strong>Lý do từ chối:</strong> ${reason}
-                   </p>`
-                : ""
-            }
-          </div>
-          
-          <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px solid #e9ecef;">
-            <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Mô tả:</strong> ${
-              proposal.description || "Không có mô tả"
-            }</p>
-            <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Người đề xuất:</strong> ${
-              proposal.proposer.name
-            }</p>
-            <p style="margin: 0; font-size: 14px; color: #555;"><strong>Ngày cập nhật:</strong> ${new Date().toLocaleDateString(
-              "vi-VN",
-            )}</p>
-          </div>
-          
-          <div style="text-align: center; margin: 30px 0;">
-            <a href="${process.env.detailUrlRequest}/proposal/my-proposals/${
-              proposal.id
-            }" 
-              style="background: ${
-                config.color
-              }; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; font-size: 16px;">
-              Xem chi tiết
-            </a>
-          </div>
-        </div>
-
-        <div style="text-align: center; padding-top: 20px; border-top: 1px solid #eeeeee; margin-top: 20px;">
-          <p style="font-size: 12px; color: #888888; margin: 0;">
-            Email này được gửi tự động từ hệ thống HRM. Vui lòng không trả lời email này.
-          </p>
-          <p style="font-size: 12px; color: #888888; margin: 5px 0 0;">
-            © ${new Date().getFullYear()} Công ty cổ phần Toyota Bình Dương. All rights reserved.
-          </p>
-        </div>
-      </div>
-    `,
-    };
-
-    return sendEmail(emailData);
+      html,
+    });
   }
 
   static async sendProposalCreatedConfirmation(employee: any, proposal: any) {
-    const fileLink = proposal.fileUrl
-      ? `<p style="margin-top: 15px; font-size: 14px;"><a href="${proposal.fileUrl}" target="_blank" style="color: #007bff; text-decoration: none; font-weight: bold;"><span style="vertical-align: middle; margin-right: 5px;">📎</span> File đề xuất đã upload</a></p>`
-      : "";
     console.log(
-      `[EmailService] Sending proposal created confirmation to ${
-        employee.contactInfo?.email || employee.employeeCode
-      }@company.com for proposal ${
-        proposal.title
-      }. File link: ${fileLink.substring(0, 100)}...`,
+      `[EmailService] Sending proposal created confirmation to ${emailOf(employee)} for proposal ${proposal.title}`,
     );
-    const emailData = {
-      to: [
-        employee.contactInfo?.email || `${employee.employeeCode}@company.com`,
-      ],
+    const accent = "#0d6efd";
+    const html = layout({
+      accent,
+      heading: "Đề xuất đã được tạo thành công",
+      subheading: shortTitle(proposal.title),
+      body:
+        para(`Xin chào <strong>${esc(employee.name)}</strong>,`) +
+        para(
+          `Đề xuất <strong style="color:${accent};">${esc(proposal.title)}</strong> của bạn đã được tạo thành công.`,
+        ) +
+        infoTable([
+          ["Tên đề xuất", esc(proposal.name)],
+          ["Tiêu đề", esc(proposal.title)],
+          ["Mô tả", descOf(proposal)],
+          ["Ngày tạo", fmtDate(proposal.createdAt)],
+          ["Trạng thái", "Đang chờ đồng ý"],
+        ]) +
+        notice(
+          "#cff4fc",
+          "#b6effb",
+          "#055160",
+          "📧 Email đã được gửi đến tất cả người cần đồng ý. Bạn sẽ nhận được thông báo khi có cập nhật.",
+        ) +
+        buttons([
+          { href: detailUrl(proposal.id), label: "Theo dõi đề xuất", color: accent },
+        ]),
+    });
+
+    return sendEmail({
+      to: [emailOf(employee)],
       subject: `Đề xuất đã được tạo thành công: ${proposal.title}`,
-      html: `
-        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #eeeeee;">
-            <h1 style="color: #333333; margin: 0; font-size: 24px;">Hệ thống HRM</h1>
-          </div>
-
-          <div style="padding: 20px 0;">
-            <h2 style="color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-top: 0; font-size: 20px;">
-              Đề xuất đã được tạo thành công
-            </h2>
-            <p style="font-size: 16px; color: #333;">Xin chào <strong>${
-              employee.name
-            }</strong>,</p>
-            <p style="font-size: 16px; color: #333;">
-              Đề xuất <strong style="color: #007bff;">${
-                proposal.title
-              }</strong> của bạn đã được tạo thành công.
-            </p>
-            
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px solid #e9ecef;">
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Tên đề xuất:</strong> ${
-                proposal.name
-              }</p>
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Tiêu đề:</strong> ${
-                proposal.title
-              }</p>
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Mô tả:</strong> ${
-                proposal.description || "Không có mô tả"
-              }</p>
-              <p style="margin: 0 0 8px; font-size: 14px; color: #555;"><strong>Ngày tạo:</strong> ${new Date(
-                proposal.createdAt,
-              ).toLocaleDateString("vi-VN")}</p>
-              <p style="margin: 0; font-size: 14px; color: #555;"><strong>Trạng thái:</strong> Đang chờ đồng ý</p>
-            </div>
-            
-            ${fileLink}
-            
-            <div style="background: #d1ecf1; border: 1px solid #bee5eb; padding: 15px; border-radius: 5px; margin: 20px 0;">
-              <p style="margin: 0; color: #0c5460; font-size: 15px; font-weight: bold;">
-                📧 Email đã được gửi đến tất cả người cần đồng ý. Bạn sẽ nhận được thông báo khi có cập nhật.
-              </p>
-            </div>
-            
-            <div style="text-align: center; margin: 30px 0;">
-              <a href="${process.env.detailUrlRequest}/proposal/my-proposals/${
-                proposal.id
-              }" 
-                style="background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; font-size: 16px;">
-                Theo dõi đề xuất
-              </a>
-            </div>
-          </div>
-
-          <div style="text-align: center; padding-top: 20px; border-top: 1px solid #eeeeee; margin-top: 20px;">
-            <p style="font-size: 12px; color: #888888; margin: 0;">
-              Email này được gửi tự động từ hệ thống HRM. Vui lòng không trả lời email này.
-            </p>
-            <p style="font-size: 12px; color: #888888; margin: 5px 0 0;">
-              © ${new Date().getFullYear()} Công ty cổ phần Toyota Bình Dương. All rights reserved.
-            </p>
-          </div>
-        </div>
-      `,
-    };
-    return sendEmail(emailData);
+      html,
+    });
   }
 
   static async sendSignatureUpdateNotification(
@@ -424,72 +544,38 @@ export class EmailService {
     action: string,
   ) {
     const actionConfig = {
-      approved: { text: "đã đồng ý", color: "#28a745", icon: "✅" },
+      approved: { text: "đã đồng ý", color: "#198754", icon: "✅" },
       rejected: { text: "đã từ chối", color: "#dc3545", icon: "❌" },
     };
     const config =
       actionConfig[action as keyof typeof actionConfig] ||
       actionConfig.approved;
     console.log(
-      `[EmailService] Sending signature update notification to ${
-        proposer.contactInfo?.email || proposer.employeeCode
-      }@company.com for proposal ${proposal.title}. Signer: ${
-        signer.name
-      }, Action: ${action}`,
+      `[EmailService] Sending signature update notification to ${emailOf(proposer)} for proposal ${proposal.title}. Signer: ${signer.name}, Action: ${action}`,
     );
-    const emailData = {
-      to: [
-        proposer.contactInfo?.email || `${proposer.employeeCode}@company.com`,
-      ],
+
+    const html = layout({
+      accent: config.color,
+      heading: "Cập nhật đề xuất",
+      subheading: shortTitle(proposal.title),
+      body:
+        para(`Xin chào <strong>${esc(proposer.name)}</strong>,`) +
+        notice(
+          "#f8f9fa",
+          "#e9ecef",
+          config.color,
+          `<strong>${config.icon} ${esc(signer.name)}</strong> ${config.text} đề xuất <strong>${esc(proposal.title)}</strong>`,
+        ) +
+        buttons([
+          { href: detailUrl(proposal.id), label: "Xem chi tiết đề xuất", color: "#0d6efd" },
+        ]),
+    });
+
+    return sendEmail({
+      to: [emailOf(proposer)],
       subject: `Cập nhật đề xuất: ${signer.name} ${config.text}`,
-      html: `
-        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #eeeeee;">
-            <h1 style="color: #333333; margin: 0; font-size: 24px;">Hệ thống HRM</h1>
-          </div>
-
-          <div style="padding: 20px 0;">
-            <h2 style="color: #333; border-bottom: 2px solid ${
-              config.color
-            }; padding-bottom: 10px; margin-top: 0; font-size: 20px;">
-              Cập nhật đề xuất
-            </h2>
-            <p style="font-size: 16px; color: #333;">Xin chào <strong>${
-              proposer.name
-            }</strong>,</p>
-            
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0; border: 1px solid #e9ecef;">
-              <p style="margin: 0; color: ${
-                config.color
-              }; font-size: 15px; font-weight: bold;">
-                ${config.icon} <strong>${signer.name}</strong> ${
-                  config.text
-                } đề xuất <strong>${proposal.title}</strong>
-              </p>
-            </div>
-            
-            <div style="text-align: center; margin: 30px 0;">
-              <a href="${process.env.detailUrlRequest}/proposal/my-proposals/${
-                proposal.id
-              }" 
-                style="background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; font-size: 16px;">
-                Xem chi tiết đề xuất
-              </a>
-            </div>
-          </div>
-
-          <div style="text-align: center; padding-top: 20px; border-top: 1px solid #eeeeee; margin-top: 20px;">
-            <p style="font-size: 12px; color: #888888; margin: 0;">
-              Email này được gửi tự động từ hệ thống HRM. Vui lòng không trả lời email này.
-            </p>
-            <p style="font-size: 12px; color: #888888; margin: 5px 0 0;">
-              © ${new Date().getFullYear()} Công ty cổ phần Toyota Bình Dương. All rights reserved.
-            </p>
-          </div>
-        </div>
-      `,
-    };
-    return sendEmail(emailData);
+      html,
+    });
   }
 
   static async sendProposalRejectedBySigner(
@@ -498,304 +584,60 @@ export class EmailService {
     signer: any,
     reason: string,
   ) {
-    const fileLink = proposal.fileUrl
-      ? `<p style="margin-top: 15px; font-size: 14px;"><a href="${proposal.fileUrl}" target="_blank" style="color: #dc3545; text-decoration: none; font-weight: bold;"><span style="vertical-align: middle; margin-right: 5px;">📎</span> Xem file đính kèm</a></p>`
-      : "";
-
-    const emailData = {
-      to: [
-        proposer.contactInfo?.email || `${proposer.employeeCode}@company.com`,
-      ],
-      subject: `❌ Đề xuất "${proposal.title}" bị từ chối.`,
-      html: `
-      <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-        <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #eeeeee;">
-          <h1 style="color: #333333; margin: 0; font-size: 24px;">Hệ thống HRM</h1>
-        </div>
-
-        <div style="padding: 20px 0;">
-          <h2 style="color: #dc3545; border-bottom: 2px solid #dc3545; padding-bottom: 10px; margin-top: 0; font-size: 20px;">
-            Đề xuất bị từ chối
-          </h2>
-          <p style="font-size: 16px; color: #333;">Xin chào <strong>${
-            proposer.name
-          }</strong>,</p>
-          <p style="font-size: 16px; color: #333;">
-            Đề xuất <strong style="color: #dc3545;">"${
-              proposal.title
-            }"</strong> của bạn đã bị từ chối.
-          </p>
-          
-          <div style="background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 15px; border-radius: 6px; margin: 20px 0;">
-            <p style="margin: 0; font-size: 15px; font-weight: bold;">
-              ❌ <strong>Trạng thái:</strong> Đề xuất đã bị từ chối và không tiếp tục được phê duyệt.
-            </p>
-            ${
-              reason
-                ? `<p style="margin: 8px 0 0; font-size: 14px;"><strong>Lý do từ chối:</strong> ${reason}</p>`
-                : ""
-            }
-          </div>
-          
-          ${
-            proposal.description
-              ? `<p style="font-size: 14px; color: #333; margin-top: 20px;"><strong>Mô tả đề xuất:</strong><br>
-                 <span style="color: #555;">${proposal.description}</span></p>`
+    const accent = "#dc3545";
+    const html = layout({
+      accent,
+      heading: "Đề xuất bị từ chối",
+      subheading: shortTitle(proposal.title),
+      body:
+        para(`Xin chào <strong>${esc(proposer.name)}</strong>,`) +
+        para(
+          `Đề xuất <strong style="color:${accent};">"${esc(proposal.title)}"</strong> của bạn đã bị từ chối.`,
+        ) +
+        notice(
+          "#f8d7da",
+          "#f5c2c7",
+          "#842029",
+          `<strong>❌ Trạng thái:</strong> Đề xuất đã bị từ chối và không tiếp tục được phê duyệt.${
+            reason
+              ? `<br/><strong>Lý do từ chối:</strong> ${clipText(reason, 300, 5)}`
               : ""
-          }
-          
-          ${fileLink}
-          
-          <div style="text-align: center; margin: 30px 0;">
-            <a href="${process.env.detailUrlRequest}/proposal/my-proposals/${
-              proposal.id
-            }" 
-              style="background-color: #dc3545; color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; font-size: 16px;">
-              🔍 Xem chi tiết đề xuất
-            </a>
-          </div>
-        </div>
+          }`,
+        ) +
+        (proposal.description
+          ? infoTable([["Mô tả đề xuất", clipText(proposal.description)]])
+          : "") +
+        buttons([
+          { href: detailUrl(proposal.id), label: "🔍 Xem chi tiết đề xuất", color: accent },
+        ]),
+    });
 
-        <div style="text-align: center; padding-top: 20px; border-top: 1px solid #eeeeee; margin-top: 20px;">
-          <p style="font-size: 12px; color: #888888; margin: 0;">
-            Email này được gửi tự động từ hệ thống HRM. Vui lòng không trả lời email này.
-          </p>
-          <p style="font-size: 12px; color: #888888; margin: 5px 0 0;">
-            © ${new Date().getFullYear()} Công ty cổ phần Toyota Bình Dương. All rights reserved.
-          </p>
-        </div>
-      </div>
-    `,
-    };
-
-    return sendEmail(emailData);
+    return sendEmail({
+      to: [emailOf(proposer)],
+      subject: `❌ Đề xuất "${proposal.title}" bị từ chối.`,
+      html,
+    });
   }
 
   static async sendVehicleRequest(employee: any, proposal: any) {
-    const isInternal = proposal.proposalType === "VEHICLE";
-    const isGrabCustomer =
-      proposal.proposalType === "VEHICLE_GRAB" &&
-      proposal.grabSubType === "CUSTOMER";
-    const isGrabPersonal =
-      proposal.proposalType === "VEHICLE_GRAB" &&
-      proposal.grabSubType === "PERSONAL";
-
-    // ── Cấu hình header theo loại ──────────────────────────────────────────────
-    const config = isInternal
-      ? {
-          color: "#7950f2",
-          icon: "🚗",
-          title: "Điều xe nội bộ",
-          subjectPrefix: "Điều xe nội bộ",
-        }
-      : isGrabCustomer
-        ? {
-            color: "#f59f00",
-            icon: "🛺",
-            title: "Đặt xe GSM — Khách hàng",
-            subjectPrefix: `GSM Khách hàng${proposal.isException ? " – Ngoại lệ" : ""}`,
-          }
-        : {
-            color: "#1971c2",
-            icon: "🚕",
-            title: "Đặt xe GSM — Cá nhân",
-            subjectPrefix: "GSM Cá nhân",
-          };
-
-    // ── Helper: 1 hàng trong bảng ──────────────────────────────────────────────
-    const row = (label: string, value: string) => `
-    <tr>
-      <td style="padding:8px 0;color:#888;font-size:13px;width:42%;vertical-align:top;">${label}</td>
-      <td style="padding:8px 0;color:#222;font-size:13px;font-weight:500;">${value}</td>
-    </tr>`;
-
-    // ── Helper: khối info-card ─────────────────────────────────────────────────
-    const card = (title: string, rows: string) => `
-    <div style="background:#fcfcfc;border:1px solid #eee;border-left:4px solid ${config.color};
-                border-radius:6px;padding:18px 20px;margin-bottom:16px;">
-      <p style="margin:0 0 12px;font-size:12px;font-weight:600;color:#777;
-                text-transform:uppercase;letter-spacing:.5px;">${title}</p>
-      <table style="width:100%;border-collapse:collapse;">${rows}</table>
-    </div>`;
-
-    // ── Helper: format tiền VND ────────────────────────────────────────────────
-    const vnd = (v: any) =>
-      v
-        ? new Intl.NumberFormat("vi-VN", {
-            style: "currency",
-            currency: "VND",
-          }).format(Number(v))
-        : "---";
-
-    const route = `
-    <span style="color:${config.color};font-weight:600;">${proposal.pickupPlace || "---"}</span>
-    &nbsp;→&nbsp;
-    <span style="color:${config.color};font-weight:600;">${proposal.dropoffPlace || "---"}</span>`;
-
-    // ── Nội dung bảng theo từng loại ───────────────────────────────────────────
-    const roPercent =
-      proposal.roAmount &&
-      proposal.vehicleAmount &&
-      Number(proposal.roAmount) > 0
-        ? (Number(proposal.vehicleAmount) / Number(proposal.roAmount)) * 100
-        : null;
-
-    const tableContent = isInternal
-      ? card(
-          "Thông tin chuyến xe",
-          row("Người đề xuất", proposal.proposer?.name || "---") +
-            (proposal.testDrive
-              ? row("Mục đích", `<b style="color:#7c3aed">Xe lái thử</b>`)
-              : "") +
-            row("Lộ trình", route) +
-            (proposal.vehicleBookings?.length
-              ? row(
-                  "Xe và khung giờ",
-                  proposal.vehicleBookings
-                    .map(
-                      (b: any) =>
-                        `${b.vehicle?.name || "Xe"}${b.vehicle?.plateNumber ? ` (${b.vehicle.plateNumber})` : ""}: ${new Date(b.startAt).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })} → ${new Date(b.endAt).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}`,
-                    )
-                    .join("<br/>"),
-                )
-              : row(
-                  "Phương tiện",
-                  proposal.vehicle?.name ||
-                    "<em style='color:#aaa'>Đang chờ điều phối</em>",
-                ) +
-                row(
-                  "Thời gian đi",
-                  proposal.startAt
-                    ? new Date(proposal.startAt).toLocaleString("vi-VN")
-                    : "---",
-                ) +
-                row(
-                  "Thời gian về",
-                  proposal.endAt
-                    ? new Date(proposal.endAt).toLocaleString("vi-VN")
-                    : "---",
-                )),
-        )
-      : isGrabCustomer
-        ? card(
-            "Thông tin khách hàng & RO",
-            row("Người đề xuất", proposal.proposer?.name || "---") +
-              row("Khách hàng", proposal.customerName || "---") +
-              row("Số RO", proposal.roNumber || "---"),
-          ) +
-          card(
-            "Thông tin chuyến đi",
-            row("Lộ trình", route) +
-              row(
-                "Số KM ước tính",
-                proposal.vehicleKm ? `${proposal.vehicleKm} km` : "---",
-              ) +
-              row("Tiền xe ước tính", vnd(proposal.vehicleAmount)),
-          ) +
-          card(
-            "Tài chính",
-            row("Giá trị RO", vnd(proposal.roAmount)) +
-              row(
-                "Tỷ lệ tiền xe / RO",
-                roPercent !== null
-                  ? `<span style="color:${roPercent > 5 ? "#c92a2a" : "#2b8a3e"};font-weight:600;">
-                 ${roPercent.toFixed(2)}%${roPercent > 5 ? " ⚠ Ngoại lệ" : ""}
-               </span>`
-                  : "---",
-              ),
-          )
-        : /* isGrabPersonal */
-          card(
-            "Thông tin chuyến đi",
-            row("Người đề xuất", proposal.proposer?.name || "---") +
-              row("Lộ trình", route) +
-              row(
-                "Số KM ước tính",
-                proposal.vehicleKm ? `${proposal.vehicleKm} km` : "---",
-              ) +
-              row("Tiền ước tính", vnd(proposal.vehicleAmount)),
-          );
-
-    // ── Banner ngoại lệ (chỉ GSM khách hàng) ──────────────────────────────────
-    const exceptionBanner =
-      isGrabCustomer && proposal.isException
-        ? `<div style="background:#fff3cd;border:1px solid #ffd43b;border-radius:6px;
-                     padding:12px 16px;margin-bottom:16px;">
-           <p style="margin:0;font-size:13px;color:#856404;line-height:1.6;">
-             ⚠ <strong>Trường hợp ngoại lệ</strong> — Chi phí xe vượt ngưỡng 5% giá trị RO.
-             Yêu cầu thêm bước phê duyệt cấp cao.
-           </p>
-         </div>`
-        : "";
-
-    // ── Ghi chú (chỉ xe nội bộ & GSM cá nhân) ────────────────────────────────
-    const noteBg = isInternal ? "#f5f3ff" : "#e7f5ff";
-    const noteColor = isInternal ? "#5f4dd0" : "#1864ab";
-    const noteBlock =
-      !isGrabCustomer && proposal.description
-        ? `<div style="background:${noteBg};border-radius:6px;padding:14px 18px;margin-bottom:16px;">
-           <p style="margin:0;font-size:13px;color:${noteColor};line-height:1.6;">
-             <strong>Ghi chú:</strong> ${proposal.description}
-           </p>
-         </div>`
-        : "";
-
-    // ── HTML cuối ──────────────────────────────────────────────────────────────
-    const html = `
-    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-                max-width:600px;margin:0 auto;background:#f0f2f5;padding:24px;">
-      <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);">
-
-        <!-- Header -->
-        <div style="background:${config.color};padding:28px 30px;text-align:center;">
-          <div style="display:inline-block;background:rgba(255,255,255,.15);border-radius:50%;
-                      width:52px;height:52px;line-height:52px;text-align:center;
-                      font-size:26px;margin-bottom:12px;">${config.icon}</div>
-          <h1 style="color:#fff;margin:0;font-size:20px;font-weight:600;">${config.title}</h1>
-          <p style="color:rgba(255,255,255,.8);margin:6px 0 0;font-size:13px;">${proposal.title}</p>
-        </div>
-
-        <!-- Body -->
-        <div style="padding:30px 32px;">
-          <p style="font-size:15px;color:#333;margin:0 0 6px;">
-            Chào <strong>${employee.name}</strong>,
-          </p>
-          <p style="color:#666;line-height:1.65;margin:0 0 24px;font-size:14px;">
-            Có một yêu cầu mới đang chờ bạn phê duyệt.
-          </p>
-
-          ${tableContent}
-          ${exceptionBanner}
-          ${noteBlock}
-
-          <!-- Nút hành động -->
-          <div style="text-align:center;margin-top:32px;">
-            <a href="${proposal.approveLink}"
-               style="background:#2b8a3e;color:#fff;padding:12px 28px;text-decoration:none;
-                      border-radius:7px;font-weight:600;font-size:14px;margin-right:10px;display:inline-block;">
-              ✓ Phê duyệt
-            </a>
-            <a href="${proposal.rejectLink}"
-               style="background:#c92a2a;color:#fff;padding:12px 28px;text-decoration:none;
-                      border-radius:7px;font-weight:600;font-size:14px;display:inline-block;">
-              ✗ Từ chối
-            </a>
-          </div>
-        </div>
-
-        <!-- Footer -->
-        <div style="background:#f8f9fa;padding:18px 30px;text-align:center;border-top:1px solid #eee;">
-          <a href="${process.env.detailUrlRequest}/proposal/my-proposals/${proposal.id}"
-             style="color:#555;font-size:13px;text-decoration:underline;">
-            Xem chi tiết yêu cầu
-          </a>
-          <p style="font-size:11px;color:#bbb;margin:10px 0 0;">
-            © ${new Date().getFullYear()} Toyota Bình Dương &nbsp;·&nbsp; Email tự động từ hệ thống HRM
-          </p>
-        </div>
-
-      </div>
-    </div>`;
+    const v = vehicleInfo(proposal)!;
+    const { config } = v;
+    const html = layout({
+      accent: config.color,
+      heading: `${config.icon} ${config.title}`,
+      subheading: shortTitle(proposal.title),
+      body:
+        para(`Chào <strong>${esc(employee.name)}</strong>,`) +
+        para(
+          `<span style="color:#4b5563;">Có một yêu cầu mới đang chờ bạn phê duyệt.</span>`,
+        ) +
+        v.html +
+        buttons([
+          { href: proposal.approveLink, label: "✓ Phê duyệt", color: "#2b8a3e" },
+          { href: proposal.rejectLink, label: "✗ Từ chối", color: "#c92a2a" },
+        ]) +
+        detailButton(proposal.id, "Xem chi tiết yêu cầu", config.color),
+    });
 
     return sendEmail({
       to: [employee.contactInfo?.email],

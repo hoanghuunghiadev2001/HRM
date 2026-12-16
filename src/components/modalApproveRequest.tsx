@@ -257,7 +257,7 @@ const ModalApproveRequest = ({
     d ? dayjs.utc(d).tz("Asia/Ho_Chi_Minh").format("HH:mm - DD/MM/YYYY") : "—";
 
   const fileId = requestApprove?.handoverFileId ?? null;
-  const fileUrl = fileId ? `/api/files/${fileId}` : null;
+  const fileUrl = fileId ? `/api/files/handoverFile/${fileId}` : null;
 
   return (
     <Drawer

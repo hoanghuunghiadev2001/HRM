@@ -167,6 +167,12 @@ export class ProposalReminderService {
         proposer: { include: { contactInfo: true } },
         signers: { orderBy: { level: "asc" } },
         approvers: { orderBy: { level: "asc" } },
+        // email ký / duyệt đề xuất xe cần xe + khung giờ
+        vehicle: true,
+        vehicleBookings: {
+          include: { vehicle: true },
+          orderBy: [{ startAt: "asc" }, { vehicleId: "asc" }],
+        },
       },
     });
 
