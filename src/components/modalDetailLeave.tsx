@@ -161,7 +161,7 @@ const ModalDetailLeave = ({
       title: "Rút đơn nghỉ phép?",
       content:
         infoRequetLeave?.status === "approved"
-          ? "Đơn này ĐÃ ĐƯỢC DUYỆT. Rút đơn sẽ hủy ngày nghỉ và thông báo cho người xin phép và người duyệt."
+          ? "Đơn này ĐÃ ĐƯỢC DUYỆT. Rút đơn sẽ hủy ngày nghỉ và thông báo cho người duyệt (và người xin phép nếu rút hộ). Nếu đã qua ngày nghỉ, cần có chấm công các ngày đó mới rút được."
           : "Người duyệt sẽ nhận thông báo đơn đã được rút, không cần duyệt nữa.",
       okText: "Rút đơn",
       okButtonProps: { danger: true },
@@ -202,10 +202,10 @@ const ModalDetailLeave = ({
   const status = infoRequetLeave?.status;
   const isOwner = employeeCode === infoRequetLeave?.employee?.employeeCode;
 
-  // Người tạo: rút khi đơn chưa được duyệt. Admin: rút cả đơn đã duyệt.
+  // Người tạo + Admin: rút đơn đang chờ hoặc đã duyệt.
+  // Nếu đã qua ngày nghỉ, server kiểm tra phải có chấm công các ngày đó mới cho rút.
   const canRevoke =
-    (isOwner && status === "pending") ||
-    (isAdmin && (status === "pending" || status === "approved"));
+    (isOwner || isAdmin) && (status === "pending" || status === "approved");
 
   // Admin / người được cấp quyền cập nhật phép (đúng chi nhánh)
   const canEdit: boolean =

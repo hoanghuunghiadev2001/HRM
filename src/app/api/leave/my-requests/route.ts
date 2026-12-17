@@ -14,6 +14,41 @@ dayjs.extend(timezone);
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 
+/**
+ * Các ngày nghỉ ĐÃ QUA (trước hôm nay, giờ VN, bỏ Chủ nhật) mà nhân viên
+ * không có chấm công. Trả về [] nếu chưa đến ngày nghỉ hoặc ngày nào cũng có chấm công.
+ */
+async function findLeaveDaysWithoutAttendance(
+  employeeId: number,
+  startVN: dayjs.Dayjs,
+  endVN: dayjs.Dayjs,
+): Promise<string[]> {
+  const today = dayjs().tz("Asia/Ho_Chi_Minh").format("YYYY-MM-DD");
+  const days: string[] = [];
+  for (
+    let d = startVN.startOf("day");
+    !d.isAfter(endVN, "day") && d.format("YYYY-MM-DD") < today;
+    d = d.add(1, "day")
+  ) {
+    if (d.day() !== 0) days.push(d.format("YYYY-MM-DD"));
+  }
+  if (days.length === 0) return [];
+
+  // Attendance.date là @db.Date → so khớp theo chuỗi YYYY-MM-DD (UTC 00:00)
+  const rows = await prisma.attendance.findMany({
+    where: {
+      employeeId,
+      date: { in: days.map((s) => new Date(`${s}T00:00:00.000Z`)) },
+      OR: [{ checkInTime: { not: null } }, { checkOutTime: { not: null } }],
+    },
+    select: { date: true },
+  });
+  const has = new Set(rows.map((r) => r.date.toISOString().slice(0, 10)));
+  return days
+    .filter((s) => !has.has(s))
+    .map((s) => dayjs(s).format("DD/MM/YYYY"));
+}
+
 // GET: Lấy danh sách đơn nghỉ phép của chính user
 // GET: Lấy danh sách đơn nghỉ phép của chính user
 export async function GET(req: NextRequest) {
@@ -169,21 +204,33 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    // Người tạo: chỉ rút khi đơn CHƯA được duyệt xong.
-    // Admin: rút được cả đơn đã duyệt.
-    if (leave.status !== "pending" && !(isAdmin && leave.status === "approved")) {
+    // Rút được đơn đang chờ duyệt hoặc đã duyệt
+    if (leave.status !== "pending" && leave.status !== "approved") {
       return NextResponse.json(
-        {
-          message:
-            leave.status === "approved"
-              ? "Đơn đã được duyệt, không thể rút. Vui lòng liên hệ Admin / người phụ trách phép để điều chỉnh."
-              : "Đơn này không còn ở trạng thái chờ duyệt",
-        },
+        { message: "Đơn này đã rút / bị từ chối, không thể rút nữa" },
         { status: 400 },
       );
     }
 
     const startDate = dayjs.utc(leave.startDate).tz("Asia/Ho_Chi_Minh");
+
+    // Người tạo (không phải Admin): chưa đến ngày nghỉ thì rút tự do.
+    // Đã qua ngày nghỉ: mỗi ngày nghỉ đã qua (trừ Chủ nhật) phải có chấm công.
+    if (!isAdmin) {
+      const missing = await findLeaveDaysWithoutAttendance(
+        leave.employeeId,
+        startDate,
+        dayjs.utc(leave.endDate).tz("Asia/Ho_Chi_Minh"),
+      );
+      if (missing.length > 0) {
+        return NextResponse.json(
+          {
+            message: `Đã qua ngày nghỉ nhưng không có chấm công ngày ${missing.join(", ")}, không thể rút đơn. Vui lòng liên hệ Admin / người phụ trách phép.`,
+          },
+          { status: 400 },
+        );
+      }
+    }
 
     // Chỉ đổi khi trạng thái chưa bị đổi giữa chừng (vd người duyệt vừa bấm duyệt)
     const changed = await prisma.leaveRequest.updateMany({
