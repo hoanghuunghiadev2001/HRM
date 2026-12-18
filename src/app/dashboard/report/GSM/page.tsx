@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import React, { useState, useCallback, useEffect } from "react";
@@ -31,7 +30,7 @@ import {
 import "dayjs/locale/vi";
 import locale from "antd/locale/vi_VN";
 import dayjs, { Dayjs } from "dayjs";
-import { exportSecureGrabPDF } from "@/lib/exportPDFGSM";
+// exportPDFGSM kéo theo font Roboto (~1.4 MB) + qrcode + jspdf: chỉ tải khi bấm "Xuất PDF"
 import type { ReportData, Proposal } from "@/lib/exportPDFGSM";
 
 dayjs.locale("vi");
@@ -122,6 +121,7 @@ export default function GSMReportPage() {
     setExporting(true);
     try {
       // Đính kèm trực tiếp dateFrom và dateTo vào object trước khi truyền qua hàm in PDF bảo mật
+      const { exportSecureGrabPDF } = await import("@/lib/exportPDFGSM");
       await exportSecureGrabPDF({
         ...reportData,
         dateFrom: dateRange[0].format("YYYY-MM-DD"),

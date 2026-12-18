@@ -11,11 +11,14 @@ type LeaveRequestWithEmployee = Prisma.LeaveRequestGetPayload<{
   include: {
     days: true;
     employee: {
-      include: {
+      select: {
+        id: true;
+        employeeCode: true;
+        name: true;
         workInfo: {
-          include: {
-            department: true;
-            position: true;
+          select: {
+            department: { select: { name: true; abbreviation: true } };
+            position: { select: { name: true } };
           };
         };
       };
@@ -70,12 +73,16 @@ export async function GET(request: Request) {
       },
       include: {
         days: true,
+        // Chỉ lấy cột cần dùng — không trả mật khẩu / thông tin riêng của nhân viên
         employee: {
-          include: {
+          select: {
+            id: true,
+            employeeCode: true,
+            name: true,
             workInfo: {
-              include: {
-                department: true, // include bảng Department
-                position: true, // include bảng Position
+              select: {
+                department: { select: { name: true, abbreviation: true } },
+                position: { select: { name: true } },
               },
             },
           },
@@ -86,7 +93,7 @@ export async function GET(request: Request) {
     // Lọc theo phòng ban nếu có
     const filteredRequests = department
       ? leaveRequests.filter(
-          (req: any) => req.employee.workInfo?.department === department
+          (req) => req.employee.workInfo?.department?.abbreviation === department
         )
       : leaveRequests;
 
