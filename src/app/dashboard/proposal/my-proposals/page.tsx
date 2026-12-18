@@ -144,12 +144,52 @@ export default function ProposalManagementPage() {
   const [reason, setReason] = useState("");
   const [acting, setActing] = useState(false);
   const firstLoad = useRef(true);
+  const hadTabParam = useRef(false);
+  const [restored, setRestored] = useState(false);
+  const pendingPage = useRef<number | null>(null);
 
-  // Tab từ địa chỉ trang (?tab=...) để quay lại đúng chỗ
+  // Khôi phục tab + bộ lọc + trang từ địa chỉ trang để bấm "Quay lại" vẫn giữ nguyên
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get("tab") as Tab | null;
-    if (t && t in TAB_META) setTab(t);
+    const q = new URLSearchParams(window.location.search);
+    const t = q.get("tab") as Tab | null;
+    if (t && t in TAB_META) {
+      hadTabParam.current = true;
+      setTab(t);
+    }
+    if (q.get("search")) setSearch(q.get("search")!);
+    if (q.get("status")) setStatus(q.get("status")!);
+    if (q.get("type")) setPtype(q.get("type")!);
+    const from = q.get("from"), to = q.get("to");
+    if (from && to && dayjs(from).isValid() && dayjs(to).isValid()) setRange([dayjs(from), dayjs(to)]);
+    const d = Number(q.get("dept"));
+    if (d > 0) setDept(d);
+    if (q.get("brand")) setBrand(q.get("brand")!);
+    const ps = Number(q.get("pageSize"));
+    if ([10, 20, 50].includes(ps)) setPageSize(ps);
+    const p = Number(q.get("page"));
+    if (p > 1) pendingPage.current = p;
+    if (q.get("status") || q.get("type") || from || q.get("dept") || q.get("brand")) setShowFilters(true);
+    setRestored(true);
   }, []);
+
+  // Ghi trạng thái lọc hiện tại lên địa chỉ trang (không tạo thêm lịch sử)
+  useEffect(() => {
+    if (!restored) return;
+    const u = new URL(window.location.href);
+    const set = (k: string, v?: string | number | null) =>
+      v !== undefined && v !== null && v !== "" ? u.searchParams.set(k, String(v)) : u.searchParams.delete(k);
+    set("tab", hadTabParam.current || tab !== "todo" ? tab : null);
+    set("search", search.trim() || null);
+    set("status", status);
+    set("type", ptype);
+    set("from", range ? range[0].format("YYYY-MM-DD") : null);
+    set("to", range ? range[1].format("YYYY-MM-DD") : null);
+    set("dept", tab === "all" ? dept : null);
+    set("brand", tab === "all" ? brand : null);
+    set("page", page > 1 ? page : null);
+    set("pageSize", pageSize !== 10 ? pageSize : null);
+    if (u.href !== window.location.href) window.history.replaceState(window.history.state, "", u);
+  }, [restored, tab, search, status, ptype, range, dept, brand, page, pageSize]);
 
   useEffect(() => {
     fetch("/api/departments")
@@ -181,7 +221,7 @@ export default function ProposalManagementPage() {
         // Lần đầu: không có việc cần xử lý → chuyển sang "Tôi tạo"
         if (firstLoad.current) {
           firstLoad.current = false;
-          if (t === "todo" && j.counts.todo === 0 && !new URLSearchParams(window.location.search).get("tab")) {
+          if (t === "todo" && j.counts.todo === 0 && !hadTabParam.current) {
             setTab("mine");
             return;
           }
@@ -197,19 +237,22 @@ export default function ProposalManagementPage() {
 
   // Đổi bộ lọc → về trang 1 (ô tìm kiếm chờ 400ms)
   useEffect(() => {
+    // Chờ khôi phục bộ lọc từ URL xong mới tải, tránh gọi API thừa
+    if (!restored) return;
     const h = setTimeout(() => {
-      setPage(1);
-      load({ page: 1 });
+      // Lần đầu quay lại: giữ trang đang xem (?page=), các lần sau về trang 1
+      const p = pendingPage.current ?? 1;
+      pendingPage.current = null;
+      setPage(p);
+      load({ page: p });
     }, 400);
     return () => clearTimeout(h);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, pageSize, search, status, ptype, range, dept, brand]);
+  }, [restored, tab, pageSize, search, status, ptype, range, dept, brand]);
 
   const switchTab = (t: Tab) => {
+    hadTabParam.current = true;
     setTab(t);
-    const u = new URL(window.location.href);
-    u.searchParams.set("tab", t);
-    window.history.replaceState(null, "", u);
   };
 
   const onPage = (p: number, ps?: number) => {
