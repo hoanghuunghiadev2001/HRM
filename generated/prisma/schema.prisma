@@ -107,6 +107,8 @@ model Employee {
   leaveEditorsGranted              LeaveEditor[]               @relation("LeaveEditorGranter")
   testDriveViewer                  TestDriveViewer?            @relation("TestDriveViewerEmployee")
   testDriveViewersGranted          TestDriveViewer[]           @relation("TestDriveViewerGranter")
+  attendanceViewer                 AttendanceViewer?           @relation("AttendanceViewerEmployee")
+  attendanceViewersGranted         AttendanceViewer[]          @relation("AttendanceViewerGranter")
   proposalViewer                   ProposalViewer?             @relation("ProposalViewerEmployee")
   proposalViewersGranted           ProposalViewer[]            @relation("ProposalViewerGranter")
   proposalVehicleCanceller         ProposalVehicleCanceller?   @relation("ProposalVehicleCancellerEmployee")
@@ -921,4 +923,17 @@ model AppSetting {
   value       String   @db.Text
   updatedById Int?
   updatedAt   DateTime @updatedAt
+}
+
+/// Người được Admin cho xem DS đi trễ / không chấm công (brand null = tất cả chi nhánh)
+model AttendanceViewer {
+  id          Int        @id @default(autoincrement())
+  employeeId  Int        @unique
+  brand       BrandType?
+  grantedById Int
+  createdAt   DateTime   @default(now())
+  employee    Employee   @relation("AttendanceViewerEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  grantedBy   Employee   @relation("AttendanceViewerGranter", fields: [grantedById], references: [id])
+
+  @@index([grantedById])
 }

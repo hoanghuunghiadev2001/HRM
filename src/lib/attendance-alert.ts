@@ -141,7 +141,7 @@ export interface AlertDayResult {
 }
 
 /** Khoảng [phút bắt đầu, phút kết thúc) giờ VN mà đơn nghỉ phủ trong ngày `key` */
-function leaveIntervals(
+export function leaveIntervals(
   key: string,
   r: {
     startDate: Date;

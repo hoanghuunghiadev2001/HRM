@@ -659,6 +659,14 @@ exports.Prisma.AppSettingScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.AttendanceViewerScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  brand: 'brand',
+  grantedById: 'grantedById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -966,7 +974,8 @@ exports.Prisma.ModelName = {
   Holiday: 'Holiday',
   AttendanceAlertExempt: 'AttendanceAlertExempt',
   AttendanceAlertLog: 'AttendanceAlertLog',
-  AppSetting: 'AppSetting'
+  AppSetting: 'AppSetting',
+  AttendanceViewer: 'AttendanceViewer'
 };
 
 /**

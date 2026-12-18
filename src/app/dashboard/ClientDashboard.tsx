@@ -30,6 +30,7 @@ import {
   Wallet,
   Banknote,
   Undo2,
+  AlarmClock,
 } from "lucide-react";
 import { useAccess } from "@/lib/use-access";
 import {
@@ -106,6 +107,8 @@ export default function ClientDashboard({
   const [isAccountant, setIsAccountant] = useState(false);
   // Được Admin cho xem Thống kê xe lái thử
   const [canViewTestDrive, setCanViewTestDrive] = useState(false);
+  // Được xem DS đi trễ / không chấm công (Admin hoặc được Admin global cấp)
+  const [canViewLate, setCanViewLate] = useState(false);
   useEffect(() => {
     fetch("/api/accountants?me=1", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
@@ -114,6 +117,10 @@ export default function ClientDashboard({
     fetch("/api/report/test-drives/viewers?me=1", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setCanViewTestDrive(!!j?.canView))
+      .catch(() => {});
+    fetch("/api/report/late-attendance/viewers?me=1", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setCanViewLate(!!j?.canView))
       .catch(() => {});
   }, []);
 
@@ -240,6 +247,11 @@ export default function ClientDashboard({
         icon: <Fingerprint size={19} />,
         label: "Chấm công",
       },
+      canViewLate && {
+        key: "/dashboard/late-attendance",
+        icon: <AlarmClock size={19} />,
+        label: "Trễ / Không chấm công",
+      },
       {
         key: "/dashboard/LunchMenuModule",
         icon: <Utensils size={19} />,
@@ -338,6 +350,11 @@ export default function ClientDashboard({
             label: "Cảnh báo chấm công",
           },
           {
+            key: "/dashboard/late-attendance/viewers",
+            icon: <AlarmClock size={17} />,
+            label: "Quyền xem đi trễ",
+          },
+          {
             key: "/dashboard/salary/permissions",
             icon: <ShieldCheck size={17} />,
             label: "Phân quyền xem lương",
@@ -357,7 +374,7 @@ export default function ClientDashboard({
     ];
 
     return list.filter(Boolean) as NavItem[];
-  }, [isAdmin, employeeCode, isAccountant, canViewTestDrive, isGlobalAdmin]);
+  }, [isAdmin, employeeCode, isAccountant, canViewTestDrive, canViewLate, isGlobalAdmin]);
 
   // Chuyển cấu hình -> items của antd Menu
   const Menus: MenuItem[] = useMemo(() => {
